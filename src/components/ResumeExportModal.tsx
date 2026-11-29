@@ -156,7 +156,7 @@ export const ResumeExportModal: React.FC<ResumeExportModalProps> = ({
   const handleCopyAtsText = async () => {
     const text = `
 JEEVAN DUTTA
-IT Specialist & AI Engineer · MSc Informatics (TU Clausthal)
+AI Engineer · Agentic AI & MLOps · MSc Informatics (TU Clausthal)
 Email: ${PERSONAL_INFO.email} | Phone: ${PERSONAL_INFO.phone}
 Location: ${PERSONAL_INFO.location}
 LinkedIn: ${PERSONAL_INFO.linkedin} | GitHub: ${PERSONAL_INFO.github}
@@ -311,7 +311,7 @@ CORE TECHNICAL COMPETENCIES
                   {PERSONAL_INFO.name}
                 </h1>
                 <div className="text-sm font-bold text-accent-fg tracking-wide mt-0.5">
-                  {isDe ? 'IT-Spezialist & KI-Ingenieur · MSc Informatik (TU Clausthal)' : 'IT Specialist & AI Engineer · MSc Informatics (TU Clausthal)'}
+                  {isDe ? 'KI-Ingenieur · Agentic AI & MLOps · MSc Informatik (TU Clausthal)' : 'AI Engineer · Agentic AI & MLOps · MSc Informatics (TU Clausthal)'}
                 </div>
                 <div className="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-md bg-accent-soft text-accent-fg font-mono text-xs font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />

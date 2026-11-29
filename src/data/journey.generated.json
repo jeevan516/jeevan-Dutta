@@ -600,6 +600,43 @@
       "liveUrl": null
     },
     {
+      "id": "nf-mle-real-time-ml-monitoring",
+      "folder": "mle-real-time-ml-monitoring",
+      "title": "Real-time ML Monitoring",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-11-18",
+      "headline": "Every prediction checked for drift live: score 0.13 on normal rides vs 7.99 on fake traffic",
+      "description": "A taxi-duration API that sends every prediction to an Evidently service; live prediction drift exported to Prometheus and shown in Grafana.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "MLflow",
+        "FastAPI",
+        "Evidently",
+        "Prometheus",
+        "Grafana",
+        "Docker Compose"
+      ],
+      "metrics": [
+        {
+          "label": "Holdout RMSE (min)",
+          "value": "4.82"
+        },
+        {
+          "label": "Prediction drift normal → fake",
+          "value": "0.13 → 7.99"
+        },
+        {
+          "label": "API up when monitor is down",
+          "value": "Yes"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/mle-real-time-ml-monitoring.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-service-monitoring-and-alerting",
       "folder": "service-monitoring-and-alerting",
       "title": "Service monitoring & alerting",
@@ -630,12 +667,49 @@
       "liveUrl": null
     },
     {
+      "id": "nf-mlops-project",
+      "folder": "mlops-project",
+      "title": "MLOps Project: notebook to operations",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-11-26",
+      "headline": "Reproducible train-serve-monitor loop: CI retrains on every push; shifted traffic flags 3 of 3 inputs",
+      "description": "A green taxi trip-duration notebook turned into a reproducible workflow: DVC-pinned data, MLflow tracking and registry, GitHub Actions retraining, a FastAPI service and Evidently drift monitoring in Prometheus and Grafana.",
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "DVC",
+        "MLflow",
+        "GitHub Actions",
+        "FastAPI",
+        "Evidently",
+        "Prometheus"
+      ],
+      "metrics": [
+        {
+          "label": "Test RMSE (min)",
+          "value": "5.07"
+        },
+        {
+          "label": "Drifted inputs normal → shifted",
+          "value": "0/3 → 3/3"
+        },
+        {
+          "label": "Warm training run",
+          "value": "37 s"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/mlops-project.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-github-actions-and-cicd",
       "folder": "github-actions-and-cicd",
       "title": "GitHub Actions & CI/CD for ML",
       "stage": "MLOps & deployment",
       "category": "ai-ml",
-      "startDate": "2026-11-18",
+      "startDate": null,
       "headline": "Tests, DVC data check and CML metrics on every PR; test RMSE 5.0074 min",
       "description": "CI/CD for an ML model: GitHub Actions runs tests, checks the DVC data version, trains an XGBoost taxi-duration model and posts metrics on each PR with CML.",
       "stack": [
@@ -668,7 +742,7 @@
       "title": "Monitoring in ML",
       "stage": "MLOps & deployment",
       "category": "ai-ml",
-      "startDate": "2026-11-18",
+      "startDate": null,
       "headline": "Drift alerts fire for Aug 2025: 4 of 4 columns drifted, prediction drift 0.312",
       "description": "Drift monitoring for a NYC green taxi trip-duration model: Evidently reports from a Prefect flow into Postgres and Grafana, with Prometheus, Alertmanager and Grafana alerting.",
       "stack": [

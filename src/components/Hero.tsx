@@ -14,10 +14,10 @@ interface HeroProps {
   language?: 'en' | 'de';
 }
 
-// Roles cycled under the name (typewriter); all from the CV
+// Roles cycled under the name (typewriter); each is backed by projects on this page
 const ROLES = {
-  en: ['IT Specialist & AI Engineer', 'Data & ML Engineer', 'Industrial IoT Observability', 'Cloud & DevOps Engineer'],
-  de: ['IT-Spezialist & KI-Ingenieur', 'Data- & ML-Engineer', 'Industrielle IoT-Observability', 'Cloud- & DevOps-Engineer'],
+  en: ['AI Engineer', 'Agentic AI Engineer', 'LLM & RAG Engineer', 'MLOps Engineer', 'Data & ML Engineer'],
+  de: ['KI-Ingenieur', 'Agentic-AI-Engineer', 'LLM- & RAG-Engineer', 'MLOps-Engineer', 'Data- & ML-Engineer'],
 };
 
 const stagger = {

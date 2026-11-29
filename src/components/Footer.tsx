@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 Let's Build Resilient Systems Together
               </h3>
               <p className="text-muted text-sm max-w-xl">
-                Open to roles as an AI Engineer, IT Specialist, Observability/SRE Engineer, or Data Specialist in Hamburg, Germany or remote.
+                Open to roles as an AI Engineer, Agentic AI / LLM Engineer, MLOps or ML Engineer, Data Engineer, or Observability/SRE Engineer in Hamburg, Germany or remote.
               </p>
             </div>
 
@@ -93,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
               </div>
             </div>
             <p className="text-muted text-sm leading-relaxed">
-              IT Specialist & AI Engineer based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.
+              AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.
             </p>
             {hamburgTime && (
               <div className="flex items-center gap-2 font-mono text-xs text-muted">

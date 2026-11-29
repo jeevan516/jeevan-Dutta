@@ -5,8 +5,9 @@
 `public/decks/`. They feed the "My bootcamp journey" section (`src/components/NeuefischeJourney.tsx`)
 and the project cards (`src/data/journey.ts` merges them into `PROJECTS_DATA`). Never edit the
 generated file by hand: change the project's `run-info/<project>.json` "portfolio" block instead.
-When those files change: branch, `npm run lint`, `npm run build`, commit, open a PR. The user merges;
-a push to `main` deploys the site.
+This runs by itself: `project-notes/sync_portfolio.py` (Windows task "Portfolio-sync", nightly 21:30)
+collects, type-checks and builds, then commits only the generated files to `main` and pushes; a push to
+`main` deploys the site. Hand-written changes (cards, roles, copy) still go through a branch and PR.
 
 Hand-written cards (other work, or a bootcamp project that deserves screenshots) still follow
 [ADDING_PROJECTS.md](ADDING_PROJECTS.md).
