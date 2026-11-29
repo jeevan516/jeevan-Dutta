@@ -31,7 +31,8 @@ interface ClassicPortfolioViewProps {
 }
 
 const ROLES = [
-  'IT Specialist & AI Engineer',
+  'AI Engineer · Agentic AI & MLOps',
+  'LLM, RAG & Multi-Agent Systems',
   'MSc Informatics (TU Clausthal)',
   'Industrial IoT Observability Architect',
   'Full-Stack & Cloud Infrastructure Lead',

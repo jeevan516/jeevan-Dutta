@@ -3,8 +3,8 @@ import { Project, SkillCategory, Certification, ExperienceItem, PortfolioAnalyti
 
 export const PERSONAL_INFO = {
   name: 'Jeevan Dutta',
-  title: 'IT Specialist & AI Engineer',
-  tagline: 'Bridging Data Intelligence & IT Engineering to Build Resilient Systems',
+  title: 'AI Engineer · Agentic AI, LLMs & MLOps',
+  tagline: 'I build LLM agents, RAG systems and ML pipelines that are tested, monitored and secure',
   bio: 'Results-oriented IT professional with a dual foundation in Data Analysis and IT Engineering. With an MSc in Informatics from TU Clausthal and over a decade of hands-on experience, I specialize in transforming complex technical processes into streamlined, impactful outcomes. Previously at WaDaCon GmbH in Hamburg, building Next-Gen MRF solutions through observability pipelines, AI-driven anomaly detection, and industrial IoT data engineering. Available for new roles across Germany.',
   currentCompany: 'WaDaCon GmbH (Former)',
   currentRole: 'IT Specialist & AI Engineer',
@@ -83,7 +83,7 @@ const CURATED_PROJECTS: Project[] = [
     id: 'rag-lab',
     title: 'RAG Lab: Vector DBs, Evaluation, Agents & MCP',
     tagline: 'Personal project · the full RAG stack in Docker Compose',
-    description: 'End-to-end RAG system over a 54-section handbook: structure-aware chunking, Qdrant and pgvector behind one interface, hybrid search (BM25 + RRF) and cross-encoder reranking, a 54-question golden-set evaluation harness with a tuning sweep, embedding fine-tuning with before/after metrics, a tool-use agent and an MCP server (Streamable HTTP). Runs on CPU with no API key: Claude or Gemini when available, otherwise a local LLM through Ollama, fully offline.',
+    description: 'End-to-end RAG system over a 54-section handbook: structure-aware chunking, Qdrant and pgvector behind one interface, hybrid search (BM25 + RRF) and cross-encoder reranking, a 54-question golden-set evaluation harness with a tuning sweep, embedding fine-tuning with before/after metrics, a tool-use agent and an MCP server (Streamable HTTP). Runs on CPU with no API key: Claude, Gemini or Groq when available, otherwise a local LLM through Ollama, fully offline.',
     category: 'ai-ml',
     tags: ['RAG', 'Qdrant', 'pgvector', 'sentence-transformers', 'FastAPI', 'MCP', 'AI Agents', 'Docker Compose'],
     impact: 'Reranking lifted MRR@5 from 0.75 to 0.89; fine-tuning on 322 synthetic pairs did not help, and the harness showed it.',
@@ -95,6 +95,23 @@ const CURATED_PROJECTS: Project[] = [
     images: [
       { src: 'projects/rag-lab/app.webp', alt: 'RAG Lab answering a question about an uploaded document, with confidence, trace and sources', caption: 'Upload a document, ask, see how the answer was made' },
       { src: 'projects/rag-lab/agent.webp', alt: 'Agent decomposing a comparison into separate searches', caption: 'Agent: tool-call steps' },
+    ],
+    featured: true,
+    status: 'Personal Project',
+    viewsCount: 0,
+  },
+  {
+    id: 'warden',
+    title: 'Warden: Agent Hub with an LLM Security Judge',
+    tagline: 'Personal project · MCP skills server, autonomous project agent, control room',
+    description: 'One-file agent platform. An MCP server gives coding agents vetted skills and todos; every new skill passes a regex scan and an LLM judge (Groq, local model as fallback) before it is trusted. An hourly agent tests every project repo, opens auto-fix branches and reports in a web console. A control room versions requirements with sha256 and binds approvals to the exact revision.',
+    category: 'ai-ml',
+    tags: ['Python', 'Agentic AI', 'MCP', 'LLM-as-judge', 'Groq', 'Ollama', 'Ansible', 'Docker'],
+    impact: 'Untrusted agent skills are screened before use: 26 community skills judged, none admitted without review.',
+    metrics: [
+      { label: 'MCP tools', value: '30' },
+      { label: 'Skills judged', value: '26' },
+      { label: 'Agent runs', value: 'Hourly' },
     ],
     featured: true,
     status: 'Personal Project',
