@@ -14,10 +14,19 @@ interface HeroProps {
   language?: 'en' | 'de';
 }
 
-// Roles cycled under the name (typewriter); each is backed by projects on this page
+// Roles cycled under the name (typewriter): target AI roles first, then roles held before
+// (backed by the Experience section: WaDaCon, Cogent Networks, Netidentity, Avast)
 const ROLES = {
-  en: ['AI Engineer', 'Agentic AI Engineer', 'LLM & RAG Engineer', 'MLOps Engineer', 'Data & ML Engineer'],
-  de: ['KI-Ingenieur', 'Agentic-AI-Engineer', 'LLM- & RAG-Engineer', 'MLOps-Engineer', 'Data- & ML-Engineer'],
+  en: [
+    'AI Engineer', 'Agentic AI Engineer', 'LLM & RAG Engineer', 'MLOps Engineer', 'Data & ML Engineer',
+    'IT Specialist', 'Observability & SRE Engineer', 'Software Developer', 'Data Analyst',
+    'IT Support & Network Engineer',
+  ],
+  de: [
+    'KI-Ingenieur', 'Agentic-AI-Engineer', 'LLM- & RAG-Engineer', 'MLOps-Engineer', 'Data- & ML-Engineer',
+    'IT-Spezialist', 'Observability- & SRE-Engineer', 'Softwareentwickler', 'Datenanalyst',
+    'IT-Support- & Netzwerk-Engineer',
+  ],
 };
 
 const stagger = {
