@@ -570,7 +570,7 @@
       "category": "ai-ml",
       "startDate": "2026-11-17",
       "headline": "6 models compared; served RMSE 3.70 min; data checks, CI",
-      "description": "NYC yellow-taxi trip duration: 6 models compared (RandomForest baseline 4.10 → served HistGradientBoosting 3.70 min), data checks, fit analysis, MLflow + Optuna, FastAPI in Docker.",
+      "description": "NYC yellow-taxi trip duration: 6 models compared (RandomForest baseline 4.10 → served HistGradientBoosting 3.70 min), data checks, fit analysis, MLflow + Optuna, FastAPI in Docker; live demo runs the model in the browser.",
       "stack": [
         "scikit-learn",
         "HistGradientBoosting",
@@ -597,7 +597,7 @@
       ],
       "githubUrl": "https://github.com/jeevan516/model-deployment-project",
       "deckUrl": "decks/model-deployment-project.pptx",
-      "liveUrl": null
+      "liveUrl": "https://huggingface.co/spaces/Jevannn5161/taxi-trip-time"
     },
     {
       "id": "nf-mle-real-time-ml-monitoring",
