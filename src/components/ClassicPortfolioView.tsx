@@ -37,6 +37,7 @@ const ROLES = [
   'Industrial IoT Observability Architect',
   'Full-Stack & Cloud Infrastructure Lead',
   'Distributed Systems & Load Balancer Specialist',
+  'IT Specialist · Observability & Systems',
   'Software Developer · Data Analyst',
   'IT Support & Network Engineer',
 ];
