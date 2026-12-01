@@ -699,8 +699,42 @@
           "value": "37 s"
         }
       ],
-      "githubUrl": null,
+      "githubUrl": "https://github.com/jeevan516/mlops-project",
       "deckUrl": "decks/mlops-project.pptx",
+      "liveUrl": null
+    },
+    {
+      "id": "nf-llm-foundations-and-embeddings-",
+      "folder": "llm-foundations-and-embeddings-",
+      "title": "LLM foundations & embeddings",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "Support router: 140/140 course questions kept, off-topic questions fall back",
+      "description": "How LLMs and embeddings work underneath, in plain Python: tokens and cost, cosine similarity, a local sparse retrieval index, and a support router that falls back when the match is weak.",
+      "stack": [
+        "Python",
+        "Jupyter",
+        "TF-IDF sparse vectors",
+        "Cosine similarity",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "Retrieval HitRate@3",
+          "value": "0.86"
+        },
+        {
+          "label": "Threshold (from data)",
+          "value": "0.10"
+        },
+        {
+          "label": "Valid questions rejected",
+          "value": "0 / 140"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": null,
       "liveUrl": null
     },
     {
