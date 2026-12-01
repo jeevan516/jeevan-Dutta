@@ -53,7 +53,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 Let's Build Resilient Systems Together
               </h3>
               <p className="text-muted text-sm max-w-xl">
-                Open to roles as an AI Engineer, Agentic AI / LLM Engineer, MLOps or ML Engineer, Data Engineer, or Observability/SRE Engineer in Hamburg, Germany or remote.
+                Open to roles as an AI Engineer, Agentic AI / LLM Engineer, MLOps or ML Engineer, Data Engineer, IT Specialist, Observability/SRE Engineer, Software Developer, Data Analyst, or IT Support / Network Engineer in Hamburg, Germany or remote.
               </p>
             </div>
 
