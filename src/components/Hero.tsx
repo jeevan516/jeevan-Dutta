@@ -19,11 +19,13 @@ interface HeroProps {
 const ROLES = {
   en: [
     'AI Engineer', 'Agentic AI Engineer', 'LLM & RAG Engineer', 'MLOps Engineer', 'Data & ML Engineer',
-    'Observability & SRE Engineer', 'Software Developer', 'Data Analyst', 'IT Support & Network Engineer',
+    'IT Specialist', 'Observability & SRE Engineer', 'Software Developer', 'Data Analyst',
+    'IT Support & Network Engineer',
   ],
   de: [
     'KI-Ingenieur', 'Agentic-AI-Engineer', 'LLM- & RAG-Engineer', 'MLOps-Engineer', 'Data- & ML-Engineer',
-    'Observability- & SRE-Engineer', 'Softwareentwickler', 'Datenanalyst', 'IT-Support- & Netzwerk-Engineer',
+    'IT-Spezialist', 'Observability- & SRE-Engineer', 'Softwareentwickler', 'Datenanalyst',
+    'IT-Support- & Netzwerk-Engineer',
   ],
 };
 
