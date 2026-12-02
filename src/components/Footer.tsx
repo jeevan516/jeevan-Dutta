@@ -155,6 +155,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 </button>
               </li>
             </ul>
+            <a
+              href={PERSONAL_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 pt-2 group"
+              title="Scan to open my LinkedIn profile"
+            >
+              <span className="block w-20 h-20 p-1 bg-white rounded-lg border border-line-strong">
+                <img src="./linkedin-qr.svg" alt="QR code for my LinkedIn profile" width={72} height={72} className="w-full h-full" loading="lazy" />
+              </span>
+              <span className="text-xs text-subtle group-hover:text-accent-fg transition-colors">Scan for<br />LinkedIn</span>
+            </a>
           </div>
         </div>
 
