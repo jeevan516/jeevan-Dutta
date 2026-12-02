@@ -11,6 +11,11 @@ const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
 const PORTFOLIO_URL = 'https://jeevan516.github.io/jeevan-Dutta/';
+const HEADING = 'font-semibold text-fg text-sm';
+const QR_CODES = [
+  { src: './linkedin-qr.svg', href: PERSONAL_INFO.linkedin, label: 'LinkedIn', file: 'jeevan-dutta-linkedin-qr.svg' },
+  { src: './portfolio-qr.svg', href: PORTFOLIO_URL, label: 'Portfolio', file: 'jeevan-dutta-portfolio-qr.svg' },
+];
 const LINK = `inline-flex items-center gap-2 rounded-md hover:text-accent-fg transition-colors ${FOCUS_RING}`;
 
 export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) => {
@@ -81,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.8fr_auto] gap-x-10 gap-y-10">
           {/* Identity */}
           <div className="space-y-3">
             <div className="flex items-center gap-3">
@@ -93,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 <div className="text-xs text-muted">MSc Informatics · TU Clausthal</div>
               </div>
             </div>
-            <p className="text-muted text-sm leading-relaxed">
+            <p className="text-muted text-sm leading-relaxed max-w-sm">
               AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.
             </p>
             {hamburgTime && (
@@ -106,21 +111,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
 
           {/* Direct contact */}
           <div className="space-y-3">
-            <h4 className="font-semibold text-fg text-sm">Contact</h4>
-            <ul className="space-y-2">
-              <li>
+            <h4 className={HEADING}>Contact</h4>
+            <ul className="space-y-1">
+              <li className="flex">
                 <a href={`mailto:${PERSONAL_INFO.email}`} className={`${LINK} break-all`}>
                   <Mail className="w-4 h-4 text-subtle shrink-0" />
                   <span>{PERSONAL_INFO.email}</span>
                 </a>
               </li>
-              <li>
+              <li className="flex">
                 <a href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`} className={LINK}>
                   <Phone className="w-4 h-4 text-subtle shrink-0" />
                   <span>{PERSONAL_INFO.phone}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2 min-h-[40px]">
                 <MapPin className="w-4 h-4 text-subtle shrink-0" />
                 <span>Hamburg, Germany</span>
               </li>
@@ -129,39 +134,41 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
 
           {/* Links */}
           <div className="space-y-3">
-            <h4 className="font-semibold text-fg text-sm">Links</h4>
-            <ul className="space-y-2">
-              <li>
+            <h4 className={HEADING}>Links</h4>
+            <ul className="space-y-1">
+              <li className="flex">
                 <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className={LINK}>
                   <Github className="w-4 h-4 text-subtle" />
                   <span>GitHub</span>
                 </a>
               </li>
-              <li>
+              <li className="flex">
                 <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className={LINK}>
                   <Linkedin className="w-4 h-4 text-subtle" />
                   <span>LinkedIn</span>
                 </a>
               </li>
-              <li>
+              <li className="flex">
                 <button onClick={onOpenBrief} className={LINK}>
                   <FileText className="w-4 h-4 text-subtle" />
                   <span>Recruiter Brief</span>
                 </button>
               </li>
-              <li>
+              <li className="flex">
                 <button onClick={scrollToTop} className={LINK}>
                   <ArrowUp className="w-4 h-4 text-subtle" />
                   <span>Back to top</span>
                 </button>
               </li>
             </ul>
-            <div className="flex flex-wrap gap-5 pt-3">
-              {[
-                { src: './linkedin-qr.svg', href: PERSONAL_INFO.linkedin, label: 'LinkedIn', file: 'jeevan-dutta-linkedin-qr.svg' },
-                { src: './portfolio-qr.svg', href: PORTFOLIO_URL, label: 'Portfolio', file: 'jeevan-dutta-portfolio-qr.svg' },
-              ].map((qr) => (
-                <figure key={qr.label} className="flex flex-col items-center gap-1.5">
+          </div>
+
+          {/* QR codes: scan on a phone, or download to share */}
+          <div className="space-y-3">
+            <h4 className={HEADING}>Scan to connect</h4>
+            <div className="flex gap-4">
+              {QR_CODES.map((qr) => (
+                <figure key={qr.label} className="flex flex-col items-center gap-2">
                   <a
                     href={qr.href}
                     target="_blank"
@@ -173,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                   </a>
                   <figcaption className="text-xs text-subtle text-center">
                     {qr.label} ·{' '}
-                    <a href={qr.src} download={qr.file} className="underline underline-offset-2 hover:text-accent-fg">
+                    <a href={qr.src} download={qr.file} className={`underline underline-offset-2 hover:text-accent-fg rounded ${FOCUS_RING}`}>
                       download
                     </a>
                   </figcaption>
