@@ -10,6 +10,7 @@ interface FooterProps {
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
+const PORTFOLIO_URL = 'https://jeevan516.github.io/jeevan-Dutta/';
 const LINK = `inline-flex items-center gap-2 rounded-md hover:text-accent-fg transition-colors ${FOCUS_RING}`;
 
 export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) => {
@@ -155,18 +156,30 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 </button>
               </li>
             </ul>
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 pt-2 group"
-              title="Scan to open my LinkedIn profile"
-            >
-              <span className="block w-20 h-20 p-1 bg-white rounded-lg border border-line-strong">
-                <img src="./linkedin-qr.svg" alt="QR code for my LinkedIn profile" width={72} height={72} className="w-full h-full" loading="lazy" />
-              </span>
-              <span className="text-xs text-subtle group-hover:text-accent-fg transition-colors">Scan for<br />LinkedIn</span>
-            </a>
+            <div className="flex flex-wrap gap-5 pt-3">
+              {[
+                { src: './linkedin-qr.svg', href: PERSONAL_INFO.linkedin, label: 'LinkedIn', file: 'jeevan-dutta-linkedin-qr.svg' },
+                { src: './portfolio-qr.svg', href: PORTFOLIO_URL, label: 'Portfolio', file: 'jeevan-dutta-portfolio-qr.svg' },
+              ].map((qr) => (
+                <figure key={qr.label} className="flex flex-col items-center gap-1.5">
+                  <a
+                    href={qr.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Scan to open my ${qr.label}`}
+                    className={`block w-32 h-32 p-1.5 bg-white rounded-xl border border-line-strong hover:border-accent/60 transition-colors ${FOCUS_RING}`}
+                  >
+                    <img src={qr.src} alt={`QR code for my ${qr.label}`} width={116} height={116} className="w-full h-full" loading="lazy" />
+                  </a>
+                  <figcaption className="text-xs text-subtle text-center">
+                    {qr.label} ·{' '}
+                    <a href={qr.src} download={qr.file} className="underline underline-offset-2 hover:text-accent-fg">
+                      download
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
 
