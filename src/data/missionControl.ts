@@ -70,11 +70,9 @@ export const SERVICES: Service[] = [
       problem: 'A personal assistant that reads mail, calendar, jobs, news and a broker account is only useful if it can be trusted: least privilege, an audit trail, and no AI ever placing money orders.',
       data: 'My own mail drafts, calendar, job portal, news feeds, a filtered read-only mirror of my projects, and Trading 212 market and account data (demo account).',
       approach: 'Specialist agents with only the permissions they need. LLMs (Groq, Gemini, OpenRouter, local fallback) can read and summarise but never trade: a deterministic engine with a risk manager places orders. Strategy rules are backtested with sale-day booking before they run.',
-      engineering: 'FastAPI, PostgreSQL, a supervisor running every agent in parallel, audit logs, Prometheus + Alertmanager + Grafana. CI: gitleaks, ruff, pytest, pip-audit. Backtest (sale-day booking): Faber 10-month rule +70.06 vs Elder Triple Screen +36.23, buy-and-hold +114.30.',
-      // TODO(bae-strategies): add the new IPO-base / short-term strategy backtest numbers once
-      // the strategies PR in training-agents is merged.
+      engineering: 'FastAPI, PostgreSQL, a supervisor running every agent in parallel, audit logs, Prometheus + Alertmanager + Grafana. CI: gitleaks, ruff, pytest, pip-audit. Backtest 2018-2026 on 10 DAX shares (sale-day booking, costs in): Elder +36.23, Faber +70.06, RSI(2) alone -20.44, Faber + RSI(2) together +76.28 with the smallest drop (8.12); buy-and-hold +114.30.',
       deployment: 'Eight hardened containers (read-only, capabilities dropped, internal networks) as one Docker / Portainer stack on my PC; the trader runs on the demo account only.',
-      impact: 'Least-privilege agents with a full audit trail; the assistant keeps answering offline through a local model; honest backtests showed simple holding still beats both trading rules.',
+      impact: 'Least-privilege agents with a full audit trail; the assistant keeps answering offline through a local model; running several rules at once (Faber + RSI(2)) cut the worst drop from 12.33 to 8.12, and a daily IPO calendar flags new listings for an O’Neil-style breakout rule. Honest result: simple holding still earned more.',
     },
   },
   {
