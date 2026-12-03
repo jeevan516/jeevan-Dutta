@@ -112,7 +112,15 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'rag-lab': {
     problem: 'Answer questions over a 54-section handbook, and measure whether each retrieval change actually helps.',
-    solution: 'Structure-aware chunking, Qdrant and pgvector behind one interface, hybrid search with reranking, a 54-question golden-set evaluation, an agent and an MCP server, all in Docker Compose.',
+    solution: 'Structure-aware chunking, Qdrant and pgvector behind one interface, hybrid search with reranking, a 54-question golden-set evaluation, an agent, an MCP server and a token and spend view for every answer, all in Docker Compose.',
+  },
+  'prompt-e': {
+    problem: 'Which prompt is better is usually decided by feel, not by evidence.',
+    solution: 'Five notebooks with real model calls: prompt contracts, validated JSON output, a ReAct loop, guardrails, and an evaluation of competing prompts on labelled cases.',
+  },
+  'langchain-examples': {
+    problem: 'LangChain is easy to use without understanding what each piece does or costs.',
+    solution: 'Five small runnable examples (chain, structured output, tools, RAG, token usage) with offline tests on fake chat models.',
   },
   'bae-assistant': {
     problem: 'An assistant that handles documents, email, calendar and trading data must not misuse or leak them.',

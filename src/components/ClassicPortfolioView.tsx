@@ -32,6 +32,7 @@ interface ClassicPortfolioViewProps {
 
 const ROLES = [
   'AI Engineer · Agentic AI & MLOps',
+  'Forward Deployed AI Engineer',
   'LLM, RAG & Multi-Agent Systems',
   'MSc Informatics (TU Clausthal)',
   'Industrial IoT Observability Architect',
@@ -468,7 +469,7 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
           <SectionHeader
             tag={isDe ? 'Kontakt' : 'Contact'}
             title={isDe ? 'Kontakt aufnehmen' : 'Get in Touch'}
-            desc={isDe ? 'Offen für Rollen in IT-Infrastruktur, Data Engineering, KI/ML und Softwareentwicklung.' : 'Open to opportunities in IT infrastructure, data engineering, AI/ML, and software development.'}
+            desc={isDe ? 'Offen für Rollen als KI-Ingenieur, Forward Deployed Engineer sowie in IT-Infrastruktur, Data Engineering und Softwareentwicklung.' : 'Open to roles as AI Engineer or Forward Deployed Engineer, and in IT infrastructure, data engineering and software development.'}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

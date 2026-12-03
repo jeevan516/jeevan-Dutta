@@ -374,3 +374,7 @@ main > div > section.border-t::before {
   .tile-shine:hover::after, .case-toggle__nudge { animation: none; }
   .tile-shine:active { transform: none; }
 }
+
+/* Mission Control: status dots pulse gently; still for reduced motion */
+@keyframes mc-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: no-preference) { .mc-dot { animation: mc-blink 2.4s ease-in-out infinite; } }
