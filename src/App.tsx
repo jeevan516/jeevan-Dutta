@@ -8,6 +8,7 @@ import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { MissionControl } from './components/MissionControl';
 import { ResearchVisualsSection } from './components/ResearchVisualsSection';
 import { RoleFilterBar } from './components/RoleFilterBar';
 import { NeuefischeJourney } from './components/NeuefischeJourney';
@@ -170,6 +171,9 @@ export default function App() {
               onOpenResume={() => setIsResumeOpen(true)}
               language={language}
             />
+
+            {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
+            <MissionControl language={language} />
 
             {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
             <NeuefischeJourney language={language} />
