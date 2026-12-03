@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
-import { JOURNEY } from '../data/journey';
+import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
 import { playTactileClick } from '../services/soundFx';
@@ -91,8 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
   const t = TRANSLATIONS[language].hero;
   const reduce = useReducedMotion();
   const roles = ROLES[language];
-  const projectCount = JOURNEY.projects.length;
-  const deckCount = JOURNEY.projects.filter((p) => p.deckUrl).length;
+  const systemCount = SERVICES.length;
 
   // Typewriter; under reduced motion the role simply changes every few seconds
   const [roleIdx, setRoleIdx] = useState(0);
@@ -126,15 +125,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
   const facts = [
     {
       color: 'var(--c-python)',
-      value: <CountUp to={10} suffix="+" />,
-      label: isDe ? 'Jahre Praxis' : 'years hands-on',
-      note: isDe ? 'Datenanalyse & IT-Engineering' : 'data analysis & IT engineering',
+      value: <CountUp to={systemCount} />,
+      label: isDe ? 'laufende Systeme' : 'systems I run',
+      note: isDe ? 'Agenten, RAG, MLOps · siehe Mission Control' : 'agents, RAG, MLOps · see Mission Control',
     },
     {
       color: 'var(--c-ml)',
-      value: <CountUp to={projectCount} />,
-      label: isDe ? 'Bootcamp-Projekte' : 'bootcamp projects',
-      note: isDe ? `${deckCount} mit Foliensatz` : `${deckCount} with slide decks`,
+      value: <span>0.852</span>,
+      label: isDe ? 'RAG-Trefferquote' : 'RAG hit@1',
+      note: isDe ? 'gemessen, nach Reranking' : 'measured, after reranking',
     },
     {
       color: 'var(--c-data)',
@@ -191,8 +190,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
 
             <motion.p variants={rise} className="mt-4 text-lg sm:text-xl leading-relaxed text-muted max-w-2xl">
               {isDe
-                ? `Ich baue Daten- und ML-Systeme, die im Betrieb zuverlässig laufen: Praxis in Datenanalyse und IT-Engineering, ein M.Sc. in Informatik der TU Clausthal und ${projectCount} neuefische-Projekte von pandas bis zu deployten ML-Modellen.`
-                : `I build data and ML systems that hold up in production: hands-on data analysis and IT engineering, an MSc in Informatics from TU Clausthal, and ${projectCount} neuefische projects from pandas to deployed ML models.`}
+                ? 'Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. Mit M.Sc. in Informatik (TU Clausthal) und einem Hintergrund in Datenanalyse und IT-Engineering.'
+                : 'I take AI from a real business problem to a system that runs: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics from TU Clausthal, with a background in data analysis and IT engineering.'}
             </motion.p>
 
             <motion.p variants={rise} className="mt-3 flex items-center gap-2 text-base text-muted">
