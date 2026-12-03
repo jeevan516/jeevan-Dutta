@@ -70,7 +70,7 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({ onOpenContact, onO
       sender: 'bot',
       text: `Welcome to Jeevan Dutta's Professional Career & Technical Assistant.
 
-I am a results-oriented IT professional with a dual foundation in Data Analysis and IT Engineering. With an MSc in Informatics from TU Clausthal (Master's thesis on 4-Node Synchronous Networks under Prof. Dr. Christian Siemers) and over a decade of hands-on experience, I specialize in transforming complex technical processes into streamlined, impactful outcomes.
+I am a results-oriented IT professional with a dual foundation in Data Analysis and IT Engineering. With an MSc in Informatics from TU Clausthal (Master's thesis on 4-Node Synchronous Networks under Prof. Dr. Christian Siemers) and hands-on experience across industry, I specialize in transforming complex technical processes into streamlined, impactful outcomes.
 
 🎯 Current Status: Currently Attending AI & Machine Learning Bootcamp · Available Immediately & Ready for Work (Hamburg & across Germany)
 
@@ -270,7 +270,7 @@ Would you like to schedule an introductory discussion or inspect his Executive B
 
     // Full work history query
     if (has('experien') || has('all jobs') || has('cogent') || has('radical') || has('avast') || has('netidentity')) {
-      return `Here is a summary of Jeevan's 10+ year engineering track record across industry:
+      return `Here is a summary of Jeevan's engineering work across industry:
 
 1. WaDaCon GmbH (Hamburg · May 2025 – May 2026, Full-Time):
    IT Specialist & Observability Engineer powering industrial recycling plants. Architected InfluxDB/Prometheus/Grafana pipelines, Docker CI/CD, Teleport zero-trust SSH, automated Teams alerts, and AI anomaly detection models. (Immediate availability & ready for work).

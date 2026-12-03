@@ -109,7 +109,7 @@ export const ExperienceTimeline: React.FC = () => {
               <TrendingUp className="w-4 h-4 text-accent-fg" aria-hidden="true" />
               Career progression
             </h3>
-            <span className="text-xs font-mono text-subtle">2015 – 2026 · 10+ years</span>
+            <span className="text-xs font-mono text-subtle">2015 – 2026</span>
           </div>
 
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
