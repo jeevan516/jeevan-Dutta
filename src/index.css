@@ -378,3 +378,6 @@ main > div > section.border-t::before {
 /* Mission Control: status dots pulse gently; still for reduced motion */
 @keyframes mc-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: no-preference) { .mc-dot { animation: mc-blink 2.4s ease-in-out infinite; } }
+
+/* Learning map: briefly ring the project card a node jumped to. */
+.learning-flash { outline: 2px solid var(--c-mlops); outline-offset: 4px; border-radius: 1rem; transition: outline-color 0.3s; }
