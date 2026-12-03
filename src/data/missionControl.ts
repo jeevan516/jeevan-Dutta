@@ -1,0 +1,174 @@
+// Mission Control: Jeevan's flagship systems shown as monitored services.
+// Plain typed data so the nightly sync (project-notes/sync_portfolio.py) or a small script can
+// refresh `lastUpdated`, statuses and numbers later. Every number here comes from the project
+// itself (README, PROJECT-NOTES, test runs or C:\Projects\pptx\README.md); leave a field empty
+// rather than guessing.
+
+export type ServiceStatus = 'live' | 'demo' | 'local' | 'in-progress';
+
+export interface CaseFile {
+  problem: string;
+  data: string;
+  approach: string;
+  engineering: string;
+  deployment: string;
+  impact: string;
+}
+
+export interface Service {
+  id: string;
+  name: string;
+  /** One line: what the system does. */
+  role: string;
+  status: ServiceStatus;
+  /** Short status note shown next to the chip, e.g. "Trading 212 demo account". */
+  statusNote?: string;
+  /** Tests as stated by the project; omitted when the project has none worth quoting. */
+  tests?: string;
+  /** Last commit date of the repo (YYYY-MM-DD). */
+  updated: string;
+  /** Headline result. */
+  result: string;
+  repoUrl?: string;
+  /** Public demo, only when one really exists. */
+  demoUrl?: string;
+  caseFile?: CaseFile;
+}
+
+export const MISSION_CONTROL_UPDATED = '2026-12-03';
+
+export const SERVICES: Service[] = [
+  {
+    id: 'rag-lab',
+    name: 'rag-lab',
+    role: 'RAG system measured end to end',
+    status: 'local',
+    statusNote: 'Docker Compose · 127.0.0.1',
+    updated: '2026-12-03',
+    result: 'hit@1 0.648 → 0.741 → 0.852',
+    repoUrl: 'https://github.com/jeevan516/rag-lab',
+    caseFile: {
+      problem: 'RAG advice is mostly copied settings from blog posts. I wanted to know which parts of a RAG stack actually move answer quality, and what each costs.',
+      data: 'A 54-section handbook about RAG (10 documents) and 54 hand-written, paraphrased golden questions, each labelled with the section that answers it. Plus any PDF / .txt / .md a user uploads.',
+      approach: 'Structure-aware chunking, MiniLM embeddings, Qdrant and pgvector behind one interface, BM25 hybrid search with reciprocal rank fusion, a cross-encoder reranker and a calibrated "not found" gate. Every step is scored with hit@k and MRR@5.',
+      engineering: 'FastAPI + playground UI, an agent and an MCP server. A token playground shows how MiniLM splits text (with IDs and the 256-token limit); every answer shows question, passage, input and output tokens and the exact prompt. Each LLM call is logged with tokens and estimated spend. Providers: Claude, Gemini, Groq, Mistral or a local model, optionally through a LiteLLM proxy pinned by digest.',
+      deployment: 'One Docker Compose stack (API, MCP, Qdrant, Postgres + pgvector), all ports on 127.0.0.1; also a Portainer stack. The LiteLLM proxy is an opt-in compose profile with Prometheus metrics.',
+      impact: 'Reranking lifted hit@1 from 0.648 to 0.852; Qdrant and pgvector tie on quality; fine-tuning on 322 synthetic pairs made retrieval slightly worse, and the harness proved it. Token use and spend are now visible per answer.',
+    },
+  },
+  {
+    id: 'bae',
+    name: 'bae (training-agents)',
+    role: 'Secure multi-agent assistant and trader',
+    status: 'demo',
+    statusNote: 'Trading 212 demo account',
+    tests: '936 test functions',
+    updated: '2026-12-03',
+    result: '8 services · 7-step CI',
+    repoUrl: 'https://github.com/jeevan516/training-agents',
+    caseFile: {
+      problem: 'A personal assistant that reads mail, calendar, jobs, news and a broker account is only useful if it can be trusted: least privilege, an audit trail, and no AI ever placing money orders.',
+      data: 'My own mail drafts, calendar, job portal, news feeds, a filtered read-only mirror of my projects, and Trading 212 market and account data (demo account).',
+      approach: 'Specialist agents with only the permissions they need. LLMs (Groq, Gemini, OpenRouter, local fallback) can read and summarise but never trade: a deterministic engine with a risk manager places orders. Strategy rules are backtested with sale-day booking before they run.',
+      engineering: 'FastAPI, PostgreSQL, a supervisor running every agent in parallel, audit logs, Prometheus + Alertmanager + Grafana. CI: gitleaks, ruff, pytest, pip-audit. Backtest (sale-day booking): Faber 10-month rule +70.06 vs Elder Triple Screen +36.23, buy-and-hold +114.30.',
+      // TODO(bae-strategies): add the new IPO-base / short-term strategy backtest numbers once
+      // the strategies PR in training-agents is merged.
+      deployment: 'Eight hardened containers (read-only, capabilities dropped, internal networks) as one Docker / Portainer stack on my PC; the trader runs on the demo account only.',
+      impact: 'Least-privilege agents with a full audit trail; the assistant keeps answering offline through a local model; honest backtests showed simple holding still beats both trading rules.',
+    },
+  },
+  {
+    id: 'warden',
+    name: 'warden',
+    role: 'Agent hub and project caretaker',
+    status: 'local',
+    statusNote: 'Docker · 127.0.0.1:8800',
+    tests: '95 tests',
+    updated: '2026-12-03',
+    result: '31 MCP tools · hourly checks',
+    repoUrl: 'https://github.com/jeevan516/warden',
+    caseFile: {
+      problem: 'Coding agents need vetted skills and someone has to keep 26+ repositories tested. Doing that by hand does not scale, and untrusted agent skills are a security risk.',
+      data: 'Every project in my Projects folder (tests, todos, git state) and community agent skills submitted for use.',
+      approach: 'An MCP server hands agents vetted skills and todos; each new skill passes a regex scan and an LLM judge before it is trusted. An hourly agent runs every project\'s tests and turns failures into todos and auto-fix branches; a control room binds approvals to an exact requirement revision.',
+      engineering: 'One Python file. LLM chain Groq → Mistral → local model; every call goes to a token ledger with tokens and estimated spend, shown in the console and via an MCP tool. Background test runs at low CPU priority and a tiny bash health probe keep the container healthy even when the machine is saturated.',
+      deployment: 'A Docker image in a local registry, run as a Portainer stack on 127.0.0.1:8800, with an Ansible console for playbooks and ad-hoc commands across all projects.',
+      impact: '26 repos checked every hour (23 test suites pass); community skills are screened before use; container health no longer flaps under load.',
+    },
+  },
+  {
+    id: 'taxi-demo',
+    name: 'taxi-trip-time',
+    role: 'NYC taxi trip-duration model, served',
+    status: 'live',
+    statusNote: 'Hugging Face Space',
+    tests: '25 tests',
+    updated: '2026-12-01',
+    result: 'RMSE 3.70 min (Feb 3.88)',
+    repoUrl: 'https://github.com/jeevan516/model-deployment-project',
+    demoUrl: 'https://huggingface.co/spaces/Jevannn5161/taxi-trip-time',
+    caseFile: {
+      problem: 'Predict how long a yellow-taxi trip will take, and ship it so anyone can try it, not just a notebook.',
+      data: 'NYC TLC yellow-taxi trips, January for training and February for a time-split check, with data-quality checks before training.',
+      approach: 'Six models compared and tracked in MLflow, tuned with Optuna; HistGradientBoosting served. Prediction ranges with 80% coverage instead of a single number.',
+      engineering: 'FastAPI in Docker, MLflow model registry, 25 tests.',
+      deployment: 'A public demo on Hugging Face Spaces, plus the API image for local Docker.',
+      impact: 'Served model RMSE 3.70 minutes (3.88 on the unseen February data) vs 4.10 for a random forest, and a link anyone can open.',
+    },
+  },
+  {
+    id: 'mlops',
+    name: 'mlops-project',
+    role: 'Green-taxi MLOps workflow',
+    status: 'in-progress',
+    statusNote: 'CI/CD and GHCR images in review',
+    updated: '2026-12-03',
+    result: 'RMSE 5.07 min vs 8.76 baseline',
+    repoUrl: 'https://github.com/jeevan516/mlops-project',
+  },
+  {
+    id: 'jobsearch',
+    name: 'job-search-portal',
+    role: 'Finds roles, tailors the CV',
+    status: 'live',
+    statusNote: 'Private · owner login',
+    updated: '2026-12-03',
+    result: 'Real login · faster on phones',
+    caseFile: {
+      problem: 'Job hunting across dozens of boards and career pages wastes hours, and every application needs a CV tailored for applicant-tracking systems.',
+      data: 'Job boards, startup feeds and company career pages (Apify actors and free APIs), about 3,500 openings, plus my own CV and profile.',
+      approach: 'Collect and de-duplicate openings, rank them against my profile, raise alerts for new matches, and draft tailored CVs and cover letters with Gemini.',
+      engineering: 'React + Express in TypeScript. A security pass replaced a built-in "always logged in" session with a real login (salted PBKDF2, every API route closed without a session). On phones the hidden CV editor no longer re-renders behind the job list and the filters are cached per job: heavy taps went from about 1 s to 0.6 s on a throttled phone profile.',
+      deployment: 'Hosted on Google AI Studio; private, owner login only.',
+      impact: 'One place to find, rank and prepare applications, now actually private and usable on a phone.',
+    },
+  },
+  {
+    id: 'prompt-e',
+    name: 'prompt-e',
+    role: 'Prompt engineering, measured',
+    status: 'local',
+    statusNote: 'Notebooks · Groq',
+    updated: '2026-12-03',
+    result: '12/12 with defined labels',
+    repoUrl: 'https://github.com/jeevan516/prompt-e',
+  },
+  {
+    id: 'langchain-examples',
+    name: 'langchain-examples',
+    role: 'LangChain from first principles',
+    status: 'local',
+    statusNote: 'Local repo',
+    tests: '8 tests',
+    updated: '2026-12-03',
+    result: '5 runnable examples',
+  },
+];
+
+/** Headline numbers for the stats strip, each with where it comes from. */
+export const MISSION_STATS: { value: string; label: string; source: string }[] = [
+  { value: '936', label: 'test functions in Bae', source: 'training-agents: 41 test files' },
+  { value: '95', label: 'tests in Warden', source: 'warden test suite' },
+  { value: '0.852', label: 'RAG hit@1 after rerank', source: 'rag-lab golden set, 54 questions' },
+  { value: '1', label: 'public model demo', source: 'Hugging Face Space' },
+];

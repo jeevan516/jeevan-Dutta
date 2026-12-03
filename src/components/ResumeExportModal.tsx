@@ -311,7 +311,7 @@ CORE TECHNICAL COMPETENCIES
                   {PERSONAL_INFO.name}
                 </h1>
                 <div className="text-sm font-bold text-accent-fg tracking-wide mt-0.5">
-                  {isDe ? 'KI-Ingenieur · Agentic AI & MLOps · MSc Informatik (TU Clausthal)' : 'AI Engineer · Agentic AI & MLOps · MSc Informatics (TU Clausthal)'}
+                  {isDe ? 'KI-Ingenieur · Forward Deployed Engineer · Agentic AI & MLOps · MSc Informatik (TU Clausthal)' : 'AI Engineer · Forward Deployed Engineer · Agentic AI & MLOps · MSc Informatics (TU Clausthal)'}
                 </div>
                 <div className="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-md bg-accent-soft text-accent-fg font-mono text-xs font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
