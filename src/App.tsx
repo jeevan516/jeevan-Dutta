@@ -9,6 +9,7 @@ import { TargetRole } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MissionControl } from './components/MissionControl';
+import { LearningMap } from './components/LearningMap';
 import { ResearchVisualsSection } from './components/ResearchVisualsSection';
 import { RoleFilterBar } from './components/RoleFilterBar';
 import { NeuefischeJourney } from './components/NeuefischeJourney';
@@ -172,11 +173,14 @@ export default function App() {
               language={language}
             />
 
-            {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
-            <MissionControl language={language} />
-
             {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
             <NeuefischeJourney language={language} />
+
+            {/* Learning map: the journey's projects as a neural network, layer = stage (src/data/learningMap.ts) */}
+            <LearningMap language={language} />
+
+            {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
+            <MissionControl language={language} />
 
             {/* About & Dual Foundation Section */}
             <Reveal>

@@ -191,8 +191,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
 
             <motion.p variants={rise} className="mt-4 text-lg sm:text-xl leading-relaxed text-muted max-w-2xl">
               {isDe
-                ? `Ich baue Daten- und ML-Systeme, die im Betrieb zuverlässig laufen: über zehn Jahre Praxis in Datenanalyse und IT-Engineering, ein M.Sc. in Informatik der TU Clausthal und ${projectCount} neuefische-Projekte von pandas bis zu deployten ML-Modellen.`
-                : `I build data and ML systems that hold up in production: 10+ years of hands-on data analysis and IT engineering, an MSc in Informatics from TU Clausthal, and ${projectCount} neuefische projects from pandas to deployed ML models.`}
+                ? `Ich baue Daten- und ML-Systeme, die im Betrieb zuverlässig laufen: Praxis in Datenanalyse und IT-Engineering, ein M.Sc. in Informatik der TU Clausthal und ${projectCount} neuefische-Projekte von pandas bis zu deployten ML-Modellen.`
+                : `I build data and ML systems that hold up in production: hands-on data analysis and IT engineering, an MSc in Informatics from TU Clausthal, and ${projectCount} neuefische projects from pandas to deployed ML models.`}
             </motion.p>
 
             <motion.p variants={rise} className="mt-3 flex items-center gap-2 text-base text-muted">

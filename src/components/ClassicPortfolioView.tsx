@@ -228,7 +228,7 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-line/80">
                 {[
-                  { value: '10+', label: isDe ? 'Jahre Erfahrung' : 'Years experience' },
+                  { value: String(PROJECTS_DATA.length), label: isDe ? 'Projekte' : 'Projects' },
                   { value: '5', label: isDe ? 'Unternehmen' : 'Companies' },
                   { value: '60%', label: isDe ? 'Schnellere Zyklen' : 'Cycle time reduction' },
                   { value: 'MSc', label: 'TU Clausthal' },
