@@ -35,7 +35,7 @@ export interface Service {
   caseFile?: CaseFile;
 }
 
-export const MISSION_CONTROL_UPDATED = '2026-12-03';
+export const MISSION_CONTROL_UPDATED = '2026-12-04';
 
 export const SERVICES: Service[] = [
   {
@@ -162,6 +162,24 @@ export const SERVICES: Service[] = [
     updated: '2026-12-03',
     result: '5 runnable examples',
     repoUrl: 'https://github.com/jeevan516/langchain-examples',
+  },
+  {
+    id: 'rail-delay-copilot',
+    name: 'rail-delay-copilot',
+    role: 'Capstone: will I make my connection?',
+    status: 'in-progress',
+    statusNote: 'Collecting live · Stade – Hamburg',
+    tests: '40 tests',
+    updated: '2026-12-04',
+    result: '328 live updates in the first snapshot',
+    caseFile: {
+      problem: 'Trains in Germany are often late, and passengers miss connections without knowing their chances or their refund rights. My capstone predicts delays and connection chances on my own line, Stade to Hamburg.',
+      data: 'gtfs.de GTFS-Realtime for all German trains every 15 minutes, the national GTFS timetable (2.7 GB of stop times, filtered to 10,284 rail rows at 5 stations), DWD weather and 5-minute rain radar via Bright Sky, and the DB Timetables API.',
+      approach: 'Step 1 is a collector that runs around the clock, because history only exists from the day you start. Every change is logged with the time it was seen, so the model will never look into the future. Next: dbt and Prefect, LightGBM against a "delay shown now" baseline, and a copilot that explains passenger rights.',
+      engineering: 'Python, FastAPI and PostgreSQL; four sources on their own schedules, where one failing never stops the others; Prometheus metrics, two alerts and a Grafana dashboard; CI runs the same 40 tests on SQLite and PostgreSQL, plus gitleaks, pip-audit and an image smoke test.',
+      deployment: 'Docker image in a local registry, run as a Portainer stack on 127.0.0.1:8820; non-root, read-only container.',
+      impact: 'Live delays, weather and rain for five stations are now collected every few minutes; Hamburg Hbf showed 29 rail departures in an hour with a mean delay of 0.9 minutes in the first snapshot.',
+    },
   },
 ];
 
