@@ -396,7 +396,7 @@
           "value": "468 / 478"
         }
       ],
-      "githubUrl": "https://github.com/jeevan516/Data-pipeline-project",
+      "githubUrl": null,
       "deckUrl": "decks/Data-pipeline-project.pptx",
       "liveUrl": null
     },
@@ -735,6 +735,43 @@
       ],
       "githubUrl": null,
       "deckUrl": null,
+      "liveUrl": null
+    },
+    {
+      "id": "nf-rail-delay-copilot",
+      "folder": "rail-delay-copilot",
+      "title": "Rail Delay Copilot (capstone): live data collector",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-04",
+      "headline": "Four live sources for Stade - Hamburg: 10,284 timetable rows and 328 live delay updates in the first snapshot",
+      "description": "Capstone step 1: a collector for live German rail delays (gtfs.de GTFS-Realtime), the national timetable, DWD weather and rain radar for Stade - Hamburg, with FastAPI, PostgreSQL, Prometheus alerts and Grafana.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "GTFS / GTFS-Realtime",
+        "Bright Sky (DWD)",
+        "Prometheus",
+        "Grafana"
+      ],
+      "metrics": [
+        {
+          "label": "Live updates, first snapshot",
+          "value": "328"
+        },
+        {
+          "label": "Timetable rows kept (of 2.7 GB)",
+          "value": "10,284"
+        },
+        {
+          "label": "Tests (SQLite + PostgreSQL)",
+          "value": "40"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/rail-delay-copilot.pptx",
       "liveUrl": null
     },
     {
