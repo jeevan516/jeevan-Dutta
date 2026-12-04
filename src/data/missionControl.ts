@@ -117,12 +117,12 @@ export const SERVICES: Service[] = [
   {
     id: 'mlops',
     name: 'mlops-project',
-    role: 'Green-taxi MLOps workflow',
+    role: 'Green-taxi MLOps workflow, monitored',
     status: 'local',
     statusNote: 'Image on GHCR · CI/CD green',
-    tests: '18 tests · 96% coverage',
+    tests: '26 tests · 98% coverage',
     updated: '2026-12-03',
-    result: 'RMSE 5.07 min vs 8.76 baseline',
+    result: 'LightGBM RMSE 4.54 min vs 8.76 baseline',
     repoUrl: 'https://github.com/jeevan516/mlops-project',
   },
   {
