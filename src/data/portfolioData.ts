@@ -62,6 +62,31 @@ export const MASTER_THESIS_DETAILS = {
 
 const CURATED_PROJECTS: Project[] = [
   {
+    id: 'electricity-hours',
+    title: "Electricity Hours: Tomorrow's Power Price Before the Auction",
+    tagline: 'neuefische capstone · forecast, assistant, drift monitoring, web UI',
+    description: "When is electricity cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. An assistant answers \"when should I charge my car?\" through tool calls only (Groq, Mistral, local Ollama). The React and d3 UI shows a 24-hour price clock, a 48-hour price river with the forecast band, an appliance planner, a 10-zone Europe map and place search; drift and error alerts watch the model.",
+    category: 'ai-ml',
+    tags: ['LightGBM', 'Quantile regression', 'MLflow', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'd3', 'Groq', 'Ollama', 'Prometheus', 'Docker'],
+    impact: "27 % lower error than 'same as today' over a 112-day backtest; the right cheapest 3 hours on 73 % of days, EUR 4.06 saved per 30 kWh car charge vs 18:00.",
+    metrics: [
+      { label: 'MAE vs baseline', value: '35.2 vs 48.4 EUR/MWh' },
+      { label: 'Right cheapest 3 h', value: '73 % of days' },
+      { label: '80 % band holds', value: '78 %' },
+      { label: 'Tests', value: '46 · SQLite + PostgreSQL' },
+    ],
+    images: [
+      { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity Hours in dark mode: price now, a today strip, tomorrow forecast tiles and the 24-hour price clock with the cheapest 3 hours marked', caption: 'Price now and the 24-hour price clock' },
+      { src: 'projects/electricity-hours/river.webp', alt: 'The next 48 hours: published auction prices, then the forecast median with its 80 % band, the cheapest and greenest windows and the renewable share below', caption: '48 hours: auction, then forecast band' },
+      { src: 'projects/electricity-hours/map-forecast.webp', alt: 'Europe map of 10 bidding zones coloured by mean price, next to a replayed day comparing forecast, real auction price and the same-as-yesterday baseline', caption: 'Zones and forecast vs reality' },
+      { src: 'projects/electricity-hours/accuracy-drift.webp', alt: 'Backtest tiles against two baselines, daily error, and the drift card with PSI per input and feature importance', caption: 'Accuracy and drift' },
+      { src: 'projects/electricity-hours/assistant.webp', alt: 'The assistant answering in English and German when to charge a car and run a washing machine, with the tool calls it used', caption: 'Assistant with tool calls' },
+    ],
+    featured: true,
+    status: 'neuefische Course Project',
+    viewsCount: 0,
+  },
+  {
     id: 'master-thesis-zanderlink',
     title: 'Master Thesis: 4-Node Synchronous PLC Network',
     tagline: 'Definition, Development & Simulation of ZanderLink for Reliable Reaction Times',
