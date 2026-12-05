@@ -396,7 +396,7 @@
           "value": "468 / 478"
         }
       ],
-      "githubUrl": null,
+      "githubUrl": "https://github.com/jeevan516/Data-pipeline-project",
       "deckUrl": "decks/Data-pipeline-project.pptx",
       "liveUrl": null
     },
@@ -740,38 +740,75 @@
     {
       "id": "nf-rail-delay-copilot",
       "folder": "rail-delay-copilot",
-      "title": "Rail Delay Copilot (capstone): live data collector",
+      "title": "Rail Delay Copilot (capstone): live data and web UI",
       "stage": "MLOps & deployment",
       "category": "ai-ml",
       "startDate": "2026-12-04",
-      "headline": "Four live sources for Stade - Hamburg: 10,284 timetable rows and 328 live delay updates in the first snapshot",
-      "description": "Capstone step 1: a collector for live German rail delays (gtfs.de GTFS-Realtime), the national timetable, DWD weather and rain radar for Stade - Hamburg, with FastAPI, PostgreSQL, Prometheus alerts and Grafana.",
+      "headline": "Delays right now for every rail station in Germany (21,858 trains, 93% on time in one snapshot), plus history, DB causes, weather and radar for watched stations",
+      "description": "Capstone step 1: a collector for German rail delays from 7 sources (gtfs.de live feed and national timetable, DB Timetables, DWD weather, rain radar and warnings, NI/HH holidays) with a web UI: watched stations (delay map with animated rain radar, DB-style board with delay causes, 24 h chart) and all of Germany (1,160 rail routes, 8,472 stations, delays right now, add any station from the map).",
       "stack": [
         "Python",
         "FastAPI",
+        "Leaflet",
+        "TypeScript",
+        "React",
         "PostgreSQL",
         "SQLAlchemy",
-        "GTFS / GTFS-Realtime",
-        "Bright Sky (DWD)",
-        "Prometheus",
-        "Grafana"
+        "GTFS / GTFS-Realtime"
       ],
       "metrics": [
         {
-          "label": "Live updates, first snapshot",
-          "value": "328"
+          "label": "Rail routes on the map",
+          "value": "1,160"
         },
         {
-          "label": "Timetable rows kept (of 2.7 GB)",
-          "value": "10,284"
+          "label": "Trains in one live snapshot",
+          "value": "21,858"
         },
         {
           "label": "Tests (SQLite + PostgreSQL)",
-          "value": "40"
+          "value": "64"
         }
       ],
       "githubUrl": null,
       "deckUrl": "decks/rail-delay-copilot.pptx",
+      "liveUrl": null
+    },
+    {
+      "id": "nf-electricity-hours",
+      "folder": "electricity-hours",
+      "title": "Electricity Hours (capstone): tomorrow's price before the auction",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-05",
+      "headline": "Forecasts tomorrow's 96 quarter-hour prices at 10:00 with 27 % lower error than 'same as today', picks the right cheapest 3 hours on 73 % of days",
+      "description": "Capstone: when is electricity cheapest and greenest? Forecasts tomorrow's German day-ahead prices at 10:00, before the auction (LightGBM quantiles with a conformal band, 27 % lower error than 'same as today'), an assistant with tool calls (Groq, Mistral, Ollama), drift monitoring, and a React/d3 web UI with a price clock, appliance planner, 10-zone Europe map and location search.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LightGBM",
+        "pandas",
+        "MLflow",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "React"
+      ],
+      "metrics": [
+        {
+          "label": "MAE vs 'same as today'",
+          "value": "35.2 vs 48.4"
+        },
+        {
+          "label": "Right cheapest 3 h",
+          "value": "73 %"
+        },
+        {
+          "label": "Saved per 30 kWh charge",
+          "value": "€4.06"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/electricity-hours.pptx",
       "liveUrl": null
     },
     {
