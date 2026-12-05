@@ -35,7 +35,7 @@ export interface Service {
   caseFile?: CaseFile;
 }
 
-export const MISSION_CONTROL_UPDATED = '2026-12-04';
+export const MISSION_CONTROL_UPDATED = '2026-12-05';
 
 export const SERVICES: Service[] = [
   {
@@ -179,6 +179,24 @@ export const SERVICES: Service[] = [
       engineering: 'Python, FastAPI and PostgreSQL; four sources on their own schedules, where one failing never stops the others; Prometheus metrics, two alerts and a Grafana dashboard; CI runs the same 40 tests on SQLite and PostgreSQL, plus gitleaks, pip-audit and an image smoke test.',
       deployment: 'Docker image in a local registry, run as a Portainer stack on 127.0.0.1:8820; non-root, read-only container.',
       impact: 'Live delays, weather and rain for five stations are now collected every few minutes; Hamburg Hbf showed 29 rail departures in an hour with a mean delay of 0.9 minutes in the first snapshot.',
+    },
+  },
+  {
+    id: 'electricity-hours',
+    name: 'electricity-hours',
+    role: 'Capstone idea 2: when is power cheapest and greenest?',
+    status: 'in-progress',
+    statusNote: 'Collecting live · Germany, 15-minute prices',
+    tests: '29 tests',
+    updated: '2026-12-05',
+    result: 'Cheapest 3 h saves 6.9 ct/kWh vs the day mean',
+    caseFile: {
+      problem: 'The German electricity price changes every 15 minutes, and with a dynamic tariff, a heat pump or an electric car, a few hours of waiting saves money and uses more wind and solar power. Nobody checks a price table before switching on the dishwasher.',
+      data: 'Energy-Charts (Fraunhofer ISE) day-ahead prices in 15-minute slots, the renewable-share forecast and traffic light, and the measured renewable share; SMARD (Bundesnetzagentur) prices as a second source; DWD weather via Bright Sky. All open data, no key.',
+      approach: 'Step 1 collects every source on its own schedule and answers "when should I run it?": the cheapest or greenest back-to-back window from now, never across a missing slot. Forecast rows keep the time they were first seen, so a later price model never looks into the future.',
+      engineering: 'Python, FastAPI and PostgreSQL; five sources where one failing never stops the others; retries with backoff and a paced backfill after Energy-Charts rate-limited the first one; Prometheus metrics, three alerts and a Grafana dashboard; CI runs 29 tests on SQLite and PostgreSQL, plus gitleaks, pip-audit and an image smoke test.',
+      deployment: 'Docker image in a local registry, run as a Docker Compose or Portainer stack on 127.0.0.1:8821; non-root, read-only container.',
+      impact: 'A year of 15-minute prices shows that on an average day the cheapest 3 hours cost 6.9 ct/kWh less than the day mean and 12.4 ct/kWh less than the evening peak; the cheapest window most often starts at noon, thanks to solar power.',
     },
   },
 ];
