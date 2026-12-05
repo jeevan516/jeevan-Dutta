@@ -37,6 +37,7 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   'Unit-integration-testing': 'nf-testing',
   Opps: 'nf-clean-code-oop',
   'web-service-deployment': 'nf-gcp-deployment',
+  'rail-delay-copilot': 'nf-rail-delay-copilot',
 };
 
 const slides = (j: JourneyProject): ProjectLink[] => (j.deckUrl ? [{ label: 'Slides', url: j.deckUrl }] : []);
