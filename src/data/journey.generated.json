@@ -740,12 +740,12 @@
     {
       "id": "nf-rail-delay-copilot",
       "folder": "rail-delay-copilot",
-      "title": "Rail Delay Copilot (capstone): live data and web UI",
+      "title": "Rail Delay Copilot (capstone): live data, web UI, catch my train",
       "stage": "MLOps & deployment",
       "category": "ai-ml",
       "startDate": "2026-12-04",
       "headline": "Delays right now for every rail station in Germany (21,858 trains, 93% on time in one snapshot), plus history, DB causes, weather and radar for watched stations",
-      "description": "Capstone step 1: a collector for German rail delays from 7 sources (gtfs.de live feed and national timetable, DB Timetables, DWD weather, rain radar and warnings, NI/HH holidays) with a web UI: watched stations (delay map with animated rain radar, DB-style board with delay causes, 24 h chart) and all of Germany (1,160 rail routes, 8,472 stations, delays right now, add any station from the map).",
+      "description": "Capstone step 1: a collector for German rail delays from 7 sources (gtfs.de live feed and national timetable, DB Timetables, DWD weather, rain radar and warnings, NI/HH holidays) with a web UI: watched stations (delay map with animated rain radar, DB-style board with delay causes, 24 h chart) and all of Germany (1,160 rail routes, 8,472 stations, delays right now, add any station from the map), and a catch-my-train check (train from a ticket PDF, the board or typed; your location; walk, bike or bus to the station; leave-by time from the live delay).",
       "stack": [
         "Python",
         "FastAPI",
@@ -767,7 +767,7 @@
         },
         {
           "label": "Tests (SQLite + PostgreSQL)",
-          "value": "64"
+          "value": "88"
         }
       ],
       "githubUrl": null,
