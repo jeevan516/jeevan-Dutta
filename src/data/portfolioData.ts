@@ -1,5 +1,5 @@
 import { withJourneyProjects } from './journey';
-import { Project, SkillCategory, Certification, ExperienceItem, PortfolioAnalytics, RecruiterInquiry, AcademicReference, EducationItem } from '../types';
+import { Project, ProjectImage, SkillCategory, Certification, ExperienceItem, PortfolioAnalytics, RecruiterInquiry, AcademicReference, EducationItem } from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Jeevan Dutta',
@@ -60,20 +60,48 @@ export const MASTER_THESIS_DETAILS = {
   ]
 };
 
+export const MASTER_THESIS_IMAGES: ProjectImage[] = [
+  {
+    src: 'projects/master-thesis/fpga-implemented-design.webp',
+    alt: 'Xilinx Vivado Implemented Design on xc7k70tfbv676-1 showing FPGA clock regions X0Y0 to X1Y3 and CLB tile properties',
+    caption: 'FPGA Implemented Design & Clock Regions (Vivado)',
+  },
+  {
+    src: 'projects/master-thesis/simulation-4node.webp',
+    alt: 'Vivado behavioral simulation waveform showing synchronized 4-node ZanderLink bus round-trips between master and three slave nodes',
+    caption: '4-Node Synchronous Simulation Waveform (Figure 23)',
+  },
+  {
+    src: 'projects/master-thesis/fault-injection.webp',
+    alt: 'Vivado fault-injection simulation with injected noise on rx_485 and CRC verification across slave1, slave2, and slave3',
+    caption: 'Noise Injection & CRC Error Verification (Figure 36)',
+  },
+  {
+    src: 'projects/master-thesis/rtl-schematic.webp',
+    alt: 'Vivado Elaborated RTL Schematic of zanderlink4 with 400 cells, 29 I/O ports, 1,306 nets, and synth_design metrics (363 LUT, 261 FF)',
+    caption: 'Elaborated RTL Schematic & Synthesis (400 Cells · 1,306 Nets)',
+  },
+  {
+    src: 'projects/master-thesis/vhdl-zanderlink4.webp',
+    alt: 'Vivado editor showing zanderlink4.vhd entity ports and behavioral finite state machine states zl_state and zl_error',
+    caption: 'zanderlink4.vhd Entity & Finite State Machine in Vivado',
+  },
+];
+
 const CURATED_PROJECTS: Project[] = [
   {
     id: 'electricity-hours',
     title: "Electricity Hours: Tomorrow's Power Price Before the Auction",
-    tagline: 'neuefische capstone · forecast, assistant, drift monitoring, web UI',
-    description: "When is electricity cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. An assistant answers \"when should I charge my car?\" through tool calls only (Groq, Mistral, local Ollama). The React and d3 UI shows a 24-hour price clock, a 48-hour price river with the forecast band, an appliance planner, a 10-zone Europe map and place search; drift and error alerts watch the model.",
+    tagline: 'Personal project · power forecast, fuel prices, EV & PV tools, assistant',
+    description: "When is electricity or fuel cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. Includes postal code lookup, Tankerkönig & E-Control fuel prices (E5/E10/Diesel/Super Plus) with fill-up timing analytics, EV-vs-fuel breakeven, a 365-day tariff simulator, a PV + battery scheduler, and a tool-calling assistant (Groq -> Gemini -> OpenRouter -> Mistral -> Ollama). The React and d3 UI shows a 24-hour price clock, 48-hour forecast river, appliance planner, 10-zone Europe map, fuel panel, and Prometheus drift alerts.",
     category: 'ai-ml',
-    tags: ['LightGBM', 'Quantile regression', 'MLflow', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'd3', 'Groq', 'Ollama', 'Prometheus', 'Docker'],
+    tags: ['LightGBM', 'Quantile regression', 'MLflow', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'd3', 'Groq', 'Gemini', 'OpenRouter', 'Ollama', 'Tankerkönig', 'E-Control', 'Prometheus', 'Docker'],
     impact: "27 % lower error than 'same as today' over a 112-day backtest; the right cheapest 3 hours on 73 % of days, EUR 4.06 saved per 30 kWh car charge vs 18:00.",
     metrics: [
       { label: 'MAE vs baseline', value: '35.2 vs 48.4 EUR/MWh' },
       { label: 'Right cheapest 3 h', value: '73 % of days' },
       { label: '80 % band holds', value: '78 %' },
-      { label: 'Tests', value: '46 · SQLite + PostgreSQL' },
+      { label: 'Tests', value: '61 · SQLite + PostgreSQL' },
     ],
     images: [
       { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity Hours in dark mode: price now, a today strip, tomorrow forecast tiles and the 24-hour price clock with the cheapest 3 hours marked', caption: 'Price now and the 24-hour price clock' },
@@ -83,7 +111,7 @@ const CURATED_PROJECTS: Project[] = [
       { src: 'projects/electricity-hours/assistant.webp', alt: 'The assistant answering in English and German when to charge a car and run a washing machine, with the tool calls it used', caption: 'Assistant with tool calls' },
     ],
     featured: true,
-    status: 'neuefische Course Project',
+    status: 'Personal Project',
     viewsCount: 0,
   },
   {
@@ -99,6 +127,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Reaction Time', value: '< 12 µs Guaranteed' },
       { label: 'RTL Synthesis', value: '1086 Nets / 832 Cells' },
     ],
+    images: MASTER_THESIS_IMAGES,
     liveUrl: 'https://jeevan516.github.io/jeevan-Dutta/#master-thesis',
     featured: true,
     status: 'Defended & Verified (TU Clausthal)',

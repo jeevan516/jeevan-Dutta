@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { Cpu, GraduationCap, Network, Clock, ShieldCheck, FileText, Activity, ExternalLink, Bot, Github, Link2, Check, Code2 } from 'lucide-react';
-import { MASTER_THESIS_DETAILS } from '../data/portfolioData';
+import { AnimatePresence } from 'framer-motion';
+import { Cpu, GraduationCap, Network, Clock, ShieldCheck, FileText, Activity, Bot, Link2, Check, Code2, Images } from 'lucide-react';
+import { MASTER_THESIS_DETAILS, MASTER_THESIS_IMAGES } from '../data/portfolioData';
+import type { Project } from '../types';
+import { ProjectGallery, assetUrl } from './ProjectGallery';
 
 interface MasterThesisSectionProps {
   onOpenChatbot?: () => void;
@@ -22,6 +25,21 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
   const [activeTab, setActiveTab] = useState<ThesisTab>('abstract');
   const [simulatedNode, setSimulatedNode] = useState<number>(0);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+
+  const galleryProject: Project = {
+    id: 'master-thesis-zanderlink',
+    title: MASTER_THESIS_DETAILS.title,
+    tagline: 'TU Clausthal · MSc Informatik Thesis',
+    description: MASTER_THESIS_DETAILS.abstract,
+    category: 'data-eng',
+    tags: [],
+    impact: '',
+    images: MASTER_THESIS_IMAGES,
+    featured: true,
+    status: 'Defended & Verified (TU Clausthal)',
+    viewsCount: 0,
+  };
 
   const nodes = [
     { id: 0, address: '00', role: 'Master Node', payload: '0x1234', status: 'Clock Generator & Orchestrator' },
@@ -513,6 +531,46 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
           </div>
         </div>
 
+        {/* Thesis Report & Vivado Figures */}
+        <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-surface/70 border border-line space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h3 className="flex items-center gap-2 text-base font-bold font-display text-fg">
+                <Images className="w-4 h-4 text-accent-fg" aria-hidden="true" />
+                Thesis report &amp; Vivado figures
+              </h3>
+              <p className="text-xs text-muted mt-1">
+                Captured from the submitted MSc thesis report and Xilinx Vivado 2020.2 simulation and synthesis runs. Click any figure to inspect full size.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {MASTER_THESIS_IMAGES.map((img, idx) => (
+              <button
+                key={img.src}
+                type="button"
+                onClick={() => setGalleryIndex(idx)}
+                className={`group text-left rounded-xl overflow-hidden border border-line bg-bg/70 hover:border-accent/60 transition-colors ${focusRing}`}
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-surface-2">
+                  <img
+                    src={assetUrl(img.src)}
+                    alt={img.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-3">
+                  <p className="text-xs font-medium text-fg group-hover:text-accent-fg transition-colors">
+                    {img.caption}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Call to action */}
         {(onOpenChatbot || onOpenContact) && (
           <div className="mt-10 p-5 sm:p-6 rounded-2xl bg-surface/70 border border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -549,6 +607,16 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
           </div>
         )}
       </div>
+
+      <AnimatePresence>
+        {galleryIndex !== null && (
+          <ProjectGallery
+            project={galleryProject}
+            startIndex={galleryIndex}
+            onClose={() => setGalleryIndex(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
