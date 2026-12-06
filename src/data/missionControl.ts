@@ -184,11 +184,11 @@ export const SERVICES: Service[] = [
   {
     id: 'electricity-hours',
     name: 'electricity-hours',
-    role: "Capstone: tomorrow's electricity price before the auction, and when to use power",
+    role: "Personal project: tomorrow's power price before the auction, fuel & EV/PV tools",
     status: 'local',
-    statusNote: 'Forecasting daily · web UI · assistant',
-    tests: '46 tests',
-    updated: '2026-12-05',
+    statusNote: 'Forecasting daily · fuel & EV/PV tools · web UI · assistant',
+    tests: '61 tests',
+    updated: '2026-12-06',
     result: "27 % lower error than 'same as today'; right cheapest 3 h on 73 % of days",
     caseFile: {
       problem: 'The day-ahead electricity price changes every 15 minutes and is only published at about 13:00 for the next day. With a dynamic tariff, a heat pump or an electric car, moving a few hours of use saves money and uses more wind and solar power, but nobody checks a price table before switching on the dishwasher, and nobody knows tomorrow before 13:00.',
