@@ -5,7 +5,7 @@
  * do not edit it by hand. Edit the project's run-info/<project>.json "portfolio" block instead.
  */
 import journeyData from './journey.generated.json';
-import type { Project, ProjectLink } from '../types';
+import type { Project, ProjectImage, ProjectLink } from '../types';
 import { projectBlurb } from './projectCopy';
 
 export interface JourneyProject {
@@ -40,6 +40,73 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   'rail-delay-copilot': 'nf-rail-delay-copilot',
 };
 
+const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
+  'nf-mlops-project': [
+    {
+      src: 'projects/mlops-project/grafana-dashboard.webp',
+      alt: 'Grafana monitoring dashboard showing 3.10 K served predictions, LightGBM registry v2, 4.54 min RMSE, and Evidently drift alerts',
+      caption: 'Grafana: served LightGBM & drift monitoring',
+    },
+    {
+      src: 'projects/mlops-project/mlflow-runs.webp',
+      alt: 'MLflow 3.16.1 experiment green-taxi-monitoring showing logged run magnificent-yak-607 and registered mlflow-model',
+      caption: 'MLflow experiment & model registry',
+    },
+  ],
+  'nf-mle-real-time-ml-monitoring': [
+    {
+      src: 'projects/mle-real-time-ml-monitoring/grafana-data-drift.webp',
+      alt: 'Grafana Evidently Data Drift Dashboard plotting Normalized prediction distance and 4 drifted columns',
+      caption: 'Evidently Data Drift Dashboard in Grafana',
+    },
+  ],
+  'nf-model-deployment-project': [
+    {
+      src: 'projects/model-deployment-project/model-evaluation.webp',
+      alt: 'NYC taxi duration model evaluation charts: predicted vs actual, residual histogram, and residual vs predicted hexbin',
+      caption: 'Predicted vs actual duration & residuals',
+    },
+    {
+      src: 'projects/model-deployment-project/taxi-duration-eda.webp',
+      alt: 'Exploratory analysis of NYC taxi trips: trip duration distribution, duration vs distance, and median duration by pickup hour',
+      caption: 'NYC taxi EDA: duration, distance & pickup hour',
+    },
+  ],
+  'nf-batch-and-stream-predictions': [
+    {
+      src: 'projects/batch-and-stream-predictions/batch-actual-vs-predicted.webp',
+      alt: 'Scatter plot comparing Prefect batch predicted taxi durations against actual trip durations',
+      caption: 'Batch scoring: actual vs predicted duration',
+    },
+    {
+      src: 'projects/batch-and-stream-predictions/train-residuals.webp',
+      alt: 'Residual error plotted against predicted trip duration for the trained LightGBM model',
+      caption: 'Model training residuals',
+    },
+  ],
+  'nf-basics-of-ml': [
+    {
+      src: 'projects/basics-of-ml/wine-confusion-matrix.webp',
+      alt: 'Confusion matrix of the tuned wine-quality classifier across quality scores 3 to 9',
+      caption: 'Wine-quality confusion matrix',
+    },
+  ],
+  'nf-data-pipeline-project': [
+    {
+      src: 'projects/data-pipeline-project/green-taxi-revenue.webp',
+      alt: 'Time series of daily NYC green-taxi revenue from January to March 2025 before refund pairing',
+      caption: 'Daily green-taxi revenue (Jan–Mar 2025)',
+    },
+  ],
+  'nf-pandas-and-numpy': [
+    {
+      src: 'projects/pandas-and-numpy/total-acidity-vs-ph.webp',
+      alt: 'Scatter plot exploring total acidity vs pH from the exploratory data analysis visualization notebook',
+      caption: 'Exploratory analysis: total acidity vs pH',
+    },
+  ],
+};
+
 const slides = (j: JourneyProject): ProjectLink[] => (j.deckUrl ? [{ label: 'Slides', url: j.deckUrl }] : []);
 
 /** A project card for a bootcamp project that has no hand-written card yet. */
@@ -54,6 +121,7 @@ const toCard = (j: JourneyProject): Project => ({
   metrics: j.metrics,
   githubUrl: j.githubUrl ?? undefined,
   liveUrl: j.liveUrl ?? undefined,
+  images: JOURNEY_IMAGES[j.id],
   docs: slides(j),
   featured: false,
   status: 'neuefische Course Project',
