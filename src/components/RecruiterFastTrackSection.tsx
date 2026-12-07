@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Activity,
@@ -26,7 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { copyText } from '../services/clientUtils';
+import { copyText, scrollToSectionId, useHamburgClock, useTransientKey } from '../services/clientUtils';
 import { ContactPrefill, downloadVCard } from '../services/contactActions';
 import { playTactileClick } from '../services/soundFx';
 import { SpotlightCard } from './ui/SpotlightCard';
@@ -152,12 +152,7 @@ const ROLE_TRACKS: RoleTrack[] = [
 ];
 
 const scrollTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  playTactileClick();
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 10;
-  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  if (scrollToSectionId(id, 10)) playTactileClick();
 };
 
 export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps> = ({
@@ -171,45 +166,23 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
   const isDe = language === 'de';
   const reduce = !!useReducedMotion();
   const [selectedRole, setSelectedRole] = useState<string>(ROLE_TRACKS[0].id);
-  const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
-  const [savedVcard, setSavedVcard] = useState(false);
-  const [hamburgClock, setHamburgClock] = useState('');
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        setHamburgClock(
-          new Intl.DateTimeFormat(isDe ? 'de-DE' : 'en-GB', {
-            timeZone: 'Europe/Berlin',
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(new Date()),
-        );
-      } catch {
-        setHamburgClock('');
-      }
-    };
-    updateClock();
-    const id = window.setInterval(updateClock, 30_000);
-    return () => window.clearInterval(id);
-  }, [isDe]);
+  const [copied, triggerCopied] = useTransientKey<'email' | 'phone'>(2000);
+  const [savedFlag, triggerSaved] = useTransientKey<'vcard'>(2200);
+  const savedVcard = savedFlag === 'vcard';
+  const hamburgClock = useHamburgClock(isDe);
 
   const role = ROLE_TRACKS.find((r) => r.id === selectedRole) ?? ROLE_TRACKS[0];
   const RoleIcon = role.icon;
 
   const handleCopy = async (text: string, type: 'email' | 'phone') => {
     playTactileClick();
-    if (await copyText(text)) {
-      setCopied(type);
-      window.setTimeout(() => setCopied((c) => (c === type ? null : c)), 2000);
-    }
+    if (await copyText(text)) triggerCopied(type);
   };
 
   const handleVCard = () => {
     playTactileClick();
     downloadVCard();
-    setSavedVcard(true);
-    window.setTimeout(() => setSavedVcard(false), 2200);
+    triggerSaved('vcard');
   };
 
   return (

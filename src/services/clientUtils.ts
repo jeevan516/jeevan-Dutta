@@ -1,6 +1,65 @@
 /**
- * Small browser helpers shared by components.
+ * Small browser helpers and React hooks shared across components.
  */
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+/** Smooth-scroll to a section by ID, compensating for the sticky header height. */
+export function scrollToSectionId(id: string, extraOffset = 8): boolean {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  const header = document.querySelector('header');
+  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + extraOffset;
+  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  return true;
+}
+
+/** Smooth-scroll back to the top of the page. */
+export function scrollToTop(): void {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/** Live Hamburg (Europe/Berlin) HH:MM clock updated every 30 seconds. */
+export function useHamburgClock(isDe = false): string {
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const update = () => {
+      try {
+        setTime(
+          new Intl.DateTimeFormat(isDe ? 'de-DE' : 'en-GB', {
+            timeZone: 'Europe/Berlin',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(new Date()),
+        );
+      } catch {
+        setTime('');
+      }
+    };
+    update();
+    const id = window.setInterval(update, 30_000);
+    return () => window.clearInterval(id);
+  }, [isDe]);
+  return time;
+}
+
+/** Transient badge/copy indicator that automatically resets after `durationMs`. */
+export function useTransientKey<T extends string>(durationMs = 2000): [T | null, (key: T) => void] {
+  const [activeKey, setActiveKey] = useState<T | null>(null);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+
+  const trigger = useCallback(
+    (key: T) => {
+      setActiveKey(key);
+      window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => setActiveKey(null), durationMs);
+    },
+    [durationMs],
+  );
+
+  return [activeKey, trigger];
+}
 
 /** Copy text to the clipboard with a legacy fallback. Resolves true on success. */
 export async function copyText(text: string): Promise<boolean> {

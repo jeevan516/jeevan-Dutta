@@ -21,6 +21,7 @@ import {
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import { isSoundFxEnabled, setSoundFxEnabled, playTactileClick } from '../services/soundFx';
+import { scrollToSectionId, scrollToTop } from '../services/clientUtils';
 
 type View = 'showcase' | 'classic' | 'tracker';
 
@@ -149,15 +150,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const scrollToId = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return false;
-    const offset = (headerRef.current?.offsetHeight ?? 80) + 8;
-    const top = el.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    return true;
-  };
-
   /** Navigate to a section, switching to the showcase view first if the target only lives there. */
   const navigateTo = (id: string) => {
     playTactileClick();
@@ -167,13 +159,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       // Wait for the showcase view to render before scrolling
       let attempts = 0;
       const tryScroll = () => {
-        if (scrollToId(id) || attempts++ > 20) return;
+        if (scrollToSectionId(id, 8) || attempts++ > 20) return;
         window.setTimeout(tryScroll, 50);
       };
       window.requestAnimationFrame(() => window.setTimeout(tryScroll, 30));
       return;
     }
-    scrollToId(id);
+    scrollToSectionId(id, 8);
   };
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -186,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     playTactileClick();
     setMenuOpen(false);
     if (activeView !== 'showcase') setActiveView('showcase');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const handleToggleSound = () => {
@@ -200,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     playTactileClick();
     setMenuOpen(false);
     setActiveView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const runAndClose = (fn?: () => void) => () => {

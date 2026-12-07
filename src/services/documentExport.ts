@@ -73,6 +73,14 @@ export function normalizeColorsForCanvas(clonedDoc: Document, root: HTMLElement)
   root.querySelectorAll('*').forEach((el) => normalizeElement(el, win));
 }
 
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 /** Print a single element in an isolated iframe that reuses the page's stylesheets. */
 export function printElement(element: HTMLElement, title: string): Promise<void> {
   return new Promise((resolve) => {
@@ -92,13 +100,13 @@ export function printElement(element: HTMLElement, title: string): Promise<void>
 
     const styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
       .map((node) => {
-        if (node instanceof HTMLLinkElement) return `<link rel="stylesheet" href="${node.href}">`;
+        if (node instanceof HTMLLinkElement) return `<link rel="stylesheet" href="${escapeHtml(node.href)}">`;
         return node.outerHTML;
       })
       .join('\n');
 
     doc.open();
-    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title.replace(/</g, '&lt;')}</title>${styles}
+    doc.write(`<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none';"><title>${escapeHtml(title)}</title>${styles}
 <style>
   @page { size: A4; margin: 12mm; }
   html, body { background: #ffffff !important; color: #0f172a !important; margin: 0; padding: 0; }

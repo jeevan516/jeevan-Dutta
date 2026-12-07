@@ -71,9 +71,29 @@ function saveVisitorStats(stats: VisitorStats) {
   }
 }
 
+function isSafeHttpUrl(url: unknown): url is string {
+  if (typeof url !== 'string' || !url.trim()) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const VALID_NEWS_CATEGORIES = new Set(['all', 'ai', 'cloud', 'iot', 'chips', 'security']);
+
+function sanitizeTrackerField(value: unknown, fallback: string, maxLen = 50): string {
+  if (typeof value !== 'string') return fallback;
+  const cleaned = value.replace(/[\x00-\x1F\x7F<>]/g, '').trim().slice(0, maxLen);
+  return cleaned || fallback;
+}
+
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
   const PORT = Number(process.env.DEFAULT_APP_PORT) || 3000;
+  const HOST = process.env.HOST || '127.0.0.1';
 
   // Strict body limit to prevent memory exhaustion
   app.use(express.json({ limit: '100kb' }));
@@ -82,7 +102,8 @@ async function startServer() {
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-    res.setHeader('X-XSS-Protection', '1; mode=block');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), payment=()');
@@ -94,11 +115,12 @@ async function startServer() {
    * Fetches real-time technology news powered by Google Search Grounding via Gemini API
    */
   app.get('/api/tech-news', async (req: Request, res: Response) => {
-    // Sanitize and constrain input parameters
+    // Sanitize and constrain input parameters against allowlist
     const rawCategory = typeof req.query.category === 'string' ? req.query.category.slice(0, 30) : 'all';
     const rawQuery = typeof req.query.query === 'string' ? req.query.query.slice(0, 100) : '';
 
-    const category = rawCategory.replace(/[^\w-]/g, '');
+    const normalizedCategory = rawCategory.replace(/[^\w-]/g, '').toLowerCase();
+    const category = VALID_NEWS_CATEGORIES.has(normalizedCategory) ? normalizedCategory : 'all';
     const searchQuery = rawQuery.replace(/[<>{}\\]/g, '').trim();
 
     const apiKey = process.env.GEMINI_API_KEY;
@@ -155,21 +177,25 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
         const rawText = response.text || '';
         const jsonMatch = rawText.match(/\[\s*\{[\s\S]*\}\s*\]/);
 
-        // Extract Google Search Grounding Metadata
+        // Extract & validate Google Search Grounding Metadata (http/https only)
         const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
         const extractedSources = groundingChunks
-          .map((chunk: any) => ({
-            title: chunk.web?.title || 'Google Search Source',
-            url: chunk.web?.uri || '',
-            domain: chunk.web?.uri ? new URL(chunk.web.uri).hostname.replace('www.', '') : 'google.com'
-          }))
+          .map((chunk: any) => {
+            const uri = isSafeHttpUrl(chunk.web?.uri) ? chunk.web.uri : '';
+            return {
+              title: typeof chunk.web?.title === 'string' ? chunk.web.title : 'Google Search Source',
+              url: uri,
+              domain: uri ? new URL(uri).hostname.replace('www.', '') : 'google.com'
+            };
+          })
           .filter((s: any) => s.url);
 
         if (jsonMatch) {
           const parsedArticles: TechNewsArticle[] = JSON.parse(jsonMatch[0]);
-          // Enhance articles with search grounding sources
+          // Enhance articles with validated URLs & search grounding sources
           const enriched = parsedArticles.map((art, idx) => ({
             ...art,
+            sourceUrl: isSafeHttpUrl(art.sourceUrl) ? art.sourceUrl : 'https://news.google.com',
             id: `grounded-${Date.now()}-${idx}`,
             isGrounded: true,
             groundingSources: extractedSources.length > 0 ? extractedSources.slice(idx * 2, idx * 2 + 2) : undefined
@@ -239,9 +265,9 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
     stats.todayVisits += 1;
     stats.lastUpdated = new Date().toISOString();
 
-    const roleInterest = typeof req.body?.interest === 'string' ? req.body.interest.slice(0, 50) : 'Full Profile View';
-    const source = typeof req.body?.source === 'string' ? req.body.source.slice(0, 50) : 'Direct Browser Session';
-    const location = typeof req.body?.location === 'string' ? req.body.location.slice(0, 50) : 'Germany / International';
+    const roleInterest = sanitizeTrackerField(req.body?.interest, 'Full Profile View');
+    const source = sanitizeTrackerField(req.body?.source, 'Direct Browser Session');
+    const location = sanitizeTrackerField(req.body?.location, 'Germany / International');
 
     // Prepend new visit log
     stats.recentVisits.unshift({
@@ -268,12 +294,12 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
 
   /**
    * POST /api/github/push
-   * Pushes the staged commit to GitHub repository to trigger GitHub Pages workflow
+   * Pushes local commits to GitHub during local loopback dev sessions (never via shell interpolation).
    */
   app.post('/api/github/push', async (req: Request, res: Response) => {
-    // Runs git on the host machine, so only allow it during local development
-    if (process.env.NODE_ENV === 'production') {
-      return res.status(404).json({ success: false, error: 'Not available in production.' });
+    const isLoopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.ip || '');
+    if (process.env.NODE_ENV === 'production' || !isLoopback) {
+      return res.status(404).json({ success: false, error: 'Not available outside local loopback development.' });
     }
 
     const token = typeof req.body?.token === 'string' ? req.body.token.trim() : '';
@@ -284,44 +310,51 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
       });
     }
 
-    // Token security format check
-    if (!/^[a-zA-Z0-9_.-]+$/.test(token)) {
+    if (!/^[a-zA-Z0-9_.-]+$/.test(token) || token.length > 256) {
       return res.status(400).json({ 
         success: false, 
         error: 'Invalid token format. Tokens only contain alphanumeric characters and underscores.' 
       });
     }
 
+    const basicAuth = Buffer.from(`x-access-token:${token}`, 'utf8').toString('base64');
+    const scrubSecrets = (text: string) =>
+      text.split(token).join('***').split(basicAuth).join('***');
+
     try {
-      const { exec } = await import('child_process');
+      const { execFile } = await import('child_process');
       const util = await import('util');
-      const execAsync = util.promisify(exec);
+      const execFileAsync = util.promisify(execFile);
 
-      const targetRepo = `https://${token}@github.com/jeevan516/jeevan-Dutta.git`;
-      
-      // Push main source branch
-      const resMain = await execAsync(`git push ${targetRepo} main`, {
-        cwd: __dirname
-      });
+      const repoUrl = 'https://github.com/jeevan516/jeevan-Dutta.git';
+      const gitEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
+      const authHeader = `AUTHORIZATION: basic ${basicAuth}`;
 
-      // Push gh-pages static deployment branch
+      const resMain = await execFileAsync(
+        'git',
+        ['-c', `http.https://github.com/.extraheader=${authHeader}`, 'push', repoUrl, 'main'],
+        { cwd: __dirname, env: gitEnv }
+      );
+
       let resGhPages = { stdout: '', stderr: '' };
       try {
-        resGhPages = await execAsync(`git push ${targetRepo} gh-pages`, {
-          cwd: __dirname
-        });
+        resGhPages = await execFileAsync(
+          'git',
+          ['-c', `http.https://github.com/.extraheader=${authHeader}`, 'push', repoUrl, 'gh-pages'],
+          { cwd: __dirname, env: gitEnv }
+        );
       } catch (ghPagesErr: any) {
-        console.warn('gh-pages push notice:', ghPagesErr?.message);
+        console.warn('gh-pages push notice:', scrubSecrets(ghPagesErr?.message || ''));
       }
 
       return res.json({
         success: true,
         message: 'Successfully pushed all changes to both main and gh-pages branches on https://github.com/jeevan516/jeevan-Dutta! Your website at https://jeevan516.github.io/jeevan-Dutta/# is deployed and updated.',
-        stdout: `${resMain.stdout} ${resGhPages.stdout}`,
-        stderr: `${resMain.stderr} ${resGhPages.stderr}`
+        stdout: scrubSecrets(`${resMain.stdout} ${resGhPages.stdout}`),
+        stderr: scrubSecrets(`${resMain.stderr} ${resGhPages.stderr}`)
       });
     } catch (err: any) {
-      const safeErr = err?.message?.split(token).join('***') || 'Push execution failed';
+      const safeErr = err?.message ? scrubSecrets(String(err.message)) : 'Push execution failed';
       return res.status(500).json({
         success: false,
         error: safeErr
@@ -343,8 +376,8 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server listening on port ${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`Server listening on http://${HOST}:${PORT}`);
   });
 }
 

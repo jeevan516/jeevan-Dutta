@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { TechNewsArticle, TechNewsCategory, CURATED_TECH_NEWS, filterCuratedNews } from '../services/techNewsData';
 import { fetchApiJson, copyText } from '../services/clientUtils';
+import { isSafeUrl } from '../utils/security';
 import { useModalA11y } from '../services/useModalA11y';
 import { ui } from '../services/uiClasses';
 
@@ -265,16 +266,18 @@ export const TechNewsSection: React.FC<TechNewsSectionProps> = ({ language = 'en
                         {isDe ? 'Details' : 'Read brief'}
                         <ArrowRight className="w-3 h-3" />
                       </button>
-                      <a
-                        href={art.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={ui.iconBtn}
-                        aria-label={`${isDe ? 'Quelle öffnen' : 'Open source'}: ${art.source}`}
-                        title={isDe ? 'Quelle öffnen' : 'Open source'}
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
+                      {isSafeUrl(art.sourceUrl) && (
+                        <a
+                          href={art.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={ui.iconBtn}
+                          aria-label={`${isDe ? 'Quelle öffnen' : 'Open source'}: ${art.source}`}
+                          title={isDe ? 'Quelle öffnen' : 'Open source'}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.article>
@@ -360,7 +363,9 @@ export const TechNewsSection: React.FC<TechNewsSectionProps> = ({ language = 'en
                     {isDe ? 'Referenzen' : 'References'}
                   </div>
                   <div className="space-y-1.5">
-                    {selectedArticle.groundingSources.map((src) => (
+                    {selectedArticle.groundingSources
+                      .filter((src) => isSafeUrl(src.url))
+                      .map((src) => (
                       <a
                         key={src.url + src.title}
                         href={src.url}
@@ -381,10 +386,12 @@ export const TechNewsSection: React.FC<TechNewsSectionProps> = ({ language = 'en
                   {copiedLink ? <Check className="w-3.5 h-3.5 text-accent-fg" /> : <Share2 className="w-3.5 h-3.5" />}
                   <span>{copiedLink ? (isDe ? 'Link kopiert' : 'Link copied') : isDe ? 'Link kopieren' : 'Copy link'}</span>
                 </button>
-                <a href={selectedArticle.sourceUrl} target="_blank" rel="noopener noreferrer" className={ui.btnPrimary}>
-                  <span>{isDe ? 'Originalartikel lesen' : 'Read full article'}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                {isSafeUrl(selectedArticle.sourceUrl) && (
+                  <a href={selectedArticle.sourceUrl} target="_blank" rel="noopener noreferrer" className={ui.btnPrimary}>
+                    <span>{isDe ? 'Originalartikel lesen' : 'Read full article'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </motion.div>
           </motion.div>

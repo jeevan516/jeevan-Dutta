@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Mail, Phone, Github, Linkedin, MapPin, ArrowUp, FileText, Clock } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { scrollToTop, useHamburgClock } from '../services/clientUtils';
 
 interface FooterProps {
   onOpenContact: () => void;
@@ -19,30 +20,7 @@ const QR_CODES = [
 const LINK = `inline-flex items-center gap-2 rounded-md hover:text-accent-fg transition-colors ${FOCUS_RING}`;
 
 export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) => {
-  const [hamburgTime, setHamburgTime] = useState<string>('');
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        setHamburgTime(
-          new Intl.DateTimeFormat('de-DE', {
-            timeZone: 'Europe/Berlin',
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(new Date())
-        );
-      } catch {
-        setHamburgTime('');
-      }
-    };
-    updateTime();
-    const timer = setInterval(updateTime, 30_000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const hamburgTime = useHamburgClock(true);
 
   return (
     <footer id="contact" className="border-t border-line bg-surface text-muted text-sm">

@@ -14,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { playTactileClick } from '../services/soundFx';
+import { scrollToSectionId } from '../services/clientUtils';
 
 interface PipelineStage {
   id: string;
@@ -244,12 +245,7 @@ const SYSTEMS: SystemFlow[] = [
 ];
 
 const jumpTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  playTactileClick();
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 12;
-  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  if (scrollToSectionId(id, 12)) playTactileClick();
 };
 
 /** Interactive Computer Science systems explorer with animated signal pulse & fault injection. */

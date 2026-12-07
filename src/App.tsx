@@ -3,9 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
+import { scrollToSectionId } from './services/clientUtils';
+import { safeJsonParse } from './utils/security';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
@@ -28,16 +30,29 @@ import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { CareerTrajectoryChartSection } from './components/CareerTrajectoryChartSection';
 import { AcademicReferenceSection } from './components/AcademicReferenceSection';
 import { InteractiveArchitectureStudio } from './components/graphics/InteractiveArchitectureStudio';
-import { TechNewsSection } from './components/TechNewsSection';
-import { PortfolioTracker } from './components/PortfolioTracker';
 import { ContactModal } from './components/ContactModal';
-import { ExecutiveBriefModal } from './components/ExecutiveBriefModal';
-import { ResumeExportModal } from './components/ResumeExportModal';
-import { GitHubSyncModal } from './components/GitHubSyncModal';
-import { ClassicPortfolioView } from './components/ClassicPortfolioView';
 import { JeevanChatbot } from './components/JeevanChatbot';
 import { Reveal } from './components/ui/Reveal';
 import { Footer } from './components/Footer';
+
+const TechNewsSection = lazy(() =>
+  import('./components/TechNewsSection').then((m) => ({ default: m.TechNewsSection })),
+);
+const PortfolioTracker = lazy(() =>
+  import('./components/PortfolioTracker').then((m) => ({ default: m.PortfolioTracker })),
+);
+const ClassicPortfolioView = lazy(() =>
+  import('./components/ClassicPortfolioView').then((m) => ({ default: m.ClassicPortfolioView })),
+);
+const ExecutiveBriefModal = lazy(() =>
+  import('./components/ExecutiveBriefModal').then((m) => ({ default: m.ExecutiveBriefModal })),
+);
+const ResumeExportModal = lazy(() =>
+  import('./components/ResumeExportModal').then((m) => ({ default: m.ResumeExportModal })),
+);
+const GitHubSyncModal = lazy(() =>
+  import('./components/GitHubSyncModal').then((m) => ({ default: m.GitHubSyncModal })),
+);
 
 export default function App() {
   const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>('showcase');
@@ -76,24 +91,16 @@ export default function App() {
   }, []);
 
   const jumpToSection = (id: string) => {
-    const scrollTarget = () => {
-      const el = document.getElementById(id);
-      if (!el) return false;
-      const header = document.querySelector('header');
-      const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 10;
-      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
-      return true;
-    };
     if (activeView !== 'showcase') {
       setActiveView('showcase');
       let tries = 0;
       const retry = () => {
-        if (scrollTarget() || tries++ > 20) return;
+        if (scrollToSectionId(id, 10) || tries++ > 20) return;
         window.setTimeout(retry, 50);
       };
       window.requestAnimationFrame(() => window.setTimeout(retry, 30));
     } else {
-      scrollTarget();
+      scrollToSectionId(id, 10);
     }
   };
   const [language, setLanguage] = useState<'en' | 'de'>(() => {
@@ -173,7 +180,7 @@ export default function App() {
   }) => {
     try {
       const saved = localStorage.getItem('jeevan_portfolio_pipeline');
-      const existing = saved ? JSON.parse(saved) : [];
+      const existing = safeJsonParse<unknown[]>(saved, []);
       const newLead = {
         id: `lead-${Date.now()}`,
         companyName: opportunity.company,
@@ -315,26 +322,30 @@ export default function App() {
 
             {/* Dedicated Technology News & Google Search Grounding Block */}
             <Reveal>
-            <TechNewsSection language={language} />
+              <Suspense fallback={null}>
+                <TechNewsSection language={language} />
+              </Suspense>
             </Reveal>
-
-
           </>
         ) : activeView === 'classic' ? (
           /* Jeevan's Integrated Original / Classic Developer Portfolio */
-          <ClassicPortfolioView
-            onOpenContact={() => setIsContactOpen(true)}
-            onOpenBrief={() => setIsBriefOpen(true)}
-            onOpenResume={() => setIsResumeOpen(true)}
-            language={language}
-          />
+          <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-20 text-sm text-muted">Loading view…</div>}>
+            <ClassicPortfolioView
+              onOpenContact={() => setIsContactOpen(true)}
+              onOpenBrief={() => setIsBriefOpen(true)}
+              onOpenResume={() => setIsResumeOpen(true)}
+              language={language}
+            />
+          </Suspense>
         ) : (
           /* Dedicated Recruiter & Portfolio Tracker Hub */
           <div className="py-6">
-            <PortfolioTracker
-              onOpenContact={() => setIsContactOpen(true)}
-              onOpenBrief={() => setIsBriefOpen(true)}
-            />
+            <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-20 text-sm text-muted">Loading tracker…</div>}>
+              <PortfolioTracker
+                onOpenContact={() => setIsContactOpen(true)}
+                onOpenBrief={() => setIsBriefOpen(true)}
+              />
+            </Suspense>
           </div>
         )}
       </main>
@@ -382,22 +393,34 @@ export default function App() {
         onOpportunitySubmitted={handleOpportunitySubmitted}
       />
 
-      <ExecutiveBriefModal
-        isOpen={isBriefOpen}
-        onClose={() => setIsBriefOpen(false)}
-      />
+      {isBriefOpen && (
+        <Suspense fallback={null}>
+          <ExecutiveBriefModal
+            isOpen={isBriefOpen}
+            onClose={() => setIsBriefOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <ResumeExportModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-        language={language}
-      />
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeExportModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+            language={language}
+          />
+        </Suspense>
+      )}
 
-      <GitHubSyncModal
-        isOpen={isGitHubSyncOpen}
-        onClose={() => setIsGitHubSyncOpen(false)}
-        language={language}
-      />
+      {isGitHubSyncOpen && (
+        <Suspense fallback={null}>
+          <GitHubSyncModal
+            isOpen={isGitHubSyncOpen}
+            onClose={() => setIsGitHubSyncOpen(false)}
+            language={language}
+          />
+        </Suspense>
+      )}
 
 
 
