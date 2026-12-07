@@ -7,8 +7,8 @@
  * Features cursor-tracking radiant spotlight and subtle 3D tilt physics.
  */
 
-import React, { useRef, useState } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -25,6 +25,8 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   ...props
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const useTilt = enableTilt && !reduce;
   const mouseX = useMotionValue(-1000);
   const mouseY = useMotionValue(-1000);
 
@@ -44,7 +46,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     mouseX.set(x);
     mouseY.set(y);
 
-    if (enableTilt) {
+    if (useTilt) {
       const normalizedX = (x / width) - 0.5;
       const normalizedY = (y / height) - 0.5;
       rawTiltX.set(normalizedX);
@@ -55,7 +57,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const handleMouseLeave = () => {
     mouseX.set(-1000);
     mouseY.set(-1000);
-    if (enableTilt) {
+    if (useTilt) {
       rawTiltX.set(0);
       rawTiltY.set(0);
     }
@@ -82,7 +84,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={enableTilt ? { rotateX, rotateY, transformPerspective: 1000 } : undefined}
+      style={useTilt ? { rotateX, rotateY, transformPerspective: 1000 } : undefined}
       className={`group relative overflow-hidden rounded-2xl bg-surface/80 border border-line/80 transition-[border-color,box-shadow,translate] duration-300 hover:border-line-strong hover:shadow-lg hover:shadow-black/30 ${className}`}
       {...(props as any)}
     >

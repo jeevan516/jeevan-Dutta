@@ -78,6 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const showGitHubSync = isDev && !!onOpenGitHubSync;
 
   const sectionLinks: { id: string; label: string }[] = [
+    { id: 'cs-playground', label: isDe ? 'Systeme-Playground' : 'Systems Playground' },
     { id: 'neuefische-journey', label: isDe ? 'Bootcamp-Reise' : 'Bootcamp journey' },
     { id: 'about', label: t.about },
     { id: 'education', label: t.education },

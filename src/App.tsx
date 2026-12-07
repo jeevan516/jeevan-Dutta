@@ -8,6 +8,8 @@ import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
+import { CSPlaygroundSection } from './components/CSPlaygroundSection';
 import { MissionControl } from './components/MissionControl';
 import { LearningMap } from './components/LearningMap';
 import { ResearchVisualsSection } from './components/ResearchVisualsSection';
@@ -172,6 +174,14 @@ export default function App() {
               onOpenResume={() => setIsResumeOpen(true)}
               language={language}
             />
+
+            {/* Dual-direction kinetic discipline & proof marquee */}
+            <MarqueeRibbon language={language} />
+
+            {/* Interactive CS Systems Architecture & Fault-Tolerance Playground */}
+            <Reveal>
+              <CSPlaygroundSection language={language} />
+            </Reveal>
 
             {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
             <NeuefischeJourney language={language} />

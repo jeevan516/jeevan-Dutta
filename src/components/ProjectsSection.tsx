@@ -142,6 +142,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                   <SpotlightCard
                     id={`project-card-${project.id}`}
                     spotlightColor={tint(sw.fill, 16)}
+                    enableTilt
                     className={`accent-card tile-shine h-full p-6 hover:-translate-y-1 ${cs ? 'cursor-pointer' : ''}`}
                     style={{ '--card-c': sw.fill } as React.CSSProperties}
                     onClick={cs ? onCaseTileClick : undefined}
