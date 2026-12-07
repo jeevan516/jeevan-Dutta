@@ -183,7 +183,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'electricity-hours',
-    name: 'electricity-hours',
+    name: 'Electricity and fuel',
     role: "Personal project: tomorrow's power price before the auction, fuel & EV/PV tools",
     status: 'local',
     statusNote: 'Forecasting daily · fuel & EV/PV tools · web UI · assistant',
