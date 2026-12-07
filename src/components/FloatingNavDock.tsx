@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { GraduationCap, Briefcase, Layers, Download, ArrowUp, Mail, Activity, Cpu, Sparkles, Search } from 'lucide-react';
 import { playTactileClick } from '../services/soundFx';
+import { scrollToSectionId, scrollToTop } from '../services/clientUtils';
 
 interface FloatingNavDockProps {
   onOpenResume?: () => void;
@@ -12,15 +13,6 @@ interface FloatingNavDockProps {
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60';
-
-const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 8;
-  const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-};
 
 export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
   onOpenResume,
@@ -66,12 +58,12 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
 
   const scrollTo = (id: string) => {
     playTactileClick();
-    scrollToId(id);
+    scrollToSectionId(id, 8);
   };
 
-  const scrollToTop = () => {
+  const handleScrollToTop = () => {
     playTactileClick();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   };
 
   const visibleItems = navItems.filter((item) => availableIds.includes(item.id));
@@ -163,7 +155,7 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
 
             <button
               type="button"
-              onClick={scrollToTop}
+              onClick={handleScrollToTop}
               className={`p-2 rounded-full text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`}
               aria-label={isDe ? 'Nach oben scrollen' : 'Scroll to top'}
               title={isDe ? 'Nach oben scrollen' : 'Scroll to top'}

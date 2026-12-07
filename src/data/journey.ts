@@ -24,7 +24,13 @@ export interface JourneyProject {
   liveUrl: string | null;
 }
 
-export const JOURNEY = journeyData as { stages: string[]; projects: JourneyProject[] };
+const rawJourney = journeyData as { stages: string[]; projects: JourneyProject[] };
+/** Standalone personal projects that should stay out of the bootcamp journey list even if exported. */
+const PERSONAL_PROJECT_FOLDERS = new Set(['electricity-hours', 'rail-delay-copilot']);
+export const JOURNEY = {
+  stages: rawJourney.stages,
+  projects: rawJourney.projects.filter((p) => !PERSONAL_PROJECT_FOLDERS.has(p.folder)),
+};
 
 /** Hand-written cards in portfolioData.ts that already cover a bootcamp project folder. */
 export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {

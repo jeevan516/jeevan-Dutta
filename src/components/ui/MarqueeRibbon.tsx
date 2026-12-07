@@ -1,5 +1,6 @@
 import React from 'react';
 import { playTactileClick } from '../../services/soundFx';
+import { scrollToSectionId } from '../../services/clientUtils';
 
 interface MarqueeItem {
   label: string;
@@ -48,12 +49,7 @@ const PROOFS: { en: MarqueeItem[]; de: MarqueeItem[] } = {
 };
 
 const jumpTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  playTactileClick();
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 12;
-  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  if (scrollToSectionId(id, 12)) playTactileClick();
 };
 
 /** Dual-track kinetic CS discipline & verified-metrics ticker (pauses on hover/focus). */

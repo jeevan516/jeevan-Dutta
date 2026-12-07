@@ -44,10 +44,11 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks: {
-            motion: ['motion', 'framer-motion'],
+            motion: ['framer-motion'],
             charts: ['recharts'],
             pdf: ['jspdf', 'html2canvas'],
             icons: ['lucide-react'],
+            portfolioData: ['./src/data/portfolioData.ts', './src/data/journey.generated.json'],
           },
         },
       },

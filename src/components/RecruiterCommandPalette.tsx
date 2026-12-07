@@ -22,7 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { copyText } from '../services/clientUtils';
+import { copyText, useTransientKey } from '../services/clientUtils';
 import { ContactPrefill, downloadVCard } from '../services/contactActions';
 import { playTactileClick } from '../services/soundFx';
 
@@ -64,7 +64,7 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
   const reduce = !!useReducedMotion();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedId, markCopied] = useTransientKey<string>(1800);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -76,11 +76,6 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
     const t = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 30);
     return () => window.clearTimeout(t);
   }, [isOpen]);
-
-  const markCopied = (id: string) => {
-    setCopiedId(id);
-    window.setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1800);
-  };
 
   const items: PaletteItem[] = useMemo(
     () => [

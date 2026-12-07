@@ -6,7 +6,7 @@ import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
 import { playTactileClick } from '../services/soundFx';
-import { copyText } from '../services/clientUtils';
+import { copyText, scrollToSectionId, useTransientKey } from '../services/clientUtils';
 import { downloadVCard } from '../services/contactActions';
 import { ArrowRight, Check, Copy, Cpu, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Phone, Terminal, UserPlus } from 'lucide-react';
 
@@ -43,13 +43,10 @@ const rise = {
 
 /** Smooth-scroll to a section, accounting for the sticky header height. */
 const scrollToSection = (e: React.MouseEvent, id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  e.preventDefault();
-  playTactileClick();
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 8;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+  if (scrollToSectionId(id, 8)) {
+    e.preventDefault();
+    playTactileClick();
+  }
 };
 
 /** Decorative aurora ribbons behind the hero (CSS drift, static under reduced motion). */
@@ -95,14 +92,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
   const reduce = useReducedMotion();
   const roles = ROLES[language];
   const systemCount = SERVICES.length;
-  const [copiedHero, setCopiedHero] = useState<'email' | 'phone' | 'vcard' | null>(null);
+  const [copiedHero, triggerHeroCopy] = useTransientKey<'email' | 'phone' | 'vcard'>(1800);
 
   const handleHeroCopy = async (value: string, key: 'email' | 'phone') => {
     playTactileClick();
-    if (await copyText(value)) {
-      setCopiedHero(key);
-      window.setTimeout(() => setCopiedHero((c) => (c === key ? null : c)), 1800);
-    }
+    if (await copyText(value)) triggerHeroCopy(key);
   };
 
   // Typewriter; under reduced motion the role simply changes every few seconds
@@ -281,8 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 onClick={() => {
                   playTactileClick();
                   downloadVCard();
-                  setCopiedHero('vcard');
-                  window.setTimeout(() => setCopiedHero((c) => (c === 'vcard' ? null : c)), 1800);
+                  triggerHeroCopy('vcard');
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
                 aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}

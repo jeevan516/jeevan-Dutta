@@ -18,17 +18,16 @@ import {
   School
 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
+import { scrollToSectionId } from '../services/clientUtils';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
 const scrollToSection = (e: React.MouseEvent, id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  e.preventDefault();
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 8;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+  if (document.getElementById(id)) {
+    e.preventDefault();
+    scrollToSectionId(id, 8);
+  }
 };
 
 interface EducationSectionProps {
