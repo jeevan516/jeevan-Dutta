@@ -91,7 +91,7 @@ export const MASTER_THESIS_IMAGES: ProjectImage[] = [
 const CURATED_PROJECTS: Project[] = [
   {
     id: 'electricity-hours',
-    title: "Electricity Hours: Tomorrow's Power Price Before the Auction",
+    title: "Electricity and fuel: Tomorrow's Power Price Before the Auction",
     tagline: 'Personal project · power forecast, fuel prices, EV & PV tools, assistant',
     description: "When is electricity or fuel cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. Includes postal code lookup, Tankerkönig & E-Control fuel prices (E5/E10/Diesel/Super Plus) with fill-up timing analytics, EV-vs-fuel breakeven, a 365-day tariff simulator, a PV + battery scheduler, and a tool-calling assistant (Groq -> Gemini -> OpenRouter -> Mistral -> Ollama). The React and d3 UI shows a 24-hour price clock, 48-hour forecast river, appliance planner, 10-zone Europe map, fuel panel, and Prometheus drift alerts.",
     category: 'ai-ml',
@@ -104,7 +104,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Tests', value: '61 · SQLite + PostgreSQL' },
     ],
     images: [
-      { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity Hours in dark mode: price now, a today strip, tomorrow forecast tiles and the 24-hour price clock with the cheapest 3 hours marked', caption: 'Price now and the 24-hour price clock' },
+      { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity and fuel in dark mode: price now, a today strip, tomorrow forecast tiles and the 24-hour price clock with the cheapest 3 hours marked', caption: 'Price now and the 24-hour price clock' },
       { src: 'projects/electricity-hours/river.webp', alt: 'The next 48 hours: published auction prices, then the forecast median with its 80 % band, the cheapest and greenest windows and the renewable share below', caption: '48 hours: auction, then forecast band' },
       { src: 'projects/electricity-hours/map-forecast.webp', alt: 'Europe map of 10 bidding zones coloured by mean price, next to a replayed day comparing forecast, real auction price and the same-as-yesterday baseline', caption: 'Zones and forecast vs reality' },
       { src: 'projects/electricity-hours/accuracy-drift.webp', alt: 'Backtest tiles against two baselines, daily error, and the drift card with PSI per input and feature importance', caption: 'Accuracy and drift' },
