@@ -16,6 +16,7 @@ import {
   VolumeX,
   Menu,
   X,
+  Search,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
@@ -30,6 +31,7 @@ interface NavbarProps {
   onOpenBrief: () => void;
   onOpenResume?: () => void;
   onOpenGitHubSync?: () => void;
+  onOpenPalette?: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   language?: 'en' | 'de';
@@ -40,7 +42,7 @@ const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
 // Sections shown in the desktop link row; the mobile menu lists every section
-const PRIMARY_SECTIONS = ['neuefische-journey', 'about', 'projects', 'experience', 'education', 'master-thesis', 'skills', 'observability', 'contact'];
+const PRIMARY_SECTIONS = ['cs-playground', 'recruiter-fast-track', 'neuefische-journey', 'about', 'projects', 'experience', 'master-thesis', 'skills', 'contact'];
 
 const ICON_BTN = `items-center justify-center w-10 h-10 rounded-lg text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`;
 
@@ -51,6 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenBrief,
   onOpenResume,
   onOpenGitHubSync,
+  onOpenPalette,
   theme,
   onToggleTheme,
   language = 'en',
@@ -78,7 +81,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const showGitHubSync = isDev && !!onOpenGitHubSync;
 
   const sectionLinks: { id: string; label: string }[] = [
-    { id: 'cs-playground', label: isDe ? 'Systeme-Playground' : 'Systems Playground' },
+    { id: 'cs-playground', label: isDe ? 'Playground' : 'Playground' },
+    { id: 'recruiter-fast-track', label: isDe ? 'Für Recruiter' : 'For Recruiters' },
     { id: 'neuefische-journey', label: isDe ? 'Bootcamp-Reise' : 'Bootcamp journey' },
     { id: 'about', label: t.about },
     { id: 'education', label: t.education },
@@ -323,6 +327,22 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <Languages className="w-3.5 h-3.5 text-accent-fg" />
                 <span className="font-mono">{isDe ? 'DE' : 'EN'}</span>
+              </button>
+            )}
+
+            {onOpenPalette && (
+              <button
+                id="navbar-command-palette-btn"
+                onClick={() => {
+                  playTactileClick();
+                  onOpenPalette();
+                }}
+                className={`hidden md:inline-flex items-center gap-1.5 h-10 px-2.5 rounded-lg border border-line-strong hover:border-accent/60 text-xs font-mono text-muted hover:text-fg transition-colors ${FOCUS_RING}`}
+                title={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Quick Console (Ctrl+K)'}
+                aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Quick Console (Ctrl+K)'}
+              >
+                <Search className="w-3.5 h-3.5 text-accent-fg" />
+                <span className="hidden lg:inline">⌘K</span>
               </button>
             )}
 

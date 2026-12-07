@@ -1,15 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Mail, Phone, Send, Check, Copy, Loader2, CheckCircle2, AlertCircle, X, RotateCcw } from 'lucide-react';
+import { Mail, Phone, Send, Check, Copy, Loader2, CheckCircle2, AlertCircle, X, RotateCcw, UserPlus } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { sanitizeInput, isValidEmail, checkRateLimit } from '../utils/security';
 import { useModalA11y } from '../services/useModalA11y';
 import { copyText } from '../services/clientUtils';
+import { ContactPrefill, downloadVCard } from '../services/contactActions';
 import { ui } from '../services/uiClasses';
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
+  prefill?: ContactPrefill | null;
   onOpportunitySubmitted?: (opportunity: {
     company: string;
     contact: string;
@@ -36,7 +38,7 @@ const MESSAGE_PLACEHOLDERS: Record<Template, string> = {
 
 const MAX_MESSAGE = 1500;
 
-export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onOpportunitySubmitted }) => {
+export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, prefill, onOpportunitySubmitted }) => {
   const [template, setTemplate] = useState<Template>('fulltime');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -47,7 +49,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onO
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [copied, setCopied] = useState<'email' | 'phone' | null>(null);
+  const [copied, setCopied] = useState<'email' | 'phone' | 'vcard' | null>(null);
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const handleClose = () => {
@@ -56,14 +58,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onO
   };
   useModalA11y(isOpen, handleClose, dialogRef);
 
-  // Reset success/error state each time the modal is reopened (keep typed fields).
+  // Reset success/error state and apply any incoming role/interview prefill when opened.
   useEffect(() => {
     if (isOpen && status !== 'sending') {
       setStatus((s) => (s === 'success' ? 'idle' : s));
       setErrorMessage(null);
+      if (prefill?.template) setTemplate(prefill.template);
+      if (prefill?.message) setMessage(prefill.message);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]);
+  }, [isOpen, prefill]);
 
   if (!isOpen) return null;
 
@@ -431,6 +435,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onO
             <Phone className="w-3.5 h-3.5 text-accent-fg" />
             <span className="font-mono">{PERSONAL_INFO.phone}</span>
             {copied === 'phone' ? <Check className="w-3 h-3 text-accent-fg" /> : <Copy className="w-3 h-3" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              downloadVCard();
+              setCopied('vcard');
+              window.setTimeout(() => setCopied(null), 2000);
+            }}
+            className={`${ui.btnGhost} border border-line`}
+            aria-label="Download Jeevan Dutta contact card (.vcf)"
+          >
+            <UserPlus className="w-3.5 h-3.5 text-teal" />
+            <span>{copied === 'vcard' ? 'Saved .vcf' : 'Save vCard'}</span>
           </button>
         </div>
       </div>

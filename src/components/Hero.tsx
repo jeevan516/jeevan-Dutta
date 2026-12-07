@@ -6,11 +6,14 @@ import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
 import { playTactileClick } from '../services/soundFx';
-import { ArrowRight, Cpu, Download, GraduationCap, Mail, MapPin } from 'lucide-react';
+import { copyText } from '../services/clientUtils';
+import { downloadVCard } from '../services/contactActions';
+import { ArrowRight, Check, Copy, Cpu, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Phone, Terminal, UserPlus } from 'lucide-react';
 
 interface HeroProps {
   onOpenContact: () => void;
   onOpenResume?: () => void;
+  onOpenPalette?: () => void;
   language?: 'en' | 'de';
 }
 
@@ -86,12 +89,21 @@ const HeroAurora: React.FC = () => (
   </svg>
 );
 
-export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, language = 'en' }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenPalette, language = 'en' }) => {
   const isDe = language === 'de';
   const t = TRANSLATIONS[language].hero;
   const reduce = useReducedMotion();
   const roles = ROLES[language];
   const systemCount = SERVICES.length;
+  const [copiedHero, setCopiedHero] = useState<'email' | 'phone' | 'vcard' | null>(null);
+
+  const handleHeroCopy = async (value: string, key: 'email' | 'phone') => {
+    playTactileClick();
+    if (await copyText(value)) {
+      setCopiedHero(key);
+      window.setTimeout(() => setCopiedHero((c) => (c === key ? null : c)), 1800);
+    }
+  };
 
   // Typewriter; under reduced motion the role simply changes every few seconds
   const [roleIdx, setRoleIdx] = useState(0);
@@ -228,6 +240,96 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 {isDe ? 'Kontakt' : 'Get in touch'}
               </button>
+            </motion.div>
+
+            {/* Direct Recruiter Reachability Bar */}
+            <motion.div
+              variants={rise}
+              className="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono"
+              aria-label={isDe ? 'Direkter Kontakt' : 'Direct recruiter reachability'}
+            >
+              <button
+                type="button"
+                onClick={() => handleHeroCopy(PERSONAL_INFO.email, 'email')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                aria-label={`Copy email ${PERSONAL_INFO.email}`}
+              >
+                {copiedHero === 'email' ? (
+                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
+                )}
+                <span>{copiedHero === 'email' ? (isDe ? 'E-Mail kopiert' : 'Email copied') : PERSONAL_INFO.email}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleHeroCopy(PERSONAL_INFO.phone, 'phone')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                aria-label={`Copy phone ${PERSONAL_INFO.phone}`}
+              >
+                {copiedHero === 'phone' ? (
+                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                ) : (
+                  <Phone className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
+                )}
+                <span>{copiedHero === 'phone' ? (isDe ? 'Nummer kopiert' : 'Phone copied') : PERSONAL_INFO.phone}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  downloadVCard();
+                  setCopiedHero('vcard');
+                  window.setTimeout(() => setCopiedHero((c) => (c === 'vcard' ? null : c)), 1800);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}
+              >
+                {copiedHero === 'vcard' ? (
+                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                ) : (
+                  <UserPlus className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
+                )}
+                <span>{copiedHero === 'vcard' ? '.vcf saved' : 'vCard (.vcf)'}</span>
+              </button>
+
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+              >
+                <Github className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+
+              {onOpenPalette && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTactileClick();
+                    onOpenPalette();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft/60 hover:bg-accent-soft px-3 py-1.5 text-accent-fg transition-colors"
+                  aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Recruiter Quick Console (Ctrl+K)'}
+                >
+                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isDe ? 'Schnellzugriff' : 'Quick Menu'}</span>
+                  <kbd className="rounded border border-accent/40 px-1 text-[10px]">⌘K</kbd>
+                </button>
+              )}
             </motion.div>
 
             {/* Headline facts */}
