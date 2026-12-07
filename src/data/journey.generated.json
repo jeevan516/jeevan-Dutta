@@ -738,6 +738,43 @@
       "liveUrl": null
     },
     {
+      "id": "nf-vector-databases-and-rag-pipelines",
+      "folder": "Vector-databases-and-rag-pipelines",
+      "title": "Vector databases & RAG pipelines",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "Chunk 18/3, HitRate@1 1.000 on 16 questions; cited RAG answers with injection guard",
+      "description": "Five notebooks that build a RAG pipeline from chunking and embeddings to FAISS, a cited LangChain answer and retrieval evaluation (HitRate@k, MRR).",
+      "stack": [
+        "Python",
+        "LangChain",
+        "FAISS",
+        "Qdrant",
+        "Sentence Transformers",
+        "Groq",
+        "Jupyter",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "Notebooks",
+          "value": "5"
+        },
+        {
+          "label": "HitRate@1 (dev / val)",
+          "value": "1.000 / 1.000"
+        },
+        {
+          "label": "IVF agreement",
+          "value": "0.70 to 1.00"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/Vector-databases-and-rag-pipelines.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-rail-delay-copilot",
       "folder": "rail-delay-copilot",
       "title": "Rail Delay Copilot (capstone): live data, web UI, catch my train",

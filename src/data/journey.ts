@@ -98,6 +98,18 @@ const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
       caption: 'Daily green-taxi revenue (Jan–Mar 2025)',
     },
   ],
+  'nf-vector-databases-and-rag-pipelines': [
+    {
+      src: 'projects/vector-databases-and-rag-pipelines/threshold-calibration.webp',
+      alt: 'Bar chart of top-1 cosine scores for three covered and three unsupported questions with 0.40 and 0.50 thresholds, showing the groups overlap',
+      caption: 'Evidence threshold: covered and unsupported questions overlap',
+    },
+    {
+      src: 'projects/vector-databases-and-rag-pipelines/retrieval-evaluation.webp',
+      alt: 'Bar chart of HitRate@1 for whole-document and windowed chunking on development and validation questions; windowed validation is 0.750',
+      caption: 'HitRate@1: validation exposes the windowed retriever',
+    },
+  ],
   'nf-pandas-and-numpy': [
     {
       src: 'projects/pandas-and-numpy/total-acidity-vs-ph.webp',
