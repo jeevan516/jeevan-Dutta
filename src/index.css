@@ -381,3 +381,69 @@ main > div > section.border-t::before {
 
 /* Learning map: briefly ring the project card a node jumped to. */
 .learning-flash { outline: 2px solid var(--c-mlops); outline-offset: 4px; border-radius: 1rem; transition: outline-color 0.3s; }
+
+/* ==========================================================================================
+   glcpatti.com-inspired geometric masks, drifting halftone backdrop, stickers & kinetic marquee
+   ========================================================================================== */
+.jd-octagon-mask {
+  clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%);
+}
+
+@property --hx { syntax: '<percentage>'; initial-value: 50%; inherits: false; }
+@property --hy { syntax: '<percentage>'; initial-value: 25%; inherits: false; }
+@keyframes jdHalftoneDrift {
+  0% { --hx: 65%; --hy: 20%; }
+  50% { --hx: 25%; --hy: 75%; }
+  100% { --hx: 65%; --hy: 20%; }
+}
+.jd-halftone-drift {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--jd-accent) 26%, transparent) 1.25px, transparent 1.25px),
+    radial-gradient(circle farthest-corner at var(--hx) var(--hy), color-mix(in srgb, var(--jd-teal) 14%, transparent), transparent 60%);
+  background-size: 14px 14px, 100% 100%;
+  animation: jdHalftoneDrift 14s ease-in-out infinite;
+}
+
+@keyframes jdStickerFloat {
+  0%, 100% { transform: translateY(0px) rotate(var(--st-rot, 0deg)); }
+  50% { transform: translateY(-6px) rotate(calc(var(--st-rot, 0deg) * -0.5)); }
+}
+.jd-sticker {
+  animation: jdStickerFloat var(--st-dur, 5s) ease-in-out infinite;
+  transition: transform 220ms var(--jd-ease, ease), box-shadow 220ms var(--jd-ease, ease), border-color 220ms;
+}
+.jd-sticker:hover,
+.jd-sticker:focus-visible {
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.06) rotate(0deg);
+}
+
+@keyframes jdMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes jdMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.jd-marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.jd-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.jd-marquee-track--left { animation: jdMarqueeLeft 38s linear infinite; }
+.jd-marquee-track--right { animation: jdMarqueeRight 46s linear infinite; }
+.jd-marquee-wrap:hover .jd-marquee-track,
+.jd-marquee-wrap:focus-within .jd-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jd-halftone-drift, .jd-sticker, .jd-marquee-track { animation: none !important; }
+  .jd-marquee-wrap { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+}

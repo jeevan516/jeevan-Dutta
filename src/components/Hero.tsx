@@ -6,7 +6,7 @@ import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
 import { playTactileClick } from '../services/soundFx';
-import { ArrowRight, Download, GraduationCap, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Cpu, Download, GraduationCap, Mail, MapPin } from 'lucide-react';
 
 interface HeroProps {
   onOpenContact: () => void;
@@ -210,6 +210,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
                 {isDe ? 'Bootcamp-Projekte & Folien' : 'Bootcamp projects & slides'}
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
+              <a
+                href="#cs-playground"
+                onClick={(e) => scrollToSection(e, 'cs-playground')}
+                className="jd-btn jd-btn--secondary jd-btn--lg group flex-1 sm:flex-none"
+              >
+                <Cpu className="w-4 h-4 text-accent-fg" aria-hidden="true" />
+                {isDe ? 'Systeme-Playground' : 'Systems Playground'}
+              </a>
               {onOpenResume && (
                 <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="jd-btn jd-btn--secondary jd-btn--lg flex-1 sm:flex-none">
                   <Download className="w-4 h-4" aria-hidden="true" />
@@ -236,37 +244,79 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, languag
             </motion.dl>
           </motion.div>
 
-          {/* Portrait (desktop) */}
+          {/* Portrait (desktop): octagon geometric mask, halftone drift & floating proof stickers */}
           <motion.div
             className="hidden lg:block"
             initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -2 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 }}
           >
-            <div className="relative">
+            <div className="relative p-3">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-[2.5rem] jd-halftone-drift opacity-75 pointer-events-none"
+              />
               <div
                 aria-hidden="true"
                 className="absolute -inset-8 rounded-[2.25rem] bg-[radial-gradient(circle_at_25%_15%,var(--c-mlops),transparent_55%),radial-gradient(circle_at_85%_40%,var(--c-ml),transparent_55%),radial-gradient(circle_at_30%_95%,var(--c-api),transparent_55%),radial-gradient(circle_at_90%_95%,var(--c-python),transparent_50%)] opacity-35 blur-2xl motion-safe:animate-[auroraDrift_18s_ease-in-out_infinite_alternate]"
               />
               <motion.div
-                whileHover={reduce ? undefined : { y: -6, rotate: 0.6 }}
+                whileHover={reduce ? undefined : { y: -6, rotate: 0.8 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="relative rounded-[1.75rem] p-[3px] aurora-ring shadow-[var(--jd-shadow-3)]"
+                className="relative p-[3px] aurora-ring jd-octagon-mask shadow-[var(--jd-shadow-3)]"
               >
-                <div className="relative rounded-[calc(1.75rem-3px)] overflow-hidden bg-surface">
-                <img
-                  src="./jeevan-dutta.jpg"
-                  alt={`${PERSONAL_INFO.name}, portrait`}
-                  width={340}
-                  height={400}
-                  className="w-full aspect-[17/20] object-cover object-top"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[rgb(15_27_45/0.85)] to-transparent">
-                  <p className="text-sm font-semibold text-white">{isDe ? 'neuefische Bootcamp' : 'neuefische bootcamp'}</p>
-                  <p className="text-[13px] text-white/85">AI, ML, Data Science, Data Eng & SE</p>
-                </div>
+                <div className="relative overflow-hidden bg-surface jd-octagon-mask">
+                  <img
+                    src="./jeevan-dutta.jpg"
+                    alt={`${PERSONAL_INFO.name}, portrait`}
+                    width={340}
+                    height={400}
+                    className="w-full aspect-[17/20] object-cover object-top"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[rgb(15_27_45/0.88)] to-transparent">
+                    <p className="text-sm font-semibold text-white">{isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}</p>
+                    <p className="text-[13px] text-white/85">AI, ML, RAG, MLOps &amp; SE</p>
+                  </div>
                 </div>
               </motion.div>
+
+              {/* Floating tactile CS stickers */}
+              <button
+                type="button"
+                onClick={(e) => scrollToSection(e, 'master-thesis')}
+                style={{ '--st-rot': '-3deg', '--st-dur': '4.6s' } as React.CSSProperties}
+                className="jd-sticker absolute -top-2 -left-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-data)' }} aria-hidden="true" />
+                &lt;12µs FPGA
+              </button>
+              <button
+                type="button"
+                onClick={(e) => scrollToSection(e, 'project-card-rag-lab')}
+                style={{ '--st-rot': '3deg', '--st-dur': '5.4s' } as React.CSSProperties}
+                className="jd-sticker absolute top-14 -right-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-ml)' }} aria-hidden="true" />
+                RAG hit@1 0.852
+              </button>
+              <button
+                type="button"
+                onClick={(e) => scrollToSection(e, 'project-card-electricity-hours')}
+                style={{ '--st-rot': '2deg', '--st-dur': '5.8s' } as React.CSSProperties}
+                className="jd-sticker absolute bottom-16 -left-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+              >
+                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-mlops)' }} aria-hidden="true" />
+                −27% Spot MAE
+              </button>
+              <button
+                type="button"
+                onClick={(e) => scrollToSection(e, 'cs-playground')}
+                style={{ '--st-rot': '-2deg', '--st-dur': '4.9s' } as React.CSSProperties}
+                className="jd-sticker absolute -bottom-2 -right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-accent/60 bg-accent-soft px-3 py-1.5 text-xs font-mono font-bold text-accent-fg shadow-md backdrop-blur-sm"
+              >
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                {isDe ? 'Live-Architektur' : 'Interactive Stack'}
+              </button>
             </div>
           </motion.div>
         </div>
