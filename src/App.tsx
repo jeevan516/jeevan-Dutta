@@ -10,6 +10,10 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
 import { CSPlaygroundSection } from './components/CSPlaygroundSection';
+import { RecruiterFastTrackSection } from './components/RecruiterFastTrackSection';
+import { RecruiterCommandPalette } from './components/RecruiterCommandPalette';
+import { FloatingNavDock } from './components/FloatingNavDock';
+import { ContactPrefill } from './services/contactActions';
 import { MissionControl } from './components/MissionControl';
 import { LearningMap } from './components/LearningMap';
 import { ResearchVisualsSection } from './components/ResearchVisualsSection';
@@ -39,10 +43,59 @@ export default function App() {
   const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>('showcase');
   const [activeRole, setActiveRole] = useState<TargetRole>('all');
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isGitHubSyncOpen, setIsGitHubSyncOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [chatbotOpenSignal, setChatbotOpenSignal] = useState(0);
+
+  const openContact = (prefill?: ContactPrefill) => {
+    setContactPrefill(prefill ?? null);
+    setIsContactOpen(true);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((open) => !open);
+      } else if (!isEditable && e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setIsPaletteOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const jumpToSection = (id: string) => {
+    const scrollTarget = () => {
+      const el = document.getElementById(id);
+      if (!el) return false;
+      const header = document.querySelector('header');
+      const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + 10;
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+      return true;
+    };
+    if (activeView !== 'showcase') {
+      setActiveView('showcase');
+      let tries = 0;
+      const retry = () => {
+        if (scrollTarget() || tries++ > 20) return;
+        window.setTimeout(retry, 50);
+      };
+      window.requestAnimationFrame(() => window.setTimeout(retry, 30));
+    } else {
+      scrollTarget();
+    }
+  };
   const [language, setLanguage] = useState<'en' | 'de'>(() => {
     try {
       const stored = localStorage.getItem('jeevan_portfolio_lang');
@@ -154,10 +207,11 @@ export default function App() {
       <Navbar
         activeView={activeView}
         setActiveView={setActiveView}
-        onOpenContact={() => setIsContactOpen(true)}
+        onOpenContact={() => openContact()}
         onOpenBrief={() => setIsBriefOpen(true)}
         onOpenResume={() => setIsResumeOpen(true)}
         onOpenGitHubSync={() => setIsGitHubSyncOpen(true)}
+        onOpenPalette={() => setIsPaletteOpen(true)}
         theme={theme}
         onToggleTheme={toggleTheme}
         language={language}
@@ -170,8 +224,9 @@ export default function App() {
           <>
             {/* Hero: one message, primary CTA, headline facts */}
             <Hero
-              onOpenContact={() => setIsContactOpen(true)}
+              onOpenContact={() => openContact()}
               onOpenResume={() => setIsResumeOpen(true)}
+              onOpenPalette={() => setIsPaletteOpen(true)}
               language={language}
             />
 
@@ -181,6 +236,18 @@ export default function App() {
             {/* Interactive CS Systems Architecture & Fault-Tolerance Playground */}
             <Reveal>
               <CSPlaygroundSection language={language} />
+            </Reveal>
+
+            {/* Recruiter Fast-Track & Role-Match Engine */}
+            <Reveal>
+              <RecruiterFastTrackSection
+                onOpenContact={openContact}
+                onOpenResume={() => setIsResumeOpen(true)}
+                onOpenBrief={() => setIsBriefOpen(true)}
+                onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+                onOpenPalette={() => setIsPaletteOpen(true)}
+                language={language}
+              />
             </Reveal>
 
             {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
@@ -282,15 +349,36 @@ export default function App() {
 
       {/* AI Portfolio Career Chatbot */}
       <JeevanChatbot
-        onOpenContact={() => setIsContactOpen(true)}
+        onOpenContact={() => openContact()}
         onOpenBrief={() => setIsBriefOpen(true)}
         openSignal={chatbotOpenSignal}
+      />
+
+      {/* Floating Quick-Reachability & Navigation Dock */}
+      <FloatingNavDock
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenContact={() => openContact()}
+        onOpenPalette={() => setIsPaletteOpen(true)}
+        language={language}
+      />
+
+      {/* Global Cmd+K / Ctrl+K Recruiter Command Palette */}
+      <RecruiterCommandPalette
+        isOpen={isPaletteOpen}
+        onClose={() => setIsPaletteOpen(false)}
+        onOpenContact={openContact}
+        onOpenResume={() => setIsResumeOpen(true)}
+        onOpenBrief={() => setIsBriefOpen(true)}
+        onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+        onJumpToSection={jumpToSection}
+        language={language}
       />
 
       {/* Modals */}
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
+        prefill={contactPrefill}
         onOpportunitySubmitted={handleOpportunitySubmitted}
       />
 

@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { GraduationCap, Briefcase, TrendingUp, Layers, Users, Download, ArrowUp, Mail, Activity, Globe } from 'lucide-react';
+import { GraduationCap, Briefcase, Layers, Download, ArrowUp, Mail, Activity, Cpu, Sparkles, Search } from 'lucide-react';
 import { playTactileClick } from '../services/soundFx';
 
 interface FloatingNavDockProps {
   onOpenResume?: () => void;
   onOpenContact?: () => void;
+  onOpenPalette?: () => void;
   language?: 'en' | 'de';
 }
 
@@ -24,11 +25,11 @@ const scrollToId = (id: string) => {
 export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
   onOpenResume,
   onOpenContact,
+  onOpenPalette,
   language = 'en',
 }) => {
   const isDe = language === 'de';
-  const { scrollYProgress, scrollY } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const { scrollY } = useScroll();
 
   const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -36,13 +37,12 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
   const [availableIds, setAvailableIds] = useState<string[]>([]);
 
   const navItems = [
-    { id: 'neuefische-journey', label: isDe ? 'Bootcamp' : 'Bootcamp', icon: GraduationCap },
-    { id: 'experience', label: isDe ? 'Erfahrung' : 'Experience', icon: Briefcase },
-    { id: 'career-trajectory', label: isDe ? 'Werdegang' : 'Trajectory', icon: TrendingUp },
+    { id: 'cs-playground', label: 'Playground', icon: Cpu },
+    { id: 'recruiter-fast-track', label: isDe ? 'Recruiter' : 'Fast-Track', icon: Sparkles },
     { id: 'projects', label: isDe ? 'Projekte' : 'Projects', icon: Layers },
-    { id: 'observability', label: 'Observability', icon: Activity },
-    { id: 'tech-news', label: isDe ? 'Tech-News' : 'Tech News', icon: Globe },
-    { id: 'visitor-tracker', label: isDe ? 'Besucher' : 'Visitors', icon: Users },
+    { id: 'neuefische-journey', label: 'Bootcamp', icon: GraduationCap },
+    { id: 'experience', label: isDe ? 'Erfahrung' : 'Experience', icon: Briefcase },
+    { id: 'observability', label: 'SRE', icon: Activity },
   ];
 
   useEffect(() => {
@@ -78,12 +78,6 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
 
   return (
     <>
-      {/* Scroll progress bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-accent origin-left z-[100]"
-        style={{ scaleX }}
-      />
-
       <AnimatePresence>
         {isVisible && (
           <motion.nav
@@ -152,7 +146,23 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
               </button>
             )}
 
+            {onOpenPalette && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  onOpenPalette();
+                }}
+                className={`p-2 rounded-full text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`}
+                aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Quick Console (Ctrl+K)'}
+                title={isDe ? 'Recruiter-Konsole (Strg+K)' : 'Quick Console (Ctrl+K)'}
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            )}
+
             <button
+              type="button"
               onClick={scrollToTop}
               className={`p-2 rounded-full text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`}
               aria-label={isDe ? 'Nach oben scrollen' : 'Scroll to top'}
@@ -161,6 +171,61 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </motion.nav>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile bottom reachability bar (leaves bottom-right clear for Chatbot launcher) */}
+      <AnimatePresence>
+        {isVisible && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            className="fixed bottom-4 left-4 z-40 flex sm:hidden items-center gap-1 p-1 rounded-full bg-bg/95 backdrop-blur-xl border border-line-strong shadow-xl"
+          >
+            {onOpenContact && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  onOpenContact();
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent text-on-accent text-xs font-bold ${FOCUS_RING}`}
+                aria-label={isDe ? 'Kontakt' : 'Contact'}
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>{isDe ? 'Kontakt' : 'Hire'}</span>
+              </button>
+            )}
+            {onOpenResume && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  onOpenResume();
+                }}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-fg hover:bg-surface-2 ${FOCUS_RING}`}
+                aria-label={isDe ? 'Lebenslauf' : 'Resume'}
+              >
+                <Download className="w-3.5 h-3.5 text-accent-fg" />
+                <span>CV</span>
+              </button>
+            )}
+            {onOpenPalette && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  onOpenPalette();
+                }}
+                className={`p-2 rounded-full text-muted hover:text-fg hover:bg-surface-2 ${FOCUS_RING}`}
+                aria-label={isDe ? 'Schnellzugriff' : 'Quick Console'}
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </motion.div>
         )}
       </AnimatePresence>
     </>
