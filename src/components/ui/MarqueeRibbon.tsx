@@ -30,7 +30,7 @@ const DISCIPLINES: { en: MarqueeItem[]; de: MarqueeItem[] } = {
 
 const PROOFS: { en: MarqueeItem[]; de: MarqueeItem[] } = {
   en: [
-    { label: '22,398 LIVE TRAINS TRACKED', targetId: 'project-card-nf-rail-delay-copilot', color: 'var(--c-data)' },
+    { label: '22,398 LIVE TRAINS TRACKED', targetId: 'project-card-rail-delay-copilot', color: 'var(--c-data)' },
     { label: '−27% MAE OVER 112-DAY BACKTEST', targetId: 'project-card-electricity-hours', color: 'var(--c-mlops)' },
     { label: '0 DUPLICATES ON 1,729 STREAM MESSAGES', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
     { label: '26 UNTRUSTED SKILLS SCREENED', targetId: 'project-card-warden', color: 'var(--c-tools)' },
@@ -38,7 +38,7 @@ const PROOFS: { en: MarqueeItem[]; de: MarqueeItem[] } = {
     { label: 'EUR 4.06 SAVED PER 30 kWh CHARGE', targetId: 'project-card-electricity-hours', color: 'var(--c-ml)' },
   ],
   de: [
-    { label: '22.398 ZÜGE LIVE VERFOLGT', targetId: 'project-card-nf-rail-delay-copilot', color: 'var(--c-data)' },
+    { label: '22.398 ZÜGE LIVE VERFOLGT', targetId: 'project-card-rail-delay-copilot', color: 'var(--c-data)' },
     { label: '−27 % MAE IM 112-TAGE-BACKTEST', targetId: 'project-card-electricity-hours', color: 'var(--c-mlops)' },
     { label: '0 DUPLIKATE BEI 1.729 STREAM-NACHRICHTEN', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
     { label: '26 UNSICHERE SKILLS GEPRÜFT', targetId: 'project-card-warden', color: 'var(--c-tools)' },

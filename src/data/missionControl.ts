@@ -166,14 +166,14 @@ export const SERVICES: Service[] = [
   {
     id: 'rail-delay-copilot',
     name: 'rail-delay-copilot',
-    role: 'Capstone: will I make my connection?',
+    role: 'Personal project: will I make my connection?',
     status: 'in-progress',
     statusNote: 'Collecting live · all of Germany · catch my train',
-    tests: '88 tests',
+    tests: '125 tests',
     updated: '2026-12-06',
     result: '22,398 trains live across Germany, 93% on time in one snapshot',
     caseFile: {
-      problem: 'Trains in Germany are often late, and passengers miss connections without knowing their chances or their refund rights. My capstone predicts delays and connection chances, starting with my own line, Stade to Hamburg.',
+      problem: 'Trains in Germany are often late, and passengers miss connections without knowing their chances or their refund rights. This personal project predicts delays and connection chances across Germany, starting with my own line, Stade to Hamburg.',
       data: 'Seven sources on their own schedules: gtfs.de GTFS-Realtime for all German trains and the national GTFS timetable (2.7 GB of stop times, streamed), the DB Timetables API (platforms, cancellations, delay causes), DWD weather, 5-minute rain radar and official warnings via Bright Sky, and public and school holidays for Lower Saxony and Hamburg.',
       approach: 'A collector runs around the clock, because history only exists from the day you start; every change is logged with the time it was seen, so a model never looks into the future. A web UI shows the data: a map of the watched stations coloured by delay with the DWD rain radar animated on top, a DB-style departure board with delay causes in plain English, and a 24-hour delay chart. A second view shows all of Germany: 1,160 rail routes by kind and 8,472 stations coloured by their delays right now; any station can be added to the watchlist in one click. A third view answers "can I catch my train?": the train comes from the DB ticket PDF, the departure board or typed in, the position from the browser, and walking, cycling and bus times to the station are set against the train’s live delay for a leave-by time with a countdown. Next: dbt and Prefect, LightGBM against a "delay shown now" baseline, and a copilot that explains passenger rights.',
       engineering: 'Python, FastAPI and PostgreSQL; React, TypeScript and Leaflet built into the same container; while the national timetable is streamed, the whole rail network is packed into compact tables (146,684 trips as one row each), so every realtime snapshot places about 38,000 train stops on the map; canvas rendering keeps 8,472 stations smooth (35-55 ms per redraw). Chart colours checked for colour-blind readers in light and dark mode, strict Content-Security-Policy. Prometheus metrics, two alerts and a Grafana dashboard; catch-my-train routing via OSRM and Transitous runs server-side with caches and rate limits, tickets are parsed in memory and never stored. CI runs 88 tests on SQLite and PostgreSQL, the UI build, gitleaks, pip-audit, npm audit and an image smoke test.',
