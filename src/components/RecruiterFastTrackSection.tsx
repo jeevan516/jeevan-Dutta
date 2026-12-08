@@ -228,7 +228,9 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
           {/* Left: Animated Role-Fit Selector */}
           <SpotlightCard
             enableTilt
-            className="rounded-2xl border border-line bg-surface/90 p-5 sm:p-7 flex flex-col justify-between gap-6"
+            spotlightColor={`color-mix(in srgb, ${role.accent} 18%, transparent)`}
+            style={{ '--card-c': role.accent } as React.CSSProperties}
+            className="accent-card rounded-2xl border border-line/80 p-5 sm:p-7 flex flex-col justify-between gap-6"
           >
             <div className="space-y-5">
               {/* Role Track Pills with shared spring layoutId */}
@@ -253,7 +255,8 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
                       {active && (
                         <motion.span
                           layoutId="fastTrackRoleTab"
-                          className="absolute inset-0 rounded-xl bg-bg border border-accent/60 shadow-sm -z-10"
+                          className="absolute inset-0 rounded-xl bg-bg border shadow-sm -z-10"
+                          style={{ borderColor: `color-mix(in srgb, ${track.accent} 55%, var(--jd-border))` }}
                           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
                         />
                       )}
@@ -294,18 +297,20 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
                   {/* Verified proofs clickable cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {role.proofs.map((proof) => (
-                      <button
+                      <motion.button
                         key={proof.label}
                         type="button"
+                        whileHover={reduce ? undefined : { y: -3 }}
+                        whileTap={reduce ? undefined : { scale: 0.985 }}
                         onClick={() => scrollTo(proof.targetId)}
-                        className="group text-left rounded-xl border border-line bg-bg/75 hover:border-accent/60 p-3.5 transition-colors"
+                        className="group text-left rounded-xl border border-line/80 bg-bg/75 hover:border-accent/60 hover:shadow-md p-3.5 transition-all duration-200"
                       >
                         <div className="text-[11px] font-mono text-subtle flex items-center justify-between gap-1">
                           <span className="truncate">{proof.label}</span>
-                          <ArrowRight className="w-3 h-3 shrink-0 opacity-60 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                          <ArrowRight className="w-3 h-3 shrink-0 opacity-60 group-hover:translate-x-1 transition-transform" style={{ color: role.accent }} aria-hidden="true" />
                         </div>
                         <div className="text-sm font-bold text-fg mt-1.5">{proof.value}</div>
-                      </button>
+                      </motion.button>
                     ))}
                   </div>
 
@@ -348,7 +353,7 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
           </SpotlightCard>
 
           {/* Right: Live Availability & 1-Click Reachability Console */}
-          <div className="rounded-2xl border border-line-strong bg-surface/90 p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="rounded-2xl border border-line-strong/80 jd-glass p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div className="space-y-4">
               {/* Availability status header */}
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-line">

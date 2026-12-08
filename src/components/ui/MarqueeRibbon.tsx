@@ -68,9 +68,13 @@ export const MarqueeRibbon: React.FC<{ language?: 'en' | 'de' }> = ({ language =
                 type="button"
                 tabIndex={dup === 1 ? -1 : 0}
                 onClick={() => jumpTo(item.targetId)}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3.5 py-1.5 text-xs font-mono font-semibold text-fg hover:border-accent/70 hover:text-accent-fg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-full border border-line/80 jd-glass px-3.5 py-1.5 text-xs font-mono font-semibold text-fg hover:border-accent/70 hover:text-accent-fg hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 whitespace-nowrap"
               >
-                <span className="h-2 w-2 rounded-full shrink-0" style={{ background: item.color }} aria-hidden="true" />
+                <span
+                  className="h-2 w-2 rounded-full shrink-0"
+                  style={{ background: item.color, boxShadow: `0 0 8px ${item.color}` }}
+                  aria-hidden="true"
+                />
                 {item.label}
               </button>
             ))}
@@ -81,7 +85,7 @@ export const MarqueeRibbon: React.FC<{ language?: 'en' | 'de' }> = ({ language =
   );
 
   return (
-    <div aria-label={language === 'de' ? 'Kompetenzen und Kennzahlen' : 'CS stack and verified metrics'} className="relative z-[2] border-y border-line/70 bg-surface/40 backdrop-blur-sm py-2">
+    <div aria-label={language === 'de' ? 'Kompetenzen und Kennzahlen' : 'CS stack and verified metrics'} className="relative z-[2] border-y border-line/60 bg-surface/35 backdrop-blur-md py-2.5">
       {renderTrack(top, 'left', 'top')}
       {renderTrack(bottom, 'right', 'bot')}
     </div>

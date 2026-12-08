@@ -33,10 +33,10 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   // 3D Tilt calculation
   const rawTiltX = useMotionValue(0);
   const rawTiltY = useMotionValue(0);
-  const tiltSpringX = useSpring(rawTiltX, { stiffness: 300, damping: 20 });
-  const tiltSpringY = useSpring(rawTiltY, { stiffness: 300, damping: 20 });
-  const rotateX = useTransform(tiltSpringY, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(tiltSpringX, [-0.5, 0.5], [-6, 6]);
+  const tiltSpringX = useSpring(rawTiltX, { stiffness: 240, damping: 24 });
+  const tiltSpringY = useSpring(rawTiltY, { stiffness: 240, damping: 24 });
+  const rotateX = useTransform(tiltSpringY, [-0.5, 0.5], [4.5, -4.5]);
+  const rotateY = useTransform(tiltSpringX, [-0.5, 0.5], [-4.5, 4.5]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
@@ -85,7 +85,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={useTilt ? { rotateX, rotateY, transformPerspective: 1000 } : undefined}
-      className={`group relative overflow-hidden rounded-2xl bg-surface/80 border border-line/80 transition-[border-color,box-shadow,translate] duration-300 hover:border-line-strong hover:shadow-lg hover:shadow-black/30 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl jd-glass border border-line/75 transition-[border-color,box-shadow,translate] duration-300 hover:border-line-strong hover:shadow-[0_18px_40px_-16px_color-mix(in_srgb,var(--card-c,var(--jd-accent))_26%,transparent)] ${className}`}
       {...(props as any)}
     >
       {/* Dynamic Cursor Spotlight Radial Overlay */}
