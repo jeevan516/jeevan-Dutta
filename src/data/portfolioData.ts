@@ -101,7 +101,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'MAE vs baseline', value: '35.2 vs 48.4 EUR/MWh' },
       { label: 'Right cheapest 3 h', value: '73 % of days' },
       { label: '80 % band holds', value: '78 %' },
-      { label: 'Tests', value: '61 · SQLite + PostgreSQL' },
+      { label: 'Tests', value: '107 · 93 % coverage · SQLite + PostgreSQL' },
     ],
     images: [
       { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity and fuel: location bar, the cheapest-hours-today strip, price now and the 24-hour price clock', caption: 'Cheapest hours today and the price clock' },
@@ -112,6 +112,7 @@ const CURATED_PROJECTS: Project[] = [
       { src: 'projects/electricity-hours/accuracy-drift.webp', alt: 'Backtest tiles against two baselines, daily error, and the drift card with PSI per input and feature importance', caption: 'Accuracy and drift' },
       { src: 'projects/electricity-hours/assistant.webp', alt: 'The assistant answering in English and German when to charge a car and run a washing machine, with the tool calls it used', caption: 'Assistant with tool calls' },
     ],
+    docs: [{ label: 'Slides', url: 'decks/electricity-hours.pptx' }],
     featured: true,
     status: 'Personal Project',
     viewsCount: 0,
@@ -216,6 +217,10 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Tests', value: '2,000+' },
       { label: 'Services', value: '8 containers' },
       { label: 'CI', value: 'gitleaks · ruff · pytest · pip-audit' },
+    ],
+    images: [
+      { src: 'projects/bae-assistant/overview.webp', alt: 'Bae Overview UI showing 7/7 reachable services, 11/11 parallel agents, 7-day message volume, and agent feed', caption: 'Multi-agent console: services, active agents & audit feed' },
+      { src: 'projects/bae-assistant/trading-services.webp', alt: 'Bae Trading & Services console with practice-money daily loss stops, risk caps, and Grafana/Prometheus service health checks', caption: 'Deterministic practice trading, approvals & service health' },
     ],
     featured: true,
     status: 'Personal Project',
