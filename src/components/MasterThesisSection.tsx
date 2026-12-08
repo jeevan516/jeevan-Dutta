@@ -8,20 +8,15 @@ import { ProjectGallery, assetUrl } from './ProjectGallery';
 interface MasterThesisSectionProps {
   onOpenChatbot?: () => void;
   onOpenContact?: () => void;
+  language?: 'en' | 'de';
 }
 
 type ThesisTab = 'abstract' | 'architecture' | 'timing' | 'synthesis';
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60';
 
-const TABS: { id: ThesisTab; label: string; icon: React.ElementType }[] = [
-  { id: 'abstract', label: 'Abstract', icon: FileText },
-  { id: 'architecture', label: 'Protocol & FSM', icon: Network },
-  { id: 'timing', label: 'Timing (<12 µs)', icon: Clock },
-  { id: 'synthesis', label: 'RTL & Synthesis', icon: Cpu },
-];
-
-export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpenChatbot, onOpenContact }) => {
+export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpenChatbot, onOpenContact, language = 'en' }) => {
+  const isDe = language === 'de';
   const [activeTab, setActiveTab] = useState<ThesisTab>('abstract');
   const [simulatedNode, setSimulatedNode] = useState<number>(0);
   const [linkCopied, setLinkCopied] = useState(false);
@@ -68,11 +63,18 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
     }
   };
 
+  const TABS: { id: ThesisTab; label: string; icon: React.ElementType }[] = [
+    { id: 'abstract', label: isDe ? 'Kurzfassung' : 'Abstract', icon: FileText },
+    { id: 'architecture', label: isDe ? 'Protokoll & FSM' : 'Protocol & FSM', icon: Network },
+    { id: 'timing', label: isDe ? 'Timing (<12 µs)' : 'Timing (<12 µs)', icon: Clock },
+    { id: 'synthesis', label: isDe ? 'RTL & Synthese' : 'RTL & Synthesis', icon: Cpu },
+  ];
+
   const metrics = [
-    { label: 'Guaranteed reaction', value: '< 12 µs', sub: '9.75 µs roundtrip + delays', color: 'text-accent-fg' },
-    { label: 'Topology', value: '4-Node Bus', sub: '1 Master + 3 Slaves (RS-485)', color: 'text-teal' },
-    { label: 'Jitter', value: '0', sub: 'FPGA hardware state logic', color: 'text-info' },
-    { label: 'FPGA netlist', value: '1,086 Nets', sub: '832 leaf cells · Vivado 2020.2', color: 'text-warning' },
+    { label: isDe ? 'Garantierte Reaktion' : 'Guaranteed reaction', value: '< 12 µs', sub: isDe ? '9,75 µs Umlauf + Laufzeit' : '9.75 µs roundtrip + delays', color: 'text-accent-fg' },
+    { label: isDe ? 'Topologie' : 'Topology', value: '4-Node Bus', sub: isDe ? '1 Master + 3 Slaves (RS-485)' : '1 Master + 3 Slaves (RS-485)', color: 'text-teal' },
+    { label: 'Jitter', value: '0', sub: isDe ? 'Deterministische FPGA-Logik' : 'FPGA hardware state logic', color: 'text-info' },
+    { label: isDe ? 'FPGA-Netzliste' : 'FPGA netlist', value: '1,086 Nets', sub: isDe ? '832 Leaf-Zellen · Vivado 2020.2' : '832 leaf cells · Vivado 2020.2', color: 'text-warning' },
   ];
 
   return (
@@ -83,21 +85,23 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-fg font-semibold uppercase tracking-wider mb-3">
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
-              Master Thesis · TU Clausthal
+              {isDe ? 'Masterarbeit · TU Clausthal' : 'Master Thesis · TU Clausthal'}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">MSc Informatik Research</h2>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">
+              {isDe ? 'Forschung im M.Sc. Informatik' : 'MSc Informatik Research'}
+            </h2>
           </div>
           <dl className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
             <div>
-              <dt className="text-subtle">1st examiner</dt>
+              <dt className="text-subtle">{isDe ? 'Erstprüfer' : '1st examiner'}</dt>
               <dd className="text-fg font-medium">{MASTER_THESIS_DETAILS.firstExaminer}</dd>
             </div>
             <div>
-              <dt className="text-subtle">2nd examiner</dt>
+              <dt className="text-subtle">{isDe ? 'Zweitprüfer' : '2nd examiner'}</dt>
               <dd className="text-fg font-medium">{MASTER_THESIS_DETAILS.secondExaminer}</dd>
             </div>
             <div>
-              <dt className="text-subtle">Submitted</dt>
+              <dt className="text-subtle">{isDe ? 'Eingereicht' : 'Submitted'}</dt>
               <dd className="text-accent-fg font-mono font-medium">{MASTER_THESIS_DETAILS.submissionDate}</dd>
             </div>
           </dl>
@@ -148,7 +152,7 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
                 className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-line-strong hover:border-accent/50 text-fg hover:text-accent-fg font-semibold text-xs transition-colors ${focusRing}`}
               >
                 {linkCopied ? <Check className="w-4 h-4 text-accent-fg" aria-hidden="true" /> : <Link2 className="w-4 h-4" aria-hidden="true" />}
-                {linkCopied ? 'Link copied' : 'Share link'}
+                {linkCopied ? (isDe ? 'Link kopiert' : 'Link copied') : (isDe ? 'Link teilen' : 'Share link')}
               </button>
               <span aria-live="polite" className="sr-only">
                 {linkCopied ? 'Link copied to clipboard' : ''}
@@ -579,8 +583,12 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
                 <Bot className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-fg">Questions about the thesis or FPGA work?</h4>
-                <p className="text-xs text-muted">Get in touch to discuss the research or an interview.</p>
+                <h4 className="text-sm font-bold text-fg">
+                  {isDe ? 'Fragen zur Masterarbeit oder FPGA-Entwicklung?' : 'Questions about the thesis or FPGA work?'}
+                </h4>
+                <p className="text-xs text-muted">
+                  {isDe ? 'Nehmen Sie direkt Kontakt auf, um über Forschung oder offene Rollen zu sprechen.' : 'Get in touch to discuss the research or an interview.'}
+                </p>
               </div>
             </div>
 
@@ -591,7 +599,7 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
                   onClick={onOpenContact}
                   className={`px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-on-accent font-semibold text-xs transition-colors ${focusRing}`}
                 >
-                  Contact Jeevan
+                  {isDe ? 'Jeevan kontaktieren' : 'Contact Jeevan'}
                 </button>
               )}
               {onOpenChatbot && (
@@ -600,7 +608,7 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
                   onClick={onOpenChatbot}
                   className={`px-4 py-2 rounded-xl border border-line-strong hover:border-accent/50 text-fg hover:text-accent-fg font-semibold text-xs transition-colors ${focusRing}`}
                 >
-                  Ask Jeevan's Bot
+                  {isDe ? 'Bot fragen' : "Ask Jeevan's Bot"}
                 </button>
               )}
             </div>
@@ -614,6 +622,7 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
             project={galleryProject}
             startIndex={galleryIndex}
             onClose={() => setGalleryIndex(null)}
+            language={language}
           />
         )}
       </AnimatePresence>

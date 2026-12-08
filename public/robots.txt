@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeevan516.github.io/jeevan-Dutta/sitemap.xml

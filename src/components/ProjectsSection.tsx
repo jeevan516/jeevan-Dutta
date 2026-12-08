@@ -1,13 +1,19 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { TargetRole } from '../types';
 import { PROJECTS_DATA, PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import { SpotlightCard } from './ui/SpotlightCard';
 import { playTactileClick } from '../services/soundFx';
-import { Github, ExternalLink, Layers, TrendingUp, ArrowRight, FileText, Images } from 'lucide-react';
+import { Github, ExternalLink, Layers, TrendingUp, ArrowRight, FileText, Images, ShieldCheck, Presentation } from 'lucide-react';
 import type { Project } from '../types';
 import { ProjectGallery, assetUrl } from './ProjectGallery';
+import { hasDeckPreview } from '../data/deckIndex';
+import { VERIFIED_CI_REPOS } from '../data/repoBadges';
+
+const DeckViewerModal = lazy(() =>
+  import('./DeckViewerModal').then((m) => ({ default: m.DeckViewerModal })),
+);
 import { JOURNEY, CURATED_CARD_FOR_FOLDER } from '../data/journey';
 import { projectSwatch, stageSwatch, tint, type Swatch } from '../data/palette';
 import { caseForProject } from '../data/projectCases';
@@ -53,6 +59,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [gallery, setGallery] = useState<{ project: Project; index: number } | null>(null);
+  const [activeDeck, setActiveDeck] = useState<{ url: string; title: string } | null>(null);
 
   const categories = [
     { id: 'all', label: t.filterAll },
@@ -252,18 +259,43 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                               <ExternalLink className="w-3 h-3" aria-hidden="true" />
                             </a>
                           )}
-                          {project.docs?.map((doc) => (
-                            <a
-                              key={doc.url}
-                              href={doc.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong text-xs font-semibold text-fg hover:border-accent/50 hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
+                          {project.githubUrl && VERIFIED_CI_REPOS[project.githubUrl] && (
+                            <span
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-success/35 bg-success-soft text-[11px] font-mono font-semibold text-success"
+                              title={`GitHub Actions · ${VERIFIED_CI_REPOS[project.githubUrl].workflow}`}
                             >
-                              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                              {doc.label}
-                            </a>
-                          ))}
+                              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                              {VERIFIED_CI_REPOS[project.githubUrl].label}
+                            </span>
+                          )}
+                          {project.docs?.map((doc) =>
+                            hasDeckPreview(doc.url) ? (
+                              <button
+                                key={doc.url}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  playTactileClick();
+                                  setActiveDeck({ url: doc.url, title: project.title });
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong text-xs font-semibold text-fg hover:border-accent/50 hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
+                              >
+                                <Presentation className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
+                                {isDe ? 'Folien ansehen' : 'Preview slides'}
+                              </button>
+                            ) : (
+                              <a
+                                key={doc.url}
+                                href={doc.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line-strong text-xs font-semibold text-fg hover:border-accent/50 hover:text-accent-fg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
+                              >
+                                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                                {doc.label}
+                              </a>
+                            ),
+                          )}
                           {live && (
                             <a
                               href={live.href}
@@ -310,6 +342,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
           />
         )}
       </AnimatePresence>
+
+      {activeDeck && (
+        <Suspense fallback={null}>
+          <DeckViewerModal
+            deckUrl={activeDeck.url}
+            title={activeDeck.title}
+            onClose={() => setActiveDeck(null)}
+            language={language}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

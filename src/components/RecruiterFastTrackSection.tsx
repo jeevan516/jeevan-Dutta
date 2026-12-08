@@ -16,6 +16,7 @@ import {
   Globe,
   Languages,
   Layers,
+  Link2,
   Linkedin,
   Mail,
   MapPin,
@@ -37,6 +38,8 @@ interface RecruiterFastTrackSectionProps {
   onOpenBrief: () => void;
   onOpenChatbot: () => void;
   onOpenPalette: () => void;
+  selectedTrack?: string;
+  onSelectTrack?: (trackId: string) => void;
   language?: 'en' | 'de';
 }
 
@@ -161,12 +164,19 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
   onOpenBrief,
   onOpenChatbot,
   onOpenPalette,
+  selectedTrack,
+  onSelectTrack,
   language = 'en',
 }) => {
   const isDe = language === 'de';
   const reduce = !!useReducedMotion();
-  const [selectedRole, setSelectedRole] = useState<string>(ROLE_TRACKS[0].id);
-  const [copied, triggerCopied] = useTransientKey<'email' | 'phone'>(2000);
+  const [internalRole, setInternalRole] = useState<string>(ROLE_TRACKS[0].id);
+  const selectedRole = selectedTrack && ROLE_TRACKS.some((r) => r.id === selectedTrack) ? selectedTrack : internalRole;
+  const setSelectedRole = (id: string) => {
+    setInternalRole(id);
+    onSelectTrack?.(id);
+  };
+  const [copied, triggerCopied] = useTransientKey<'email' | 'phone' | 'link'>(2000);
   const [savedFlag, triggerSaved] = useTransientKey<'vcard'>(2200);
   const savedVcard = savedFlag === 'vcard';
   const hamburgClock = useHamburgClock(isDe);
@@ -174,9 +184,17 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
   const role = ROLE_TRACKS.find((r) => r.id === selectedRole) ?? ROLE_TRACKS[0];
   const RoleIcon = role.icon;
 
-  const handleCopy = async (text: string, type: 'email' | 'phone') => {
+  const handleCopy = async (text: string, type: 'email' | 'phone' | 'link') => {
     playTactileClick();
     if (await copyText(text)) triggerCopied(type);
+  };
+
+  const handleShareTrackLink = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('track', role.id);
+    url.searchParams.set('lang', language);
+    url.hash = 'recruiter-fast-track';
+    void handleCopy(url.toString(), 'link');
   };
 
   const handleVCard = () => {
@@ -209,18 +227,34 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              playTactileClick();
-              onOpenPalette();
-            }}
-            className="inline-flex items-center gap-2.5 self-start lg:self-auto rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-fg hover:border-accent/60 transition-colors"
-          >
-            <Terminal className="w-4 h-4 text-accent-fg" aria-hidden="true" />
-            <span>{isDe ? 'Recruiter-Konsole öffnen' : 'Open Quick Console'}</span>
-            <kbd className="rounded-md border border-line bg-bg px-2 py-0.5 text-xs font-mono text-subtle">⌘K</kbd>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+            <button
+              type="button"
+              onClick={handleShareTrackLink}
+              className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-fg hover:border-accent/60 transition-colors"
+              aria-label={isDe ? 'Link zu dieser Rolle kopieren' : 'Copy shareable link for this role'}
+            >
+              {copied === 'link' ? (
+                <Check className="w-4 h-4 text-success" aria-hidden="true" />
+              ) : (
+                <Link2 className="w-4 h-4 text-teal" aria-hidden="true" />
+              )}
+              <span>{copied === 'link' ? (isDe ? 'Link kopiert' : 'Link copied') : (isDe ? 'Rollen-Link' : 'Share track')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playTactileClick();
+                onOpenPalette();
+              }}
+              className="inline-flex items-center gap-2.5 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-fg hover:border-accent/60 transition-colors"
+            >
+              <Terminal className="w-4 h-4 text-accent-fg" aria-hidden="true" />
+              <span>{isDe ? 'Recruiter-Konsole öffnen' : 'Open Quick Console'}</span>
+              <kbd className="rounded-md border border-line bg-bg px-2 py-0.5 text-xs font-mono text-subtle">⌘K</kbd>
+            </button>
+          </div>
         </div>
 
         {/* Main 2-column Fast-Track grid */}

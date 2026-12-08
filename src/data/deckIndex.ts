@@ -1,0 +1,34 @@
+/** Lightweight registry of bundled .pptx decks so UI cards stay lazy without pulling decks.generated.json. */
+export const KNOWN_DECK_FILES = new Set<string>([
+  'decks/api-ml-deployment.pptx',
+  'decks/Basics-of-ml.pptx',
+  'decks/batch-and-stream-predictions.pptx',
+  'decks/Batch-and-Stream-processing.pptx',
+  'decks/Data-pipeline-and-modelling.pptx',
+  'decks/Data-pipeline-project.pptx',
+  'decks/datapipeline-with-dbt.pptx',
+  'decks/docker.pptx',
+  'decks/electricity-hours.pptx',
+  'decks/github-actions-and-cicd.pptx',
+  'decks/mle-real-time-ml-monitoring.pptx',
+  'decks/mle-refactoring-project.pptx',
+  'decks/mlops-project.pptx',
+  'decks/model-deployment-project.pptx',
+  'decks/model-review-board.pptx',
+  'decks/monitoring-in-ml.pptx',
+  'decks/Opps.pptx',
+  'decks/pandas-and-numpy.pptx',
+  'decks/prompt-engineering.pptx',
+  'decks/rail-delay-copilot.pptx',
+  'decks/service-monitoring-and-alerting.pptx',
+  'decks/Testing-for-ml.pptx',
+  'decks/Unit-integration-testing.pptx',
+  'decks/Vector-databases-and-rag-pipelines.pptx',
+  'decks/web-service-deployment.pptx',
+  'decks/Workflow-orchestration.pptx',
+]);
+
+export function hasDeckPreview(url: string | null | undefined): boolean {
+  if (!url) return false;
+  return KNOWN_DECK_FILES.has(url.replace(/^\.\//, ''));
+}

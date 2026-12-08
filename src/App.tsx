@@ -54,9 +54,23 @@ const GitHubSyncModal = lazy(() =>
   import('./components/GitHubSyncModal').then((m) => ({ default: m.GitHubSyncModal })),
 );
 
+const VALID_ROLES = new Set<TargetRole>(['all', 'ai-ml', 'it-devops', 'observability', 'data-eng']);
+const VALID_TRACKS = new Set(['ai-agents', 'mlops-data', 'fde-fullstack', 'observability-systems']);
+
 export default function App() {
+  const initialParams =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const paramRole = initialParams?.get('role') as TargetRole | null;
+  const paramTrack = initialParams?.get('track');
+  const paramLang = initialParams?.get('lang');
+
   const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>('showcase');
-  const [activeRole, setActiveRole] = useState<TargetRole>('all');
+  const [activeRole, setActiveRole] = useState<TargetRole>(
+    paramRole && VALID_ROLES.has(paramRole) ? paramRole : 'all',
+  );
+  const [selectedTrack, setSelectedTrack] = useState<string>(
+    paramTrack && VALID_TRACKS.has(paramTrack) ? paramTrack : 'ai-agents',
+  );
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
@@ -104,13 +118,33 @@ export default function App() {
     }
   };
   const [language, setLanguage] = useState<'en' | 'de'>(() => {
+    if (paramLang === 'en' || paramLang === 'de') return paramLang;
     try {
       const stored = localStorage.getItem('jeevan_portfolio_lang');
-      return (stored as 'en' | 'de') || 'en';
+      return stored === 'de' ? 'de' : 'en';
     } catch {
       return 'en';
     }
   });
+
+  // Keep deep-link query params (?track=, ?role=, ?lang=) in sync when non-default
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (selectedTrack !== 'ai-agents') url.searchParams.set('track', selectedTrack);
+      else url.searchParams.delete('track');
+      if (activeRole !== 'all') url.searchParams.set('role', activeRole);
+      else url.searchParams.delete('role');
+      if (language !== 'en') url.searchParams.set('lang', language);
+      else url.searchParams.delete('lang');
+      const next = `${url.pathname}${url.search}${url.hash}`;
+      if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+        window.history.replaceState(null, '', next);
+      }
+    } catch {
+      // ignore history errors in sandboxed/test frames
+    }
+  }, [selectedTrack, activeRole, language]);
 
   const toggleLanguage = () => {
     setLanguage((prev) => {
@@ -253,6 +287,8 @@ export default function App() {
                 onOpenBrief={() => setIsBriefOpen(true)}
                 onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
                 onOpenPalette={() => setIsPaletteOpen(true)}
+                selectedTrack={selectedTrack}
+                onSelectTrack={setSelectedTrack}
                 language={language}
               />
             </Reveal>
@@ -282,8 +318,9 @@ export default function App() {
             {/* Master's Thesis Dedicated Deep-Dive Block (TU Clausthal & Prof. Dr. Christian Siemers) */}
             <Reveal>
             <MasterThesisSection
-              onOpenContact={() => setIsContactOpen(true)}
+              onOpenContact={() => openContact()}
               onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+              language={language}
             />
             </Reveal>
 
@@ -353,8 +390,9 @@ export default function App() {
       {/* Footer */}
       <div className="relative z-[2]">
         <Footer
-          onOpenContact={() => setIsContactOpen(true)}
+          onOpenContact={() => openContact()}
           onOpenBrief={() => setIsBriefOpen(true)}
+          language={language}
         />
       </div>
 
@@ -362,7 +400,9 @@ export default function App() {
       <JeevanChatbot
         onOpenContact={() => openContact()}
         onOpenBrief={() => setIsBriefOpen(true)}
+        onJumpToSection={jumpToSection}
         openSignal={chatbotOpenSignal}
+        language={language}
       />
 
       {/* Floating Quick-Reachability & Navigation Dock */}
@@ -390,6 +430,7 @@ export default function App() {
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         prefill={contactPrefill}
+        language={language}
         onOpportunitySubmitted={handleOpportunitySubmitted}
       />
 
@@ -398,6 +439,7 @@ export default function App() {
           <ExecutiveBriefModal
             isOpen={isBriefOpen}
             onClose={() => setIsBriefOpen(false)}
+            language={language}
           />
         </Suspense>
       )}

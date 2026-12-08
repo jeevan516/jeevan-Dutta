@@ -15,19 +15,28 @@ interface ChatMessage {
 interface JeevanChatbotProps {
   onOpenContact: () => void;
   onOpenBrief: () => void;
+  onJumpToSection?: (id: string) => void;
   /** Incremented by the parent to open the chat from elsewhere on the page */
   openSignal?: number;
+  language?: 'en' | 'de';
 }
 
 const IRRELEVANT_REPLY = `I apologize, but I can only answer questions about Jeevan Dutta's professional profile.
 
 Try asking about:
 • His education and Master's thesis at TU Clausthal
-• His neuefische bootcamp and course projects
+• Personal AI systems (Electricity & fuel, Rail Delay Copilot, RAG Lab, Warden, Bae)
 • Work experience and technical skills
 • Availability and contact details`;
 
-export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({ onOpenContact, onOpenBrief, openSignal = 0 }) => {
+export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
+  onOpenContact,
+  onOpenBrief,
+  onJumpToSection,
+  openSignal = 0,
+  language = 'en',
+}) => {
+  const isDe = language === 'de';
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
@@ -75,6 +84,7 @@ I am a results-oriented IT professional with a dual foundation in Data Analysis 
 🎯 Current Status: Currently Attending AI & Machine Learning Bootcamp · Available Immediately & Ready for Work (Hamburg & across Germany)
 
 I can provide verified technical details on:
+• Personal AI Systems: Electricity & fuel forecasting (107 tests, LightGBM quantiles), Rail Delay Copilot (22,398 live trains, 139 tests), RAG Lab (MRR@5 0.89), Warden (31 MCP tools) & Bae (2,000+ tests).
 • Comprehensive Work History: Production engineering at WaDaCon GmbH, Cogent Networks (6+ yrs), RadicalX (Google Gemini Flights & Vertex AI), Netidentity (Power BI), and Avast Technologies.
 • Master’s Thesis & Research: Synchronous 4-Node Deterministic Network (<12 µs reaction time in VHDL/Vivado) advised by Prof. Dr. Christian Siemers & Prof. Dr. Sven Hartmann.
 • Core Technical Proficiencies: Grafana/InfluxDB observability, Docker CI/CD, Linux SysAdmin, Python REST APIs, and Machine Learning.
@@ -85,14 +95,22 @@ How can I assist your evaluation or hiring process today?`,
     },
   ]);
 
-  const presetQuestions = [
-    'What job roles is Jeevan currently open to?',
-    'What is his education and thesis research?',
-    'Show all his verified LinkedIn certifications',
-    'Walk me through his complete work history',
-    'What did he build at WaDaCon GmbH?',
-    'How do I schedule an interview with Jeevan?',
-  ];
+  const presetQuestions = isDe
+    ? [
+        'Welche Rollen sucht Jeevan aktuell?',
+        'Was sind seine KI-Projekte (Electricity, Rail, RAG)?',
+        'Infos zu Ausbildung & Masterarbeit',
+        'Berufserfahrung bei WaDaCon GmbH',
+        'Wie vereinbare ich ein Interview?',
+      ]
+    : [
+        'What job roles is Jeevan currently open to?',
+        'Tell me about Electricity, Rail Copilot, RAG & Warden',
+        'What is his education and thesis research?',
+        'Show all his verified LinkedIn certifications',
+        'What did he build at WaDaCon GmbH?',
+        'How do I schedule an interview with Jeevan?',
+      ];
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -116,11 +134,29 @@ How can I assist your evaluation or hiring process today?`,
   const getQuickActions = (query: string, answer: string): ChatMessage['quickActions'] => {
     const actions: NonNullable<ChatMessage['quickActions']> = [];
     const q = query.toLowerCase();
-    if (/executive brief|resume|\bcv\b/i.test(answer) || /resume|\bcv\b|brief|pdf/.test(q)) {
-      actions.push({ label: 'Open executive brief', action: onOpenBrief });
+    if (/executive brief|resume|\bcv\b|brief|lebenslauf/i.test(answer) || /resume|\bcv\b|brief|pdf|lebenslauf/.test(q)) {
+      actions.push({ label: isDe ? 'Kurzprofil öffnen' : 'Open executive brief', action: onOpenBrief });
     }
-    if (/schedule|interview|contact|reach jeevan/i.test(answer)) {
-      actions.push({ label: 'Contact Jeevan', action: onOpenContact });
+    if (/schedule|interview|contact|reach jeevan|vereinbar|kontakt/i.test(answer)) {
+      actions.push({ label: isDe ? 'Jeevan kontaktieren' : 'Contact Jeevan', action: onOpenContact });
+    }
+    if (onJumpToSection && (/electricity|fuel|rail|rag|warden|bae|playground/i.test(q) || /electricity|rail delay|rag lab|warden/i.test(answer))) {
+      actions.push({
+        label: isDe ? 'Zum Systeme-Playground' : 'Open Systems Playground',
+        action: () => {
+          closeChat();
+          onJumpToSection('cs-playground');
+        },
+      });
+    }
+    if (onJumpToSection && (/role|job|hire|availab|rollen|interview/i.test(q))) {
+      actions.push({
+        label: isDe ? 'Zum Recruiter Fast-Track' : 'Open Recruiter Fast-Track',
+        action: () => {
+          closeChat();
+          onJumpToSection('recruiter-fast-track');
+        },
+      });
     }
     return actions.length ? actions : undefined;
   };
@@ -145,8 +181,35 @@ How can I assist your evaluation or hiring process today?`,
       return IRRELEVANT_REPLY;
     }
 
+    // Flagship Personal AI Systems query
+    if (
+      has('electricity') ||
+      has('fuel') ||
+      has('tankerk') ||
+      has('rail') ||
+      has('train') ||
+      has('rag') ||
+      has('warden') ||
+      has('bae') ||
+      has('mcp') ||
+      has('ki-projekte')
+    ) {
+      return `Jeevan's flagship personal AI & MLOps systems (all tested and instrumented with Prometheus/Grafana):
+
+1. Electricity and fuel (107 tests · 93% coverage):
+   • LightGBM p10/p50/p90 quantile forecasting of tomorrow's 96 German day-ahead power slots at 10:00 (3h before auction) with conformal 80% bands (−27% MAE vs baseline over 112 days), Tankerkönig & E-Control fuel analytics, EV-vs-fuel breakeven, 365-day tariff simulator, and a tool-calling assistant.
+
+2. Rail Delay Copilot (139 tests · 39 dbt checks):
+   • Tracks live German trains across 8,472 stations & 1,160 routes (22,398 trains in a live snapshot), with DB delay causes, DWD radar, "Catch my train" leave-by verdict, LightGBM delay model, and a passenger-rights RAG copilot.
+
+3. RAG Lab + Warden + Bae:
+   • RAG Lab: Hybrid BM25 + Qdrant/pgvector + cross-encoder reranking (MRR@5 improved 0.75 → 0.89, hit@1 0.852) + Streamable HTTP MCP server.
+   • Warden: Agent hub with regex + LLM-as-judge security screening (31 MCP tools, 26 skills judged, 95 tests).
+   • Bae: Multi-agent assistant with least-privilege permissions & deterministic practice trading (2,000+ tests across 8 containers).`;
+    }
+
     // Education & Academic Background Query
-    if (has('education') || has('degree') || has('university') || has('clausthal') || has('jntu') || has('bachelor')) {
+    if (has('education') || has('ausbildung') || has('degree') || has('university') || has('clausthal') || has('jntu') || has('bachelor')) {
       return `Here is Jeevan Dutta's formal educational background from Germany and India (verified on LinkedIn):
  
 1. Master of Science (M.Sc.) in Informatics (2019 – 2023 · Degree Awarded)
@@ -248,7 +311,7 @@ Would you like me to open the Executive Brief modal for you?`;
     }
 
     // Target roles and active job search query
-    if (has('role') || has('job') || has('opportunit') || has('availab') || has('hire') || has('resign') || has('seeking') || has('position')) {
+    if (has('role') || has('rollen') || has('sucht') || has('job') || has('opportunit') || has('availab') || has('hire') || has('resign') || has('seeking') || has('position')) {
       return `Jeevan is actively open and exploring full-time engineering and specialist opportunities across Germany with immediate availability while attending an AI & ML Bootcamp.
 
 Target Positions:
@@ -340,24 +403,22 @@ You can also use the 'Hire / Interview Jeevan' button on this page to log an opp
     }
 
     // Projects query
-    if (has('project') || has('telemetry') || has('pipeline')) {
-      return `Jeevan's portfolio features several production-grade engineering projects:
+    if (has('project') || has('projekte') || has('telemetry') || has('pipeline')) {
+      return `Jeevan's portfolio showcases flagship Personal AI Systems alongside Industrial & Academic work:
 
-1. Industrial IoT Observability Pipeline (WaDaCon GmbH):
-   • InfluxDB + Prometheus + Grafana telemetry system monitoring industrial recycling plant sensor streams.
-   • Reduced mean time to response by >60% through automated webhook alerts into Microsoft Teams.
+1. Electricity and fuel & Rail Delay Copilot (Personal AI / MLOps):
+   • LightGBM quantile forecasting (−27% MAE, 107 tests) and nationwide live German rail delay + catch-my-train copilot (22,398 trains, 139 tests).
 
-2. Deterministic 4-Node Synchronous PLC Network:
-   • Master's Thesis research at TU Clausthal under Prof. Dr. Christian Siemers.
+2. RAG Lab, Warden & Bae (LLM Agents & Security):
+   • Hybrid BM25+Qdrant RAG (MRR@5 0.89), MCP security judge hub (31 tools), and multi-agent assistant (2,000+ tests).
+
+3. Industrial IoT Observability Pipeline (WaDaCon GmbH):
+   • InfluxDB + Prometheus + Grafana telemetry system monitoring industrial recycling plant sensor streams (>60% faster MTTR).
+
+4. Deterministic 4-Node Synchronous PLC Network (TU Clausthal MSc Thesis):
    • Simulated in Xilinx Vivado with guaranteed <12 µs deterministic reaction time and zero jitter.
 
-3. Google Gemini Flights Backend (RadicalX):
-   • Built using Google Cloud Vertex AI, Gemini models, FastAPI, and Docker.
-
-4. E-Commerce KPI Analytics Dashboard (Netidentity):
-   • Interactive Power BI dashboards, DAX data modeling, and customer acquisition funnel metrics.
-
-You can inspect all projects and interactive architecture diagrams in the Projects section above!`;
+Use the Systems Playground or Projects section above to explore interactive pipelines and live metrics!`;
     }
 
     // Anything not about Jeevan's profile
@@ -416,8 +477,8 @@ You can inspect all projects and interactive architecture diagrams in the Projec
               {hasUnread && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-surface ring-2 ring-accent-fg" />}
             </span>
             <span className="text-left leading-tight hidden 2xl:block">
-              <span className="block text-xs font-bold">Ask Jeevan's bot</span>
-              <span className="block text-xs font-medium text-on-accent/80">Career & skills assistant</span>
+              <span className="block text-xs font-bold">{isDe ? 'Jeevans Bot fragen' : "Ask Jeevan's bot"}</span>
+              <span className="block text-xs font-medium text-on-accent/80">{isDe ? 'Karriere & Systeme Q&A' : 'Career & skills assistant'}</span>
             </span>
           </button>
         </div>
@@ -487,10 +548,10 @@ You can inspect all projects and interactive architecture diagrams in the Projec
                 <Bot className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-fg font-display truncate">Jeevan's bot</h3>
+                <h3 className="text-sm font-semibold text-fg font-display truncate">{isDe ? 'Jeevans Bot' : "Jeevan's bot"}</h3>
                 <p className="text-xs text-muted truncate flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                  Available for a new role · Germany
+                  {isDe ? 'Sofort verfügbar · Deutschland' : 'Available for a new role · Germany'}
                 </p>
               </div>
             </div>
@@ -619,10 +680,10 @@ You can inspect all projects and interactive architecture diagrams in the Projec
                 autoComplete="off"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about skills, thesis, WaDaCon…"
+                placeholder={isDe ? 'Fragen zu KI, These, WaDaCon…' : 'Ask about skills, thesis, WaDaCon…'}
                 className={`${ui.input} flex-1 !text-[13px]`}
               />
-              <button type="submit" disabled={!inputValue.trim() || isTyping} aria-label="Send message" className={`${ui.btnPrimary} !p-2.5`}>
+              <button type="submit" disabled={!inputValue.trim() || isTyping} aria-label={isDe ? 'Senden' : 'Send message'} className={`${ui.btnPrimary} !p-2.5`}>
                 <Send className="w-4 h-4" />
               </button>
             </form>
@@ -630,11 +691,11 @@ You can inspect all projects and interactive architecture diagrams in the Projec
             <div className="flex items-center justify-between gap-2 mt-2 text-xs">
               <button type="button" onClick={onOpenContact} className={`${ui.btnGhost} !px-2 !py-1 text-accent-fg`}>
                 <Mail className="w-3 h-3" />
-                Contact Jeevan
+                {isDe ? 'Kontakt' : 'Contact Jeevan'}
               </button>
               <button type="button" onClick={handleCopyEmail} className={`${ui.btnGhost} !px-2 !py-1`}>
                 {copiedEmail ? <Check className="w-3 h-3 text-accent-fg" /> : <Copy className="w-3 h-3" />}
-                {copiedEmail ? 'Email copied' : 'Copy email'}
+                {copiedEmail ? (isDe ? 'Kopiert' : 'Email copied') : (isDe ? 'E-Mail kopieren' : 'Copy email')}
               </button>
             </div>
           </div>

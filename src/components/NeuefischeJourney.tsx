@@ -1,8 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { GraduationCap, Github, FileText, Lock, CalendarDays, Sparkles, Download, ChevronDown, X } from 'lucide-react';
+import { GraduationCap, Github, FileText, Lock, CalendarDays, Sparkles, Download, ChevronDown, X, Presentation, ShieldCheck } from 'lucide-react';
 import { JOURNEY, type JourneyProject } from '../data/journey';
 import { assetUrl } from './ProjectGallery';
+import { hasDeckPreview } from '../data/deckIndex';
+import { VERIFIED_CI_REPOS } from '../data/repoBadges';
+
+const DeckViewerModal = lazy(() =>
+  import('./DeckViewerModal').then((m) => ({ default: m.DeckViewerModal })),
+);
 import { CountUp } from './ui/CountUp';
 import { stageSwatch, tint, type Swatch } from '../data/palette';
 import { projectBlurb } from '../data/projectCopy';
@@ -35,6 +41,7 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
   const [stage, setStage] = useState<string>('all');
   const [skill, setSkill] = useState<string | null>(null);
   const [showDecks, setShowDecks] = useState(false);
+  const [activeDeck, setActiveDeck] = useState<{ url: string; title: string } | null>(null);
 
   const byStage = useMemo(
     () => stages.map((s) => ({ stage: s, projects: projects.filter((p) => p.stage === s) })),
@@ -361,7 +368,17 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
                       <motion.div layout={!reduce} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <AnimatePresence initial={false} mode="popLayout">
                           {g.projects.map((p, k) => (
-                            <JourneyCard key={p.id} project={p} isDe={isDe} index={k} reduce={reduce} activeSkill={skill} swatch={sw} stageLabel={stageLabel(g.stage)} />
+                            <JourneyCard
+                              key={p.id}
+                              project={p}
+                              isDe={isDe}
+                              index={k}
+                              reduce={reduce}
+                              activeSkill={skill}
+                              swatch={sw}
+                              stageLabel={stageLabel(g.stage)}
+                              onOpenDeck={(url, title) => setActiveDeck({ url, title })}
+                            />
                           ))}
                         </AnimatePresence>
                       </motion.div>
@@ -374,14 +391,34 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
 
         </div>
       </div>
+
+      {activeDeck && (
+        <Suspense fallback={null}>
+          <DeckViewerModal
+            deckUrl={activeDeck.url}
+            title={activeDeck.title}
+            onClose={() => setActiveDeck(null)}
+            language={language}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };
 
 const JourneyCard = React.forwardRef<
   HTMLElement,
-  { project: JourneyProject; isDe: boolean; index: number; reduce: boolean; activeSkill: string | null; swatch: Swatch; stageLabel: string }
->(({ project: p, isDe, index, reduce, activeSkill, swatch, stageLabel }, ref) => (
+  {
+    project: JourneyProject;
+    isDe: boolean;
+    index: number;
+    reduce: boolean;
+    activeSkill: string | null;
+    swatch: Swatch;
+    stageLabel: string;
+    onOpenDeck: (url: string, title: string) => void;
+  }
+>(({ project: p, isDe, index, reduce, activeSkill, swatch, stageLabel, onOpenDeck }, ref) => (
   <motion.article
     ref={ref}
     layout={!reduce}
@@ -462,10 +499,24 @@ const JourneyCard = React.forwardRef<
 
     <div className="relative flex flex-wrap gap-2 mt-auto pt-1">
       {p.deckUrl && (
-        <a href={assetUrl(p.deckUrl)} download className="jd-btn jd-btn--secondary no-underline flex-1 sm:flex-none">
-          <FileText className="w-4 h-4" aria-hidden="true" />
-          {isDe ? 'Folien (.pptx)' : 'Slides (.pptx)'}
-        </a>
+        hasDeckPreview(p.deckUrl) ? (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenDeck(p.deckUrl!, p.title);
+            }}
+            className="jd-btn jd-btn--secondary flex-1 sm:flex-none"
+          >
+            <Presentation className="w-4 h-4 text-accent-fg" aria-hidden="true" />
+            {isDe ? 'Folien ansehen' : 'Preview slides'}
+          </button>
+        ) : (
+          <a href={assetUrl(p.deckUrl)} download className="jd-btn jd-btn--secondary no-underline flex-1 sm:flex-none">
+            <FileText className="w-4 h-4" aria-hidden="true" />
+            {isDe ? 'Folien (.pptx)' : 'Slides (.pptx)'}
+          </a>
+        )
       )}
       {p.githubUrl ? (
         <a
@@ -477,6 +528,9 @@ const JourneyCard = React.forwardRef<
         >
           <Github className="w-4 h-4" aria-hidden="true" />
           {isDe ? 'Quellcode' : 'Source'}
+          {VERIFIED_CI_REPOS[p.githubUrl] && (
+            <ShieldCheck className="w-3.5 h-3.5 text-success" aria-label={VERIFIED_CI_REPOS[p.githubUrl].label} />
+          )}
         </a>
       ) : null}
     </div>

@@ -9,12 +9,15 @@ import { ui } from '../services/uiClasses';
 interface ExecutiveBriefModalProps {
   isOpen: boolean;
   onClose: () => void;
+  language?: 'en' | 'de';
 }
 
 export const ExecutiveBriefModal: React.FC<ExecutiveBriefModalProps> = ({
   isOpen,
   onClose,
+  language = 'en',
 }) => {
+  const isDe = language === 'de';
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const briefRef = useRef<HTMLDivElement | null>(null);
@@ -91,19 +94,19 @@ CERTIFICATIONS:
         <div className="px-4 sm:px-6 py-3 border-b border-line flex items-center justify-between gap-3">
           <div id="brief-modal-title" className="flex items-center gap-2 text-sm font-semibold text-fg min-w-0">
             <FileText className="w-4 h-4 text-accent-fg shrink-0" />
-            <span className="truncate">Executive brief</span>
+            <span className="truncate">{isDe ? 'Recruiter-Kurzprofil (1 Seite)' : 'Executive brief'}</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button type="button" onClick={handleCopyText} className={`${ui.btnSecondary} !px-3 !py-2`} aria-label="Copy brief as plain text">
+            <button type="button" onClick={handleCopyText} className={`${ui.btnSecondary} !px-3 !py-2`} aria-label={isDe ? 'Kurzprofil als Text kopieren' : 'Copy brief as plain text'}>
               {copied ? <Check className="w-3.5 h-3.5 text-accent-fg" /> : <Copy className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy text'}</span>
+              <span className="hidden sm:inline">{copied ? (isDe ? 'Kopiert' : 'Copied') : (isDe ? 'Text kopieren' : 'Copy text')}</span>
             </button>
-            <button type="button" onClick={handlePrint} className={`${ui.btnPrimary} !px-3 !py-2`} aria-label="Print or save as PDF">
+            <button type="button" onClick={handlePrint} className={`${ui.btnPrimary} !px-3 !py-2`} aria-label={isDe ? 'Drucken oder als PDF speichern' : 'Print or save as PDF'}>
               <Printer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Print / PDF</span>
+              <span className="hidden sm:inline">{isDe ? 'Drucken / PDF' : 'Print / PDF'}</span>
             </button>
-            <button type="button" onClick={onClose} className={ui.iconBtn} aria-label="Close executive brief">
+            <button type="button" onClick={onClose} className={ui.iconBtn} aria-label={isDe ? 'Kurzprofil schließen' : 'Close executive brief'}>
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -158,7 +161,7 @@ CERTIFICATIONS:
           <div className="space-y-4">
             <h3 className="text-xs font-mono uppercase tracking-widest text-teal font-bold flex items-center gap-2">
               <Briefcase className="w-4 h-4" />
-              Key Positions & Academic Rigor
+              {isDe ? 'Berufserfahrung & Studium' : 'Key Positions & Academic Rigor'}
             </h3>
 
             {EXPERIENCES.map((exp) => (
@@ -187,7 +190,7 @@ CERTIFICATIONS:
           {/* Core Technical Stacks */}
           <div className="space-y-3">
             <h3 className="text-xs font-mono uppercase tracking-widest text-accent-fg font-bold">
-              Core Technical Competencies
+              {isDe ? 'Technische Kernkompetenzen' : 'Core Technical Competencies'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-lg bg-bg/50 border border-line">
@@ -219,8 +222,8 @@ CERTIFICATIONS:
 
           {/* Certifications footer */}
           <div className="pt-4 border-t border-line text-xs font-mono text-muted flex flex-wrap justify-between items-center gap-2">
-            <span>Verified Credentials: Anthropic (Claude Code), Microsoft & LinkedIn (GenAI), Accenture (Data Analytics)</span>
-            <span className="font-semibold text-accent-fg">AI & ML Bootcamp · Ready for Work</span>
+            <span>{isDe ? 'Zertifikate: Anthropic (Claude Code), Microsoft & LinkedIn (GenAI), Accenture (Data Analytics)' : 'Verified Credentials: Anthropic (Claude Code), Microsoft & LinkedIn (GenAI), Accenture (Data Analytics)'}</span>
+            <span className="font-semibold text-accent-fg">{isDe ? 'Ab sofort verfügbar · Hamburg & Remote' : 'AI & ML Bootcamp · Ready for Work'}</span>
           </div>
 
         </div>

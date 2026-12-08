@@ -12,6 +12,7 @@ interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
   prefill?: ContactPrefill | null;
+  language?: 'en' | 'de';
   onOpportunitySubmitted?: (opportunity: {
     company: string;
     contact: string;
@@ -24,21 +25,38 @@ interface ContactModalProps {
 type Template = 'fulltime' | 'contract' | 'general';
 type FieldErrors = Partial<Record<'name' | 'company' | 'email' | 'message', string>>;
 
-const TEMPLATE_LABELS: Record<Template, string> = {
-  fulltime: 'Full-time role',
-  contract: 'Contract / consulting',
-  general: 'General',
+const TEMPLATE_LABELS: Record<'en' | 'de', Record<Template, string>> = {
+  en: {
+    fulltime: 'Full-time role',
+    contract: 'Contract / consulting',
+    general: 'General',
+  },
+  de: {
+    fulltime: 'Festanstellung',
+    contract: 'Projekt / Beratung',
+    general: 'Allgemein',
+  },
 };
 
-const MESSAGE_PLACEHOLDERS: Record<Template, string> = {
-  fulltime: 'Tell me about the role, team and location…',
-  contract: 'Tell me about the project, scope and timeline…',
-  general: 'What would you like to talk about?',
+const MESSAGE_PLACEHOLDERS: Record<'en' | 'de', Record<Template, string>> = {
+  en: {
+    fulltime: 'Tell me about the role, team and location…',
+    contract: 'Tell me about the project, scope and timeline…',
+    general: 'What would you like to talk about?',
+  },
+  de: {
+    fulltime: 'Erzählen Sie kurz etwas über die Rolle, das Team und den Standort…',
+    contract: 'Worum geht es im Projekt, Umfang und Zeitplan…',
+    general: 'Worüber möchten Sie sprechen?',
+  },
 };
 
 const MAX_MESSAGE = 1500;
 
-export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, prefill, onOpportunitySubmitted }) => {
+export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, prefill, language = 'en', onOpportunitySubmitted }) => {
+  const isDe = language === 'de';
+  const labels = TEMPLATE_LABELS[isDe ? 'de' : 'en'];
+  const placeholders = MESSAGE_PLACEHOLDERS[isDe ? 'de' : 'en'];
   const [template, setTemplate] = useState<Template>('fulltime');
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -77,9 +95,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
 
   const validate = (cleanName: string, cleanCompany: string, cleanEmail: string, cleanMessage: string): FieldErrors => {
     const errs: FieldErrors = {};
-    if (cleanName.length < 2) errs.name = 'Please enter your name.';
-    if (!isValidEmail(cleanEmail)) errs.email = 'Please enter a valid email address.';
-    if (cleanMessage.length < 10) errs.message = 'Please write a short message (at least 10 characters).';
+    if (cleanName.length < 2) errs.name = isDe ? 'Bitte Namen eingeben.' : 'Please enter your name.';
+    if (!isValidEmail(cleanEmail)) errs.email = isDe ? 'Bitte gültige E-Mail-Adresse eingeben.' : 'Please enter a valid email address.';
+    if (cleanMessage.length < 10) errs.message = isDe ? 'Bitte eine kurze Nachricht eingeben (mind. 10 Zeichen).' : 'Please write a short message (at least 10 characters).';
     return errs;
   };
 
@@ -125,9 +143,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
           company: cleanCompany || 'Not provided',
           email: cleanEmail,
           phone: cleanPhone || 'Not provided',
-          inquiry_type: TEMPLATE_LABELS[template],
+          inquiry_type: labels[template],
           message: cleanMessage,
-          _subject: `Portfolio · ${TEMPLATE_LABELS[template]} · ${cleanName}${cleanCompany ? ` (${cleanCompany})` : ''}`,
+          _subject: `Portfolio · ${labels[template]} · ${cleanName}${cleanCompany ? ` (${cleanCompany})` : ''}`,
           _replyto: cleanEmail,
           _template: 'table',
           _captcha: 'false',
@@ -218,11 +236,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
         <div className="px-5 sm:px-6 pt-5 pb-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 id="contact-modal-title" className="font-display font-bold text-xl text-fg">
-              Let&apos;s talk
+              {isDe ? 'Lassen Sie uns sprechen' : "Let's talk"}
             </h3>
-            <p className="text-sm text-muted mt-1">Your message goes straight to Jeevan&apos;s inbox.</p>
+            <p className="text-sm text-muted mt-1">
+              {isDe ? 'Ihre Nachricht geht direkt an Jeevans Postfach.' : "Your message goes straight to Jeevan's inbox."}
+            </p>
           </div>
-          <button type="button" onClick={handleClose} className={ui.iconBtn} aria-label="Close contact form">
+          <button type="button" onClick={handleClose} className={ui.iconBtn} aria-label={isDe ? 'Kontaktformular schließen' : 'Close contact form'}>
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -234,19 +254,19 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-display font-bold text-xl text-fg">Message sent</h4>
+                <h4 className="font-display font-bold text-xl text-fg">{isDe ? 'Nachricht gesendet' : 'Message sent'}</h4>
                 <p className="text-sm text-muted max-w-sm mx-auto">
-                  Thank you{name ? `, ${name}` : ''}. Jeevan will get back to you at{' '}
+                  {isDe ? `Vielen Dank${name ? `, ${name}` : ''}. Jeevan meldet sich in Kürze unter ` : `Thank you${name ? `, ${name}` : ''}. Jeevan will get back to you at `}
                   <span className="text-accent-fg font-mono">{email}</span>.
                 </p>
               </div>
               <div className="pt-2 flex flex-col sm:flex-row justify-center gap-2">
                 <button type="button" onClick={onClose} className={ui.btnPrimary} data-autofocus>
-                  Done
+                  {isDe ? 'Fertig' : 'Done'}
                 </button>
                 <button type="button" onClick={resetForm} className={ui.btnSecondary}>
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Send another
+                  {isDe ? 'Weitere senden' : 'Send another'}
                 </button>
               </div>
             </div>
@@ -281,9 +301,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
               </div>
 
               <fieldset>
-                <legend className={ui.label}>What&apos;s this about?</legend>
+                <legend className={ui.label}>{isDe ? 'Worum geht es?' : "What's this about?"}</legend>
                 <div className="grid grid-cols-3 gap-2">
-                  {(Object.keys(TEMPLATE_LABELS) as Template[]).map((t) => (
+                  {(Object.keys(labels) as Template[]).map((t) => (
                     <button
                       type="button"
                       key={t}
@@ -291,7 +311,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                       onClick={() => setTemplate(t)}
                       className={`${ui.chip(template === t)} justify-center !px-2 text-center !whitespace-normal leading-tight`}
                     >
-                      {TEMPLATE_LABELS[t]}
+                      {labels[t]}
                     </button>
                   ))}
                 </div>
@@ -300,7 +320,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="contact-name" className={ui.label}>
-                    Your name *
+                    {isDe ? 'Ihr Name *' : 'Your name *'}
                   </label>
                   <input
                     id="contact-name"
@@ -308,7 +328,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                     autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Sabine Weber"
+                    placeholder={isDe ? 'z. B. Sabine Weber' : 'e.g. Sabine Weber'}
                     aria-invalid={!!fieldErrors.name}
                     aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
                     className={fieldClass('name')}
@@ -317,7 +337,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 </div>
                 <div>
                   <label htmlFor="contact-company" className={ui.label}>
-                    Company <span className="font-normal text-subtle">(optional)</span>
+                    {isDe ? 'Unternehmen' : 'Company'} <span className="font-normal text-subtle">{isDe ? '(optional)' : '(optional)'}</span>
                   </label>
                   <input
                     id="contact-company"
@@ -325,7 +345,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                     autoComplete="organization"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Company or organization"
+                    placeholder={isDe ? 'Firma oder Organisation' : 'Company or organization'}
                     className={ui.input}
                   />
                 </div>
@@ -334,7 +354,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="contact-email" className={ui.label}>
-                    Email *
+                    {isDe ? 'E-Mail *' : 'Email *'}
                   </label>
                   <input
                     id="contact-email"
@@ -352,7 +372,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                 </div>
                 <div>
                   <label htmlFor="contact-phone" className={ui.label}>
-                    Phone <span className="font-normal text-subtle">(optional)</span>
+                    {isDe ? 'Telefon' : 'Phone'} <span className="font-normal text-subtle">(optional)</span>
                   </label>
                   <input
                     id="contact-phone"
@@ -368,7 +388,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
 
               <div>
                 <label htmlFor="contact-message" className={ui.label}>
-                  Message *
+                  {isDe ? 'Nachricht *' : 'Message *'}
                 </label>
                 <textarea
                   id="contact-message"
@@ -376,7 +396,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                   maxLength={MAX_MESSAGE}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder={MESSAGE_PLACEHOLDERS[template]}
+                  placeholder={placeholders[template]}
                   aria-invalid={!!fieldErrors.message}
                   aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
                   className={`${fieldClass('message')} leading-relaxed resize-y`}
@@ -404,7 +424,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5" />
-                      Send message
+                      {isDe ? 'Nachricht senden' : 'Send message'}
                     </>
                   )}
                 </button>
@@ -415,7 +435,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
 
         {/* Direct contact */}
         <div className="px-5 sm:px-6 py-3 border-t border-line bg-bg/40 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-subtle mr-1">Or reach me directly:</span>
+          <span className="text-xs text-subtle mr-1">{isDe ? 'Oder direkt erreichen:' : 'Or reach me directly:'}</span>
           <button
             type="button"
             onClick={() => handleCopy(PERSONAL_INFO.email, 'email')}

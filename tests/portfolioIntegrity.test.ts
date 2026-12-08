@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { PROJECTS_DATA } from '../src/data/portfolioData';
+import { JOURNEY } from '../src/data/journey';
+import { hasDeckPreview } from '../src/data/deckIndex';
+import decksData from '../src/data/decks.generated.json';
+
+describe('portfolio data and public assets integrity', () => {
+  it('keeps electricity-hours and rail-delay-copilot classified as Personal Projects outside bootcamp journey', () => {
+    const elec = PROJECTS_DATA.find((p) => p.id === 'electricity-hours');
+    const rail = PROJECTS_DATA.find((p) => p.id === 'rail-delay-copilot');
+    expect(elec?.status).toBe('Personal Project');
+    expect(rail?.status).toBe('Personal Project');
+
+    const journeyFolders = new Set(JOURNEY.projects.map((p) => p.folder));
+    expect(journeyFolders.has('electricity-hours')).toBe(false);
+    expect(journeyFolders.has('rail-delay-copilot')).toBe(false);
+  });
+
+  it('ensures every referenced project image and slide deck asset exists in public/', () => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    for (const project of PROJECTS_DATA) {
+      for (const img of project.images ?? []) {
+        const imgPath = path.join(publicDir, img.src.replace(/^\.\//, ''));
+        expect(fs.existsSync(imgPath), `Missing image asset: ${img.src}`).toBe(true);
+      }
+      for (const doc of project.docs ?? []) {
+        if (doc.url.endsWith('.pptx')) {
+          const deckPath = path.join(publicDir, doc.url.replace(/^\.\//, ''));
+          expect(fs.existsSync(deckPath), `Missing deck asset: ${doc.url}`).toBe(true);
+          expect(hasDeckPreview(doc.url), `Missing registry entry for ${doc.url}`).toBe(true);
+          expect(Object.prototype.hasOwnProperty.call(decksData, doc.url.replace(/^\.\//, '')), `Missing extracted outline for ${doc.url}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('keeps SEO files and OG social preview in public/', () => {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    expect(fs.existsSync(path.join(publicDir, 'og-preview.png'))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, 'robots.txt'))).toBe(true);
+    expect(fs.existsSync(path.join(publicDir, 'sitemap.xml'))).toBe(true);
+  });
+});

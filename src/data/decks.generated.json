@@ -1,0 +1,4501 @@
+{
+  "decks/api-ml-deployment.pptx": {
+    "file": "decks/api-ml-deployment.pptx",
+    "name": "api-ml-deployment",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "API ML DEPLOYMENT",
+        "lines": [
+          "From registered model\nto prediction API",
+          "Serving a taxi-duration model with MLflow, FastAPI and Docker",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem",
+          "A trained model in a notebook helps nobody",
+          "Other programs need to ask it for predictions",
+          "Switching model versions must not break callers",
+          "The goal",
+          "Register the model in MLflow, alias production",
+          "FastAPI: /predict and /predict_batch",
+          "Smoke tests, then the same API in Docker"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Four steps, one model",
+          "1",
+          "MLflow server",
+          "Local tracking server with SQLite and an artifact folder; port 5002 here because 5000 is taken by a Docker registry.",
+          "2",
+          "Registration notebook",
+          "Route one-hot + distance, LinearRegression, logged and registered as lr-ride-duration@production.",
+          "3",
+          "FastAPI app",
+          "Pydantic schemas, GET /, POST /predict and /predict_batch; loads the model by alias on each request.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Every guide step works end to end",
+          "0.61",
+          "MAE in minutes on the 3 held-out demo rides (model version 1)",
+          "16.89",
+          "Minutes for a 3.5-mile ride 161 → 236, matching the guide's 16.88",
+          "4 / 4",
+          "Smoke tests pass; prediction calls are mocked, no MLflow needed",
+          "16.89",
+          "Same answer from docker compose (MLflow + API), also after a restart"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "DOCKER COMPOSE",
+        "lines": [
+          "MLflow and the API in one command",
+          "Official MLflow 3.17.2 image",
+          "Database + model files in a Docker volume",
+          "--serve-artifacts: no folder mounts",
+          "Same file on macOS and Windows",
+          "$ docker compose up -d --build",
+          "mlflow  healthy  :5002",
+          "api     healthy  :9696",
+          "$ run the notebook  -> version 1, production",
+          "POST /predict 3.5 mi -> 16.886"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "LIVE REQUESTS",
+        "lines": [
+          "What the API returns",
+          "Batch keeps the request order",
+          "Empty batch returns [] without loading a model",
+          "trip_distance 0 is rejected with 422",
+          "Distance drives the prediction: 1 → 7.2, 7 → 30.4 min",
+          "POST /predict  ride-101, 3.5 mi",
+          "-> predicted_duration 16.886",
+          "POST /predict_batch  [3.5 mi, 1.7 mi]",
+          "-> [16.886, 9.864]",
+          "POST /predict_batch  []  -> []",
+          "POST /predict  distance 0  -> 422"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "MLflow",
+          "Started the local tracking server with SQLite and artifacts.",
+          "2",
+          "Register",
+          "Ran the notebook: train, log, register, alias production.",
+          "3",
+          "Serve",
+          "Started FastAPI with uvicorn and sent single and batch requests.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Notebook broke on MLflow 3",
+          "create_model_version rejected the models:/m-... source. Fix: pass model_id=model_info.model_id.",
+          "Port 5000 taken",
+          "A local Docker registry uses it. Fix: MLflow on 5002 via .env and --allowed-hosts.",
+          "Container reaching MLflow",
+          "localhost inside Docker is the container. Fix: host.docker.internal plus the mounted mlartifacts path.",
+          "Dependency warning",
+          "The container lacks the dev tools the model was logged with. Harmless; log from a runtime-only environment."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Real data",
+          "Train on a full month of TLC trips instead of 10 demo rides.",
+          "Load once",
+          "Cache the model at startup instead of on every request.",
+          "Cloud",
+          "Run the compose stack on a VM, as in the web-service-deployment project.",
+          "CI",
+          "Run the tests and build the image on every pull request."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "API ML DEPLOYMENT",
+        "lines": [
+          "Registered once,\nserved everywhere",
+          "lr-ride-duration@production · FastAPI /predict + /predict_batch · 4/4 tests · Docker",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Basics-of-ml.pptx": {
+    "file": "decks/Basics-of-ml.pptx",
+    "name": "Basics-of-ml",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "BASICS OF ML MODELING",
+        "lines": [
+          "Split, fit, predict,\nevaluate, tune",
+          "The core scikit-learn workflow, applied to movies and wine, served as an API",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "movies.csv: 506 movies, 20 columns, target Collection",
+          "wine-quality.csv: 4,898 wines, quality 3 to 9",
+          "Wine is very imbalanced: 2,198 score 6, only 5 score 9",
+          "The goal",
+          "Learn the metrics, scaling and tuning (notebooks 02–07)",
+          "Solve one regression and one classification task",
+          "Ship the best model: script, API, Docker and CI"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Two solutions and a model service",
+          "1",
+          "Movies regression",
+          "Notebook 08: Dummy, Ridge (scaled pipeline), Random Forest and Gradient Boosting, tuned with 5-fold CV. MAE is the main metric.",
+          "2",
+          "Wine quality",
+          "Notebook 09: 7-class classification scored with macro F1, stratified split, class_weight tuning. Then the same task as rounded regression.",
+          "3",
+          "Model scripts",
+          "train.py refits the tuned Gradient Boosting model on all movies; predict.py scores a CSV.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS: MOVIES REGRESSION",
+        "lines": [
+          "Gradient Boosting wins",
+          "3,745",
+          "MAE of tuned Gradient Boosting on the test set (RMSE 5,216)",
+          "R² 0.908",
+          "Variance explained; the baseline GB was already 0.901",
+          "12,595",
+          "MAE of the Dummy mean model; tuned Ridge was 7,564 (R² 0.612)",
+          "0.525",
+          "Importance of Budget, the top feature; Trailer_views is next at 0.239"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS: WINE QUALITY",
+        "lines": [
+          "Classification or regression?",
+          "0.448",
+          "Macro F1 of the tuned Random Forest classifier (accuracy 0.661)",
+          "0.089",
+          "Macro F1 of the Dummy model, despite 0.449 accuracy",
+          "0.688",
+          "Accuracy of the ExtraTrees regressor, rounded; MAE 0.341 points",
+          "0.36 vs 0.18",
+          "Recall for score 4: classifier vs regressor. Rare scores need the classifier"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Train, predict, serve",
+          "uv sync installs runtime, dev and API groups",
+          "API tests: 4 / 4 pass (run 15 Nov 2026)",
+          "Docker image trains the model during the build",
+          "API docs on port 8000",
+          "$ uv run python train.py",
+          "$ uv run python predict.py \\",
+          "data/movies.csv",
+          "$ uv run pytest -q",
+          "$ docker build -t movies-api .",
+          "$ docker run -p 8000:8000 movies-api"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Course notebooks",
+          "Worked through 02–07: workflow, metrics, custom scorer, scaling, tuning. Summarised in STUDY-NOTES.md.",
+          "2",
+          "Movies regression",
+          "Picked MAE, built four baselines, tuned Ridge, RF and GB with 5-fold CV, compared on the test set.",
+          "3",
+          "Wine quality",
+          "Stratified split, macro F1, class_weight tuning; then compared with rounded regression.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Imbalanced wine classes",
+          "Only 5 wines score 9 and accuracy looked good for a useless model. Fix: macro F1 and stratified CV.",
+          "Tiny rare classes",
+          "The smallest class has 4 wines in training. Fix: 4-fold CV and class_weight; scores 3 and 9 are still missed.",
+          "Linear model too weak",
+          "Ridge left MAE near 7,600 on movies. Fix: tree ensembles roughly halved the error.",
+          "CI upkeep",
+          "Actions needed Node 24 versions and a floating setup-uv tag. Fix: updated actions and pinned setup-uv."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Optuna search",
+          "Tune Gradient Boosting with Optuna and compare it with RandomizedSearchCV.",
+          "Rare wine scores",
+          "Try oversampling or ordinal models for scores 3, 4 and 9.",
+          "Model metadata",
+          "Save hold-out metrics with the model; show its version on /health.",
+          "Validate and deploy",
+          "Input-validation tests for /predict; deploy the API and log predictions."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "BASICS OF ML MODELING",
+        "lines": [
+          "Right model first,\nthen tune",
+          "Movies MAE 3,745 · R² 0.908 · wine macro F1 0.448 · API tests 4 / 4",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/batch-and-stream-predictions.pptx": {
+    "file": "decks/batch-and-stream-predictions.pptx",
+    "name": "batch-and-stream-predictions",
+    "slideCount": 11,
+    "sizeKB": 61,
+    "slides": [
+      {
+        "index": 1,
+        "title": "BATCH AND STREAM PREDICTIONS",
+        "lines": [
+          "One model,\ntwo ways to serve it",
+          "Predicting NYC green-taxi trip duration in a monthly batch and on live requests",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "NYC green-taxi trips, January 2025 to train",
+          "February 2025 to score in batch",
+          "Target: trip duration, 1 to 60 minutes",
+          "The goal",
+          "Train and register one model in MLflow",
+          "Score a month in batch with Prefect",
+          "Answer live requests with FastAPI"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Train once, serve twice",
+          "1",
+          "Local stack",
+          "Docker Compose with Postgres 17, MLflow and the Prefect server.",
+          "2",
+          "Model",
+          "DictVectorizer + LinearRegression on the pickup-dropoff route and distance; registered as green-taxi-duration.",
+          "3",
+          "Batch flow",
+          "Prefect flow loads the latest model, scores a month and writes a predictions file. Monthly cron.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Better than the baseline by 3.6 minutes",
+          "4.80 min",
+          "Validation RMSE, against 8.43 min for always predicting the mean",
+          "44,525",
+          "January trips after filtering: 35,620 train, 8,905 validation",
+          "42,588",
+          "February batch predictions; MAE 3.26 min, mean 13.40 vs 13.68 actual",
+          "15.44 min",
+          "API answer for route 1 to 2 at 3.5 miles, from model version 2"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "WHERE IT GOES WRONG",
+        "lines": [
+          "Failure cases in the batch output",
+          "Long trips",
+          "Largest error 105.6 min: a 44.6-mile trip predicted at 133.6 min.",
+          "Impossible values",
+          "16 predictions are negative and 57 are above 60 minutes.",
+          "Linear in distance",
+          "Route 1 to 2: 1.2 mi → 9.49 min, 3.5 → 15.44, 7.0 → 24.49.",
+          "Batch RMSE",
+          "5.36 min on February, computed from the output file."
+        ]
+      },
+      {
+        "index": 6,
+        "title": "EXTENSION: MODEL COMPARISON",
+        "lines": [
+          "A random forest beats the linear model",
+          "4.62",
+          "Validation RMSE, random forest (Ridge 4.67, linear 4.80, mean baseline 8.43)",
+          "5.36 → 5.11",
+          "February batch RMSE: linear vs forest (MAE 3.26 → 3.16), 42,588 trips",
+          "5.89 → 5.67",
+          "March 2025, a second unseen month: same ranking, 46,546 trips",
+          "0",
+          "Negative or over-60-minute predictions from the forest (linear: 16 and 57)"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Stack, train, score, serve",
+          "Compose file: infra/compose.yaml",
+          "Batch runs at 06:00 on the 1st of each month",
+          "API: /health and /predict",
+          "Ports remapped here: MLflow 5011, Prefect 4210",
+          "$ docker compose -f infra/compose.yaml up -d",
+          "$ uv run python -m src.training.train",
+          "$ uv run python -m src.batch.flow",
+          "$ uv run uvicorn src.serve.api:app",
+          "POST /predict  ->  15.437 min"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Local stack",
+          "Started Postgres, MLflow and Prefect with Compose.",
+          "2",
+          "Train + register",
+          "Shared features, RMSE logged, model registered in MLflow.",
+          "3",
+          "Compare",
+          "Linear vs Ridge vs random forest; best set as the champion alias.",
+          "4"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Port clashes",
+          "MLflow, Prefect and Postgres defaults were used by other stacks. Fix: remap to 5011, 4210 and 5442.",
+          "Which model version?",
+          "The sanity check registered version 1 first. Fix: both lanes load the latest, version 2.",
+          "Impossible predictions",
+          "Negative and over-60-minute durations on extreme distances. Found by checking the batch output.",
+          "Saving a forest",
+          "skops refused the tree model as untrusted. Fix: trust only sklearn.tree._tree.Tree, since I train it myself."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Gradient boosting",
+          "Try boosted trees and tune the forest's depth.",
+          "More features",
+          "Pickup hour and weekday; the forest is at 4.62.",
+          "Drift check",
+          "March error is higher than February: monitor it monthly.",
+          "Tests and CI",
+          "Test the flow and the API, run them on every pull request."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "BATCH AND STREAM PREDICTIONS",
+        "lines": [
+          "One registered model,\nbatch and live",
+          "RMSE 4.62 (forest) vs 4.80 linear vs 8.43 baseline · champion alias · Feb + Mar scored",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Batch-and-Stream-processing.pptx": {
+    "file": "decks/Batch-and-Stream-processing.pptx",
+    "name": "Batch-and-Stream-processing",
+    "slideCount": 20,
+    "sizeKB": 521,
+    "slides": [
+      {
+        "index": 1,
+        "title": "Batch & Stream Processing Pipeline",
+        "lines": [
+          "One dataset, two ways to process it: NYC yellow taxi rides, January to March 2025",
+          "Docker",
+          "Redpanda",
+          "DuckDB",
+          "Postgres",
+          "dbt",
+          "Prefect",
+          "Prometheus",
+          "Grafana"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "What we built",
+        "lines": [
+          "OVERVIEW",
+          "11.2M",
+          "rides turned into revenue reports, Postgres tables and dbt models in under a minute",
+          "3 × 1",
+          "stream processors, one partition each, counting every ride exactly once, even after a crash",
+          "23 + 22",
+          "unit tests and dbt checks, run by GitHub Actions on every push",
+          "Batch lane: download → DuckDB → Postgres → dbt, every day at 06:00 UTC via Prefect.   Stream lane: rides → Redpanda → 3 processors → routed topics, alerts and windows, live.",
+          "2"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Architecture: two lanes, one dataset",
+        "lines": [
+          "OVERVIEW",
+          "BATCH  ·  every day",
+          "Download",
+          "3 Parquet files",
+          "189.5 MB",
+          "DuckDB SQL",
+          "zone + vendor",
+          "revenue reports",
+          "Postgres",
+          "schema",
+          "batch_stream"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "Batch lane: from raw files to dbt models",
+        "lines": [
+          "BATCH",
+          "1 · Download",
+          "src/data_ingestion.py",
+          "3 monthly Parquet files, 189.5 MB. Existing files are skipped.",
+          "2 · Transform",
+          "DuckDB SQL on Parquet",
+          "11.2M rides become 799 zone rows and 16 vendor rows in seconds.",
+          "3 · Load",
+          "DuckDB postgres extension",
+          "4 tables into schema batch_stream, no extra database driver.",
+          "4 · Model"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "Batch results: revenue by month and borough",
+        "lines": [
+          "BATCH",
+          "11.2M rides, $287.4M revenue, $25.67 average fare. Manhattan earns 3 of every 4 dollars; JFK is the top single zone ($31.4M). 25 rides with wrong clock dates are left out.",
+          "5"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "Postgres and dbt: tested layers",
+        "lines": [
+          "BATCH",
+          "1",
+          "batch_stream   Raw copies of the batch outputs",
+          "revenue_by_zone · revenue_by_vendor · monthly_profile · taxi_zones",
+          "2",
+          "batch_stream_staging   dbt views: renamed, typed, cleaned",
+          "stg_revenue_by_zone · stg_revenue_by_vendor · stg_taxi_zones",
+          "3",
+          "batch_stream_mart   dbt tables ready for analysis",
+          "fct_zone_monthly_revenue · fct_borough_monthly_revenue · fct_vendor_monthly",
+          "Lesson: test for empty data"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "Stream lane: one event at a time",
+        "lines": [
+          "STREAM",
+          "Topic",
+          "What it holds",
+          "rides_json",
+          "every ride event, 3 partitions, keyed by pickup zone",
+          "rides_economy",
+          "rides under $25",
+          "rides_standard",
+          "rides from $25 to $50",
+          "rides_premium",
+          "rides over $50"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "Exactly once, even when a processor crashes",
+        "lines": [
+          "STREAM",
+          "1",
+          "Save state with its offset",
+          "Counters, windows, alerts and the last offset per partition are written to SQLite in ONE transaction. A message whose offset was already applied is skipped.",
+          "2",
+          "One Kafka transaction",
+          "The routed rides, alerts, dead letters AND the consumer offsets are committed together. read_committed readers see all of it or none of it.",
+          "!",
+          "Crash between 1 and 2?",
+          "Kafka re-delivers the batch. Step 1 skips it (already counted), step 2 sends it once. Nothing lost, nothing doubled.",
+          "THE TEST"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "Event time vs processing time",
+        "lines": [
+          "STREAM",
+          "Processing time",
+          "When the processor SAW the ride",
+          "10-second windows",
+          "Always in order, final as soon as the clock passes",
+          "Good for throughput, lag and latency",
+          "Event time",
+          "When the ride HAPPENED (pickup time)",
+          "15-minute windows on pickup time",
+          "Watermark = newest pickup seen per partition",
+          "Final 60 minutes (event time) after the window ends; later rides count as late"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "Data quality: schema, dead letters and alerts",
+        "lines": [
+          "STREAM",
+          "RideEvent schema",
+          "A Pydantic model is the contract for every message: types, ranges (zone 0–265, payment type 0–6) and no unknown fields.",
+          "Every 250th message is broken on purpose. Instead of crashing the processor, it goes to rides_dlq with the reason:",
+          "pickup_zone: Input should be less than or equal to 265",
+          "Alert rules, checked the moment a ride arrives",
+          "very_expensive",
+          "total over $300",
+          "negative_amount",
+          "refund or error",
+          "paid_no_distance"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "Scaling and failover with partitions",
+        "lines": [
+          "STREAM",
+          "rides_json · partition 0",
+          "processor 1",
+          "rides_json · partition 1",
+          "processor 2",
+          "rides_json · partition 2",
+          "processor 3",
+          "One consumer group: each partition has exactly one owner, so rides of one zone stay in order.",
+          "What we tested",
+          "Processor 2 is killed (SIGKILL)",
+          "~10 s later its partition moves to a survivor"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "Live dashboard",
+        "lines": [
+          "OPERATIONS",
+          "Flow diagram",
+          "every step of both lanes, green / blue / red, with live numbers",
+          "Batch panel",
+          "stages, timings, monthly revenue, top zones, Postgres + dbt status",
+          "Stream panel",
+          "processors, partitions, lag, two kinds of windows, alerts, dead letters, live events",
+          "FastAPI + one HTML page, refreshed every 2 s: http://localhost:8070",
+          "12"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "Monitoring: Prometheus and Grafana",
+        "lines": [
+          "OPERATIONS",
+          "/metrics",
+          "the dashboard exposes counters and gauges: events, categories, alerts, dead letters, late events, lag per partition",
+          "Redpanda",
+          "its own /public_metrics: records per topic, request bytes, request latency",
+          "Grafana",
+          "14 panels, 7 days of history, refreshed every 5 s",
+          "The dashboard shows now; Grafana shows the history. The spike at 15:06 is the processors replaying the topic after the v2 upgrade.",
+          "13"
+        ]
+      },
+      {
+        "index": 14,
+        "title": "Orchestration with Prefect",
+        "lines": [
+          "OPERATIONS",
+          "batch-lane-daily",
+          "06:00 UTC daily",
+          "One Prefect task per batch stage, retries on download, Postgres and dbt, a summary artifact.",
+          "stream-health-5min",
+          "every 5 minutes",
+          "Reads /metrics and fails (red) if processors are down, lag > 500, nothing moved or dead letters spike.",
+          "Why the stream is not a Prefect flow: flows must finish. Processors run forever, so Docker keeps them alive and Prefect checks their health instead.",
+          "14"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "Tests and continuous integration",
+        "lines": [
+          "OPERATIONS",
+          "Unit tests",
+          "pytest on every push",
+          "Batch + dbt",
+          "real batch job and dbt build against a Postgres service container",
+          "Docker image",
+          "build, compose files valid, every module imports",
+          "GitHub Actions: .github/workflows/ci.yml, 3 jobs",
+          "The state-store tests simulate a crash by applying the same batch twice: the second time nothing may be counted.",
+          "15"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "Problems we hit, and what fixed them",
+        "lines": [
+          "OPERATIONS",
+          "Runs stuck as Late",
+          "serve() and the worker must be running; deployment status shows it",
+          "Worker FileNotFoundError",
+          "{{ $PWD }} is empty in PowerShell: use an absolute path",
+          "Click expands * on Windows",
+          "windows_expand_args=False keeps the glob for DuckDB",
+          "kafka-python 3 API changed",
+          "new admin calls, errors and topic creation",
+          "Empty Postgres reload",
+          "clear DuckDB's catalog cache after DROP … CASCADE"
+        ]
+      },
+      {
+        "index": 17,
+        "title": "Run it yourself",
+        "lines": [
+          "docker compose up -d --build   ·   localhost:8070 dashboard   ·   localhost:3000 Grafana",
+          "NEXT STEPS",
+          "Session windows per zone (demand surges)",
+          "Schema Registry instead of a Python-only schema",
+          "Load stream windows into Postgres for dbt",
+          "Alert notifications from Prefect automations"
+        ]
+      },
+      {
+        "index": 18,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Batch lane",
+          "Download → DuckDB → Postgres → dbt for 11.2M rides, every day via Prefect.",
+          "2",
+          "Stream lane",
+          "A producer into Redpanda and 3 processors counting every ride exactly once.",
+          "3",
+          "Data quality",
+          "Schema checks, a dead-letter topic and alert rules checked on every ride.",
+          "4"
+        ]
+      },
+      {
+        "index": 19,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Runs stuck as Late",
+          "A deployment needs serve() or a worker running. Fix: check the deployment status.",
+          "Windows quirks",
+          "Empty $PWD, Click expanding *, file locks. Fix: absolute paths, keep the glob, retry the replace.",
+          "Library changes",
+          "kafka-python 3 changed its admin API and errors. Fix: updated the calls and topic creation.",
+          "Counting exactly once",
+          "Offsets ≠ message count because of transaction markers. Fix: count from saved state."
+        ]
+      },
+      {
+        "index": 20,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Session windows",
+          "Detect demand surges per zone.",
+          "Schema Registry",
+          "Share the contract with non-Python clients.",
+          "Stream data in dbt",
+          "Load the stream windows into Postgres.",
+          "Alert notifications",
+          "Send alerts through Prefect automations."
+        ]
+      }
+    ]
+  },
+  "decks/Data-pipeline-and-modelling.pptx": {
+    "file": "decks/Data-pipeline-and-modelling.pptx",
+    "name": "Data-pipeline-and-modelling",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "DATA PIPELINE AND DATA MODELING",
+        "lines": [
+          "From one big table\nto a star schema",
+          "Loading NYC yellow-taxi trips into PostgreSQL and remodelling them for analytics",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "NYC TLC yellow-taxi trips, January 2025",
+          "One Parquet file: 3,475,226 rows, 20 columns",
+          "Loaded raw into the yellow_taxi table",
+          "The goal",
+          "Build a repeatable Python load into Postgres",
+          "Remodel into one fact and five dimensions",
+          "Run it all in Docker, with a dashboard"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Load, model, run, explore",
+          "1",
+          "Loader",
+          "pandas + SQLAlchemy load in 100,000-row chunks, then row counts and date ranges are validated. Also a Click CLI.",
+          "2",
+          "Star schema",
+          "A clean staging view, five dimensions (date, vendor, rate code, payment type, location) and fact_trip.",
+          "3",
+          "Pipeline",
+          "run_pipeline.py loads, builds the schema in SQL and checks fact_trip matches the source. Reruns daily.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Every row made it through",
+          "3,475,226",
+          "Rows in the raw table, the clean view and fact_trip: the same count in every table",
+          "5 dims",
+          "46 dates, 4 vendors, 7 rate codes, 6 payment types, 262 locations",
+          "186 s / 69 s",
+          "Full notebook runs: load (35 batches of 100,000), then the star-schema build",
+          "$4.11",
+          "Average card tip (2,444,393 trips); cash tips record as $0.00"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "WHAT THE DATA SAYS",
+        "lines": [
+          "Questions answered on the star schema",
+          "Busiest weekday",
+          "Thursday: 614,230 trips and $15,863,551.34 in revenue.",
+          "Top pickup zone",
+          "Location 132: 146,137 trips and $10,573,147.02.",
+          "Busiest date",
+          "2025-01-16 (a Thursday): 138,711 trips, $3,595,777.16.",
+          "Bad meter data",
+          "Longest trip: 276,423.57 miles on 2025-01-22, clearly not real."
+        ]
+      },
+      {
+        "index": 6,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Notebooks or one compose stack",
+          "Postgres on host port 5434",
+          "Pipeline reruns daily (--every 1440)",
+          "Dashboard on 8050, dbt dashboard on 8061",
+          "Images come from a local registry",
+          "$ docker compose up -d",
+          "$ docker compose logs -f pipeline",
+          "fact_trip rows match yellow_taxi",
+          "$ open http://localhost:8050"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Set up Postgres",
+          "Postgres in Docker, plus a local setup script.",
+          "2",
+          "Load the data",
+          "Parquet into yellow_taxi in 100,000-row chunks, validated.",
+          "3",
+          "Model",
+          "Clean view, five dimensions and fact_trip, one row per trip.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Database driver",
+          "SQLAlchemy 2.1 maps postgresql:// to psycopg 3, but psycopg2 is installed. Fix: name postgresql+psycopg2.",
+          "A reload broke the model",
+          "DROP TABLE ... CASCADE also dropped the clean view, so notebook 03 failed mid-run. Fix: run on a finished load.",
+          "Compose data mount",
+          "An absolute path was missing Projects/. Fix: mount ./data instead.",
+          "Stack files",
+          "Port 8060 was taken and the Portainer file had a duplicate block. Fix: port 8061, valid YAML."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Tests",
+          "pytest for the schema build, e.g. fact_trip count equals source.",
+          "Pipeline in CI",
+          "Run run_pipeline.py against a Postgres service container.",
+          "Real zone names",
+          "Use the taxi-zone lookup everywhere, not placeholders.",
+          "Move SQL to dbt",
+          "Turn the star-schema SQL into dbt models with tests."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "DATA PIPELINE AND DATA MODELING",
+        "lines": [
+          "One wide table in,\na star schema out",
+          "3,475,226 rows in every table · 5 dimensions · runs daily in Docker",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Data-pipeline-project.pptx": {
+    "file": "decks/Data-pipeline-project.pptx",
+    "name": "Data-pipeline-project",
+    "slideCount": 14,
+    "sizeKB": 79,
+    "slides": [
+      {
+        "index": 1,
+        "title": "DATA PIPELINE PROJECT",
+        "lines": [
+          "Green Taxi",
+          "Daily Revenue",
+          "An ETL pipeline for NYC Green Taxi trips,",
+          "January–March 2025, orchestrated with Prefect",
+          "Jeevan D",
+          "$3,395,290.56 · 90 days"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE BRIEF",
+        "lines": [
+          "Two tasks and one bonus",
+          "01",
+          "Download",
+          "Fetch Green Taxi trips for January to March 2025 into a local staging folder.",
+          "Done",
+          "02",
+          "Process",
+          "Build an ETL or ELT pipeline that reads the staged files and calculates revenue per day.",
+          "Done",
+          "BONUS",
+          "Orchestrate"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "THE DESIGN · ETL",
+        "lines": [
+          "Three stages, cleaned before loading",
+          "PREFECT FLOW · green-taxi-daily-revenue",
+          "Extract",
+          "Download 3 monthly Parquet files to data/raw",
+          "extract.py",
+          "Transform",
+          "Clean the trips, then sum revenue by pickup date",
+          "transform.py",
+          "Load",
+          "Write CSV, Parquet and a run report to data/processed",
+          "load.py"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "STEP 1 · EXTRACT",
+        "lines": [
+          "Three files, safe to run again",
+          "1",
+          "Links built from parts",
+          "Host + file name pattern + month, all set in config.py",
+          "2",
+          "Re-runs skip staged files",
+          "--force-download fetches them again",
+          "3",
+          "No half-written files",
+          "Downloads land in a .part file, renamed only when complete",
+          "data/raw/"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "STEP 2 · EXPLORE",
+        "lines": [
+          "Five things the data checks found",
+          "Finding",
+          "Rows",
+          "Decision",
+          "Pickup outside January–March 2025",
+          "11",
+          "Drop",
+          "Refund plus the charge it cancels",
+          "936",
+          "Drop both",
+          "Refund with no original in the data"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "THE KEY FINDING",
+        "lines": [
+          "468 of 478 negative amounts are refunds",
+          "Each one mirrors an earlier charge for the same trip, so the pipeline removes the pair. Dropping only the negatives would overstate revenue by $6,462.61."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "STEP 3 · TRANSFORM",
+        "lines": [
+          "Row counts before and after cleaning",
+          "Rows read",
+          "146,486",
+          "Outside the window",
+          "−11",
+          "Refund pairs",
+          "−936",
+          "Rows kept",
+          "145,539",
+          "Every rule records its count in run_report.json, so each run shows what was removed and why.",
+          "Of the rows kept, 145,275 are paid trips. The other 264 are $0 trips and stand-alone refunds."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "RESULT",
+        "lines": [
+          "$3.4 million over 90 days",
+          "$3,395,291",
+          "total revenue from 145,275 paid trips, January 1 to March 31, 2025",
+          "Month",
+          "Trips",
+          "Revenue",
+          "Per day",
+          "January",
+          "47,956",
+          "$1,092,995",
+          "$35,258"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "REVENUE PER DAY · JANUARY–MARCH 2025",
+        "lines": [
+          "Weekdays earn more than weekends",
+          "Busiest day",
+          "$48,362",
+          "Thu 13 March",
+          "Quietest day",
+          "$23,401",
+          "Sun 19 January",
+          "Thursday vs Sunday",
+          "+45%",
+          "$43.5k vs $30.0k a day"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "STEP 4 · ORCHESTRATE AND TEST",
+        "lines": [
+          "Prefect runs it, tests check it",
+          "Prefect flow",
+          "One task per month’s download, 3 retries",
+          "Transform and load as tasks",
+          "Same totals as the plain pipeline",
+          "uv run python -m green_taxi.flow",
+          "11 tests pass",
+          "One test per cleaning rule",
+          "Download re-runs, without the network",
+          "Checked on a fresh clone of main",
+          "uv run pytest"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "LOOKING BACK",
+        "lines": [
+          "Challenges and next steps",
+          "What was hard",
+          "Negative amounts looked like bad data but were refunds",
+          "Monthly files hold trips from other months",
+          "Dropoff before pickup was a clock error, not a fake trip",
+          "With more time",
+          "Load results into Postgres on a schedule",
+          "Fail the run when data quality changes",
+          "Months as a command-line option",
+          "Fare-only revenue next to the total"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Extract",
+          "Built the download URLs and wrote extract.py; it skips staged files and writes safely.",
+          "2",
+          "Explore",
+          "Checked types, missing values, dates and amounts for the pickup time and total amount.",
+          "3",
+          "Transform and load",
+          "Turned each finding into a cleaning rule, grouped by day, wrote CSV, Parquet and a report.",
+          "4"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Negative amounts",
+          "468 of 478 were refunds. Dropping only the negatives would overstate revenue by about $6,460.",
+          "Trips outside the month",
+          "Monthly files hold trips from other months. Fix: filter on the reporting window, not the file.",
+          "Dropoff before pickup",
+          "Looked like bad rows, but it is a vendor clock error that does not affect revenue: kept.",
+          "Refunds matched one to one",
+          "A trip charged twice and refunded once must keep one charge, so pairs are matched exactly."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Load into Postgres",
+          "And schedule the flow to pick up new months automatically.",
+          "Checks that fail the run",
+          "For example when the share of removed rows jumps, or a day is missing.",
+          "Months as an option",
+          "A command-line option instead of a constant in the code.",
+          "Fare-only revenue",
+          "Report fare_amount next to the total, since tips and taxes are not the operator's income."
+        ]
+      }
+    ]
+  },
+  "decks/datapipeline-with-dbt.pptx": {
+    "file": "decks/datapipeline-with-dbt.pptx",
+    "name": "datapipeline-with-dbt",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "DATA PIPELINES WITH DBT",
+        "lines": [
+          "From raw taxi rides\nto tested marts",
+          "Modelling NYC yellow-taxi data with dbt, Postgres and Docker",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "NYC yellow-taxi trips, January 2025",
+          "3,475,226 rides from one Parquet file",
+          "Loaded raw into Postgres (public.yellow_taxi)",
+          "The goal",
+          "Transform in the warehouse with dbt (ELT)",
+          "Layers: staging → intermediate → marts",
+          "Test the models and run them in Docker"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "One stack, four services",
+          "1",
+          "Postgres",
+          "postgres:17 holds the raw table and every schema dbt builds.",
+          "2",
+          "Loader",
+          "Downloads the Parquet file and loads it with COPY, then checks the row count. Skips work already done.",
+          "3",
+          "dbt",
+          "One seed, 6 table models and 20 data tests, run as dbt build into the dbt_prod_* schemas.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "27 of 27 dbt steps passed",
+          "3,475,226",
+          "Raw rides loaded in about 15 seconds, row count checked against the Parquet file",
+          "27 / 27",
+          "dbt build: 1 seed, 6 models, 20 tests, all passed in 6.1 seconds",
+          "$4.11",
+          "Average credit-card tip; every other payment type is under 5 cents",
+          "6 pm",
+          "Busiest pickup hour with 267,951 rides; the overall average tip is $3.42"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "One command",
+          "Stack name: ny-taxi-dbt",
+          "Build context is the repo root, so the locked uv environment is reused",
+          "Postgres on Mac port 5435, dashboard on 8060",
+          "Re-running skips the download and the load",
+          "$ cd dbt-intro",
+          "$ docker compose up -d --build",
+          "$ docker compose logs -f loader dbt",
+          "Done. PASS=27 WARN=0 ERROR=0",
+          "$ open http://localhost:8060"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Load raw data",
+          "Started Postgres in Docker and loaded the January 2025 Parquet file into public.yellow_taxi.",
+          "2",
+          "Build models",
+          "Source, staging view of the raw columns, intermediate tip averages, then daily, hourly and tips marts.",
+          "3",
+          "Seeds and tests",
+          "A payment_type seed, plus not-null, unique and accepted-values tests on the models.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "localhost inside a container",
+          "Means the container itself. Fix: reach Postgres by its service name, ny-taxi-db.",
+          "Slow raw load",
+          "Row-by-row inserts took 15+ minutes. Fix: Postgres COPY, down to about 15 seconds.",
+          "Types changing between batches",
+          "Integer columns turned into floats when a batch had nulls. Fix: nullable Int64.",
+          "Port clash",
+          "5434 was already used by another project's Postgres. Fix: map this stack to 5435."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More months",
+          "Load a whole year and make the marts incremental.",
+          "Orchestration",
+          "Schedule the load and dbt build with Prefect or Airflow.",
+          "CI",
+          "Run dbt build against a throwaway Postgres on every push.",
+          "dbt docs",
+          "Publish the lineage graph and model documentation."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "DATA PIPELINES WITH DBT",
+        "lines": [
+          "Raw rides in, tested marts out",
+          "3,475,226 rides · 27 / 27 dbt steps passed · one docker compose command",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/docker.pptx": {
+    "file": "decks/docker.pptx",
+    "name": "docker",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "APIS, POSTGRESQL AND DOCKER",
+        "lines": [
+          "From JSON to a\ncontainerised API",
+          "A typed FastAPI user directory on PostgreSQL, run with Docker Compose",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem and data",
+          "Learn how a web service is built and shipped",
+          "No dataset: users (name, email) created via the API",
+          "Seed script makes synthetic users on example domains",
+          "The goal",
+          "A typed REST API with FastAPI and Pydantic",
+          "CRUD on PostgreSQL through SQLAlchemy",
+          "Run API + database as one Compose stack"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Five steps, one service",
+          "1",
+          "JSON notebook",
+          "dumps/loads round trips, JSON files, a public API, and Pydantic validation.",
+          "2",
+          "Postgres in Docker",
+          "Official postgres image with a named volume, inspected with docker exec and psql.",
+          "3",
+          "FastAPI CRUD",
+          "Health route plus 5 /users endpoints, with 404 and 409 duplicate-email checks.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "What the run shows",
+          "9 / 10",
+          "Notebook code cells with saved outputs, all running without errors",
+          "200",
+          "Todos fetched from the public API (status 200); parsed objects match",
+          "5",
+          "Todos validated with Pydantic and saved to data/validated_todos.json",
+          "6",
+          "API routes: a health check on / plus five /users CRUD endpoints"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "One command for the stack",
+          "Copy .env.example to .env (local dev credentials)",
+          "Postgres 17 on port 5432, API on 8000",
+          "App starts only after pg_isready passes",
+          "Swagger UI at /docs for manual checks",
+          "$ cp .env.example .env",
+          "$ docker compose up --build --wait",
+          "$ curl http://localhost:8000/",
+          "{\"status\":\"ok\"}",
+          "$ uv run python scripts/seed_users.py",
+          "$ docker compose down"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "JSON first",
+          "Worked through the JSON notebook and finished the Pydantic practice exercise.",
+          "2",
+          "Postgres container",
+          "Ran the official image with a volume and checked it with psql.",
+          "3",
+          "Build the API",
+          "Pydantic schemas, SQLAlchemy model and CRUD routes for /users.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Windows PowerShell",
+          "bash line breaks and curl broke; docker read a word as the image name. Fix: backticks, curl.exe, README tips.",
+          "Container networking",
+          "localhost inside the API container is the container itself. Fix: a shared network and the db service name.",
+          "Startup order",
+          "The API can start before Postgres accepts connections. Fix: depends_on with a pg_isready health check.",
+          "Duplicate emails",
+          "Inserting an existing email would fail at the database. Fix: check first and return 409."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Tests",
+          "pytest tests for the CRUD endpoints, e.g. on a SQLite test database.",
+          "Migrations",
+          "Alembic instead of creating tables at startup.",
+          "CI",
+          "GitHub Actions that builds the image and checks the stack starts.",
+          "Paging and a recorded run",
+          "Paging and search on GET /users; record a Compose run in the README."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "APIS, POSTGRESQL AND DOCKER",
+        "lines": [
+          "One API, one compose command",
+          "6 routes · Postgres 17 · health-checked Docker Compose stack",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/electricity-hours.pptx": {
+    "file": "decks/electricity-hours.pptx",
+    "name": "electricity-hours",
+    "slideCount": 18,
+    "sizeKB": 1452,
+    "slides": [
+      {
+        "index": 1,
+        "title": "ELECTRICITY HOURS · CAPSTONE",
+        "lines": [
+          "When is power\ncheap and green?",
+          "Live prices for 10 zones, tomorrow's German price forecast before the auction, and an assistant",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "A price that changes 96 times a day",
+          "Household questions",
+          "When do I charge the car this week?",
+          "When does the washing machine run cheapest?",
+          "Is power green right now?",
+          "What does tomorrow look like, before 13:00?",
+          "What the answer needs",
+          "Day-ahead prices, today and tomorrow",
+          "A forecast before the 13:00 auction",
+          "Wind and sun forecasts: they set the price",
+          "Plain language, with numbers that are real"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "THE APP",
+        "lines": [
+          "One page: now, today, the next 48 hours",
+          "Price now, today as a strip, the 24-hour clock (black arc: cheapest 3 h). Right: on a phone."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "DATA SOURCES",
+        "lines": [
+          "Free, open, no key",
+          "Energy-Charts",
+          "Fraunhofer ISE: day-ahead prices for 10 zones, green-share forecast, traffic light.",
+          "SMARD",
+          "Bundesnetzagentur: the same auction as a second source; a gap is an alert.",
+          "Open-Meteo",
+          "Weather forecasts at 6 generation points, plus the archive of day-before forecasts.",
+          "DWD",
+          "Bright Sky: hourly weather and the current observation at a chosen place.",
+          "Geocoding",
+          "Search any town: its zone, sun and wind for 48 hours."
+        ]
+      },
+      {
+        "index": 5,
+        "title": "THE MODEL",
+        "lines": [
+          "Tomorrow's 96 quarter-hours, at 10:00",
+          "Target",
+          "Day-ahead price DE-LU per 15 minutes, issued before the 13:00 auction.",
+          "Features",
+          "Today's prices, last week, calendar, holidays, wind and sun forecasts.",
+          "No look-ahead",
+          "Grid forecasts for tomorrow are not out at 10:00, so not used.",
+          "LightGBM",
+          "Three quantile models: p10, p50, p90; retrained daily on 365 days.",
+          "Conformal band",
+          "Raw band held 44 % of prices; calibrated to 78 % (target 80 %)."
+        ]
+      },
+      {
+        "index": 6,
+        "title": "BACKTEST",
+        "lines": [
+          "16 weeks, 112 days, retrained weekly",
+          "35.2",
+          "MAE in EUR/MWh: 'same as today' 48.4, 'same as last week' 68.4: 27 % lower error",
+          "73 %",
+          "of days the model's cheapest 3 hours overlap the real ones by at least 2 hours",
+          "€4.06",
+          "saved per 30 kWh car charge vs plugging in at 18:00 (€0.13 short of perfect)",
+          "78 %",
+          "of real prices inside the 80 % band, after conformal calibration"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "THE NEXT 48 HOURS",
+        "lines": [
+          "Published prices, then the forecast band",
+          "Orange: auction result. Dashed blue: forecast median and 80 % band. Amber/green: cheapest/greenest 3 h."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "PLAN AN APPLIANCE",
+        "lines": [
+          "Pick it, get the start time and the saving",
+          "EV 40 kWh over 4 h: start Sun 03:30 (forecast), €8.63 instead of €12.45 at 18:00. Right: local sun."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "FORECAST VS REALITY",
+        "lines": [
+          "A replayed day: model, baseline, auction",
+          "Right: 28 Nov, forecast (blue) vs auction (orange) vs 'same as day before' (dashed). Left: 10 zones today."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "ACCURACY AND DRIFT",
+        "lines": [
+          "Measured every day, alerted when it slips",
+          "Backtest tiles, daily error vs baseline; input drift vs the same month last year; feature importance."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "THE ASSISTANT",
+        "lines": [
+          "Numbers from tools, never from memory",
+          "Groq → Mistral → local Ollama, with tool calls into the app; the tool calls are shown under each answer. German or English."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "LOCATION AND ZONES",
+        "lines": [
+          "Pick a town: its zone, its sun",
+          "Searching 'Wien' switches to zone AT (33.7 ct/kWh) and Vienna's sun; the model stays DE-LU only."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "DRIFT",
+        "lines": [
+          "Is today still like the training data?",
+          "Input drift",
+          "PSI of 6 inputs, last 14 days vs the same month last year.",
+          "Error drift",
+          "Live error / backtest error; alert above 1.5×.",
+          "Right now",
+          "Prices 2.7× last December: price inputs 'shift', sun 'stable'.",
+          "Alerts",
+          "Forecast missing, model stale, error drift, input drift.",
+          "Grafana",
+          "A 'Price model' row: error, ratio, PSI, model age, assistant calls."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "TRY IT",
+        "lines": [
+          "One command, every port on 127.0.0.1",
+          "UI and API on 127.0.0.1:8821, docs at /docs",
+          "The collector trains and forecasts by itself",
+          "Backtest logged to MLflow",
+          "46 tests, SQLite and PostgreSQL, 92 % coverage",
+          "$ docker compose up -d --build",
+          "$ open http://127.0.0.1:8821",
+          "$ curl '127.0.0.1:8821/appliance?kwh=40&hours=4'",
+          "$ curl 127.0.0.1:8821/forecast/tomorrow",
+          "$ uv run ehours backtest --weeks 16"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Collector",
+          "Prices, green share, weather; 10 zones; a year of history.",
+          "2",
+          "Check what is known",
+          "At 10:00: weather forecasts yes, grid forecasts no.",
+          "3",
+          "Model",
+          "LightGBM quantiles, conformal band, weekly backtest vs baselines.",
+          "4"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Look-ahead",
+          "Training on weather that happened would cheat; archived forecasts fix it.",
+          "Narrow band",
+          "Quantile models held 44 %; conformal calibration: 78 %.",
+          "Seasonal drift",
+          "December vs a year always 'drifts'; compare the same month.",
+          "Price regime",
+          "Early December 2.7× last year: errors rose, alerts fired."
+        ]
+      },
+      {
+        "index": 17,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Cross-border",
+          "Neighbour prices and French nuclear availability as features.",
+          "Tariffs",
+          "Grid fees and the user's tariff in the planner.",
+          "Reminders",
+          "A push when the cheap window starts.",
+          "Public demo",
+          "Read-only database, hosted UI."
+        ]
+      },
+      {
+        "index": 18,
+        "title": "ELECTRICITY HOURS",
+        "lines": [
+          "Wait for the sun",
+          "27 % lower error than 'same as today' · right 3 hours on 73 % of days · €4 per car charge · 46 tests",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/github-actions-and-cicd.pptx": {
+    "file": "decks/github-actions-and-cicd.pptx",
+    "name": "github-actions-and-cicd",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "GITHUB ACTIONS & CI/CD FOR ML",
+        "lines": [
+          "Check the model\nbefore the merge",
+          "Tests, versioned data and model metrics on every pull request",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data and model",
+          "NYC Green Taxi trips, January 2025",
+          "48,326 trips in one 1.18 MB Parquet file",
+          "Predict trip duration from route + distance",
+          "DictVectorizer + XGBoost regressor",
+          "The goal",
+          "Run tests on every pull request",
+          "Version the data with DVC, not Git",
+          "Train in CI and post metrics with CML",
+          "Track runs and models in MLflow"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Two workflows and a data check",
+          "1",
+          "Tests workflow",
+          "pytest on every PR: 7 tests for the filter, features, training and metrics file.",
+          "2",
+          "DVC",
+          "Parquet tracked by its md5; pushed to a local remote; pulled from a fresh clone.",
+          "3",
+          "CML workflow",
+          "Download data, train, and post metrics.txt as a PR comment.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Same numbers locally and in CI",
+          "5.0074",
+          "Test RMSE in minutes (train 4.6850); the CML comment on PR #1 matches",
+          "46,307",
+          "Trips left after the 1-60 minute filter, out of 48,326",
+          "4.9344",
+          "Test RMSE with 300 rounds; gap doubles (0.32 → 0.61), so 100 stays",
+          "7 / 7",
+          "Unit tests pass locally and in GitHub Actions; both checks green"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "BREAK IT ON PURPOSE",
+        "lines": [
+          "Failures land where you look",
+          "Wrong assertion → Tests check fails",
+          "Wrong data URL → HTTP 403 in the download step",
+          "No CML comment when the workflow fails",
+          "A revert commit made both checks green",
+          "E  assert [1.0, 30.0, 60.0]",
+          "== [1, 30, 60, 61]",
+          "FAILED test_trip_duration_...",
+          "curl: (22) The requested URL",
+          "returned error: 403"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Tests in CI",
+          "Wrote 7 pytest tests and a Tests workflow for pull requests.",
+          "2",
+          "Version data",
+          "dvc init, dvc add, local remote, push; pulled from a clone.",
+          "3",
+          "Train in CI",
+          "CML workflow: download, md5 check, train, comment metrics.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "CI cannot reach the DVC remote",
+          "The remote is a folder on my laptop. Fix: CI downloads the file and checks its md5 against the .dvc file.",
+          "No branch protection",
+          "Private repo on the free plan: the API returns 403. Fix: made the repo public; main now needs both checks + 1 review.",
+          "Tests could not import src",
+          "pytest ran without the project root on the path. Fix: pythonpath setting in pyproject.toml.",
+          "Old runs without params",
+          "The first MLflow run had no n_estimators. Fix: log params on every run."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Cloud DVC remote",
+          "S3 or GCS so CI runs dvc pull.",
+          "Compare with main",
+          "Train the base branch too and show the change in the comment.",
+          "Metric gate",
+          "Fail the check if test RMSE gets worse by a set amount.",
+          "DVC pipeline",
+          "dvc.yaml for preprocessing and training, run with dvc repro."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "GITHUB ACTIONS & CI/CD FOR ML",
+        "lines": [
+          "Evidence before the merge",
+          "Test RMSE 5.0074 · 7/7 tests · data checked against DVC on every PR",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/mle-real-time-ml-monitoring.pptx": {
+    "file": "decks/mle-real-time-ml-monitoring.pptx",
+    "name": "mle-real-time-ml-monitoring",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "REAL-TIME ML MONITORING",
+        "lines": [
+          "Is the model still\nseeing normal data?",
+          "A taxi-duration API that sends every ride to Evidently, with Prometheus and Grafana",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "Live drift checks",
+          "The question",
+          "A deployed model keeps answering, even on strange inputs",
+          "Accuracy needs ground truth, which arrives late",
+          "Drift in inputs and predictions can be seen right away",
+          "The setup",
+          "MLflow holds the registered model",
+          "FastAPI serves it and forwards every ride",
+          "Evidently compares the last 250 rides with a reference set"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Five services in one stack",
+          "1",
+          "MLflow",
+          "Model green-taxi-ride-duration, version 1, alias production.",
+          "2",
+          "Model API",
+          "FastAPI /predict; rejects unknown fields with HTTP 422.",
+          "3",
+          "Evidently service",
+          "Window of 250 rides; prediction drift and drifted-column count.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Real numbers from the runs",
+          "4.82 min",
+          "Holdout RMSE (16,000 train rows, 4,000 holdout)",
+          "0.13 → 7.99",
+          "Prediction drift: 300 normal rides vs 300 fake 25-mile rides",
+          "4 of 4",
+          "Drifted columns in both runs: the count did not separate them",
+          "29.7 s → 0.85 s",
+          "First request (loads the model) vs the second"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "EXPERIMENTS",
+        "lines": [
+          "What happens when things change",
+          "Smaller window (50): first report after 158 s",
+          "Extra trip_distance metric: 0.162",
+          "Monitoring service down: API still answers",
+          "…but each request waits 4.4 s for the timeout",
+          "$ docker compose up -d",
+          "$ uv run send_data.py --limit 300",
+          "MLflow      127.0.0.1:5021",
+          "API         127.0.0.1:8095/docs",
+          "Evidently   127.0.0.1:8096/report",
+          "Prometheus  127.0.0.1:9110"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Train and register",
+          "Trained the model and registered it in MLflow with the production alias.",
+          "2",
+          "Serve",
+          "Read the API code; tested a valid and an invalid request.",
+          "3",
+          "Monitor",
+          "Evidently service with a 250-ride window; Prometheus and Grafana.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Ports already taken",
+          "Other stacks used 5001, 8080, 9090 and 3000. Fix: configurable ports on 127.0.0.1.",
+          "Slow replay",
+          "Report computation blocked each request; 300 rides took 690 s. Fix: none yet, noted for later.",
+          "Windows encoding crash",
+          "MLflow prints an emoji. Fix: PYTHONUTF8=1.",
+          "PC out of memory",
+          "Too many stacks at once. Fix: stopped unused stacks and restarted Docker."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Async delivery",
+          "Queue predictions so monitoring never slows the API.",
+          "Alert on drift",
+          "A Prometheus rule on the prediction drift score.",
+          "Persist the window",
+          "Keep it across restarts so reports are not empty.",
+          "Ground truth",
+          "Join real trip durations later to track error."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "REAL-TIME ML MONITORING",
+        "lines": [
+          "Drift visible within seconds",
+          "Prediction drift 0.13 normal vs 7.99 fake traffic · API keeps answering when monitoring is down",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/mle-refactoring-project.pptx": {
+    "file": "decks/mle-refactoring-project.pptx",
+    "name": "mle-refactoring-project",
+    "slideCount": 8,
+    "sizeKB": 52,
+    "slides": [
+      {
+        "index": 1,
+        "title": "REFACTORING PROJECT",
+        "lines": [
+          "From notebook\nto pipeline",
+          "Refactoring the King County house price analysis into clean, tested, reusable Python",
+          "Jeevan D · November 13, 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "Where we started",
+          "One notebook predicting King County house prices",
+          "21,596 house sales from the Seattle area",
+          "Cleaning, features and models mixed with exploration",
+          "The goal",
+          "Move cleaning and features into reusable Python files",
+          "Build a pipeline that rebuilds the dataset in one call",
+          "Stretch: refactor the model, add an API and Docker"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT I BUILT",
+        "lines": [
+          "Every task done, stretch goals included",
+          "Cleaning & features",
+          "Small functions in cleaning.py and features.py, chained with .pipe().",
+          "Reusable pipeline",
+          "prepare_data() rebuilds the dataset; a scikit-learn pipeline takes raw records.",
+          "Modeling",
+          "Split, grid search, evaluation, save and load, plus a command-line entry point.",
+          "FastAPI app",
+          "Create, read, update and delete houses in Postgres, using 5 features.",
+          "Docker",
+          "Compose runs the API, database, training and tests; images pushed to a registry."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Same answers, much faster code",
+          "400s → 0.1s",
+          "Time to compute the water-distance feature",
+          "R² 0.845",
+          "Test score, against 0.844 in the original notebook",
+          "21,596 rows",
+          "Identical to the notebook, checked column by column",
+          "Same model",
+          "Best ElasticNet parameters: alpha 0.01, l1_ratio 0.2"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Set a baseline",
+          "Ran the notebook and saved its dataset and scores to compare against.",
+          "2",
+          "Keep or move",
+          "Exploration stays in the notebook; cleaning, features and modeling move out.",
+          "3",
+          "Small functions",
+          "Each step takes a DataFrame and returns a new one, never changing its input.",
+          "4"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "A very slow feature",
+          "A nested Python loop took about 400 seconds. Fix: one NumPy distance matrix, same values in 0.1 seconds.",
+          "A small data leak",
+          "Test houses measured distance to all waterfront houses. Fix: use training rows only inside the pipeline.",
+          "Code tied to one file",
+          "An outlier was dropped by row number. Fix: filter on the value, bedrooms ≤ 30.",
+          "Text disagreed with code",
+          "“Price per square foot” also divided by lot size. Fix: kept the behavior, documented each quirk."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Zipcode as a category",
+          "It is used as a number today, and even squared.",
+          "Predict log(price)",
+          "Reduces the pull of very expensive houses.",
+          "Try gradient boosting",
+          "Handles nonlinear effects without squared terms.",
+          "Use the sale date",
+          "Month or season could explain part of the price.",
+          "A /predict endpoint",
+          "Connect the API to the model; it needs 19 features."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "TAKEAWAY",
+        "lines": [
+          "Same results,\nreusable and tested",
+          "Checking every step against the original notebook made the refactor safe to trust.",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/mlops-project.pptx": {
+    "file": "decks/mlops-project.pptx",
+    "name": "mlops-project",
+    "slideCount": 12,
+    "sizeKB": 64,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MLOPS PROJECT",
+        "lines": [
+          "From notebook\nto operations",
+          "Green taxi trip duration: DVC, MLflow, GitHub Actions, FastAPI, Evidently, Prometheus and Grafana",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The task",
+          "The starting point",
+          "One notebook: linear regression on green taxi trips, January 2024",
+          "Inputs: pickup zone, dropoff zone, trip distance",
+          "Output: trip duration in minutes",
+          "The goal",
+          "Training code that runs outside the notebook",
+          "Versioned data, tracked runs, automatic retraining",
+          "A served model whose inputs are monitored for drift"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Six parts, one repo",
+          "1",
+          "Training code",
+          "src/preprocess.py, train.py, config.py. Same cleaning and 80/20 split (seed 42) as the notebook.",
+          "2",
+          "DVC",
+          "Data file pinned by md5; a train stage with the model as output and metrics kept in git.",
+          "3",
+          "MLflow",
+          "Linear and LightGBM each get a run; the lower RMSE is registered as green-taxi-ride-duration@production.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Real numbers from the runs",
+          "4.54 min",
+          "Test RMSE of LightGBM (linear 5.07, mean 8.76; 10,478 test trips)",
+          "11.54 min",
+          "Prediction for zone 74 → 42, 1.9 miles",
+          "0 of 3 → 2 of 3",
+          "Drifted inputs: 2,000 normal trips vs 1,000 shifted (the 2 shifted ones)",
+          "37 s",
+          "A warm training run; CI retrains in under a minute"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS",
+        "lines": [
+          "Where the model is wrong (model card)",
+          "LightGBM vs linear",
+          "RMSE 4.54 vs 5.07, MAE 2.95 vs 3.45, R² 0.73 vs 0.67; same inputs, same split.",
+          "Better everywhere",
+          "Under 1 mile RMSE 3.54 → 2.62; every distance band and the top 3 zones improve.",
+          "Long trips: still weak",
+          "5-10 miles RMSE 7.83; over 10 miles RMSE 10.18 (248 trips).",
+          "Why",
+          "Three inputs cannot see traffic or route; only 12% of trips are over 5 miles."
+        ]
+      },
+      {
+        "index": 6,
+        "title": "ENGINEERING",
+        "lines": [
+          "Delivery and quality",
+          "CI",
+          "ruff lint + format and 26 tests (preprocessing, models, API, drift), 98% coverage, 90% floor.",
+          "Retrain + gate",
+          "train.yaml retrains from scratch and fails if RMSE is over 2% worse than the committed metric.",
+          "CD to GHCR",
+          "cd.yml publishes ghcr.io/jeevan516/mlops-project-api by commit SHA, with SBOM, provenance and a Grype scan.",
+          "Docs",
+          "Architecture, model card, deployment guide and five decision records (ADRs)."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "MONITORING",
+        "lines": [
+          "What Prometheus and Grafana watch",
+          "Model in use",
+          "api_model_info shows model, version and training time; test RMSE as a gauge.",
+          "Traffic and speed",
+          "Requests by endpoint and status; p50 / p95 latency per endpoint.",
+          "Errors and output",
+          "5xx ratio, prediction errors, and the distribution of predicted minutes.",
+          "Drift and alerts",
+          "Evidently drift per column; 4 alerts: API down, errors > 5%, p95 > 250 ms, drift."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "One stack, four services",
+          "Train: DVC stage logs to MLflow",
+          "Serve: API reads the trained model",
+          "Send trips, then ask for a drift report",
+          "Grafana shows traffic, latency and drift",
+          "$ make check      # lint + tests",
+          "$ make up && make train",
+          "$ uv run python -m src.send_requests",
+          "$ curl -X POST :8097/monitoring/drift",
+          "MLflow      127.0.0.1:5031",
+          "API         127.0.0.1:8097/docs"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Refactor",
+          "Moved cleaning, split and pipeline from the notebook into src/.",
+          "2",
+          "Version and track",
+          "DVC stage for data and model; MLflow runs, registry and alias.",
+          "3",
+          "Automate",
+          "GitHub Actions retrains on push, with the data pinned by md5.",
+          "4"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Clean data flagged as drift",
+          "The default test flagged zone IDs on a clean sample. Fix: PSI with threshold 0.25 for the zone columns.",
+          "Windows encoding crash",
+          "MLflow prints an emoji; dvc repro failed on cp1252. Fix: PYTHONUTF8=1.",
+          "MLflow memory",
+          "4 workers used 2.1 GB. Fix: 2 workers, a 2 GB limit and a longer worker health timeout.",
+          "No DVC remote in CI",
+          "No cloud credentials wanted. Fix: CI downloads the public file and checks its md5."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "DVC remote",
+          "S3 or similar, so CI runs dvc pull.",
+          "Drift triggers retraining",
+          "A Prometheus alert on the drift gauge that starts the workflow.",
+          "Ground truth",
+          "Log real durations to monitor error, not only inputs.",
+          "Drift outside the API",
+          "Compute reports in a separate worker so they never slow a prediction."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "MLOPS PROJECT",
+        "lines": [
+          "Reproducible from data to dashboard",
+          "LightGBM RMSE 4.54 min · CI retrains on every push · shifted data: both shifted inputs flagged",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/model-deployment-project.pptx": {
+    "file": "decks/model-deployment-project.pptx",
+    "name": "model-deployment-project",
+    "slideCount": 17,
+    "sizeKB": 128,
+    "slides": [
+      {
+        "index": 1,
+        "title": "NYC",
+        "lines": [
+          "MODEL DEPLOYMENT PROJECT · NEUEFISCHE",
+          "How long will",
+          "this taxi ride take?",
+          "3.3 million NYC yellow-taxi trips → a model with 3.70-minute RMSE, tracked in MLflow and served by FastAPI in Docker",
+          "3.70 min",
+          "RMSE of the served model",
+          "6",
+          "model families compared",
+          "25 / 25",
+          "tests passing",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "2",
+          "WHAT THE PROJECT IS ABOUT",
+          "Predict trip duration at the moment of pickup",
+          "1",
+          "The problem",
+          "A rider or dispatcher wants the trip time before the ride starts.",
+          "2",
+          "The data",
+          "NYC TLC yellow taxi, January 2025: 3,475,226 trips, 20 columns. February 2025 for an out-of-time test.",
+          "3",
+          "The goal"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "3",
+          "DATA CHECKS",
+          "96.1% of trips survive 9 data rules",
+          "PROBLEMS IN THE RAW FILE",
+          "90,893",
+          "trips with zero distance: the biggest problem",
+          "40,111",
+          "under 1 min, incl. 2,051 ending before pickup",
+          "31,867",
+          "over 60 minutes"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "4",
+          "WHAT WAS BUILT",
+          "From raw file to a tested API",
+          "1",
+          "Check",
+          "9 rules, training gate",
+          "2",
+          "Features",
+          "5 start-of-trip fields",
+          "3",
+          "Train + track"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "5",
+          "RESULTS",
+          "Gradient boosting wins: RMSE 3.70 minutes",
+          "−62%",
+          "error vs always guessing the average trip",
+          "3.88",
+          "RMSE on February: works on a month it never saw",
+          "9 MB",
+          "served model, against 291 MB for the forest"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "6",
+          "STRETCH GOAL: TUNING",
+          "More data beat more tuning",
+          "+0.07",
+          "Best gain from 20 Optuna trials (forest 4.10 → 4.03)",
+          "and the tuned forest grows to 1,153 MB",
+          "+0.01",
+          "Gain from Optuna on HistGradientBoosting (3.78 → 3.77)",
+          "the defaults were already good",
+          "+0.08",
+          "Gain from training on all 2.67M rows (3.78 → 3.70)"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "7",
+          "MODEL FIT",
+          "The served model barely overfits",
+          "1",
+          "0.07",
+          "train-validation gap (forest: 0.48)",
+          "2",
+          "±0.03",
+          "spread of 5-fold cross-validation",
+          "3",
+          "88%"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "8",
+          "BEYOND THE ASSIGNMENT",
+          "Can traffic and weather fix the weak spot?",
+          "RMSE in minutes, 2,671,267 training trips",
+          "−0.07",
+          "RMSE on February, the honest test (3.88 → 3.81)",
+          "−0.18",
+          "on January: inflated, because training and validation trips share the same hours",
+          "−0.9 min",
+          "less underprediction of 45-60 min February trips (−9.36 → −8.44)"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "9",
+          "THE API",
+          "A real request, a real answer",
+          "$ docker compose up -d",
+          "$ curl -X POST localhost:8000/predict \\",
+          "-d @sample-request.json",
+          "{\"PULocationID\": 161, \"DOLocationID\": 236,",
+          "\"trip_distance\": 2.5,",
+          "\"pickup_datetime\": \"2025-01-15T08:30:00\"}",
+          "→ {\"duration_minutes\": 19.39}",
+          "19.39"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "10",
+          "MORE TIME, ANSWER 1",
+          "Validate by time: train 1-24 Jan, test 25-31 Jan",
+          "RMSE in minutes; no validation trip shares a day with a training trip",
+          "−0.06",
+          "February RMSE with route + live traffic + weather (3.93 → 3.87)",
+          "+0.32",
+          "weather alone makes February worse: 24 days of weather let it memorise dates",
+          "0.18 → 0.05",
+          "the January gain once no test day is also a training day"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "11",
+          "MORE TIME, ANSWER 2",
+          "Train on more months, check for drift",
+          "RMSE on February 2025 (3,427,258 trips)",
+          "DRIFT CHECK VS JANUARY (PSI)",
+          "Nov 2024",
+          "0.035",
+          "stable",
+          "Dec 2024",
+          "0.059",
+          "stable"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "12",
+          "MORE TIME, ANSWER 3",
+          "A range instead of one number",
+          "POST /predict  (same sample trip)",
+          "{\"duration_minutes\": 19.39,",
+          "\"low_minutes\": 12.9,",
+          "\"high_minutes\": 24.29}",
+          "Midtown at 08:30: about 19 minutes, likely 13 to 24",
+          "80%",
+          "of January trips fall inside the 80% range (79% in February)",
+          "6.9 min"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "13",
+          "MORE TIME, ANSWER 4",
+          "Serve from the registry, watch every day",
+          "MAE per day, February 2025 (served model); yellow = above the alert line 2.98 min (1.2 × January MAE)",
+          "MLFLOW REGISTRY",
+          "models:/taxi-duration",
+          "@champion → v1",
+          "Go live or roll back = move the alias",
+          "2 of 28 days",
+          "8 Feb: 6.2 cm of snow. 14 Feb: Valentine's Day. Neither is in the features."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "14",
+          "QUESTION 1",
+          "What steps did I take to complete the project?",
+          "1",
+          "Explore",
+          "Found durations from −51,472 to 5,626 minutes",
+          "2",
+          "Check + clean",
+          "9 rules with counts; 3,339,084 trips kept",
+          "3",
+          "Train + track"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "15",
+          "QUESTION 2",
+          "What challenges did I face?",
+          "MLflow changed",
+          "MLflow 3.17 refuses the ./mlruns store from the README.",
+          "Fix: SQLite store, artifacts kept in mlruns/",
+          "Data leakage",
+          "Fare and tip predict duration well, but only exist after the trip.",
+          "Fix: Start-of-trip features only",
+          "Model size",
+          "Forests grow big: 291 MB baseline, 1,153 MB tuned."
+        ]
+      },
+      {
+        "index": 16,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "16",
+          "QUESTION 3",
+          "What would I do differently with more time?",
+          "1",
+          "Validate by time from day one",
+          "The random split hid that weather alone overfits (Feb RMSE 4.25 vs 3.93).",
+          "2",
+          "A live traffic feed in the API",
+          "The best tested signal: Feb 3.84 with January + live traffic; needs a real-time trip feed.",
+          "3",
+          "Retrain on the latest month"
+        ]
+      },
+      {
+        "index": 17,
+        "title": "Jeevan D · Model deployment project",
+        "lines": [
+          "17",
+          "✓",
+          "RMSE 3.70 minutes,",
+          "served in Docker",
+          "3.3M trips · 6 models · time-based validation · prediction ranges · MLflow registry · 25 tests",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/model-review-board.pptx": {
+    "file": "decks/model-review-board.pptx",
+    "name": "model-review-board",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MODEL REVIEW BOARD",
+        "lines": [
+          "Review predictions\nbefore they ship",
+          "A Flask CRUD app with SQLite locally and PostgreSQL on Render and Docker",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem",
+          "Predictions go to another team",
+          "Someone must approve or reject each one first",
+          "Decisions and notes need to be stored and kept",
+          "The goal",
+          "A full CRUD web app on one relational table",
+          "Tested, with validation on every form",
+          "Deployed with a managed database, and in Docker"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "One app, three ways to run it",
+          "1",
+          "Flask app",
+          "Dashboard with status totals, create, read, edit and delete, search, filter tabs and status charts.",
+          "2",
+          "Validation",
+          "Required fields, length limits, confidence between 0 and 1, decision must be pending, approved or rejected.",
+          "3",
+          "Render",
+          "render.yaml blueprint: free web service plus free PostgreSQL; the connection string is injected, no secret in the repo.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Tested, deployed and persistent",
+          "29 / 29",
+          "pytest tests pass, on an in-memory SQLite database",
+          "HTTP 200",
+          "/health on Render returned database ok and status ok",
+          "Restart",
+          "Review RENDER-TEST-001 survived a service restart on 27 Oct 2026",
+          "< 5 s",
+          "Wake-up time after the free service spun down when idle"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Locally or in Docker",
+          "Local: SQLite in instance/, no cloud account",
+          "Docker: app plus Postgres 17 on port 5050",
+          "/health answers 200, or 503 if the database is down",
+          "Render: New → Blueprint reads render.yaml",
+          "$ flask --app app init-db",
+          "$ flask --app app seed-db",
+          "$ flask --app app run --debug",
+          "$ docker compose up -d --build",
+          "$ open http://localhost:5050",
+          "$ pytest   # 29 passed"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Model and app",
+          "One Review table in Flask-SQLAlchemy, then the CRUD routes and the dashboard.",
+          "2",
+          "Validation",
+          "A validate_review function that cleans input and returns errors per field.",
+          "3",
+          "Tests",
+          "pytest with an in-memory SQLite database for every route and the health check.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "SQLite does not survive on Render",
+          "The free service has an ephemeral disk, so a file database is lost on restart. Fix: managed PostgreSQL.",
+          "Database URL format",
+          "Render gives postgres:// URLs. Fix: rewrite them for the psycopg 3 driver.",
+          "Free plan sleeps",
+          "The service spins down after about 15 minutes idle. Fix: documented it; the first visit takes about 5 s.",
+          "Port 5000 taken",
+          "The local Docker registry uses 5000. Fix: map the Docker app to port 5050."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Reviewer login",
+          "Single sign-on so only the review team can read or change reviews.",
+          "CSRF protection",
+          "Protect every POST form against cross-site requests.",
+          "Migrations",
+          "Use Alembic instead of create_all().",
+          "CI and hosting",
+          "Tests on every pull request, and a paid database before the free one expires on 26 Nov 2026."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "MODEL REVIEW BOARD",
+        "lines": [
+          "Reviewed before it ships",
+          "29 / 29 tests · deployed on Render with PostgreSQL · runs in Docker",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/monitoring-in-ml.pptx": {
+    "file": "decks/monitoring-in-ml.pptx",
+    "name": "monitoring-in-ml",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MONITORING IN ML",
+        "lines": [
+          "Catch drift\nbefore it hurts",
+          "Evidently, Prefect, Postgres, Grafana, Prometheus and Alertmanager on NYC green taxi data",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem",
+          "A model trained on January 2024 keeps scoring new months",
+          "Trips get longer and zones change over time",
+          "Nobody notices drift unless something tells them",
+          "The data and goal",
+          "NYC TLC green taxi trips: Jan 2024, Feb, May and Aug 2025",
+          "Features: pickup zone, dropoff zone, distance",
+          "Goal: measure drift, store it, see it, alert on it, retrain"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "From notebook to alerting stack",
+          "1",
+          "Model + MLflow",
+          "Linear regression on Jan 2024, registered with a production alias.",
+          "2",
+          "Drift checks",
+          "Wasserstein and Jensen-Shannon by hand, then Evidently reports.",
+          "3",
+          "Prefect flow",
+          "Scores a month, runs Evidently, writes one row to Postgres; Grafana plots it.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Real numbers from the runs",
+          "5.07 min",
+          "Baseline RMSE on the January 2024 holdout",
+          "0 → 4 of 4",
+          "Drifted columns: Feb 2025 none, May 1, Aug all 4",
+          "0.009 → 0.312",
+          "Prediction drift, Feb vs Aug 2025 (threshold 0.1)",
+          "6.06 → 5.85",
+          "RMSE on May 2025 after retraining; v2 promoted"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW ALERTING FLOWS",
+        "lines": [
+          "Two independent paths",
+          "Prefect flow → Postgres drift_metrics",
+          "Exporter → Prometheus rules → Alertmanager → inbox",
+          "Grafana rules on Prometheus and Postgres → inbox",
+          "Exporter or DB down suppresses the drift alerts",
+          "$ docker compose up -d",
+          "$ uv run prefect server start",
+          "$ uv run src/prefect_deploy.py",
+          "Grafana       127.0.0.1:3002",
+          "Prometheus    127.0.0.1:9091",
+          "Alertmanager  127.0.0.1:9094"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Train and track",
+          "Ran notebook 01: baseline model in MLflow with the production alias.",
+          "2",
+          "Measure drift",
+          "Notebooks 02 and 03: statistical distances, Evidently reports, reference dataset.",
+          "3",
+          "Batch monitoring",
+          "Prefect deployment for Feb, May and Aug 2025 into Postgres and Grafana.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Ports already taken",
+          "Another Grafana on 3000 and Prometheus on 9090. Fix: 3002 and 9091, all on 127.0.0.1, overridable in .env.",
+          "Flapping alerts",
+          "Slow scrapes on a busy Mac made series vanish. Fix: max_over_time windows and a longer scrape timeout.",
+          "Who alerts when the alerter dies",
+          "The inbox lived in the exporter. Fix: a separate alert-inbox service.",
+          "Retraining isn't a cure",
+          "The May model did worse on August than the old one did."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Real notifications",
+          "Email or Slack receivers with secrets from files.",
+          "Retrain on a window",
+          "Train on several recent months and gate promotion on the newest batch.",
+          "Live predictions",
+          "Monitor an API's traffic instead of offline batches.",
+          "Run it in CI",
+          "promtool and pytest on every pull request."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "MONITORING IN ML",
+        "lines": [
+          "Drift is raised automatically",
+          "Aug 2025: 4 of 4 columns drifted · prediction drift 0.312 · alert fired",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Opps.pptx": {
+    "file": "decks/Opps.pptx",
+    "name": "Opps",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "CLEAN CODE, OOP & PYDANTIC",
+        "lines": [
+          "Same behaviour,\ncleaner code",
+          "Refactoring Python, writing classes and validating data with Pydantic",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem and data",
+          "Hard-to-read code is costly to maintain",
+          "loans.csv: 30 rows, 9 columns",
+          "Month, amount, borrower, term, rate, income …",
+          "The goal",
+          "Refactor variables and functions",
+          "Model behaviour with classes",
+          "Validate inputs with Pydantic v2"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Four notebooks, 20 exercises",
+          "1",
+          "01 Variables",
+          "7 exercises: intent-revealing names, named constants, DRY column names, regex named groups.",
+          "2",
+          "02 Functions",
+          "9 exercises: one train_model helper for three models, one task per function, no side effects, no flags.",
+          "3",
+          "03 OOP",
+          "2 exercises: a first class, then BankAccount with a subclass that overrides withdraw.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Every notebook runs clean",
+          "4 / 4",
+          "Notebooks ran top to bottom with 0 error cells, in CI and locally (15 Nov 2026)",
+          "100.0",
+          "Accuracy of the 3 models via one helper (23 Nov run: tree 83.3, forest and NB 100; unseeded models, 6-row test set)",
+          "$128.50",
+          "BankAccount: $100 + $50 deposit − $20 withdrawal − $1.50 fee",
+          "7 and 3",
+          "Validation errors Pydantic caught in the bad inputs to the two models"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "EXAMPLE",
+        "lines": [
+          "One helper instead of three copies",
+          "Bad example: the same train-and-score code pasted 3 times",
+          "Refactor: one function, one task",
+          "Type hints and no mutated arguments",
+          "Same models, same output range: 83.3–100.0 (unseeded)",
+          "for model in (DecisionTreeClassifier(),",
+          "RandomForestClassifier(),",
+          "GaussianNB()):",
+          "score = train_model(model, data)",
+          "Accuracy (DecisionTreeClassifier): 100.0",
+          "Accuracy (RandomForestClassifier): 100.0"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Variables",
+          "Renamed, named constants, removed magic numbers and mental mapping (7 exercises).",
+          "2",
+          "Functions",
+          "Extracted helpers, one task each, no side effects or flags (9 exercises).",
+          "3",
+          "OOP",
+          "Built BankAccount with checks, then a fee subclass.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Wrong kernel",
+          "Notebook 01 had its kernel set to SQL. Fix: restored the Python kernel so it runs in CI.",
+          "Proving nothing changed",
+          "A refactor must keep behaviour. Fix: compare outputs with the bad example, e.g. 100.0 on all three models.",
+          "Tiny test split",
+          "Only 6 of 30 rows, so 100% accuracy means little. Noted as a behaviour check only.",
+          "Securing JupyterLab",
+          "Docker exposes a notebook server. Fix: bind to localhost and read the token from a git-ignored .env."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "A src/ package",
+          "Move BankAccount, Person and the helpers into modules with pytest tests.",
+          "Linting",
+          "Add ruff to CI so style is checked, not only that cells run.",
+          "Type checking",
+          "Run mypy or ty now that the code has type hints.",
+          "A real codebase",
+          "Apply the same steps to a large real notebook (done later in King County)."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "CLEAN CODE, OOP & PYDANTIC",
+        "lines": [
+          "Readable code,\nsame results",
+          "20 exercises · 4 / 4 notebooks clean in CI · 18 pytest tests · bad data caught by Pydantic",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/pandas-and-numpy.pptx": {
+    "file": "decks/pandas-and-numpy.pptx",
+    "name": "pandas-and-numpy",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "PANDAS AND NUMPY",
+        "lines": [
+          "From raw CSVs\nto first insights",
+          "Loading, cleaning, grouping and plotting real data with pandas",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "Five CSVs: wine quality, iris, abalone, Seattle weather",
+          "Bike share trips from February 2014",
+          "Real, messy data: missing values and outliers",
+          "The goal",
+          "Learn Series, DataFrame, .loc and .iloc",
+          "Filter, group, summarise and plot",
+          "A first end-to-end EDA on the bike share data"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Five pandas notebooks, run end to end",
+          "1",
+          "Pandas basics",
+          "Series, DataFrame, indexing, .loc and .iloc.",
+          "2",
+          "Wine practice",
+          "Filters, groupby means, a total_acidity column, nlargest. 15 of 15 challenges.",
+          "3",
+          "Visualization",
+          "Histograms, scatter, box and bar charts with .plot(). 5 challenges.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS: BIKE SHARE EDA",
+        "lines": [
+          "144,015 trips in one month",
+          "144,015",
+          "Trips: 113,647 by subscribers, 30,368 by customers",
+          "9,838",
+          "Trips from the busiest station, San Francisco Caltrain (Townsend at 4th)",
+          "5,695",
+          "Trips longer than one hour, my threshold for a long trip",
+          "6,130",
+          "Missing values, all in zip_code; every other column is complete"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS: WHAT THE DATA SHOWS",
+        "lines": [
+          "Patterns found with groupby",
+          "1,068 s",
+          "Median customer trip vs 471 s for subscribers (means 3,630 s vs 590 s)",
+          "0.123 → 0.068",
+          "Average chlorides falls from wine quality 3 to quality 8 (1,599 red wines)",
+          "3.76 cm",
+          "Mean iris petal length (median 4.35, std 1.76) across 150 flowers",
+          "Bimodal",
+          "Petal length has two peaks: setosa has short petals, the other two species long ones"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "HOW IT WORKS",
+        "lines": [
+          "The pandas toolkit I used",
+          "Load with read_csv, inspect with shape, info, describe",
+          "Boolean masks to filter rows",
+          "groupby and crosstab to summarise",
+          ".plot() for quick charts",
+          "df = pd.read_csv(path)",
+          "df.columns = (df.columns",
+          ".str.lower()",
+          ".str.replace(' ', '_'))",
+          "long_trip = df['duration'] > 3600",
+          "long_trip.sum()            # 5695"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Basics",
+          "Series, DataFrame and indexing with .loc and .iloc.",
+          "2",
+          "Wine practice",
+          "Inspect, filter, group and add columns: 15 challenges.",
+          "3",
+          "Visualization",
+          "Quick charts with .plot(): 5 practice challenges.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Messy column names",
+          "Spaces and capitals made columns awkward. Fix: rename everything to snake_case first.",
+          "Extreme trip durations",
+          "A few trips last days, so means mislead. Fix: compare medians and set a 1-hour threshold.",
+          "Station names",
+          "Normalised names were computed but not assigned back. Still open: the table shows the original names.",
+          "Unfinished notebooks",
+          "NumPy and More Pandas were not reached; those exercises are still placeholders."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Finish NumPy",
+          "Complete the 14 open NumPy practice challenges.",
+          "Finish More Pandas",
+          "Datetime, combining DataFrames and the last 15 practice challenges.",
+          "Time patterns",
+          "Parse start_date as a datetime; look at trips by hour and weekday.",
+          "Write it up",
+          "Fix the station-name step and turn the EDA into a short summary with key charts."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "PANDAS AND NUMPY",
+        "lines": [
+          "Ask the data\na clear question",
+          "144,015 trips · 5,695 over an hour · 5 of 5 pandas notebooks run",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/prompt-engineering.pptx": {
+    "file": "decks/prompt-engineering.pptx",
+    "name": "prompt-engineering",
+    "slideCount": 18,
+    "sizeKB": 85,
+    "slides": [
+      {
+        "index": 1,
+        "title": "PROJECT GUIDE",
+        "lines": [
+          "Prompt Engineering",
+          "with LangChain",
+          "Guiding a language model with better prompts,",
+          "from a first template to tested few-shot prompts",
+          "Jeevan D",
+          "LangChain · Groq · gpt-oss-20b"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THIS PROJECT IS ABOUT",
+        "lines": [
+          "Better prompts, not a new model",
+          "Prompt engineering is designing the input to a large language model so it returns the output you want, without retraining it.",
+          "1",
+          "Control",
+          "Ask for a specific format, tone or type of answer",
+          "2",
+          "Less effort",
+          "Accurate answers without fine-tuning a model",
+          "3",
+          "Low cost",
+          "Get more out of an existing pre-trained model"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "THE WORKFLOW",
+        "lines": [
+          "From a question to a usable answer",
+          "1",
+          "User input",
+          "the question or request",
+          "2",
+          "Prompt template",
+          "four-part structure",
+          "3",
+          "Examples or context",
+          "few-shot pairs or documents",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "CORE CONCEPT",
+        "lines": [
+          "The four-part prompt structure",
+          "Answer the question based on the context",
+          "below. If you can’t answer, say “I don’t know”.",
+          "Context: LangChain is a framework for",
+          "building applications with LLMs…",
+          "Question: {query}",
+          "Answer:",
+          "Instruction",
+          "What the model should do",
+          "Context",
+          "Extra knowledge from documents or data"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "LEARNING PATH",
+        "lines": [
+          "Five files, in order",
+          "1",
+          "Prompt engineering workflow",
+          "Read",
+          "The pipeline and the four-part structure",
+          "2",
+          "Intro to LangChain",
+          "Notebook",
+          "Connect a Groq model, templates, chains, batch",
+          "3",
+          "Prompt engineering"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "NOTEBOOK 2 · LANGCHAIN",
+        "lines": [
+          "Pipe components into a chain",
+          "llm = create_chat_model(temperature=0.1)",
+          "prompt = PromptTemplate.from_template(",
+          "\"Question: {question}\\nAnswer:\")",
+          "chain = prompt | llm | StrOutputParser()",
+          "chain.invoke({\"question\": \"What is RAG?\"})",
+          "chain.batch([{...}, {...}, {...}])",
+          "Template",
+          "Keeps the prompt fixed and swaps in {question}",
+          "Chain",
+          "prompt | llm | parser, read left to right"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "NOTEBOOK 3 · FEW-SHOT PROMPTING",
+        "lines": [
+          "Show the format, don’t just describe it",
+          "Without examples",
+          "The model guesses the layout: headings, lengths and styles change from run to run.",
+          "With 2–3 examples",
+          "The model copies the pattern, for example a consistent Markdown FAQ for any new data.",
+          "FewShotPromptTemplate, built from four parts:",
+          "prefix",
+          "the task",
+          "examples",
+          "input → output pairs",
+          "example_prompt"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "NOTEBOOK 4 · THE BIG IDEA",
+        "lines": [
+          "Test prompts like code",
+          "Same test cases, every prompt version, side by side. Keep the one that is most consistent, not the one that looked best once."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "NOTEBOOK 4 · TESTING AND ITERATION",
+        "lines": [
+          "Three prompt versions, one test set",
+          "Evaluation set: 4 support messages",
+          "Damaged package",
+          "Expect: high urgency, replacement",
+          "Password reset",
+          "Expect: account, not urgent",
+          "Double charge",
+          "Expect: billing, fairly urgent",
+          "Sustainability question",
+          "Expect: product, low urgency",
+          "v1 Baseline"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "YOUR TASKS",
+        "lines": [
+          "The four exercises in notebook 4",
+          "1",
+          "Add a support case",
+          "Append it to support_cases, then run all three prompt versions on it",
+          "2",
+          "Return JSON instead of bullets",
+          "Double the braces {{ }} so the template does not read them as variables",
+          "3",
+          "Add a returns few-shot example",
+          "Compare two vs three examples on a refund message",
+          "4"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "EXERCISE RESULTS · REAL RUN",
+        "lines": [
+          "Different prompts, different labels",
+          "Case",
+          "Baseline",
+          "Improved",
+          "Few-shot",
+          "Damaged package",
+          "high / damaged",
+          "high / returns",
+          "high / product",
+          "Password reset",
+          "medium / password"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "ISSUES WE FIXED",
+        "lines": [
+          "Two problems the real run uncovered",
+          "Answer cut off",
+          "Incomplete provider response: length",
+          "gpt-oss thinks before answering, and that counts toward max_tokens. One question used 495 tokens on one run and 992 on the next.",
+          "Fix: Notebook 2: max_tokens 512 → 2048",
+          "Rate limit (429)",
+          "8,000 tokens per minute on a free Groq account",
+          "batch() sends several prompts at once, so a run briefly goes over the limit and stops.",
+          "Fix: Notebooks 2 and 4: wait and retry, up to 8 attempts"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "HOW TO DO IT",
+        "lines": [
+          "From setup to finished exercises",
+          "1",
+          "Install",
+          "uv sync",
+          "2",
+          "Add an API key",
+          "cp .env.example .env, then set GROQ_API_KEY",
+          "3",
+          "Open the project",
+          "code ~/Projects/prompt-engineering",
+          "4"
+        ]
+      },
+      {
+        "index": 14,
+        "title": "TAKING IT FURTHER",
+        "lines": [
+          "Two projects to build next",
+          "Job application assistant",
+          "Paste a job posting",
+          "Extract requirements with a template",
+          "Sort skills with few-shot examples",
+          "Chain a cover-letter outline",
+          "Content transformation pipeline",
+          "Meeting notes → action items",
+          "Few-shot examples of the target format",
+          "extract | llm | format | llm | parser",
+          "Batch-process many documents"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "TAKEAWAYS",
+        "lines": [
+          "Five habits that make prompts reliable",
+          "1",
+          "Structure",
+          "Instruction, context, input, output indicator",
+          "2",
+          "Show, don’t tell",
+          "Few-shot examples fix the format",
+          "3",
+          "Test",
+          "Fixed cases, low temperature, compare versions",
+          "4"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Set up",
+          "uv environment, a free Groq API key in .env, and the .venv kernel in VS Code.",
+          "2",
+          "Learn the basics",
+          "Notebooks 2 and 3: prompt templates, LangChain chains and few-shot prompting.",
+          "3",
+          "Do the exercises",
+          "Notebook 4: a new support case, JSON output, a returns example, temperature.",
+          "4"
+        ]
+      },
+      {
+        "index": 17,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Answers cut off",
+          "Reasoning tokens count toward max_tokens (495 one run, 992 the next). Fix: 512 → 2048.",
+          "Rate limit (429)",
+          "Free Groq allows 8,000 tokens per minute and batch() went over. Fix: wait and retry, up to 8 times.",
+          "Labels not comparable",
+          "The baseline prompt invented its own topic names. Fix: list the allowed topics in the prompt.",
+          "Output never identical",
+          "Even at temperature 0.1 the wording changed on every run; only the labels stayed stable."
+        ]
+      },
+      {
+        "index": 18,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Define every topic",
+          "The wrong-size case was labeled product: the prompt names topics but never defines them.",
+          "A bigger test set",
+          "More cases with expected labels, so each prompt version gets an accuracy score.",
+          "Prompt tests in CI",
+          "Re-run the evaluation set automatically whenever a prompt changes.",
+          "Build the next projects",
+          "A job application assistant and a content transformation pipeline."
+        ]
+      }
+    ]
+  },
+  "decks/rail-delay-copilot.pptx": {
+    "file": "decks/rail-delay-copilot.pptx",
+    "name": "rail-delay-copilot",
+    "slideCount": 18,
+    "sizeKB": 7032,
+    "slides": [
+      {
+        "index": 1,
+        "title": "RAIL DELAY COPILOT · NEUEFISCHE CAPSTONE",
+        "lines": [
+          "Will I make\nmy connection?",
+          "Live delays from 7 sources, a delay model, a catch-my-train check and a passenger-rights copilot",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Why a collector comes first",
+          "Passenger questions",
+          "Is my S5 late right now?",
+          "Will I catch the 9:05 ICE in Hamburg?",
+          "Does rain, frost or a holiday change it?",
+          "What do I get back after 60 minutes late?",
+          "What a model needs",
+          "Planned vs real times per train and stop",
+          "How a delay grew over time, no look-ahead",
+          "Weather, warnings and holidays per station",
+          "Weeks of history, so collection starts now"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "DATA SOURCES",
+        "lines": [
+          "Seven sources, each on its own schedule",
+          "gtfs.de live",
+          "GTFS-Realtime for all of Germany every 15 min, no key; we keep our 5 stations.",
+          "gtfs.de timetable",
+          "National GTFS (350 MB, weekly): which train and line, and its planned time.",
+          "DB Timetables",
+          "Platforms, cancellations, delay-cause codes every 5 min; live since 5 Dec.",
+          "DWD weather + radar",
+          "Hourly weather per station; 5-minute radar with a 2-hour nowcast.",
+          "DWD warnings",
+          "Storm, frost, ice, heavy rain in force at each station, every 15 min."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "FIRST RESULTS",
+        "lines": [
+          "4-5 December 2026, first cycles",
+          "10,284",
+          "Rail stop times at our 5 stations, from 2.7 GB of national stop times",
+          "328",
+          "Live train updates at our stations in the first gtfs.de snapshot",
+          "887",
+          "DB delay changes and 1,063 delay messages in the first DB cycle",
+          "11 + 394",
+          "DWD warnings in force (frost night) and holiday days stored"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "WEB UI",
+        "lines": [
+          "Pick any station, see its trains, weather and rain",
+          "Navy departure-board look · split-flap delay digits · pulsing map dots · chart lines draw in · phone"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "ALL OF GERMANY",
+        "lines": [
+          "Every rail route, every station, delays right now",
+          "1,160 routes by kind · 8,472 stations · 21,507 trains in one snapshot, 92% within 5 minutes"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "CATCH MY TRAIN",
+        "lines": [
+          "Will I make it? Leave-by time from where you are",
+          "Train from a ticket PDF, the board or typed · walk, bike, bus (Transitous) · live delay · countdown"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "CATCH MY TRAIN",
+        "lines": [
+          "From, to, and the arrival at your destination",
+          "Any German station · departures show dep and arr at the destination, planned vs expected · 'arrival unknown' when DB has none"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "DELAY MODEL",
+        "lines": [
+          "Does it beat the delay on the board?",
+          "Data: every live observation joined to the final delay, no look-ahead",
+          "Features known then: delay shown, minutes ahead, line, hour, holiday, recent line delay, rain, gusts, warnings",
+          "LightGBM quantiles p10 / p50 / p90 on the change of the delay",
+          "Baseline: the delay shown now; rolling-origin backtest, retrained daily",
+          "Honest: 2 days of data, few folds; gain not proven yet",
+          "6 Dec, 15+ min ahead  stops  model  board",
+          "run 12:27 UTC          437   4.45   4.58 min",
+          "run 13:28 UTC          457   4.45   4.49 min",
+          "run 16:55 (deployed)   610   4.27   4.47 min",
+          "better: +2.9 / +1.0 / +4.5 % (all: +0.4 / -0.8 / +3.0)"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "MODEL & COPILOT",
+        "lines": [
+          "Forecast vs actual, drift, cited copilot",
+          "Any station (Koeln shown) · delayed connections across Germany, actual vs forecast · drift · cited copilot"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "COPILOT + MLOPS",
+        "lines": [
+          "Tools, sources, pipeline, drift, retention",
+          "Copilot",
+          "Groq → Gemini → OpenRouter → Mistral → Ollama, then rules; numbers only from tools.",
+          "Passenger rights",
+          "EU 2021/782, EVO, DB, Deutschlandticket in rag-lab; answers cite [1], [2].",
+          "dbt",
+          "train_events fact + 39 data tests incl. no look-ahead; dbt build in CI.",
+          "Prefect + MLflow",
+          "Daily flow: dbt build → retrain → MLflow run with backtest, drift and dbt results.",
+          "Drift",
+          "PSI vs training deciles, live MAE / backtest MAE; Prometheus alerts and Grafana."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "WEB UI",
+        "lines": [
+          "Dark mode, and a station added from the search",
+          "Every chart colour is validated for colour-blind readers in both themes; status always comes with a label"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "ENGINEERING",
+        "lines": [
+          "Built like my other services",
+          "Storage",
+          "PostgreSQL; a change log row only when a delay changes, with the time observed.",
+          "API + UI",
+          "FastAPI on :8820 serves a React + Leaflet UI at / and the JSON API; strict CSP.",
+          "Monitoring",
+          "Prometheus metrics, 8 alerts (data, key, model, drift, copilot, backups), Grafana panels.",
+          "Security",
+          "Key only in .env, read-only non-root container, defusedxml, gitleaks in CI.",
+          "Tests",
+          "139 tests on SQLite and PostgreSQL in CI (92%); dbt build; UI build, npm audit."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "TRY IT",
+        "lines": [
+          "One command, every port on 127.0.0.1",
+          "Web UI at http://127.0.0.1:8820/",
+          "Docker Compose or the Portainer stack",
+          "Postgres on 127.0.0.1:5440 for analysis",
+          "gtfs.de and weather need no key",
+          "DB key in .env (DB_API_BASE for the test gateway)",
+          "$ docker compose up -d --build",
+          "$ curl 127.0.0.1:8820/live/Stade",
+          "$ curl 127.0.0.1:8820/warnings/Stade",
+          "$ curl 127.0.0.1:8820/rain/Stade",
+          "$ curl 127.0.0.1:8820/holidays"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Pick the problem",
+          "My own line, Stade – Hamburg: S5 and RE5.",
+          "2",
+          "Find free data",
+          "gtfs.de, DWD via Bright Sky, holidays APIs, DB API Marketplace.",
+          "3",
+          "Collector",
+          "Rate-limited clients, per-source schedules, raw archive.",
+          "4"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "DB access",
+          "Operator-only APIs, then 401s: the app was subscribed to a review product on DB's test gateway.",
+          "Big timetable",
+          "2.7 GB of stop times: streamed and filtered to 10,284 rows in about 4 minutes.",
+          "Stale key in Docker",
+          "A single-file mount missed edits; a folder mount fixed it.",
+          "All of Germany",
+          "No times in the live feed: 146,684 trips packed into one row each give planned times."
+        ]
+      },
+      {
+        "index": 17,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More history",
+          "Weeks of data before trusting the model's gain.",
+          "Arrival delays",
+          "Train on arrival at the destination, not only at my stations.",
+          "Connections",
+          "Model the connecting train's delay too.",
+          "Public demo",
+          "A hosted read-only demo with sample data."
+        ]
+      },
+      {
+        "index": 18,
+        "title": "RAIL DELAY COPILOT",
+        "lines": [
+          "Know before you run",
+          "7 sources · delay model · copilot with sources · 139 tests",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/service-monitoring-and-alerting.pptx": {
+    "file": "decks/service-monitoring-and-alerting.pptx",
+    "name": "service-monitoring-and-alerting",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "SERVICE MONITORING & ALERTING",
+        "lines": [
+          "Is the model\nservice healthy?",
+          "Uptime, traffic, latency, errors and an alert for a deployed spam classifier",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The service",
+          "FastAPI spam classifier (model.bin)",
+          "GET /spam_detection_path/{message}",
+          "Returns spam or ham with a probability",
+          "Request metrics at /metrics",
+          "The monitoring",
+          "Prometheus scrapes every 30 s",
+          "InstanceDown alert: up < 1 for 5 min",
+          "Grafana dashboard provisioned from files",
+          "All three in one Docker Compose stack"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS DONE",
+        "lines": [
+          "Lessons and five experiments",
+          "1",
+          "Explore the API",
+          "Called every route; 7 example messages labelled as expected.",
+          "2",
+          "Two new panels",
+          "Failed requests per minute and p95 response time, versioned in the dashboard JSON.",
+          "3",
+          "Baseline",
+          "Both targets up = 1, no alerts.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "The alert works, with a delay",
+          "6:40",
+          "From outage to alert: 30 s scrape + 1 min evaluation + 5 min wait",
+          "8.1 ms",
+          "Average prediction latency during the burst (25.9 ms for the first calls)",
+          "95 ms",
+          "p95 for every route: an artefact, the default buckets start at 100 ms",
+          "5",
+          "Dashboard panels: 3 starter panels + 2 added"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "BREAK IT ON PURPOSE",
+        "lines": [
+          "From healthy to firing and back",
+          "docker compose stop model-service",
+          "up = 0 after one scrape",
+          "Pending for 5 minutes, then firing",
+          "Still firing for up to a minute after the restart",
+          "16:19:45  service stopped",
+          "16:20:22  up{model-service} = 0",
+          "16:21:23  InstanceDown pending",
+          "16:26:25  InstanceDown firing",
+          "16:26:27  service started, up = 1",
+          "16:28:03  no alerts"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Run",
+          "Started the model service, Prometheus and Grafana with Docker Compose.",
+          "2",
+          "Explore",
+          "Called every route and read the raw counters at /metrics.",
+          "3",
+          "Query",
+          "Read the scrape config and alert rule; ran the PromQL queries.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Port clash",
+          "Prometheus and Grafana use 9090 and 3000, like another stack. Fix: stopped that stack while experimenting.",
+          "Invisible error",
+          "The single 404 never showed as an increase: its series started at 1. Fix: an error panel over a longer window.",
+          "Fake p95",
+          "Every route showed 95 ms. Cause: no histogram bucket below 100 ms.",
+          "Counters reset",
+          "After the restart the prediction route vanished from the 5-minute query until it got traffic again."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Error-rate alert",
+          "Fire on the 5xx share, since up stays 1 while every prediction fails.",
+          "Finer buckets",
+          "5, 10, 25, 50 ms so the p95 is real.",
+          "Alertmanager",
+          "Send the alert to mail, Slack or Discord.",
+          "Model signals",
+          "Share of spam predictions and the probability distribution, to notice drift."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "SERVICE MONITORING & ALERTING",
+        "lines": [
+          "Know before the users do",
+          "InstanceDown firing 6 min 40 s after an outage · 5 dashboard panels",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Testing-for-ml.pptx": {
+    "file": "decks/Testing-for-ml.pptx",
+    "name": "Testing-for-ml",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "TESTING FOR ML",
+        "lines": [
+          "Can we trust\nthis model?",
+          "Testing a movie-review sentiment classifier: its behavior, its code and its data",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The model",
+          "Labels IMDb movie reviews as positive or negative",
+          "25,000 labeled reviews from Hugging Face",
+          "TF-IDF on words and word pairs, then logistic regression",
+          "The goal",
+          "Accuracy alone is not enough to trust a model",
+          "Test how it behaves, how the code runs and what data goes in",
+          "Turn notebook code into a tool that tests can run"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "THE APPROACH",
+        "lines": [
+          "Four layers of testing",
+          "1",
+          "Behavioral tests",
+          "Rewording keeps the label, opposite reviews flip it, and “Good” and “Bad” are classified correctly.",
+          "2",
+          "Refactor into a tool",
+          "Notebook code moved into a SentimentClassifier class and a command-line tool with train and predict.",
+          "3",
+          "Integration tests",
+          "pytest runs the real commands end to end and checks the model file and the prediction CSV they write.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Every layer passed",
+          "89%",
+          "Accuracy on 500 held-out reviews (precision 0.87, recall 0.90, F1 0.89)",
+          "3 of 3",
+          "Behavioral checks passed: invariance, directional and minimum functionality",
+          "5 of 5",
+          "Integration tests passed, 2 of them new for the evaluate command",
+          "2 errors",
+          "Caught in deliberately broken data; the clean data passed all 5 rules"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "WHAT I ADDED",
+        "lines": [
+          "A new evaluate command",
+          "Loads a saved model and scores it on any labeled CSV",
+          "Prints accuracy, precision, recall and F1",
+          "Rejects data without labels with a clear error",
+          "Covered by two new integration tests",
+          "$ python -m src.main evaluate \\",
+          "-d data/imdb_small.csv",
+          "Evaluation on 1000 reviews:",
+          "Accuracy   0.89",
+          "Precision  0.88",
+          "Recall     0.91"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "EXTRA: BEYOND THE COURSE",
+        "lines": [
+          "From tested model to running service",
+          "FastAPI",
+          "POST /predict labels up to 100 reviews with a confidence score; /health says whether a model is loaded.",
+          "Prefect pipeline",
+          "Data checks → train → evaluate → quality gate → save. 0.76 held-out accuracy on 200 reviews.",
+          "MLflow",
+          "Each run logs its settings, metrics, gate result and model file, failed runs included.",
+          "Docker",
+          "One image trains a model on first start and serves the API; the tests pass inside it too.",
+          "CI",
+          "GitHub Actions runs all 12 tests, then builds the image and calls /predict."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Set up",
+          "Installed the environment with uv and got the notebook kernel working in VS Code.",
+          "2",
+          "Train the model",
+          "Explored the reviews, removed HTML line breaks, trained and saved the baseline model.",
+          "3",
+          "Behavioral tests",
+          "Checked invariance, directional and minimum functionality with assertions.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "The kernel would not connect",
+          "VS Code was running from its installer disk image. Fix: run it from Applications.",
+          "A slow, large dataset",
+          "The full IMDb set downloads 25,000 reviews. Fix: subsets in the notebook, a 1,000-row CSV for tests.",
+          "Tests touching real files",
+          "Tests could replace the saved model. Fix: each test runs in its own temporary folder.",
+          "Unlabeled data",
+          "evaluate crashed without a label column. Fix: check the columns first and show a clear error."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Behavioral tests in pytest",
+          "Today they only run when someone opens the notebook.",
+          "MLflow model registry",
+          "Promote a model to production and let the API load that version.",
+          "Harder behavioral cases",
+          "Negation (“not good”), sarcasm and typos, where simple models fail.",
+          "Friendlier CLI",
+          "Choose the output file, and a clear error when the model is missing."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "TAKEAWAY",
+        "lines": [
+          "Accuracy is one test.\nThere are four more.",
+          "Behavior, code and data tests together make the model safe to change.",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Unit-integration-testing.pptx": {
+    "file": "decks/Unit-integration-testing.pptx",
+    "name": "Unit-integration-testing",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "PACKAGING, UNIT & INTEGRATION TESTING",
+        "lines": [
+          "Does my data code\nstill work?",
+          "Packaging Python code and covering it with unit, data and integration tests",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The data",
+          "measurementRectanglesMissing.csv: 80 rows",
+          "Jeans pocket measurements with missing values",
+          "Temp text files and SQLite DBs made in tests",
+          "The goal",
+          "Package code in a proper source layout",
+          "Unit, data and integration tests with pytest",
+          "Run every module's tests on each push"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Five modules and CI",
+          "1",
+          "Packaging",
+          "Source layout with an example package; add_one().",
+          "2",
+          "Unit tests",
+          "divide, is_palindrome and email generation, with parametrized cases and divide by zero.",
+          "3",
+          "Data tests",
+          "Mean/min/max imputation and two transformations, compared as Series and DataFrames.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "47 of 47 tests pass",
+          "47 / 47",
+          "Tests passed in the local run on 15 Nov 2026 (19 + 22 + 2 + 4 per module)",
+          "31 + 16",
+          "31 tests I wrote, plus 16 in the course's *_solution test files",
+          "2 / 2",
+          "Integration tests pass: the text-file and the SQLite pipelines",
+          "CI green",
+          "GitHub Actions run on 23 Oct 2026 passed 19, 22, 2 and 4 tests"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Per-module test runs",
+          "uv sync --locked builds one shared .venv",
+          "Imports resolve from each module folder",
+          "So pytest runs inside each module",
+          "CI repeats the same steps on Ubuntu",
+          "$ uv sync --locked",
+          "$ cd 04-intro-to-integration-testing",
+          "$ ../.venv/bin/python -m pytest -q tests",
+          "..                        [100%]",
+          "2 passed"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Package",
+          "Set up the src layout and implemented add_one().",
+          "2",
+          "Unit tests",
+          "Wrote functions and parametrized tests, including errors.",
+          "3",
+          "Data tests",
+          "Imputation and transformations on pandas, with fixtures on the CSV.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Imports per module",
+          "Each module resolves src from its own folder, so one pytest run fails. Fix: run pytest inside each module.",
+          "No tests for module 01",
+          "Packaging has no test folder. Fix: CI runs a one-line add_one(3) == 4 check.",
+          "Comparing pandas results",
+          "Plain == on Series and DataFrames is not one true/false. Fix: pandas.testing asserts.",
+          "Real I/O in tests",
+          "Integration tests need files and a database. Fix: tmp_path_factory fixtures with temp SQLite."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Coverage",
+          "Add pytest-cov to CI and report a coverage number.",
+          "Edge cases",
+          "All-missing Series and non-numeric columns in imputation.",
+          "Error handling",
+          "Missing input file or table in the pipelines, with tests.",
+          "One command + linting",
+          "Root pytest config for the whole suite; ruff and a type checker in CI."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "PACKAGING, UNIT & INTEGRATION TESTING",
+        "lines": [
+          "Change code, keep trust",
+          "47 / 47 tests passing · 2 integration pipelines · checked in CI on every push",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Vector-databases-and-rag-pipelines.pptx": {
+    "file": "decks/Vector-databases-and-rag-pipelines.pptx",
+    "name": "Vector-databases-and-rag-pipelines",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "VECTOR DATABASES AND RAG PIPELINES",
+        "lines": [
+          "Find the evidence,\nthen answer",
+          "Five notebooks: chunking, embeddings, FAISS, a cited RAG pipeline and retrieval evaluation",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "One small handbook, five steps",
+          "The corpus",
+          "12 short course policies (refunds, MFA, API limits ...)",
+          "Shared by all five notebooks",
+          "Each policy carries doc_id, title and section",
+          "The stack",
+          "NumPy hash vectors and FAISS (01-03)",
+          "MiniLM embeddings + Qdrant local mode (04-05)",
+          "LangChain with Groq for the live answers"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "One exercise per notebook, plus play.py",
+          "01 · Chunking",
+          "Searched 120 splitter settings against five constraints.",
+          "02 · Similarity",
+          "Retrieved the password-reset policy and read the scores.",
+          "03 · FAISS",
+          "Swept nprobe and compared IVF with exact search.",
+          "04 · RAG",
+          "Calibrated the evidence threshold; live answers with citation checks.",
+          "05 · Evaluation",
+          "HitRate@k and MRR, validation set, decision record."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Chunking and approximate search",
+          "18 / 3",
+          "Chunk size and overlap that meet all five constraints with fewest chunks (26)",
+          "12%",
+          "Duplicated text caused by the overlap",
+          "0.70 to 1.00",
+          "Top-2 agreement of IVF with exact search for nprobe 1 to 3",
+          "nprobe = 3",
+          "Only the setting that searches every list is perfect on 12 vectors"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS",
+        "lines": [
+          "Retrieval evaluation (MiniLM + Qdrant)",
+          "1.000",
+          "HitRate@1 and MRR@1 on 12 development questions, both candidates",
+          "1.000 vs 0.750",
+          "Validation HitRate@1: whole documents vs 18-word windows",
+          "12 vs 26",
+          "Chunks indexed; fewer chunks broke the development tie",
+          "0.40",
+          "Threshold: one error each at 0.40 and 0.50, in opposite directions"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "TRY IT",
+        "lines": [
+          "uv, optional Groq key, then play",
+          "Pinned versions in uv.lock",
+          "GROQ_API_KEY in .env for real answers",
+          "Without a key: extractive answer, labeled",
+          "Injection attempts are blocked, bad citations rejected",
+          "$ uv sync",
+          "$ uv run play.py",
+          "Question> How long is a reset link valid?",
+          "1. password-reset  score 0.772",
+          "Answer: ... 20 minutes. [password-reset]"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Read the notebooks",
+          "Found the five open exercises and the reference cells.",
+          "2",
+          "Solve each exercise",
+          "Own code plus a written answer per notebook.",
+          "3",
+          "Add a live LLM",
+          "Groq key copied safely into a git-ignored .env.",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Tight memory",
+          "About 400 MB free: notebooks ran one at a time.",
+          "Live LLM variance",
+          "One run ended in citation_failed; a re-run was fine.",
+          "No separating threshold",
+          "Covered and unsupported questions overlap in score.",
+          "Tiny validation set",
+          "Four questions only show a miss, they prove nothing."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Larger labeled set",
+          "50+ questions, multi-source and unsupported ones.",
+          "Groundedness checks",
+          "Ragas or TruLens on top of retrieval metrics.",
+          "HNSW on Qdrant server",
+          "Compare with IVF on a corpus that matters.",
+          "Port ideas to rag-lab",
+          "Held-out split, citation check, injection guard."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "VECTOR DATABASES AND RAG PIPELINES",
+        "lines": [
+          "Retrieve first, then answer",
+          "5 notebooks · HitRate@1 1.000 (validation, whole documents) · chunk 18/3 · play.py",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/web-service-deployment.pptx": {
+    "file": "decks/web-service-deployment.pptx",
+    "name": "web-service-deployment",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "WEB SERVICE DEPLOYMENT",
+        "lines": [
+          "From laptop\nto the cloud",
+          "Running a Dockerised FastAPI web server on a Google Cloud VM with Cloud SQL",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem",
+          "An app on a laptop is not reachable by users",
+          "No dataset: the app is the web server image",
+          "Needs a server, a database and open network access",
+          "The goal",
+          "Run the image on a Compute Engine VM",
+          "Connect it to Cloud SQL PostgreSQL",
+          "Reach it in a browser on port 8000"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "The cloud setup",
+          "1",
+          "Firewall rule",
+          "webserver: ingress on tcp:8000 for VMs with the webserver network tag.",
+          "2",
+          "VM",
+          "web-server, e2-small in europe-west3-c, with Cloud SQL access enabled.",
+          "3",
+          "Cloud SQL",
+          "web-server-db, PostgreSQL 14, sandbox config, on a private IP.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Live on Google Cloud, 16 Nov 2026",
+          "200",
+          "GET / from the internet returned {\"status\": \"ok\"} in 0.09 s; /docs loads",
+          "14.24",
+          "PostgreSQL version reported by psql from the VM over the private IP 10.82.0.3",
+          "201 / 409",
+          "User created and stored in Cloud SQL; a duplicate email is rejected",
+          "1 row",
+          "Left in the users table after create 2, update 1, delete 1: checked with psql"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "LIVE CHECKS",
+        "lines": [
+          "Requests from the laptop to the VM",
+          "VM e2-small, europe-west3-c, tag webserver",
+          "Cloud SQL db-f1-micro, private IP only",
+          "Image built with buildx for linux/amd64",
+          "Password kept out of git and command lines",
+          "GET  /           -> 200 {\"status\":\"ok\"}",
+          "POST /users      -> 201 id 1, id 2",
+          "PUT  /users/1    -> 200 name updated",
+          "POST duplicate   -> 409 Email already registered",
+          "DELETE /users/2  -> 204",
+          "GET  /users/99   -> 404 User not found"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "HOW TO DEPLOY IT",
+        "lines": [
+          "Build, push, pull, run",
+          "Build on the Mac for linux/amd64",
+          "Push to Artifact Registry",
+          "On the VM: install Docker, pull, run",
+          "Open http://<vm-ip>:8000",
+          "Stop the VM and the database after",
+          "$ gcloud auth configure-docker \\",
+          "europe-west3-docker.pkg.dev",
+          "$ docker buildx build --push \\",
+          "--platform linux/amd64 -t <image> .",
+          "vm$ docker pull <image>"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Account and CLI",
+          "GCP account, gcloud SDK, sign in, project and billing.",
+          "2",
+          "Network",
+          "Firewall rule for tcp:8000 tied to a webserver tag.",
+          "3",
+          "Compute and DB",
+          "VM with Cloud SQL access; PostgreSQL 14 on a private IP; tested with psql (14.24).",
+          "4"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Port mismatch",
+          "The guide said 9696 but the rule and docker run use 8000. Fix: corrected the guide to 8000.",
+          "Mac vs Linux images",
+          "An image built on a Mac may not run on the amd64 VM. Fix: docker buildx with --platform linux/amd64.",
+          "Registry auth on the VM",
+          "docker pull runs as root. Fix: sudo gcloud auth configure-docker on the VM, then pull.",
+          "Private database",
+          "Cloud SQL on a private IP needs a VPC peering range first. Fix: allocate it and connect service networking."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "HTTPS and a domain",
+          "A load balancer or Caddy with a certificate instead of plain http on port 8000.",
+          "Static IP",
+          "The VM's address changes after a stop; reserve one.",
+          "Terraform + CI",
+          "Turn deploy.sh into Terraform and deploy from GitHub Actions.",
+          "Secrets and Cloud Run",
+          "DB password in Secret Manager; try Cloud Run as a scale-to-zero option."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "WEB SERVICE DEPLOYMENT",
+        "lines": [
+          "Laptop to cloud",
+          "Compute Engine VM · Cloud SQL PostgreSQL 14 · Artifact Registry · port 8000",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Workflow-orchestration.pptx": {
+    "file": "decks/Workflow-orchestration.pptx",
+    "name": "Workflow-orchestration",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "WORKFLOW ORCHESTRATION WITH PREFECT",
+        "lines": [
+          "Pipelines that run\nthemselves",
+          "Scheduling, retrying and watching ETL and ELT jobs on NYC taxi data",
+          "Jeevan D · November 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem and data",
+          "Jobs must run on schedule and retry",
+          "NYC yellow-taxi Parquet files for 2025",
+          "Downloaded at run time (default January)",
+          "The goal",
+          "ETL: clean in pandas, then load to Postgres",
+          "ELT: load raw, then transform with dbt",
+          "Serve both as scheduled Prefect deployments"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Four modules, one stack",
+          "1",
+          "Prefect basics",
+          "Flows, tasks, subflows, parameter validation and task runners in six example scripts.",
+          "2",
+          "ETL flow",
+          "Extract Parquet, drop 0-passenger rides, load in 100,000-row batches. Every 2 months.",
+          "3",
+          "ELT flow + dbt",
+          "Raw load, then staging, two tip models and a fct_best_tips mart. Every 12 hours, one run at a time.",
+          "4"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "What CI checks on every push",
+          "3 / 3",
+          "CI runs passed; all example flows and the practice flow finished Completed",
+          "8 tests",
+          "dbt project parsed: 4 models, 1 seed, 1 source, 8 data tests",
+          "6 rows",
+          "payment_type seed loaded into a Postgres service in CI",
+          "3 × 60 s",
+          "Retries on every ETL and ELT task: 3 attempts, 60 seconds apart"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO RUN IT",
+        "lines": [
+          "Server, database, deploy",
+          "Prefect UI on port 4200",
+          "Postgres on host port 55432, Adminer on 8081",
+          "A served flow runs while its terminal is open",
+          "Or deploy to a process work pool with prefect.yaml",
+          "$ uv run prefect server start",
+          "$ docker compose up -d",
+          "$ uv run python \\",
+          "02-etl-prefect/src/data_pipe/\\",
+          "etl_deploy.py",
+          "$ uv run prefect deployment run \\"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Learn Prefect",
+          "Flows, tasks, subflows and validation in examples.",
+          "2",
+          "ETL",
+          "pandas clean, batched load through a shared block.",
+          "3",
+          "ELT with dbt",
+          "Raw load, then dbt models and 8 tests from Prefect.",
+          "4"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Scheduler failed",
+          "SQLAlchemy 2.1 rejects Prefect's bulk insert of flow runs. Fix: pin sqlalchemy<2.1.",
+          "Port 5432 taken",
+          "Another Postgres already used it. Fix: map this project's Postgres to 55432.",
+          "Hard-coded path",
+          "prefect.yaml pointed to C:/Projects/... Fix: use the folder prefect deploy runs from.",
+          "CI ran twice",
+          "main.yml duplicated ci.yml, so every push ran CI twice. Fix: removed the duplicate."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "dbt build in CI",
+          "Run the models and all 8 tests on a small sample.",
+          "Moving month",
+          "Load the previous month, not January 2025 every time.",
+          "Data checks",
+          "Row counts and nulls checked before loading.",
+          "Alerts",
+          "Notifications when a run fails."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "WORKFLOW ORCHESTRATION WITH PREFECT",
+        "lines": [
+          "Scheduled, retried\nand visible",
+          "ETL and ELT flows · 3 retries per task · 8 dbt tests · CI 3 / 3 passed",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  }
+}

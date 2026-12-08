@@ -6,6 +6,7 @@ import { scrollToTop, useHamburgClock } from '../services/clientUtils';
 interface FooterProps {
   onOpenContact: () => void;
   onOpenBrief: () => void;
+  language?: 'en' | 'de';
 }
 
 const FOCUS_RING =
@@ -19,8 +20,9 @@ const QR_CODES = [
 ];
 const LINK = `inline-flex items-center gap-2 rounded-md hover:text-accent-fg transition-colors ${FOCUS_RING}`;
 
-export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) => {
-  const hamburgTime = useHamburgClock(true);
+export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief, language = 'en' }) => {
+  const isDe = language === 'de';
+  const hamburgTime = useHamburgClock(isDe);
 
   return (
     <footer id="contact" className="border-t border-line bg-surface text-muted text-sm">
@@ -31,13 +33,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
             <div className="space-y-2 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 text-xs text-accent-fg font-semibold">
                 <span className="w-2 h-2 rounded-full bg-accent" />
-                <span>Ready for the next technical challenge</span>
+                <span>{isDe ? 'Bereit für die nächste technische Herausforderung' : 'Ready for the next technical challenge'}</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-fg">
-                Let's Build Resilient Systems Together
+                {isDe ? 'Lassen Sie uns verlässliche Systeme bauen' : "Let's Build Resilient Systems Together"}
               </h3>
               <p className="text-muted text-sm max-w-xl">
-                Open to roles as an AI Engineer, Forward Deployed (AI) Engineer, Agentic AI / LLM Engineer, MLOps or ML Engineer, Data Engineer, IT Specialist, Observability/SRE Engineer, Software Developer, Data Analyst, or IT Support / Network Engineer in Hamburg, Germany or remote.
+                {isDe
+                  ? 'Offen für Rollen als AI Engineer, Forward Deployed (AI) Engineer, Agentic AI / LLM Engineer, MLOps- oder ML Engineer, Data Engineer, IT-Spezialist, Observability/SRE Engineer, Softwareentwickler oder IT-Netzwerk-Ingenieur in Hamburg, bundesweit oder remote.'
+                  : 'Open to roles as an AI Engineer, Forward Deployed (AI) Engineer, Agentic AI / LLM Engineer, MLOps or ML Engineer, Data Engineer, IT Specialist, Observability/SRE Engineer, Software Developer, Data Analyst, or IT Support / Network Engineer in Hamburg, Germany or remote.'}
               </p>
             </div>
 
@@ -48,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-on-accent font-bold text-sm transition-colors ${FOCUS_RING}`}
               >
                 <Mail className="w-4 h-4" />
-                <span>Get in Touch</span>
+                <span>{isDe ? 'Kontakt aufnehmen' : 'Get in Touch'}</span>
               </button>
               <button
                 id="footer-brief-btn"
@@ -56,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                 className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-line-strong hover:border-line-strong text-fg hover:text-fg text-sm font-semibold transition-colors ${FOCUS_RING}`}
               >
                 <FileText className="w-4 h-4 text-teal" />
-                <span>Recruiter Brief</span>
+                <span>{isDe ? 'Recruiter-Brief' : 'Recruiter Brief'}</span>
               </button>
             </div>
           </div>
@@ -73,11 +77,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
               </div>
               <div>
                 <div className="font-display font-bold text-fg text-base">{PERSONAL_INFO.name}</div>
-                <div className="text-xs text-muted">MSc Informatics · TU Clausthal</div>
+                <div className="text-xs text-muted">{isDe ? 'M.Sc. Informatik · TU Clausthal' : 'MSc Informatics · TU Clausthal'}</div>
               </div>
             </div>
             <p className="text-muted text-sm leading-relaxed max-w-sm">
-              AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.
+              {isDe
+                ? 'AI Engineer (Agentic AI, LLMs, MLOps) aus Hamburg. Weiterbildung bei neuefische GmbH (KI, Data Science & SE). Ab sofort verfügbar.'
+                : 'AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.'}
             </p>
             {hamburgTime && (
               <div className="flex items-center gap-2 font-mono text-xs text-muted">
@@ -89,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
 
           {/* Direct contact */}
           <div className="space-y-3">
-            <h4 className={HEADING}>Contact</h4>
+            <h4 className={HEADING}>{isDe ? 'Kontakt' : 'Contact'}</h4>
             <ul className="space-y-1">
               <li className="flex">
                 <a href={`mailto:${PERSONAL_INFO.email}`} className={`${LINK} break-all`}>
@@ -105,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
               </li>
               <li className="flex items-center gap-2 min-h-[40px]">
                 <MapPin className="w-4 h-4 text-subtle shrink-0" />
-                <span>Hamburg, Germany</span>
+                <span>{isDe ? 'Hamburg, Deutschland' : 'Hamburg, Germany'}</span>
               </li>
             </ul>
           </div>
@@ -129,13 +135,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
               <li className="flex">
                 <button onClick={onOpenBrief} className={LINK}>
                   <FileText className="w-4 h-4 text-subtle" />
-                  <span>Recruiter Brief</span>
+                  <span>{isDe ? 'Recruiter-Brief' : 'Recruiter Brief'}</span>
                 </button>
               </li>
               <li className="flex">
                 <button onClick={scrollToTop} className={LINK}>
                   <ArrowUp className="w-4 h-4 text-subtle" />
-                  <span>Back to top</span>
+                  <span>{isDe ? 'Nach oben' : 'Back to top'}</span>
                 </button>
               </li>
             </ul>
@@ -143,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
 
           {/* QR codes: scan on a phone, or download to share */}
           <div className="space-y-3">
-            <h4 className={HEADING}>Scan to connect</h4>
+            <h4 className={HEADING}>{isDe ? 'Scannen & Verbinden' : 'Scan to connect'}</h4>
             <div className="flex gap-4">
               {QR_CODES.map((qr) => (
                 <figure key={qr.label} className="flex flex-col items-center gap-2">
@@ -151,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                     href={qr.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`Scan to open my ${qr.label}`}
+                    title={isDe ? `${qr.label} per Scan öffnen` : `Scan to open my ${qr.label}`}
                     className={`block w-32 h-32 p-1.5 bg-white rounded-xl border border-line-strong hover:border-accent/60 transition-colors ${FOCUS_RING}`}
                   >
                     <img src={qr.src} alt={`QR code for my ${qr.label}`} width={116} height={116} className="w-full h-full" loading="lazy" />
@@ -159,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
                   <figcaption className="text-xs text-subtle text-center">
                     {qr.label} ·{' '}
                     <a href={qr.src} download={qr.file} className={`underline underline-offset-2 hover:text-accent-fg rounded ${FOCUS_RING}`}>
-                      download
+                      {isDe ? 'laden' : 'download'}
                     </a>
                   </figcaption>
                 </figure>
@@ -170,9 +176,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief }) =>
 
         <div className="pt-6 mt-10 border-t border-line/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle text-center">
           <div>
-            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name} · Hamburg, Germany
+            &copy; {new Date().getFullYear()} {PERSONAL_INFO.name} · {isDe ? 'Hamburg, Deutschland' : 'Hamburg, Germany'}
           </div>
-          <div>MSc Informatics (TU Clausthal) · Open to opportunities</div>
+          <div>{isDe ? 'M.Sc. Informatik (TU Clausthal) · Offen für neue Aufgaben' : 'MSc Informatics (TU Clausthal) · Open to opportunities'}</div>
         </div>
       </div>
     </footer>
