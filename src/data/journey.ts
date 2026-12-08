@@ -105,6 +105,21 @@ const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
   ],
   'nf-vector-databases-and-rag-pipelines': [
     {
+      src: 'projects/vector-databases-and-rag-pipelines/playground.webp',
+      alt: 'The Playground web app after asking how long a reset link is valid: the question split into words, an embedding strip, four retrieved handbook chunks with cosine scores where password-reset scores 0.652 and is lit as close enough, a threshold slider at 0.40, and a cited extractive answer with three passed citation checks',
+      caption: 'Playground: watch a question become a cited answer',
+    },
+    {
+      src: 'projects/vector-databases-and-rag-pipelines/playground-break.webp',
+      alt: 'The try-to-break-it card: a prompt injection is blocked, a car-clock question is refused, and a look-alike barista rate-limit question is answered at threshold 0.40, a known weak spot',
+      caption: 'Try to break it: where the guards work and where they stop',
+    },
+    {
+      src: 'projects/vector-databases-and-rag-pipelines/playground-mobile.webp',
+      alt: 'The Playground on a 390 pixel wide phone screen, the same five steps stacked in one column',
+      caption: 'Phone layout',
+    },
+    {
       src: 'projects/vector-databases-and-rag-pipelines/threshold-calibration.webp',
       alt: 'Bar chart of top-1 cosine scores for three covered and three unsupported questions with 0.40 and 0.50 thresholds, showing the groups overlap',
       caption: 'Evidence threshold: covered and unsupported questions overlap',
