@@ -165,13 +165,29 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] gap-10 lg:gap-14 items-center">
           {/* Message */}
           <motion.div variants={stagger} initial={reduce ? false : 'hidden'} animate="show" className="min-w-0">
-            <motion.div variants={rise} className="flex items-center gap-3 mb-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success-soft px-3 py-1 text-sm font-semibold text-success">
+            <motion.div variants={rise} className="flex flex-wrap items-center gap-3 mb-5">
+              {/* Compact mobile octagon avatar so phones/tablets keep the visual signature */}
+              <div className="lg:hidden relative p-[2px] aurora-ring jd-octagon-mask w-12 h-14 shrink-0 shadow-sm">
+                <div className="w-full h-full overflow-hidden bg-surface jd-octagon-mask">
+                  <img
+                    src="./jeevan-dutta.jpg"
+                    alt=""
+                    width={48}
+                    height={56}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success-soft px-3.5 py-1 text-sm font-semibold text-success shadow-xs">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                 </span>
                 {isDe ? 'Ab sofort verfügbar' : 'Available now'}
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line/80 jd-glass px-3 py-1 text-xs font-mono text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                Hamburg · DACH · Remote
               </span>
             </motion.div>
 
@@ -236,16 +252,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               </button>
             </motion.div>
 
-            {/* Direct Recruiter Reachability Bar */}
+            {/* Direct Recruiter Reachability Bar (unified frosted command strip) */}
             <motion.div
               variants={rise}
-              className="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono"
+              className="mt-5 inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-line/80 jd-glass p-1.5 text-xs font-mono"
               aria-label={isDe ? 'Direkter Kontakt' : 'Direct recruiter reachability'}
             >
               <button
                 type="button"
                 onClick={() => handleHeroCopy(PERSONAL_INFO.email, 'email')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={`Copy email ${PERSONAL_INFO.email}`}
               >
                 {copiedHero === 'email' ? (
@@ -259,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               <button
                 type="button"
                 onClick={() => handleHeroCopy(PERSONAL_INFO.phone, 'phone')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={`Copy phone ${PERSONAL_INFO.phone}`}
               >
                 {copiedHero === 'phone' ? (
@@ -277,7 +293,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                   downloadVCard();
                   triggerHeroCopy('vcard');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}
               >
                 {copiedHero === 'vcard' ? (
@@ -292,7 +308,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -302,7 +318,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface/80 hover:border-accent/60 px-3 py-1.5 text-muted hover:text-fg transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
               >
                 <Github className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
                 <span>GitHub</span>
@@ -315,21 +331,28 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                     playTactileClick();
                     onOpenPalette();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent-soft/60 hover:bg-accent-soft px-3 py-1.5 text-accent-fg transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/45 bg-accent-soft/75 hover:bg-accent-soft px-3 py-1.5 text-accent-fg transition-colors"
                   aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Recruiter Quick Console (Ctrl+K)'}
                 >
                   <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isDe ? 'Schnellzugriff' : 'Quick Menu'}</span>
+                  <span>{isDe ? 'Konsole' : 'Console'}</span>
                   <kbd className="rounded border border-accent/40 px-1 text-[10px]">⌘K</kbd>
                 </button>
               )}
             </motion.div>
 
             {/* Headline facts */}
-            <motion.dl variants={rise} className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6 pt-6">
+            <motion.dl variants={rise} className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
               {facts.map((f) => (
-                <div key={f.label} className="min-w-0">
-                  <span aria-hidden="true" className="block h-1 w-10 rounded-full mb-3" style={{ background: f.color }} />
+                <div
+                  key={f.label}
+                  className="group min-w-0 rounded-2xl border border-transparent hover:border-line/70 hover:bg-surface/65 p-3 -m-1 transition-all duration-200"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-1 w-10 group-hover:w-16 rounded-full mb-3 transition-[width] duration-300"
+                    style={{ background: f.color, boxShadow: `0 0 12px color-mix(in srgb, ${f.color} 45%, transparent)` }}
+                  />
                   <dt className="sr-only">{f.label}</dt>
                   <dd className="font-display font-bold text-3xl sm:text-4xl text-fg tabular-nums leading-none">{f.value}</dd>
                   <dd className="mt-2 text-sm font-semibold text-fg">{f.label}</dd>

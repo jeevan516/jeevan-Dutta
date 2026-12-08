@@ -369,21 +369,34 @@ export const CSPlaygroundSection: React.FC<{ language?: 'en' | 'de' }> = ({ lang
         </div>
 
         {/* Animated Interactive Topology Board */}
-        <div className="rounded-2xl border border-line bg-surface/75 p-5 sm:p-7 space-y-6">
-          {/* 4 Nodes connected with animated packet rail */}
+        <div className="rounded-2xl border border-line/80 jd-glass p-5 sm:p-7 space-y-6">
+          {/* 4 Nodes connected with animated chromatic packet rail */}
           <div className="relative">
             <div
               aria-hidden="true"
-              className="hidden md:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-line"
-            />
+              className="hidden md:block absolute top-11 left-[12%] right-[12%] h-[3px] rounded-full bg-line overflow-hidden"
+            >
+              <motion.div
+                className="h-full rounded-full"
+                style={{
+                  background: faultInjected ? 'var(--jd-warning)' : `linear-gradient(90deg, ${system.accent}, var(--c-api), var(--c-data))`,
+                }}
+                initial={false}
+                animate={{ width: `${((activeStage + 1) / system.stages.length) * 100}%` }}
+                transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 26 }}
+              />
+            </div>
             {!reduce && (
               <motion.div
                 aria-hidden="true"
                 key={`${selectedId}-${faultInjected}`}
-                className="hidden md:block absolute top-[41px] h-2 w-2 rounded-full"
-                style={{ background: faultInjected ? 'var(--jd-warning)' : system.accent, boxShadow: `0 0 12px ${faultInjected ? 'var(--jd-warning)' : system.accent}` }}
+                className="hidden md:block absolute top-[39px] h-3 w-3 rounded-full"
+                style={{
+                  background: faultInjected ? 'var(--jd-warning)' : system.accent,
+                  boxShadow: `0 0 16px 2px ${faultInjected ? 'var(--jd-warning)' : system.accent}`,
+                }}
                 animate={{ left: ['12%', '37%', '62%', '88%'] }}
-                transition={{ duration: 7.2, repeat: Infinity, ease: 'linear' }}
+                transition={{ duration: 6.4, repeat: Infinity, ease: 'linear' }}
               />
             )}
 
@@ -394,18 +407,26 @@ export const CSPlaygroundSection: React.FC<{ language?: 'en' | 'de' }> = ({ lang
                   <motion.button
                     key={st.id}
                     type="button"
-                    whileHover={reduce ? undefined : { y: -3 }}
+                    whileHover={reduce ? undefined : { y: -4 }}
+                    whileTap={reduce ? undefined : { scale: 0.985 }}
                     onClick={() => {
                       playTactileClick();
                       setActiveStage(idx);
                       setPlaying(false);
                     }}
-                    className={`text-left p-4 rounded-xl border transition-colors ${
+                    style={
+                      isSelected
+                        ? {
+                            boxShadow: `0 12px 30px -12px color-mix(in srgb, ${faultInjected ? 'var(--jd-warning)' : system.accent} 48%, transparent)`,
+                          }
+                        : undefined
+                    }
+                    className={`text-left p-4 rounded-xl border transition-all duration-200 ${
                       isSelected
                         ? faultInjected
-                          ? 'bg-bg border-warning shadow-md'
-                          : 'bg-bg border-accent/70 shadow-md'
-                        : 'bg-bg/60 border-line hover:border-line-strong'
+                          ? 'bg-bg border-warning'
+                          : 'bg-bg border-accent/80'
+                        : 'bg-bg/65 border-line hover:border-line-strong'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
