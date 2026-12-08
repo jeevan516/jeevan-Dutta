@@ -43,6 +43,8 @@ export const PROJECT_COPY: Record<string, string> = {
     'Served an MLflow-registered taxi-duration model (alias "production") through FastAPI, locally and with MLflow and the API in Docker.',
   'nf-model-deployment-project':
     'Compared 6 models for NYC taxi trip duration, improved RMSE from 4.10 to 3.70 min and served the winner with FastAPI in Docker, with data checks and CI.',
+  'nf-vector-databases-and-rag-pipelines':
+    'A RAG system looks things up before it answers: it cuts a handbook into small chunks, turns the chunks and your question into numbers, finds the closest chunks and only answers if one is close enough, then checks that every citation is real. Five notebooks build it step by step, and a Playground web app lets anyone type a question and watch each step, including a try-to-break-it card with a prompt injection and an unsupported question. It runs without an API key and in Docker.',
   'nf-github-actions-and-cicd':
     'Built CI/CD for an ML model: every pull request runs tests, checks the DVC data version, trains XGBoost and posts the metrics with CML.',
 };
