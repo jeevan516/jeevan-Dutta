@@ -130,7 +130,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Live', value: '22,398 trains in one snapshot' },
       { label: 'Model', value: 'p10–p90 delay range · catch %' },
       { label: 'Copilot', value: 'cited answers · 6 tools' },
-      { label: 'Quality', value: '139 tests · dbt 39 checks · CI' },
+      { label: 'Quality', value: '157 tests · dbt 39 checks · CI' },
     ],
     images: [
       { src: 'projects/rail-delay-copilot/model-copilot.webp', alt: 'Model tab for Köln Hbf: forecast versus actual with the p10 to p90 range, and the delayed connections across Germany with the model forecast and a lower-confidence label outside the training data', caption: 'Forecast vs actual for any station' },
