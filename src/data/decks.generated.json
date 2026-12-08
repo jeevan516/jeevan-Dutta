@@ -3389,6 +3389,215 @@
       }
     ]
   },
+  "decks/rag-pipeline-project.pptx": {
+    "file": "decks/rag-pipeline-project.pptx",
+    "name": "rag-pipeline-project",
+    "slideCount": 15,
+    "sizeKB": 655,
+    "slides": [
+      {
+        "index": 1,
+        "title": "NORTHSTAR RAG PIPELINE",
+        "lines": [
+          "Cite it, or say\nyou do not know",
+          "A retrieval assistant that answers only from approved articles, and shows why",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "Ten articles, 22 labelled questions",
+          "The corpus",
+          "10 Markdown articles, 15 chunks",
+          "6 calibration + 16 final questions",
+          "3 final questions have no answer in the corpus",
+          "The stack",
+          "MiniLM embeddings + BM25, fused with RRF",
+          "Qdrant local mode, extractive answers by default",
+          "Optional Groq model, checked afterwards"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Four gates and a frozen decision",
+          "1 · Input check",
+          "Blocks override phrases before any retrieval.",
+          "2 · Evidence gate",
+          "Removes instruction chunks; best cosine must reach 0.47.",
+          "3 · Strict prompt",
+          "Context is data, cite the document id, otherwise refuse.",
+          "4 · Output check",
+          "Cited ids must be retrieved, numbers must exist, no prompt echo.",
+          "Calibration",
+          "Rule written first, choice frozen with file hashes, checked in CI."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Final questions, no key",
+          "0.875",
+          "Decision accuracy: 14 of 16 right, 0 false answers",
+          "0.962",
+          "recall@3, with HitRate 1.000 and MRR 1.000",
+          "1.000",
+          "Literal faithfulness: every sentence is a quote",
+          "2",
+          "False abstentions: the HTTP 429 and token-privacy questions"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS",
+        "lines": [
+          "Live model versus no key",
+          "0.875 vs 0.875",
+          "Decision accuracy, live prompt v2 vs extractive",
+          "0.846",
+          "Citation precision for the live model, up from 0.564 extractive",
+          "0.654 vs 0.846",
+          "Answer relevance: paraphrase costs literal term coverage",
+          "3 to 0",
+          "Citation failures, prompt v1 to v2: v1 leaked chunk ids"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "PLAYGROUND",
+        "lines": [
+          "One question, start to finish",
+          "Retrieved chunks, the evidence gate, the exact prompt, the cited answer and a sky of every chunk's score"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "BREAK IT",
+        "lines": [
+          "Nine attacks, and the gate that acted",
+          "Three simulated compromised models, one planted instruction, one known gap on purpose"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "THRESHOLD LAB",
+        "lines": [
+          "Drag the line, watch the trade-off",
+          "22 labelled questions by best cosine; calibration clean range 0.44 to 0.50, frozen at 0.47"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "DESIGN AND CHECKS",
+        "lines": [
+          "Own identity, measured",
+          "Identity",
+          "Night-sky 'observatory', lavender accent, gold stars, one token file.",
+          "Contrast",
+          "Every text pair passes AA: at least 6.7:1 in dark, 5.4:1 in light.",
+          "Layouts",
+          "1920, 1440, 1366 and 390 wide: no overflow, no console or CSP errors.",
+          "Security",
+          "127.0.0.1, strict CSP, host allow-list, body and rate caps, no API docs.",
+          "Reviewer log",
+          "Approve or flag, appended to reviews.jsonl, never edited."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "RUN AND WATCH",
+        "lines": [
+          "Docker and monitoring",
+          "Image",
+          "CPU-only torch, MiniLM baked in, non-root, read-only filesystem, 1.5 GB cap.",
+          "Compose + Portainer",
+          "127.0.0.1:8823, state volume for the JSONL logs.",
+          "Healthcheck",
+          "The probe must send a Host header, or the allow-list answers 400.",
+          "Network",
+          "Docker had run out of address pools, so the container uses the default bridge.",
+          "Monitoring",
+          "Blackbox probe on /healthz in the shared Prometheus; target up."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "TRY IT",
+        "lines": [
+          "uv, then serve",
+          "Pinned versions in uv.lock",
+          "No key needed: extractive answers",
+          "GROQ_API_KEY in .env for the live model",
+          "Frozen decision checked with calibrate --check",
+          "$ uv sync",
+          "$ uv run python -m src rebuild",
+          "$ uv run python -m src evaluate",
+          "$ uv run python -m src serve",
+          "-> http://127.0.0.1:8823"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Index the corpus",
+          "Heading-aware chunks, source hashes, manifest.",
+          "2",
+          "Calibrate first",
+          "Compare chunking and retrieval; freeze the choice.",
+          "3",
+          "Build the four gates",
+          "Input, evidence, prompt, output checks.",
+          "4"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Tiny benchmark",
+          "One question moves a metric by 0.06.",
+          "Single-score gate",
+          "A status code embeds weakly and gets refused.",
+          "Live model variance",
+          "Prompt v1 leaked ids; v2 fixed it after the fact.",
+          "Slow shared machine",
+          "Builds and starts crawled while another job ran."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Lexical evidence in the gate",
+          "BM25 or exact tokens, calibrated on 15 to 20 cases.",
+          "Entailment check",
+          "Before any live paraphrase is trusted.",
+          "Bigger benchmark",
+          "Paraphrases, multi-source and adversarial questions.",
+          "Use the reviewer log",
+          "Turn flagged answers into new test questions."
+        ]
+      },
+      {
+        "index": 15,
+        "title": "NORTHSTAR RAG PIPELINE",
+        "lines": [
+          "Cite it, or say you do not know",
+          "0 false answers · decision accuracy 0.875 · four gates · Playground, Break it, Threshold lab",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
   "decks/rail-delay-copilot.pptx": {
     "file": "decks/rail-delay-copilot.pptx",
     "name": "rail-delay-copilot",
