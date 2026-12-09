@@ -4706,5 +4706,188 @@
         ]
       }
     ]
+  },
+  "decks/letter-explainer.pptx": {
+    "file": "decks/letter-explainer.pptx",
+    "name": "letter-explainer",
+    "slideCount": 13,
+    "sizeKB": 2812,
+    "slides": [
+      {
+        "index": 1,
+        "title": "BRIEFKLAR · NEUEFISCHE CAPSTONE",
+        "lines": [
+          "What does this\nletter want from me?",
+          "A private explainer for German official letters: local OCR, deadline, cited answer, scam check",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Why local, why cautious",
+          "What people need",
+          "What kind of letter is this?",
+          "By when do I have to act?",
+          "What exactly do they want?",
+          "Is it even real? (phishing)",
+          "What is at stake",
+          "Letters hold names, IBANs, tax IDs",
+          "A wrong date can cost a right (objection)",
+          "A made-up legal claim is worse than none",
+          "So: local only, cite or stay silent"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "PIPELINE",
+        "lines": [
+          "From photo to cited answer",
+          "1 Input gate",
+          "Size, type, injection and scam checks.",
+          "2 OCR",
+          "Tesseract deu+eng with deskew; PDFs via pdfium.",
+          "3 Type",
+          "TF-IDF + logistic regression, eight types, out-of-scope threshold.",
+          "4 Facts",
+          "Regex and date logic; grounded LLM fallback.",
+          "5 Deadline",
+          "Bekanntgabe 4 days, one-month rule, weekend and holiday shift.",
+          "6 Sources",
+          "BM25 + e5 hybrid over 25 official pages; evidence and citation gates."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Honest numbers (synthetic data)",
+          "0.845",
+          "Letter type macro-F1 on unseen template families (embedding model: 0.519)",
+          "0.57%",
+          "OCR character error rate over 32 rendered images",
+          "100%",
+          "Citations valid; 6 statements left out for lack of a source",
+          "8/8 · 6/6",
+          "Private letters abstained · phishing flagged"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "CALIBRATION",
+        "lines": [
+          "A cautious evidence gate",
+          "0.80",
+          "Hybrid retrieval hit@1 on test queries (hit@5 0.87)",
+          "60%",
+          "Supported test queries accepted at threshold 0.855",
+          "100%",
+          "Unsupported test queries rejected",
+          "75%",
+          "End-to-end answered and deadline correct on 48 test letters"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "WEB UI",
+        "lines": [
+          "Drop a letter, a photo or paste text",
+          "Paper, ink, red stamp and highlighter; light and dark; reduced-motion aware"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULT",
+        "lines": [
+          "Type, deadline, checklist, sources",
+          "The deadline shows how it was found; sources open the official page"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "EVALUATION TAB",
+        "lines": [
+          "The numbers live in the app",
+          "Grouped bars with value labels, a confusion matrix and a table view"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "TRY IT",
+        "lines": [
+          "One command on 127.0.0.1:8824",
+          "Web UI at http://127.0.0.1:8824/",
+          "Docker Compose or the Portainer stack",
+          "Read-only non-root container, loopback only",
+          "Ollama on the host for fallback and translation",
+          "Your own letters in data/private/ (git-ignored)",
+          "$ docker compose up -d --no-build",
+          "$ curl 127.0.0.1:8824/healthz",
+          "$ PYTHONPATH=src uv run python -m letterx eval-private"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Scope",
+          "Eight letter types, out-of-scope and phishing on purpose.",
+          "2",
+          "Data",
+          "192 synthetic letters in 32 families, split by family.",
+          "3",
+          "Models",
+          "OCR, classifier study, extraction rules, hybrid retrieval.",
+          "4",
+          "Gates",
+          "Input, scope, evidence, citation.",
+          "5",
+          "Ship",
+          "API, UI, Docker, monitoring."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Sender shortcut",
+          "TF-IDF learned the sender (0.50); masking it gave 0.94 on calibration.",
+          "Outdated rule",
+          "Bekanntgabe moved from 3 to 4 days in 2025.",
+          "Tuned on tests",
+          "Extraction 1.0 is not independent; stated openly.",
+          "Shared PC",
+          "Disk and RAM pressure killed long runs; jobs got checkpoints."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Real letters",
+          "Evaluate on Jeevan's own letters in data/private/.",
+          "Bigger corpus",
+          "Only 25 pages and 30 queries so far.",
+          "Phone photos",
+          "Perspective correction and harder OCR tests.",
+          "Other-author labels",
+          "Someone else writes extraction tests."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "BRIEFKLAR",
+        "lines": [
+          "Understand it before you answer it",
+          "Local OCR · cited answers · abstains when unsure · 0 letters leave the PC",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
