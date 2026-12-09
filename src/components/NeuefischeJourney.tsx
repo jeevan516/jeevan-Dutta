@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { GraduationCap, Github, FileText, Lock, CalendarDays, Sparkles, Download, ChevronDown, X, Presentation, ShieldCheck } from 'lucide-react';
-import { JOURNEY, type JourneyProject } from '../data/journey';
-import { assetUrl } from './ProjectGallery';
+import { GraduationCap, Github, FileText, Lock, CalendarDays, Sparkles, Download, ChevronDown, X, Presentation, ShieldCheck, Images } from 'lucide-react';
+import { JOURNEY, getJourneyImages, type JourneyProject } from '../data/journey';
+import { ProjectGallery, assetUrl } from './ProjectGallery';
+import type { Project, ProjectImage } from '../types';
 import { hasDeckPreview } from '../data/deckIndex';
 import { VERIFIED_CI_REPOS } from '../data/repoBadges';
 
@@ -40,8 +41,10 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
   const { stages, projects } = JOURNEY;
   const [stage, setStage] = useState<string>('all');
   const [skill, setSkill] = useState<string | null>(null);
+  const [visualsOnly, setVisualsOnly] = useState(false);
   const [showDecks, setShowDecks] = useState(false);
   const [activeDeck, setActiveDeck] = useState<{ url: string; title: string } | null>(null);
+  const [gallery, setGallery] = useState<{ project: Project; index: number } | null>(null);
 
   const byStage = useMemo(
     () => stages.map((s) => ({ stage: s, projects: projects.filter((p) => p.stage === s) })),
@@ -75,14 +78,20 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
 
   const dates = projects.map((p) => p.startDate).filter(Boolean).sort() as string[];
   const decks = projects.filter((p) => p.deckUrl).length;
+  const visualCount = useMemo(() => projects.filter((p) => (getJourneyImages(p)?.length ?? 0) > 0).length, [projects]);
 
-  const visible = projects.filter((p) => (stage === 'all' || p.stage === stage) && (!skill || p.stack.includes(skill)));
+  const visible = projects.filter(
+    (p) =>
+      (stage === 'all' || p.stage === stage) &&
+      (!skill || p.stack.includes(skill)) &&
+      (!visualsOnly || (getJourneyImages(p)?.length ?? 0) > 0),
+  );
   const visibleStages = byStage
     .map((g) => ({ ...g, projects: g.projects.filter((p) => visible.includes(p)) }))
     .filter((g) => g.projects.length > 0);
 
   const stageLabel = (s: string) => (isDe ? STAGE_DE[s] ?? s : s);
-  const filtered = stage !== 'all' || !!skill;
+  const filtered = stage !== 'all' || !!skill || visualsOnly;
 
   return (
     <section id="neuefische-journey" aria-labelledby="journey-title" className="py-20 sm:py-28 border-t border-line relative">
@@ -169,15 +178,27 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
                       .filter((p) => p.deckUrl)
                       .map((p) => (
                         <li key={p.id}>
-                          <a
-                            href={assetUrl(p.deckUrl as string)}
-                            download
-                            className="group flex items-center gap-2.5 min-h-10 rounded-lg px-2.5 text-[15px] text-fg no-underline hover:bg-surface-2 transition-colors"
-                          >
-                            <span className="w-2 h-2 rounded-full shrink-0" style={{ background: stageSwatch(g.stage).fill }} aria-hidden="true" />
-                            <span className="truncate">{p.title}</span>
-                            <Download className="w-4 h-4 ml-auto shrink-0 text-subtle group-hover:text-accent-fg" aria-hidden="true" />
-                          </a>
+                          {hasDeckPreview(p.deckUrl) ? (
+                            <button
+                              type="button"
+                              onClick={() => setActiveDeck({ url: p.deckUrl as string, title: p.title })}
+                              className="w-full group flex items-center gap-2.5 min-h-10 rounded-lg px-2.5 text-left text-[15px] text-fg hover:bg-surface-2 transition-colors"
+                            >
+                              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: stageSwatch(g.stage).fill }} aria-hidden="true" />
+                              <span className="truncate">{p.title}</span>
+                              <Presentation className="w-4 h-4 ml-auto shrink-0 text-subtle group-hover:text-accent-fg" aria-hidden="true" />
+                            </button>
+                          ) : (
+                            <a
+                              href={assetUrl(p.deckUrl as string)}
+                              download
+                              className="group flex items-center gap-2.5 min-h-10 rounded-lg px-2.5 text-[15px] text-fg no-underline hover:bg-surface-2 transition-colors"
+                            >
+                              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: stageSwatch(g.stage).fill }} aria-hidden="true" />
+                              <span className="truncate">{p.title}</span>
+                              <Download className="w-4 h-4 ml-auto shrink-0 text-subtle group-hover:text-accent-fg" aria-hidden="true" />
+                            </a>
+                          )}
                         </li>
                       )),
                   )}
@@ -299,6 +320,24 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
                 </motion.li>
               );
             })}
+            <li key="__visuals__">
+              <button
+                type="button"
+                onClick={() => setVisualsOnly((v) => !v)}
+                aria-pressed={visualsOnly}
+                className={`inline-flex items-center gap-2 min-h-10 px-3.5 rounded-full border text-sm font-medium transition-colors ${
+                  visualsOnly
+                    ? 'border-accent bg-accent text-on-accent'
+                    : 'border-line bg-surface text-fg hover:border-accent/60'
+                }`}
+              >
+                <Images className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isDe ? 'Mit Screenshots' : 'With screenshots'}</span>
+                <span className={`min-w-6 h-6 px-1.5 rounded-full grid place-items-center text-xs font-semibold tabular-nums ${visualsOnly ? 'bg-[rgb(15_27_45/0.15)]' : 'bg-surface-2 text-muted'}`}>
+                  {visualCount}
+                </span>
+              </button>
+            </li>
           </ul>
         </div>
 
@@ -318,12 +357,14 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
                     {visible.length} {isDe ? 'Projekte' : visible.length === 1 ? 'project' : 'projects'}
                     {stage !== 'all' && <> · {stageLabel(stage)}</>}
                     {skill && <> · {skill}</>}
+                    {visualsOnly && <> · {isDe ? 'Mit Screenshots' : 'With screenshots'}</>}
                   </span>
                   <button
                     type="button"
                     onClick={() => {
                       setStage('all');
                       setSkill(null);
+                      setVisualsOnly(false);
                     }}
                     className="jd-btn jd-btn--ghost !min-h-10 !px-3 text-accent-fg"
                   >
@@ -378,6 +419,24 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
                               swatch={sw}
                               stageLabel={stageLabel(g.stage)}
                               onOpenDeck={(url, title) => setActiveDeck({ url, title })}
+                              onOpenGallery={(project, images, index) =>
+                                setGallery({
+                                  project: {
+                                    id: project.id,
+                                    title: project.title,
+                                    tagline: `neuefische · ${project.stage}`,
+                                    description: project.description,
+                                    category: project.category,
+                                    tags: project.stack,
+                                    impact: project.headline,
+                                    images,
+                                    featured: false,
+                                    status: 'neuefische Course Project',
+                                    viewsCount: 0,
+                                  },
+                                  index,
+                                })
+                              }
                             />
                           ))}
                         </AnimatePresence>
@@ -391,6 +450,17 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
 
         </div>
       </div>
+
+      <AnimatePresence>
+        {gallery && (
+          <ProjectGallery
+            project={gallery.project}
+            startIndex={gallery.index}
+            onClose={() => setGallery(null)}
+            language={language}
+          />
+        )}
+      </AnimatePresence>
 
       {activeDeck && (
         <Suspense fallback={null}>
@@ -417,8 +487,11 @@ const JourneyCard = React.forwardRef<
     swatch: Swatch;
     stageLabel: string;
     onOpenDeck: (url: string, title: string) => void;
+    onOpenGallery: (project: JourneyProject, images: ProjectImage[], index: number) => void;
   }
->(({ project: p, isDe, index, reduce, activeSkill, swatch, stageLabel, onOpenDeck }, ref) => (
+>(({ project: p, isDe, index, reduce, activeSkill, swatch, stageLabel, onOpenDeck, onOpenGallery }, ref) => {
+  const images = getJourneyImages(p);
+  return (
   <motion.article
     ref={ref}
     layout={!reduce}
@@ -428,7 +501,7 @@ const JourneyCard = React.forwardRef<
     viewport={{ once: true, amount: 0.15 }}
     transition={{ duration: 0.45, delay: reduce ? 0 : Math.min(index, 4) * 0.07, ease }}
     whileHover={reduce ? undefined : { y: -4 }}
-    className={`accent-card tile-shine group flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm ${caseForJourney(p) ? 'cursor-pointer' : ''}`}
+    className={`accent-card tile-shine jd-glass group flex flex-col gap-4 rounded-2xl border border-line/80 p-5 shadow-sm ${caseForJourney(p) ? 'cursor-pointer' : ''}`}
     style={{ '--card-c': swatch.fill } as React.CSSProperties}
     onClick={caseForJourney(p) ? onCaseTileClick : undefined}
   >
@@ -437,6 +510,28 @@ const JourneyCard = React.forwardRef<
       className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
       style={{ background: tint(swatch.fill, 30) }}
     />
+    {images && images.length > 0 && (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenGallery(p, images, 0);
+        }}
+        aria-label={`${isDe ? 'Screenshots ansehen' : 'View screenshots'}: ${p.title}`}
+        className="group/thumb relative block w-full aspect-[16/10] overflow-hidden rounded-xl border border-line/80 bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
+      >
+        <img
+          src={assetUrl(images[0].src)}
+          alt={images[0].alt}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-[1.04]"
+        />
+        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono jd-glass text-fg border border-line-strong">
+          <Images className="w-3 h-3 text-accent-fg" aria-hidden="true" />
+          {images.length} {isDe ? (images.length === 1 ? 'Bild' : 'Bilder') : (images.length === 1 ? 'screenshot' : 'screenshots')}
+        </span>
+      </button>
+    )}
     <div className="relative">
       <p className="flex items-center justify-between gap-2 text-[13px] text-subtle">
         <span className="inline-flex items-center gap-1.5 min-w-0">
@@ -535,5 +630,6 @@ const JourneyCard = React.forwardRef<
       ) : null}
     </div>
   </motion.article>
-));
+  );
+});
 JourneyCard.displayName = 'JourneyCard';

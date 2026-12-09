@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PROJECTS_DATA } from '../src/data/portfolioData';
-import { JOURNEY } from '../src/data/journey';
+import { JOURNEY, JOURNEY_IMAGES } from '../src/data/journey';
 import { hasDeckPreview } from '../src/data/deckIndex';
 import decksData from '../src/data/decks.generated.json';
 
@@ -20,6 +20,12 @@ describe('portfolio data and public assets integrity', () => {
 
   it('ensures every referenced project image and slide deck asset exists in public/', () => {
     const publicDir = path.resolve(process.cwd(), 'public');
+    for (const images of Object.values(JOURNEY_IMAGES)) {
+      for (const img of images) {
+        const imgPath = path.join(publicDir, img.src.replace(/^\.\//, ''));
+        expect(fs.existsSync(imgPath), `Missing journey image asset: ${img.src}`).toBe(true);
+      }
+    }
     for (const project of PROJECTS_DATA) {
       for (const img of project.images ?? []) {
         const imgPath = path.join(publicDir, img.src.replace(/^\.\//, ''));

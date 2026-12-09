@@ -158,7 +158,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                       {project.images && project.images.length > 0 && (
                         <button
                           type="button"
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation();
                             playTactileClick();
                             setGallery({ project, index: 0 });
                           }}
@@ -171,9 +172,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                             loading="lazy"
                             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                           />
-                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-mono bg-bg/85 text-fg border border-line-strong">
-                            <Images className="w-3 h-3" aria-hidden="true" />
-                            {project.images.length} {isDe ? 'Bilder' : project.images.length === 1 ? 'screenshot' : 'screenshots'}
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono jd-glass text-fg border border-line-strong">
+                            <Images className="w-3 h-3 text-accent-fg" aria-hidden="true" />
+                            {project.images.length} {isDe ? (project.images.length === 1 ? 'Bild' : 'Bilder') : project.images.length === 1 ? 'screenshot' : 'screenshots'}
                           </span>
                         </button>
                       )}

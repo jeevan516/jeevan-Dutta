@@ -46,7 +46,56 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   'rag-pipeline-project': 'nf-northstar-rag-pipeline',
 };
 
-const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
+export const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
+  'nf-northstar-rag-pipeline': [
+    {
+      src: 'projects/northstar-rag-pipeline/playground.webp',
+      alt: 'Northstar RAG Playground showing the seven-step pipeline trace, evidence gate signals, and cited answer',
+      caption: 'Playground: 7-step RAG & gate trace',
+    },
+    {
+      src: 'projects/northstar-rag-pipeline/break-it.webp',
+      alt: 'Break it tab running nine adversarial prompt-injection and compromised-model tests through four gates',
+      caption: 'Break it: 9 adversarial gate tests',
+    },
+    {
+      src: 'projects/northstar-rag-pipeline/threshold-lab.webp',
+      alt: 'Threshold lab slider at 0.47 over a labelled cosine similarity distribution plot',
+      caption: 'Threshold lab: precision/recall trade-off',
+    },
+    {
+      src: 'projects/northstar-rag-pipeline/review-log.webp',
+      alt: 'Review log showing human Approve/Flag controls and gate audit telemetry',
+      caption: 'Review log: human audit & flags',
+    },
+    {
+      src: 'projects/northstar-rag-pipeline/playground-mobile.webp',
+      alt: 'Northstar RAG Playground responsive phone layout at 390px width',
+      caption: 'Phone layout',
+    },
+  ],
+  'nf-batch-stream-pipeline': [
+    {
+      src: 'projects/batch-stream-processing/dashboard.webp',
+      alt: 'Live pipeline dashboard with both batch and Redpanda stream lanes and KPIs',
+      caption: 'Live batch & stream dashboard',
+    },
+    {
+      src: 'projects/batch-stream-processing/architecture.webp',
+      alt: 'Dual-lane architecture diagram spanning DuckDB, PostgreSQL, dbt, Redpanda, and Prometheus/Grafana',
+      caption: 'Architecture & exactly-once flow',
+    },
+    {
+      src: 'projects/batch-stream-processing/grafana.webp',
+      alt: 'Grafana dashboard tracking throughput, partition consumer lag, alerts, and dead letters',
+      caption: 'Grafana throughput & lag panel',
+    },
+    {
+      src: 'projects/batch-stream-processing/prefect.webp',
+      alt: 'Prefect flow execution graph for the batch lane stages',
+      caption: 'Prefect batch orchestration',
+    },
+  ],
   'nf-mlops-project': [
     {
       src: 'projects/mlops-project/grafana-dashboard.webp',
@@ -138,7 +187,88 @@ const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
       caption: 'Exploratory analysis: total acidity vs pH',
     },
   ],
+  'nf-workflow-orchestration': [
+    {
+      src: 'projects/workflow-orchestration/prefect-etl-run.webp',
+      alt: 'Prefect UI Completed flow run showing Extract, Transform, and Load tasks succeeding in sequence',
+      caption: 'Prefect UI: Extract → Transform → Load run',
+    },
+    {
+      src: 'projects/workflow-orchestration/prefect-elt-dbt.webp',
+      alt: 'Prefect ELT orchestration run triggering dbt staging, intermediate, and mart models',
+      caption: 'Prefect ELT + dbt DAG execution',
+    },
+    {
+      src: 'projects/workflow-orchestration/prefect-server.webp',
+      alt: 'Terminal output starting the local Prefect 3 orchestration server and dashboard UI',
+      caption: 'Local Prefect server & UI startup',
+    },
+  ],
+  'nf-service-monitoring-and-alerting': [
+    {
+      src: 'projects/service-monitoring-and-alerting/grafana-service-metrics.webp',
+      alt: 'Grafana Model Service Monitoring dashboard charting Average Response Time (ms) and Requests Per Minute across FastAPI endpoints',
+      caption: 'Grafana: FastAPI latency & request rate',
+    },
+  ],
+  'nf-datapipeline-with-dbt': [
+    {
+      src: 'projects/datapipeline-with-dbt/dbt-debug-check.webp',
+      alt: 'dbt debug terminal verification confirming postgres adapter 1.9.1 connected cleanly to ny_taxi schema dbt_dev',
+      caption: 'dbt debug: PostgreSQL connection verified',
+    },
+  ],
+  'nf-data-pipeline-and-modelling': [
+    {
+      src: 'projects/data-pipeline-and-modelling/star-schema-erm.webp',
+      alt: 'Relational Entity-Relationship Diagram showing artist, album, track, and played fact/dimension tables with PK/FK keys',
+      caption: 'Relational Entity-Relationship Diagram',
+    },
+  ],
+  'nf-web-service-deployment': [
+    {
+      src: 'projects/web-service-deployment/gcp-firewall-rule.webp',
+      alt: 'Google Cloud Console VPC firewall rule allowing ingress TCP port 8000 for target tag webserver',
+      caption: 'GCP VPC Firewall rule (TCP port 8000)',
+    },
+  ],
+  'nf-testing-for-ml': [
+    {
+      src: 'projects/testing-for-ml/wordcloud-positive.webp',
+      alt: 'Word cloud generated from positive IMDB sentiment training reviews in the ML testing notebook',
+      caption: 'Positive sentiment word cloud (EDA)',
+    },
+    {
+      src: 'projects/testing-for-ml/wordcloud-negative.webp',
+      alt: 'Word cloud generated from negative IMDB sentiment reviews in the ML testing notebook',
+      caption: 'Negative sentiment word cloud (EDA)',
+    },
+    {
+      src: 'projects/testing-for-ml/class-distribution.webp',
+      alt: 'Balanced target class count chart (12,500 negative and 12,500 positive reviews) before TF-IDF pipeline training',
+      caption: 'Balanced target class distribution',
+    },
+  ],
 };
+
+const IMAGE_ALIASES: Record<string, string> = {
+  'nf-batch-and-stream-processing': 'nf-batch-stream-pipeline',
+  'nf-dbt-pipeline': 'nf-datapipeline-with-dbt',
+  'nf-nyc-taxi-pipeline': 'nf-data-pipeline-and-modelling',
+  'nf-gcp-deployment': 'nf-web-service-deployment',
+  'nf-rag-pipeline-project': 'nf-northstar-rag-pipeline',
+};
+
+/** Resolve verified screenshots for a bootcamp project (covering both raw journey IDs and curated IDs). */
+export function getJourneyImages(project: Pick<JourneyProject, 'id' | 'folder'>): ProjectImage[] | undefined {
+  const curatedId = CURATED_CARD_FOR_FOLDER[project.folder];
+  return (
+    JOURNEY_IMAGES[project.id] ??
+    (curatedId ? JOURNEY_IMAGES[curatedId] : undefined) ??
+    JOURNEY_IMAGES[IMAGE_ALIASES[project.id] ?? ''] ??
+    (curatedId ? JOURNEY_IMAGES[IMAGE_ALIASES[curatedId] ?? ''] : undefined)
+  );
+}
 
 const slides = (j: JourneyProject): ProjectLink[] => (j.deckUrl ? [{ label: 'Slides', url: j.deckUrl }] : []);
 
@@ -154,7 +284,7 @@ const toCard = (j: JourneyProject): Project => ({
   metrics: j.metrics,
   githubUrl: j.githubUrl ?? undefined,
   liveUrl: j.liveUrl ?? undefined,
-  images: JOURNEY_IMAGES[j.id],
+  images: getJourneyImages(j),
   docs: slides(j),
   featured: false,
   status: 'neuefische Course Project',
@@ -181,7 +311,8 @@ export const withJourneyProjects = (curated: Project[], afterId: string): Projec
     if (!j) return card;
     const docs = (card.docs ?? []).filter((d) => !isPrivateRepoLink(d.url, j));
     if (!docs.some((d) => d.label === 'Slides')) docs.push(...slides(j));
-    return { ...card, githubUrl: j.githubUrl ?? undefined, docs };
+    const images = card.images && card.images.length > 0 ? card.images : getJourneyImages(j);
+    return { ...card, githubUrl: j.githubUrl ?? undefined, docs, ...(images ? { images } : {}) };
   });
   const generated = JOURNEY.projects
     .filter((j) => !CURATED_CARD_FOR_FOLDER[j.folder])
