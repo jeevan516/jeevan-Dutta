@@ -31,8 +31,8 @@ export const FloatingNavDock: React.FC<FloatingNavDockProps> = ({
   const navItems = [
     { id: 'cs-playground', label: 'Playground', icon: Cpu },
     { id: 'recruiter-fast-track', label: isDe ? 'Recruiter' : 'Fast-Track', icon: Sparkles },
-    { id: 'projects', label: isDe ? 'Projekte' : 'Projects', icon: Layers },
     { id: 'neuefische-journey', label: 'Bootcamp', icon: GraduationCap },
+    { id: 'projects', label: isDe ? 'Projekte' : 'Projects', icon: Layers },
     { id: 'experience', label: isDe ? 'Erfahrung' : 'Experience', icon: Briefcase },
     { id: 'observability', label: 'SRE', icon: Activity },
   ];

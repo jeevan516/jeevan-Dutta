@@ -116,11 +116,11 @@ body.jd, .jd-root {
   font: 400 var(--jd-text-base) / var(--jd-leading-normal) var(--jd-font-sans);
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
-:where(.jd) :is(h1, h2, h3, h4) { color: var(--jd-text); line-height: var(--jd-leading-tight); margin: 0 0 var(--jd-space-3); text-wrap: balance; }
+:where(.jd) :is(h1, h2, h3, h4) { color: var(--jd-text); line-height: var(--jd-leading-tight); margin: 0; text-wrap: balance; }
 :where(.jd) h1 { font: 700 var(--jd-text-3xl) / var(--jd-leading-tight) var(--jd-font-display); letter-spacing: -0.01em; }
 :where(.jd) h2 { font: 700 var(--jd-text-2xl) / var(--jd-leading-tight) var(--jd-font-display); }
 :where(.jd) h3 { font: 650 var(--jd-text-lg) / var(--jd-leading-snug) var(--jd-font-sans); }
-:where(.jd) p { margin: 0 0 var(--jd-space-4); max-width: 70ch; }
+:where(.jd) p { margin: 0; }
 :where(.jd) a { color: var(--jd-link); text-underline-offset: 3px; }
 :where(.jd) a:hover { text-decoration-thickness: 2px; }
 :where(.jd) :is(code, kbd, pre) { font-family: var(--jd-font-mono); font-size: 0.9em; }

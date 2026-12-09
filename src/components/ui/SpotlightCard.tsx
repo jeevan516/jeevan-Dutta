@@ -109,7 +109,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       />
 
       {/* Card Content with Relative Depth */}
-      <div className="relative z-10 h-full flex flex-col justify-between">
+      <div className="relative z-10 h-full flex flex-col justify-between gap-5">
         {children}
       </div>
     </motion.div>

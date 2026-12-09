@@ -6,12 +6,11 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number }> = (
   const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 22, scale: 0.988 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      // A fixed pixel margin, not a share of the element: very tall sections (Projects on a phone)
-      // could never show 8% of themselves in one viewport and stayed invisible.
-      viewport={{ once: true, amount: 0, margin: '0px 0px -70px 0px' }}
-      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
+      initial={reduce ? false : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      // Pre-reveal before a section enters the viewport so anchor jumps and fast scrolling never leave blank space.
+      viewport={{ once: true, amount: 0, margin: '200px 0px 200px 0px' }}
+      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

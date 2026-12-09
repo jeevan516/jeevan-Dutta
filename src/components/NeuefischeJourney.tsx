@@ -541,7 +541,7 @@ const JourneyCard = React.forwardRef<
           <span className="shrink-0">{formatDate(p.startDate, isDe)}</span>
         </span>
         {!p.githubUrl && (
-          <span className="inline-flex items-center gap-1" title={isDe ? 'Privates Kurs-Repository' : 'Private course repository'}>
+          <span className="inline-flex items-center gap-1 shrink-0 whitespace-nowrap" title={isDe ? 'Privates Kurs-Repository' : 'Private course repository'}>
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
             {isDe ? 'Code auf Anfrage' : 'Code on request'}
           </span>

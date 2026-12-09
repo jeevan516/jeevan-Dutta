@@ -221,12 +221,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               <span>{isDe ? t.locationValue : PERSONAL_INFO.location}</span>
             </motion.p>
 
-            <motion.div variants={rise} className="mt-8 flex flex-wrap gap-3">
+            <motion.div variants={rise} className="mt-8 flex flex-wrap gap-2.5">
               <a
                 href="#neuefische-journey"
                 id="hero-journey-btn"
                 onClick={(e) => scrollToSection(e, 'neuefische-journey')}
-                className="jd-btn jd-btn--primary jd-btn--lg group w-full sm:w-auto shadow-md hover:shadow-lg transition-shadow"
+                className="jd-btn jd-btn--primary jd-btn--lg !px-4 group w-full sm:w-auto shadow-md hover:shadow-lg transition-shadow whitespace-nowrap"
               >
                 <GraduationCap className="w-5 h-5" aria-hidden="true" />
                 {isDe ? 'Bootcamp-Projekte & Folien' : 'Bootcamp projects & slides'}
@@ -235,18 +235,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               <a
                 href="#cs-playground"
                 onClick={(e) => scrollToSection(e, 'cs-playground')}
-                className="jd-btn jd-btn--secondary jd-btn--lg group flex-1 sm:flex-none"
+                className="jd-btn jd-btn--secondary jd-btn--lg !px-4 group flex-1 sm:flex-none whitespace-nowrap"
               >
                 <Cpu className="w-4 h-4 text-accent-fg" aria-hidden="true" />
                 {isDe ? 'Systeme-Playground' : 'Systems Playground'}
               </a>
               {onOpenResume && (
-                <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="jd-btn jd-btn--secondary jd-btn--lg flex-1 sm:flex-none">
+                <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="jd-btn jd-btn--secondary jd-btn--lg !px-4 flex-1 sm:flex-none whitespace-nowrap">
                   <Download className="w-4 h-4" aria-hidden="true" />
                   {isDe ? 'Lebenslauf (PDF)' : 'Download CV'}
                 </button>
               )}
-              <button type="button" id="hero-contact-btn" onClick={onOpenContact} className="jd-btn jd-btn--ghost jd-btn--lg flex-1 sm:flex-none">
+              <button type="button" id="hero-contact-btn" onClick={onOpenContact} className="jd-btn jd-btn--ghost jd-btn--lg !px-3.5 flex-1 sm:flex-none whitespace-nowrap">
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 {isDe ? 'Kontakt' : 'Get in touch'}
               </button>
@@ -255,13 +255,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
             {/* Direct Recruiter Reachability Bar (unified frosted command strip) */}
             <motion.div
               variants={rise}
-              className="mt-5 inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-line/80 jd-glass p-1.5 text-xs font-mono"
+              className="mt-5 inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-line/80 jd-glass p-1.5 text-xs font-mono"
               aria-label={isDe ? 'Direkter Kontakt' : 'Direct recruiter reachability'}
             >
               <button
                 type="button"
                 onClick={() => handleHeroCopy(PERSONAL_INFO.email, 'email')}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={`Copy email ${PERSONAL_INFO.email}`}
               >
                 {copiedHero === 'email' ? (
@@ -275,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               <button
                 type="button"
                 onClick={() => handleHeroCopy(PERSONAL_INFO.phone, 'phone')}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={`Copy phone ${PERSONAL_INFO.phone}`}
               >
                 {copiedHero === 'phone' ? (
@@ -293,7 +293,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                   downloadVCard();
                   triggerHeroCopy('vcard');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
                 aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}
               >
                 {copiedHero === 'vcard' ? (
@@ -308,7 +308,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
               >
                 <Linkedin className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
                 <span>LinkedIn</span>
@@ -318,7 +318,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
               >
                 <Github className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
                 <span>GitHub</span>
@@ -331,7 +331,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                     playTactileClick();
                     onOpenPalette();
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/45 bg-accent-soft/75 hover:bg-accent-soft px-3 py-1.5 text-accent-fg transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/45 bg-accent-soft/75 hover:bg-accent-soft px-2.5 py-1.5 text-accent-fg transition-colors"
                   aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Recruiter Quick Console (Ctrl+K)'}
                 >
                   <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
@@ -421,7 +421,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 type="button"
                 onClick={(e) => scrollToSection(e, 'project-card-electricity-hours')}
                 style={{ '--st-rot': '2deg', '--st-dur': '5.8s' } as React.CSSProperties}
-                className="jd-sticker absolute bottom-16 -left-6 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+                className="jd-sticker absolute bottom-28 -left-7 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
               >
                 <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-mlops)' }} aria-hidden="true" />
                 −27% Spot MAE

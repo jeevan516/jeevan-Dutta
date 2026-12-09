@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief, lang
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.8fr_auto] gap-x-10 gap-y-10">
           {/* Identity */}
           <div className="space-y-3">

@@ -104,6 +104,14 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Scroll to deep-linked section hashes (e.g. #recruiter-fast-track, #master-thesis) on initial load
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (!hash) return;
+    const timer = window.setTimeout(() => scrollToSectionId(hash, 10), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const jumpToSection = (id: string) => {
     if (activeView !== 'showcase') {
       setActiveView('showcase');

@@ -301,6 +301,7 @@ main > div > section.border-t::before {
 @keyframes ringTurn { to { --ring-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .aurora-ring { animation: none; } }
 
+@layer components {
 /* Clean frosted glass surface with crisp upper highlight bevel */
 .jd-glass {
   background: color-mix(in srgb, var(--jd-surface) 78%, transparent);
@@ -395,7 +396,7 @@ main > div > section.border-t::before {
 }
 .tile-shine:hover::after { animation: tile-sweep 900ms var(--jd-ease, ease) 1; }
 @keyframes tile-sweep { 0% { opacity: 0; transform: translateX(0) rotate(8deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(420%) rotate(8deg); } }
-.tile-shine > * { position: relative; z-index: 1; }
+:where(.tile-shine > :not(.absolute):not([aria-hidden="true"])) { position: relative; z-index: 1; }
 .tile-shine:active { transform: translateY(-1px) scale(0.995); }
 
 .case-toggle:hover { background: color-mix(in srgb, var(--card-c, #f2a541) 12%, transparent) !important; }
@@ -423,6 +424,7 @@ main > div > section.border-t::before {
 .jd-octagon-mask {
   clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%);
 }
+}
 
 @property --hx { syntax: '<percentage>'; initial-value: 50%; inherits: false; }
 @property --hy { syntax: '<percentage>'; initial-value: 25%; inherits: false; }
@@ -431,6 +433,7 @@ main > div > section.border-t::before {
   50% { --hx: 25%; --hy: 75%; }
   100% { --hx: 65%; --hy: 20%; }
 }
+@layer components {
 .jd-halftone-drift {
   background-image:
     radial-gradient(color-mix(in srgb, var(--jd-accent) 26%, transparent) 1.25px, transparent 1.25px),
@@ -481,4 +484,5 @@ main > div > section.border-t::before {
 @media (prefers-reduced-motion: reduce) {
   .jd-halftone-drift, .jd-sticker, .jd-marquee-track { animation: none !important; }
   .jd-marquee-wrap { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
+}
 }
