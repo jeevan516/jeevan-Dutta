@@ -1,7 +1,8 @@
 import React from 'react';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DeckViewerModal } from '../src/components/DeckViewerModal';
+import { JeevanChatbot } from '../src/components/JeevanChatbot';
 import { RecruiterCommandPalette } from '../src/components/RecruiterCommandPalette';
 import { RecruiterFastTrackSection } from '../src/components/RecruiterFastTrackSection';
 
@@ -59,5 +60,40 @@ describe('recruiter & viewer interactive components', () => {
     expect(onOpenContact).toHaveBeenCalledWith(
       expect.objectContaining({ template: 'fulltime', message: expect.stringContaining('MLOps') }),
     );
+  });
+
+  it('opens JeevanChatbot, retrieves Hybrid RAG citations, and jumps to target sections', () => {
+    vi.useFakeTimers();
+    try {
+      const onJump = vi.fn();
+      render(
+        <JeevanChatbot
+          onOpenContact={vi.fn()}
+          onOpenBrief={vi.fn()}
+          onJumpToSection={onJump}
+          language="en"
+        />,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: /Open Jeevan's Hybrid RAG career assistant/i }));
+      const input = screen.getByLabelText(/Ask a question or paste job requirements/i);
+      fireEvent.change(input, { target: { value: 'ZanderLink CRC-5 FPGA deterministic timing' } });
+      fireEvent.submit(input.closest('form')!);
+
+      act(() => {
+        vi.advanceTimersByTime(260);
+      });
+
+      const sourcesBtn = screen.getByRole('button', { name: /grounded RAG sources/i });
+      expect(sourcesBtn).toBeInTheDocument();
+      fireEvent.click(sourcesBtn);
+
+      const jumpBtns = screen.getAllByRole('button', { name: /Jump/i });
+      expect(jumpBtns.length).toBeGreaterThan(0);
+      fireEvent.click(jumpBtns[0]);
+      expect(onJump).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
