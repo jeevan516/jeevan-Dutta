@@ -738,14 +738,51 @@
       "liveUrl": null
     },
     {
+      "id": "nf-rag-pipeline-project",
+      "folder": "rag-pipeline-project",
+      "title": "Northstar RAG pipeline",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "0 false answers, decision accuracy 0.875; four gates, a frozen calibration, an attack gallery and a threshold lab",
+      "description": "A cited, abstaining RAG assistant over ten articles: four gates, a frozen calibration, an honest evaluation, and a web app with an attack gallery, a threshold lab and a reviewer log.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Qdrant",
+        "Sentence Transformers",
+        "BM25",
+        "Groq",
+        "MLflow",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "Decision accuracy",
+          "value": "0.875"
+        },
+        {
+          "label": "recall@3",
+          "value": "0.962"
+        },
+        {
+          "label": "False answers",
+          "value": "0"
+        }
+      ],
+      "githubUrl": "https://github.com/jeevan516/rag-pipeline-project",
+      "deckUrl": "decks/rag-pipeline-project.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-vector-databases-and-rag-pipelines",
       "folder": "Vector-databases-and-rag-pipelines",
       "title": "Vector databases & RAG pipelines",
       "stage": "Machine learning",
       "category": "ai-ml",
       "startDate": "2026-11-30",
-      "headline": "Chunk 18/3, HitRate@1 1.000 on 16 questions; cited RAG answers with injection guard",
-      "description": "Five notebooks that build a RAG pipeline from chunking and embeddings to FAISS, a cited LangChain answer and retrieval evaluation (HitRate@k, MRR).",
+      "headline": "Chunk 18/3, HitRate@1 1.000 on 16 questions; cited RAG answers, a Playground UI and an injection guard",
+      "description": "Five notebooks that build a RAG pipeline from chunking and embeddings to FAISS, a cited LangChain answer and retrieval evaluation, plus a Playground web app that shows each step.",
       "stack": [
         "Python",
         "LangChain",
@@ -772,6 +809,80 @@
       ],
       "githubUrl": null,
       "deckUrl": "decks/Vector-databases-and-rag-pipelines.pptx",
+      "liveUrl": null
+    },
+    {
+      "id": "nf-rail-delay-copilot",
+      "folder": "rail-delay-copilot",
+      "title": "Rail Delay Copilot (capstone): live data, web UI, catch my train",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-04",
+      "headline": "Delays right now for every rail station in Germany (21,858 trains, 93% on time in one snapshot), plus history, DB causes, weather and radar for watched stations",
+      "description": "Neuefische capstone: German rail delays from 7 sources (gtfs.de live feed and national timetable, DB Timetables, DWD weather, radar and warnings, NI/HH holidays) with a web UI for watched stations and all of Germany; a catch-my-train check with From/To, arrival at the destination and '92% you make it' from a LightGBM quantile delay model (rolling backtest vs 'delay shown now', daily retrain, MLflow, drift via PSI and error ratio); a passenger copilot (tool calls, Groq/Gemini/OpenRouter/Mistral/Ollama chain, passenger-rights RAG on rag-lab with citations, refund calculator); dbt train_events + data tests, a daily Prefect flow, and retention with verified backups.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Leaflet",
+        "TypeScript",
+        "React",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "GTFS / GTFS-Realtime"
+      ],
+      "metrics": [
+        {
+          "label": "Rail routes on the map",
+          "value": "1,160"
+        },
+        {
+          "label": "Trains in one live snapshot",
+          "value": "21,858"
+        },
+        {
+          "label": "Tests (SQLite + PostgreSQL)",
+          "value": "88"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/rail-delay-copilot.pptx",
+      "liveUrl": null
+    },
+    {
+      "id": "nf-letter-explainer",
+      "folder": "letter-explainer",
+      "title": "Briefklar: German official letter explainer (capstone)",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-12-09",
+      "headline": "Local OCR + classifier + cited answers; 8/8 private letters abstained, 6/6 phishing flagged, honest synthetic evaluation",
+      "description": "Briefklar explains German official letters locally: OCR, letter type, deadline, cited answer, scam check. It abstains when it cannot support a statement, and no letter leaves the computer.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Tesseract",
+        "scikit-learn",
+        "Sentence Transformers",
+        "BM25",
+        "Ollama",
+        "MLflow"
+      ],
+      "metrics": [
+        {
+          "label": "Letter type macro-F1 (test)",
+          "value": "0.845"
+        },
+        {
+          "label": "Citations valid",
+          "value": "1.00"
+        },
+        {
+          "label": "Phishing flagged",
+          "value": "6/6"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/letter-explainer.pptx",
       "liveUrl": null
     },
     {
