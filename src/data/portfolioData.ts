@@ -93,7 +93,7 @@ const CURATED_PROJECTS: Project[] = [
     id: 'electricity-hours',
     title: "Electricity and fuel: Tomorrow's Power Price Before the Auction",
     tagline: 'Personal project · power forecast, fuel prices, EV & PV tools, assistant',
-    description: "When is electricity or fuel cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. Includes one location bar (type-ahead address search, Use my location with coordinates and accuracy), Tankerkönig & E-Control fuel prices (E5/E10/Diesel/Super Plus) with fill-up timing analytics, EV-vs-fuel breakeven, a 365-day tariff simulator, a PV + battery scheduler, and a tool-calling assistant (Groq -> Gemini -> OpenRouter -> Mistral -> Ollama). The React and d3 UI shows a 24-hour price clock, 48-hour forecast river, appliance planner, 10-zone Europe map, fuel best-deal map (200 km radius, net saving after the detour), and Prometheus drift alerts.",
+    description: "When is electricity or fuel cheapest and greenest? LightGBM quantile models forecast tomorrow's 96 quarter-hour German day-ahead prices at 10:00, three hours before the auction, from archived day-before weather forecasts (no look-ahead), with a conformal 80 % band. Includes one location bar (type-ahead address search, Use my location with coordinates and accuracy), Tankerkönig & E-Control fuel prices (E5/E10/Diesel/Super Plus) with fill-up timing analytics, EV-vs-fuel breakeven, a 365-day tariff simulator, a PV + battery scheduler, and a tool-calling assistant (Groq -> Gemini -> OpenRouter -> Mistral -> Ollama). The React and d3 UI shows a 24-hour price clock, 48-hour forecast river, appliance planner, 10-zone Europe map, fuel best-deal map (200 km radius, net saving after the detour), Prometheus drift alerts, cheap-window reminders (browser notifications) and a hardened API (rate limits, request ids, circuit breaker, least-privilege DB role). Cross-border neighbour-price features were tested on the same backtest and not adopted.",
     category: 'ai-ml',
     tags: ['LightGBM', 'Quantile regression', 'MLflow', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'd3', 'Groq', 'Gemini', 'OpenRouter', 'Ollama', 'Tankerkönig', 'E-Control', 'Prometheus', 'Docker'],
     impact: "27 % lower error than 'same as today' over a 112-day backtest; the right cheapest 3 hours on 73 % of days, EUR 4.06 saved per 30 kWh car charge vs 18:00.",
@@ -101,7 +101,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'MAE vs baseline', value: '35.2 vs 48.4 EUR/MWh' },
       { label: 'Right cheapest 3 h', value: '73 % of days' },
       { label: '80 % band holds', value: '78 %' },
-      { label: 'Tests', value: '107 · 93 % coverage · SQLite + PostgreSQL' },
+      { label: 'Tests', value: '120 · SQLite + PostgreSQL' },
     ],
     images: [
       { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity and fuel: location bar, the cheapest-hours-today strip, price now and the 24-hour price clock', caption: 'Cheapest hours today and the price clock' },
