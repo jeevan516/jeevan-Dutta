@@ -183,6 +183,33 @@ const CURATED_PROJECTS: Project[] = [
     viewsCount: 0,
   },
   {
+    id: 'nf-letter-explainer',
+    title: 'Briefklar: Understand a German Authority Letter Without Sending It Anywhere',
+    tagline: 'neuefische capstone · local OCR, computed deadlines, cited answers, honest refusals',
+    description: 'A private explainer for German official letters. Plainly: you drop in a photo, scan, PDF or pasted text, and it reads the letter on your own computer, says what kind of letter it is, finds the deadline and what is being asked, explains what to do, and names the official source for each statement. If it cannot support a statement or does not recognise the letter, it says so instead of guessing, and it warns when a letter looks like phishing. No letter ever leaves the machine: OCR is Tesseract and the language model is a small local one. The project repository is private.',
+    category: 'ai-ml',
+    tags: ['Python', 'FastAPI', 'Tesseract', 'scikit-learn', 'Sentence Transformers', 'BM25', 'RAG', 'Ollama', 'MLflow', 'Docker', 'pytest', 'GitHub Actions', 'Prometheus'],
+    impact: 'On synthetic letters from unseen templates the type classifier reaches macro-F1 0.845 (a multilingual embedding model only 0.519), every citation checked is valid, 8 of 8 private letters are refused and 6 of 6 phishing letters flagged. The data is synthetic or hand-written by one author and the extraction rules were tuned on the 12 hand-written letters, so these are optimistic numbers, and the evidence threshold deliberately accepts only 60% of supported questions.',
+    metrics: [
+      { label: 'Letter type (test)', value: 'macro-F1 0.845' },
+      { label: 'OCR error rate', value: '0.57% characters' },
+      { label: 'Abstained / flagged', value: '8/8 private · 6/6 phishing' },
+      { label: 'Citations valid', value: '100%' },
+    ],
+    images: [
+      { src: 'projects/letter-explainer/upload.webp', alt: 'The Briefklar start screen on a paper-coloured background: a headline asking whether the user got a letter from an authority, a dashed drop zone with buttons to choose a file, take a photo or paste text, a privacy note and tabs for Explain, Sample letters, Evaluation and How it works', caption: 'Start screen: drop, photograph or paste a letter' },
+      { src: 'projects/letter-explainer/result.webp', alt: 'A Briefklar result for a Jobcenter decision: an EXPLAINED stamp, the letter image beside a deadline of 24 December 2026 with a ring showing 15 days left and a highlighter mark, then cards for what the letter is, what to do as a checklist with numbered citations, and how the deadline was calculated', caption: 'Result: type, deadline with its rule, checklist and numbered sources' },
+      { src: 'projects/letter-explainer/evaluation.webp', alt: 'The Evaluation tab with grouped bar charts of letter type scores for two models, retrieval hit rates and a confusion matrix, each with value labels and a table view', caption: 'Evaluation tab with the real numbers' },
+      { src: 'projects/letter-explainer/result-mobile.webp', alt: 'The Briefklar result on a 390 pixel wide phone: the stamp, deadline ring and cards stacked in a single column', caption: 'Phone layout' },
+    ],
+    docs: [
+      { label: 'Slides', url: 'decks/letter-explainer.pptx' },
+    ],
+    featured: true,
+    status: 'Personal Project',
+    viewsCount: 0,
+  },
+  {
     id: 'master-thesis-zanderlink',
     title: 'Master Thesis: 4-Node Synchronous PLC Network',
     tagline: 'Definition, Development & Simulation of ZanderLink for Reliable Reaction Times',
