@@ -175,6 +175,8 @@ const CURATED_PROJECTS: Project[] = [
       { src: 'projects/live-interpreter/dashboard-analytics.png', alt: 'Latency and Telemetry Analytics tab with SVG per-turn latency bar chart and corporate term frequency table', caption: 'Per-turn latency bars & Denglisch term analytics' },
       { src: 'projects/live-interpreter/dashboard-mobile.png', alt: 'Mobile 390px layout of Live Interpreter dashboard with zero horizontal overflow', caption: 'Phone layout' },
     ],
+    githubUrl: 'https://github.com/jeevan516/live-interpreter',
+    liveUrl: 'https://jeevan516.github.io/live-interpreter/',
     featured: true,
     status: 'Personal Project',
     viewsCount: 0,

@@ -14,4 +14,5 @@ export const VERIFIED_CI_REPOS: Record<string, VerifiedRepoCI> = {
   'https://github.com/jeevan516/github-actions-and-cicd': { workflow: 'CML', label: 'CML CI passing' },
   'https://github.com/jeevan516/model-deployment-project': { workflow: 'CI', label: 'CI passing' },
   'https://github.com/jeevan516/rag-pipeline-project': { workflow: 'ci', label: 'CI passing' },
+  'https://github.com/jeevan516/live-interpreter': { workflow: 'CI', label: 'CI passing' },
 };
