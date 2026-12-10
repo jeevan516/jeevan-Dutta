@@ -155,16 +155,16 @@ const CURATED_PROJECTS: Project[] = [
   {
     id: 'live-interpreter',
     title: 'Live Interpreter: Real-Time DE ↔ EN Voice & Subtitle Bridge',
-    tagline: 'Personal project · MS Teams Desktop + Chrome Extension (Meet / Teams Web), Sie/Du & Denglisch',
+    tagline: 'Personal project · MS Teams Desktop + Chrome MV3 streaming PCM VAD, Whisper/Piper & Sie/Du',
     description: 'Built so international engineers never feel left out on German client calls: a bidirectional German <-> English voice & subtitle interpreter covering both MS Teams Desktop (virtual cable / loopback bridge on 127.0.0.1:8765) and Chrome calls (Manifest V3 extension using tabCapture, offscreen VAD, and an opt-in WebRTC getUserMedia virtual mic shim on Teams Web & Google Meet). Automatically detects German vs English even across mixed corporate Denglisch ("das Ticket im Sprint deployen", "Abnahme", "Fachbereich"), toggles formal Sie vs informal Du register, prevents self-translation loops with a 450 ms half-duplex echo gate, caches instant German backchannels, exposes Prometheus /metrics and /api/analytics, and includes an interactive product landing page + 4-tab React/TypeScript operations dashboard with offline demo fallback.',
     category: 'ai-ml',
-    tags: ['Python', 'FastAPI', 'WebSockets', 'Chrome MV3', 'WebRTC', 'React', 'TypeScript', 'Prometheus', 'DSGVO Local', 'Push-to-Talk'],
-    impact: 'End-to-end offline DSGVO mode (zero external audio transmission by default) with 21 built-in corporate/Denglisch terms, 4-tab telemetry HUD, and dual Teams Desktop + Chrome WebRTC support verified by automated backend & UI CI.',
+    tags: ['Python', 'FastAPI', 'WebSockets', 'Whisper ASR', 'Piper TTS', 'Chrome MV3', 'WebRTC', 'React', 'TypeScript', 'Prometheus', 'DSGVO Local'],
+    impact: 'End-to-end offline DSGVO mode (zero external audio transmission by default) with 16 kHz PCM VAD streaming, Whisper ASR / Piper TTS routing, 21 corporate/Denglisch terms, and automated backend & UI CI.',
     metrics: [
       { label: 'Platforms', value: 'MS Teams + Chrome MV3' },
+      { label: 'Audio Pipeline', value: '16kHz VAD · Whisper · Piper' },
       { label: 'Privacy', value: 'DSGVO local-only default' },
-      { label: 'Glossary', value: '21 corporate DE/EN terms' },
-      { label: 'Quality', value: '10 tests · ruff · CI green' },
+      { label: 'Quality', value: '14 tests · ruff · CI green' },
     ],
     images: [
       { src: 'projects/live-interpreter/landing-hero.png', alt: 'Interactive Live Interpreter landing page hero with 4-stage pipeline translating mixed German Denglisch sprint speech into English', caption: 'Interactive Landing Page & live 4-stage pipeline preview' },
