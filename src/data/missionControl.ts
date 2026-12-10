@@ -199,6 +199,24 @@ export const SERVICES: Service[] = [
       impact: "Backtest over 112 days: mean absolute error 35.2 EUR/MWh vs 48.4 for 'same as today' and 68.4 for 'same as last week' (27 % lower). The model's cheapest 3 hours overlap the real ones on 73 % of days, saving EUR 4.06 per 30 kWh car charge against plugging in at 18:00 and only EUR 0.13 short of perfect knowledge.",
     },
   },
+  {
+    id: 'live-interpreter',
+    name: 'live-interpreter',
+    role: 'Personal project: real-time DE <-> EN voice & subtitle bridge for Teams Desktop & Chrome',
+    status: 'local',
+    statusNote: 'DSGVO local-only default · Chrome MV3 + WebRTC · VB-Cable diagnostics',
+    tests: '10 tests (9 pytest · 1 Vitest)',
+    updated: '2026-12-10',
+    result: 'Bidirectional DE/EN Denglisch translation, Sie/Du toggle & half-duplex echo gate',
+    caseFile: {
+      problem: 'Non-native engineers in German enterprise client calls often get left out of fast conversations mixing formal German with IT Denglisch, especially across both MS Teams Desktop and browser Google Meet / Teams Web calls.',
+      data: 'Live Chrome tab audio (chrome.tabCapture via MV3 offscreen document), Push-to-Talk microphone input, 21 curated corporate/Denglisch terms (Abnahme, Fachbereich, Lastenheft, Sprint, Ticket), and six pre-cached German backchannels in both Sie and Du registers.',
+      approach: 'Bidirectional DE <-> EN interpreter with Denglisch-tolerant language detection and hysteresis, corporate glossary CRUD, Sie/Du register control, and a HalfDuplexGate (PTT suppression + 450 ms outbound cooldown) so outbound German TTS never loops back into DE -> EN ASR.',
+      engineering: 'FastAPI WebSocket server (/ws/interpret) bound to 127.0.0.1:8765 with strict CORS, Prometheus /metrics, GET /api/analytics, and VB-Audio Virtual Cable diagnostics (GET /api/devices). Paired with an unpacked Chrome MV3 Side Panel extension (WebRTC getUserMedia mic shim) and a React/TypeScript landing page + 4-tab operations dashboard.',
+      deployment: 'Runs cleanly on 127.0.0.1:8765 serving both API/WebSocket and built React UI, plus unpacked Chrome extension; CI validates ruff, pytest, pip-audit, tsc, Vitest, npm audit, and vite build.',
+      impact: 'Delivers zero-cloud local privacy mode by default (with optional HTTPS-only EU cloud toggle), preventing self-echo loops while bridging corporate terminology across Teams Desktop and Chrome.',
+    },
+  },
 ];
 
 /** Headline numbers for the stats strip, each with where it comes from. */

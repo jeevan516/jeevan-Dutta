@@ -26,7 +26,7 @@ export interface JourneyProject {
 
 const rawJourney = journeyData as { stages: string[]; projects: JourneyProject[] };
 /** Standalone personal projects that should stay out of the bootcamp journey list even if exported. */
-const PERSONAL_PROJECT_FOLDERS = new Set(['electricity-hours', 'rail-delay-copilot']);
+const PERSONAL_PROJECT_FOLDERS = new Set(['electricity-hours', 'rail-delay-copilot', 'live-interpreter']);
 export const JOURNEY = {
   stages: rawJourney.stages,
   projects: rawJourney.projects.filter((p) => !PERSONAL_PROJECT_FOLDERS.has(p.folder)),

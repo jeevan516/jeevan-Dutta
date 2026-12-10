@@ -7,15 +7,18 @@ import { hasDeckPreview } from '../src/data/deckIndex';
 import decksData from '../src/data/decks.generated.json';
 
 describe('portfolio data and public assets integrity', () => {
-  it('keeps electricity-hours and rail-delay-copilot classified as Personal Projects outside bootcamp journey', () => {
+  it('keeps personal projects classified properly outside bootcamp journey', () => {
     const elec = PROJECTS_DATA.find((p) => p.id === 'electricity-hours');
     const rail = PROJECTS_DATA.find((p) => p.id === 'rail-delay-copilot');
+    const interp = PROJECTS_DATA.find((p) => p.id === 'live-interpreter');
     expect(elec?.status).toBe('Personal Project');
     expect(rail?.status).toBe('Personal Project');
+    expect(interp?.status).toBe('Personal Project');
 
     const journeyFolders = new Set(JOURNEY.projects.map((p) => p.folder));
     expect(journeyFolders.has('electricity-hours')).toBe(false);
     expect(journeyFolders.has('rail-delay-copilot')).toBe(false);
+    expect(journeyFolders.has('live-interpreter')).toBe(false);
   });
 
   it('ensures every referenced project image and slide deck asset exists in public/', () => {

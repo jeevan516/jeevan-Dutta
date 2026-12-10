@@ -115,6 +115,10 @@ const SYNONYM_MAP: Record<string, string[]> = {
   verfügbar: ['available', 'immediately', 'location', 'work'],
   visum: ['authorization', 'work', 'germany'],
   rollen: ['role', 'roles', 'job', 'seeking'],
+  interpreter: ['translation', 'denglisch', 'teams', 'chrome', 'webrtc', 'german', 'english'],
+  uebersetzer: ['interpreter', 'translation', 'denglisch', 'teams', 'chrome'],
+  denglisch: ['interpreter', 'glossary', 'abnahme', 'fachbereich'],
+  webrtc: ['interpreter', 'chrome', 'extension', 'teams'],
 };
 
 const BM25_WEIGHT = 0.55;

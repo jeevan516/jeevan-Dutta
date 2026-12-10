@@ -121,7 +121,7 @@ const ROLE_TRACKS: RoleTrack[] = [
     proofs: [
       { label: 'Rail Delay Copilot Live UI', value: '22,398 live trains · 8,472 stations', targetId: 'project-card-rail-delay-copilot' },
       { label: 'Electricity & Fuel Assistant', value: '24h clock · EV/PV · Fuel tracker', targetId: 'project-card-electricity-hours' },
-      { label: 'Docker Portal & Guard Proxy', value: '127.0.0.1 least-privilege UI', targetId: 'project-card-docker-portal' },
+      { label: 'Live Interpreter (Teams & Chrome)', value: 'MV3 WebRTC · DE↔EN · Sie/Du gate', targetId: 'project-card-live-interpreter' },
     ],
     stack: ['TypeScript', 'React', 'FastAPI', 'Leaflet', 'd3', 'Tailwind CSS', 'PostgreSQL', 'GitHub Actions'],
     inviteMessage:

@@ -246,6 +246,17 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
         run: () => onJumpToSection('project-card-electricity-hours'),
       },
       {
+        id: 'jump-live-interpreter',
+        group: 'navigate',
+        label: 'Project · Live Interpreter DE ↔ EN (Personal Project)',
+        labelDe: 'Projekt · Live Interpreter DE ↔ EN (Eigenes Projekt)',
+        hint: 'Teams + Chrome',
+        hintDe: 'Teams + Chrome',
+        keywords: 'live interpreter translate german english teams chrome extension webrtc denglisch',
+        icon: ArrowRight,
+        run: () => onJumpToSection('project-card-live-interpreter'),
+      },
+      {
         id: 'jump-rag',
         group: 'navigate',
         label: 'Project · RAG Lab + MCP Stack (MRR 0.89)',
