@@ -25,6 +25,7 @@ export const KNOWN_DECK_FILES = new Set<string>([
   'decks/prompt-engineering.pptx',
   'decks/rag-pipeline-project.pptx',
   'decks/letter-explainer.pptx',
+  'decks/live-interpreter.pptx',
   'decks/rail-delay-copilot.pptx',
   'decks/service-monitoring-and-alerting.pptx',
   'decks/web-service-deployment.pptx',
