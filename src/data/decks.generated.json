@@ -4889,5 +4889,185 @@
         ]
       }
     ]
+  },
+  "decks/live-interpreter.pptx": {
+    "file": "decks/live-interpreter.pptx",
+    "name": "live-interpreter",
+    "slideCount": 13,
+    "sizeKB": 1204,
+    "slides": [
+      {
+        "index": 1,
+        "title": "LIVE INTERPRETER",
+        "lines": [
+          "Understand German calls\nin English, live",
+          "A private DE <-> EN interpreter for Teams and Google Meet, with a Try it live test page",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE TOOL",
+        "lines": [
+          "Two ways to use it",
+          "Chrome extension",
+          "Meet and Teams in the browser",
+          "Side panel with bilingual subtitles",
+          "Hold a button to answer in English",
+          "Teams desktop app",
+          "VB-Cable routes the German voice into Teams",
+          "Local FastAPI + WebSocket server",
+          "Desktop bridge started from the dashboard"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "NEW UI",
+        "lines": [
+          "Easier to understand",
+          "One sentence",
+          "The start page says what it does; one big Try it live button.",
+          "3 steps",
+          "Setup for Chrome or Teams desktop, with the exact command.",
+          "Plain words",
+          "Echo gate, Sie/du, backchannels, local-only each explained.",
+          "Clear status",
+          "Server, speech model, microphone, direction, privacy.",
+          "Big subtitles",
+          "Bilingual, readable from 390 to 2560 px.",
+          "Light and dark",
+          "Design tokens, AA contrast, focus ring, reduced motion."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "START PAGE",
+        "lines": [
+          "What it does and how to set it up",
+          "Status strip shows whether the server and the speech model are ready"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "TRY IT LIVE",
+        "lines": [
+          "Say it or type it, see every step",
+          "Transcript, translation, word-list hits and time per step; feedback below"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "WITHOUT A SERVER",
+        "lines": [
+          "Honest about what the web demo can do",
+          "GitHub Pages: start command shown, typed samples use the labelled browser demo"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "TESTING",
+        "lines": [
+          "What the live test showed",
+          "~1 s",
+          "Voice per sentence (was 6-7 s), after a persistent SAPI worker and cache",
+          "3 s clip",
+          "German mic test: heard and translated correctly by local Whisper base",
+          "7 s",
+          "Speech to text on a CPU-starved PC (about 99 % load); tiny model advised there",
+          "20 + 4",
+          "Python and web tests passing; ruff clean"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "FEEDBACK LOOP",
+        "lines": [
+          "Test once, then improve",
+          "Rate",
+          "Good or needs work after every try.",
+          "Correct",
+          "Write the better translation; the same sentence uses it next time.",
+          "Word list",
+          "Add a term to the glossary from any try.",
+          "Local file",
+          "data/live_test_feedback.jsonl, git-ignored; download as JSON."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "TRY IT",
+        "lines": [
+          "Start and press Try it live",
+          "Open http://127.0.0.1:8765/",
+          "Allow the microphone, hold to talk",
+          "Or type or pick a sample sentence",
+          "GitHub Pages shows the same page without a server",
+          "$ uv sync --extra local-ml",
+          "$ uv run python -m live_interpreter",
+          "$ uv run pytest -q"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Review",
+          "Read the existing UI and the working-tree changes.",
+          "2",
+          "Backend",
+          "Feedback store, correction memory, on-demand voice.",
+          "3",
+          "UI",
+          "Start page, Try it live page, tokens, light and dark.",
+          "4",
+          "Run it",
+          "Chrome with a fake mic against the real server.",
+          "5",
+          "Improve",
+          "Voice speed, greetings, rough-translation flag."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Slow voice",
+          "PowerShell started for each sentence: 6-7 s.",
+          "Bad word-by-word text",
+          "Looked fine at a glance; now flagged.",
+          "Busy PC",
+          "Speech recognition timings were inflated by CPU load.",
+          "Port in use",
+          "An old server held 8765, so tests ran on 8766."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Real translation",
+          "Use the EU LLM mode or a local MT model for full sentences.",
+          "Real calls",
+          "Test inside a Teams meeting with a colleague.",
+          "Streaming",
+          "Show words while the person is still speaking.",
+          "Side panel",
+          "Move it fully onto the new design tokens."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "LIVE INTERPRETER",
+        "lines": [
+          "Test it once, then make it better",
+          "Local by default · live test page · feedback you can reuse",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
