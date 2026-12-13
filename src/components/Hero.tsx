@@ -5,6 +5,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
+import { DeskShowcase } from './desk3d/DeskShowcase';
 import { playTactileClick } from '../services/soundFx';
 import { copyText, scrollToSectionId, useTransientKey } from '../services/clientUtils';
 import { downloadVCard } from '../services/contactActions';
@@ -438,6 +439,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
             </div>
           </motion.div>
         </div>
+
+        {/* Rotatable 3D desk scene: its three.js chunk loads lazily when scrolled near */}
+        <DeskShowcase language={language} />
       </div>
     </section>
   );
