@@ -109,15 +109,15 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
   const onError = useCallback(() => setFailed(true), []);
 
   return (
-    <section id="desk-3d" aria-labelledby="desk-3d-title" className="mt-14 sm:mt-20">
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-line-strong bg-[#0b1426] shadow-[var(--jd-shadow-3)] text-[#e6edf3]">
+    <section id="desk-3d" aria-labelledby="desk-3d-title" className="mt-12 sm:mt-16">
+      <div className="relative overflow-hidden rounded-3xl border border-line-strong bg-[#0b1426] shadow-[var(--jd-shadow-3)] text-[#e6edf3]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,rgba(45,212,191,0.16),transparent_60%),radial-gradient(ellipse_at_85%_90%,rgba(167,139,250,0.18),transparent_55%)]"
         />
-        <div className="relative grid lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
+        <div className="relative grid lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
           {/* Copy */}
-          <div className="order-2 lg:order-1 flex flex-col justify-center gap-4 p-6 sm:p-8 lg:py-10">
+          <div className="order-2 lg:order-1 flex flex-col justify-center gap-4 p-6 sm:p-8 lg:px-9 lg:py-10">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#5fe8c8]">{t.eyebrow}</p>
             <h2 id="desk-3d-title" className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white">
               {t.title}
@@ -125,7 +125,7 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
             <p className="text-[15px] leading-relaxed text-[#b3c2d1]">{t.body}</p>
             <ul aria-label={t.projects} className="flex flex-wrap gap-1.5">
               {PROJECTS.map((p) => (
-                <li key={p} className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-[#cfe0ee]">
+                <li key={p} className="rounded-full border border-white/15 bg-white/5 px-2 py-1 font-mono text-[10.5px] text-[#cfe0ee]">
                   {p}
                 </li>
               ))}
@@ -192,7 +192,7 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
             {show3d && ready && (
               <p
                 aria-hidden="true"
-                className={`pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b1426]/80 px-3 py-1.5 font-mono text-xs text-[#cfe0ee] backdrop-blur-sm transition-opacity duration-700 ${touched ? 'opacity-0' : 'opacity-100'}`}
+                className={`pointer-events-none absolute right-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b1426]/80 px-3 py-1.5 font-mono text-xs text-[#cfe0ee] backdrop-blur-sm transition-opacity duration-700 ${touched ? 'opacity-0' : 'opacity-100'}`}
               >
                 <Move3d className="h-3.5 w-3.5 text-[#5fe8c8]" aria-hidden="true" />
                 {t.hint}

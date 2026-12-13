@@ -18,7 +18,7 @@ export interface DeskSceneProps {
 
 type OrbitControlsImpl = ElementRef<typeof OrbitControls>;
 
-const TARGET = new Vector3(0, 0.98, -0.2);
+const TARGET = new Vector3(-0.05, 0.86, -0.15);
 const HOME = new Vector3(4.4, 2.25, 2.1).sub(TARGET).normalize();
 
 /** Keeps the whole scene in frame on narrow (portrait) canvases by moving the camera back. */
@@ -27,7 +27,7 @@ function FitCamera({ controls }: { controls: React.RefObject<OrbitControlsImpl |
   const first = useRef(true);
   const bucket = Math.round((size.width / Math.max(size.height, 1)) * 10) / 10;
   useEffect(() => {
-    const distance = Math.min(Math.max(3.4 / (0.574 * Math.max(bucket, 0.3)), 4.7), 11);
+    const distance = Math.min(Math.max(3.4 / (0.574 * Math.max(bucket, 0.3)), 5.2), 11);
     const offset = first.current ? HOME.clone() : camera.position.clone().sub(TARGET).normalize();
     camera.position.copy(TARGET).addScaledVector(offset, distance);
     camera.lookAt(TARGET);
