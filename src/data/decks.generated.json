@@ -4893,8 +4893,8 @@
   "decks/live-interpreter.pptx": {
     "file": "decks/live-interpreter.pptx",
     "name": "live-interpreter",
-    "slideCount": 13,
-    "sizeKB": 1204,
+    "slideCount": 15,
+    "sizeKB": 1195,
     "slides": [
       {
         "index": 1,
@@ -4974,12 +4974,42 @@
           "German mic test: heard and translated correctly by local Whisper base",
           "7 s",
           "Speech to text on a CPU-starved PC (about 99 % load); tiny model advised there",
-          "20 + 4",
+          "24 + 5",
           "Python and web tests passing; ruff clean"
         ]
       },
       {
         "index": 8,
+        "title": "ROUND 2",
+        "lines": [
+          "Real local translation",
+          "19",
+          "Sentences compared: 7 samples + 12 meeting sentences, both directions",
+          "<1 ms -> ~0.2 s",
+          "Rules answer instantly; the neural model needs 100-600 ms per sentence",
+          "opus-mt",
+          "Helsinki-NLP models via CTranslate2 int8 on CPU, 290 MB, all local",
+          "rules",
+          "Fallback when the models are missing; glossary terms stay protected"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "MEETING TEST",
+        "lines": [
+          "Test it in a real meeting",
+          "Chrome today",
+          "Server check, extension zip, chrome://extensions steps, side panel capture.",
+          "Rehearsal",
+          "Play a German sentence on the page, or join from a phone as the client.",
+          "Teams desktop",
+          "Shows VB-Cable and sounddevice detection, Teams device settings, Start bridge.",
+          "Troubleshooting",
+          "No subtitles, wrong server address, echo, slow, mic blocked."
+        ]
+      },
+      {
+        "index": 10,
         "title": "FEEDBACK LOOP",
         "lines": [
           "Test once, then improve",
@@ -4994,7 +5024,7 @@
         ]
       },
       {
-        "index": 9,
+        "index": 11,
         "title": "TRY IT",
         "lines": [
           "Start and press Try it live",
@@ -5008,7 +5038,7 @@
         ]
       },
       {
-        "index": 10,
+        "index": 12,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -5030,7 +5060,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 13,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -5045,7 +5075,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 14,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -5060,7 +5090,7 @@
         ]
       },
       {
-        "index": 13,
+        "index": 15,
         "title": "LIVE INTERPRETER",
         "lines": [
           "Test it once, then make it better",
