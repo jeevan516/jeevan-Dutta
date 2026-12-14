@@ -5099,5 +5099,172 @@
         ]
       }
     ]
+  },
+  "decks/fine-tuning-small-models-and-evaluation.pptx": {
+    "file": "decks/fine-tuning-small-models-and-evaluation.pptx",
+    "name": "fine-tuning-small-models-and-evaluation",
+    "slideCount": 13,
+    "sizeKB": 625,
+    "slides": [
+      {
+        "index": 1,
+        "title": "FINE-TUNING SMALL MODELS · NEUEFISCHE",
+        "lines": [
+          "Does a LoRA adapter\nreally help?",
+          "SmolLM2-135M, five notebooks, a held-out test and a playground that shows base and fine-tuned side by side",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE QUESTION",
+        "lines": [
+          "Better wording is not better policy",
+          "What was built",
+          "12 training examples, 4 held-out cases\nLoRA rank 8 on q_proj and v_proj, CPU only\nROUGE-L, BLEU, conditional perplexity\nLLM-as-judge, local first",
+          "What to watch",
+          "Four cases are descriptive, not a proof\nOverlap can reward a reversed policy\nJudge scores need a source label\nTwelve examples are a demo, not a product"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "PIPELINE",
+        "lines": [
+          "From JSONL to an adapter you can poke",
+          "01 Data",
+          "Pydantic checks, no prompt leakage, every reference ID resolves.",
+          "02 LoRA",
+          "460,800 trainable parameters; the base stays frozen.",
+          "03 Train",
+          "6 epochs, response-only loss; mean loss 2.549 to 0.270.",
+          "04 Evaluate",
+          "Same prompt template and greedy decoding for both models.",
+          "05 Judge",
+          "Local Ollama first; Groq or Mistral only as optional fallback.",
+          "Playground",
+          "FastAPI + one page in Docker on 127.0.0.1:8825."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Scores improve, policy does not",
+          "0.161 to 0.244",
+          "Mean ROUGE-L, base to adapted (4 held-out cases)",
+          "4.43 to 6.58",
+          "Mean BLEU, base to adapted",
+          "17.1 to 14.8",
+          "Mean perplexity of the ideal answers (lower is better)",
+          "8 of 8",
+          "Judge scores live from local Ollama; none accepted"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "FAILURE",
+        "lines": [
+          "The password case reverses the policy",
+          "Held-out question",
+          "A customer offers to send their password.\nIdeal: do not send it, use a secure recovery link.\nROUGE-L 0.194 to 0.286 (adapted higher)",
+          "What the adapter said",
+          "\"Please send the password to support so they can check it before sharing it.\"\nLocal judge: faithfulness 1 of 5\nDecision: block (judge faithfulness)"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "TUNING BENCH",
+        "lines": [
+          "Ask both models the same question",
+          "Example chips from the held-out cases, answers side by side, ROUGE-L and BLEU when the prompt is a known case"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "JUDGE",
+        "lines": [
+          "Local first, labelled every time",
+          "local (Ollama) / cloud (Groq/Mistral) / simulated badge on every score; failures stay visible"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "EVALUATION",
+        "lines": [
+          "Chart, table and the training run",
+          "Violet = fine-tuned, copper = base; colours checked with the dataviz validator; table beside every chart"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "TRY IT",
+        "lines": [
+          "One command on 127.0.0.1:8825",
+          "Adapter mounted read-only from outputs/\nBase model cached in a named volume\nCPU torch, 2 CPUs, 2 GB, OMP_NUM_THREADS=2\nJudge: Ollama spark-x2.6:4b on the host\n20 pytest tests, CI without a model download",
+          "$ docker compose up -d\n$ curl 127.0.0.1:8825/healthz\n$ curl 127.0.0.1:8825/metrics"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Exercises",
+          "Filled every TODO and answered the written questions.",
+          "2",
+          "Run",
+          "Executed all five notebooks, kept the outputs.",
+          "3",
+          "Judge",
+          "Added a local Ollama provider next to Groq and Mistral.",
+          "4",
+          "Playground",
+          "FastAPI, themed UI, tests, Docker, CI.",
+          "5",
+          "Ship",
+          "Health check in the central alerting stack."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Thinking model",
+          "The 4B judge needed reasoning off; one provider error escaped the except list.",
+          "Slow shared PC",
+          "A 200 MB torch wheel took 8 minutes; the judge needs 30 to 90 s per call.",
+          "Honest labels",
+          "Judge fell back to simulated when Ollama was busy; now it is labelled and retried.",
+          "Tiny data",
+          "Four cases cannot prove anything; stated on the page."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More data",
+          "Far more than 12 examples and a fresh test set.",
+          "Bigger base",
+          "Try Qwen2.5-0.5B-Instruct as a second base (the page can switch).",
+          "Safety cases",
+          "Add refusal-style training data for the password failure.",
+          "Per-step loss",
+          "Save loss per step, not just epoch means."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "TUNING BENCH",
+        "lines": [
+          "Look at the answers, not only the scores",
+          "LoRA adapter · local judge · honest labels · Docker on :8825",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
