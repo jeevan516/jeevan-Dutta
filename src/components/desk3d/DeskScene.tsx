@@ -74,7 +74,8 @@ function Studio({ animate }: { animate: boolean }) {
       {/* cool rim from behind-left and a purple kicker, like a small studio set */}
       <directionalLight position={[-4, 2.6, -3]} intensity={1.1} color="#8fb4ff" />
       <pointLight position={[-2.2, 1.6, 2.4]} intensity={4} color="#b79cff" distance={7} decay={2} />
-      <pointLight position={[3.4, 2.4, 1.2]} intensity={5} color="#ffd9bd" distance={8} decay={2} />`n      <Floor animate={animate} />
+      <pointLight position={[3.4, 2.4, 1.2]} intensity={5} color="#ffd9bd" distance={8} decay={2} />
+      <Floor animate={animate} />
       <GamingChair />
       <Desk animate={animate} />
       <Avatar animate={animate} />
@@ -90,7 +91,7 @@ export default function DeskScene({ active, animate, allowZoom, onEngage, onRead
 
   const autoRotate = animate && resting;
   const frameloop = !active ? 'never' : animate ? 'always' : 'demand';
-  const dpr = useMemo<[number, number]>(() => [1, 1.75], []);
+  const dpr = useMemo<[number, number]>(() => [1, 1.5], []);
 
   return (
     <Canvas

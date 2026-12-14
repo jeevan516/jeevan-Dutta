@@ -31,10 +31,8 @@ export default defineConfig(({mode}) => {
         output: {
           manualChunks: {
             motion: ['framer-motion'],
-            charts: ['recharts'],
-            pdf: ['jspdf', 'html2canvas'],
             icons: ['lucide-react'],
-            portfolioData: ['./src/data/portfolioData.ts', './src/data/journey.generated.json'],
+            portfolioData: ['./src/data/portfolioData.ts'],
           },
         },
       },

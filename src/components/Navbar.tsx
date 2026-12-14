@@ -42,8 +42,25 @@ interface NavbarProps {
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
 
-// Sections shown in the desktop link row; the mobile menu lists every section
-const PRIMARY_SECTIONS = ['cs-playground', 'recruiter-fast-track', 'neuefische-journey', 'about', 'projects', 'experience', 'master-thesis', 'skills', 'contact'];
+// The five sections a recruiter looks for, always one tap away in the header row (the CV and contact
+// buttons sit next to them). Every other section lives in the "All sections" menu.
+const PRIMARY_SECTIONS = ['about', 'projects', 'experience', 'skills', 'contact'];
+
+// Which key link to highlight while the visitor is inside a secondary section.
+const SECTION_GROUP: Record<string, string> = {
+  education: 'about',
+  'master-thesis': 'about',
+  'academic-reference': 'about',
+  'cs-playground': 'projects',
+  'recruiter-fast-track': 'projects',
+  'neuefische-journey': 'projects',
+  'learning-map': 'projects',
+  'mission-control': 'projects',
+  'research-visuals': 'projects',
+  'career-trajectory': 'experience',
+  observability: 'skills',
+  'tech-news': 'contact',
+};
 
 const ICON_BTN = `items-center justify-center w-10 h-10 rounded-lg text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`;
 
@@ -64,6 +81,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [soundOn, setSoundOn] = useState(() => isSoundFxEnabled());
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
+  const keyNavRef = useRef<HTMLElement>(null);
   // The hero already shows the name; the header only shows it once the hero has scrolled away.
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
@@ -98,6 +118,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'tech-news', label: isDe ? 'Tech-News' : 'Tech News' },
     { id: 'contact', label: t.contact },
   ];
+
+  const SHORT: Record<string, string> = {
+    about: isDe ? 'Über mich' : 'About',
+    projects: isDe ? 'Projekte' : 'Projects',
+    experience: isDe ? 'Erfahrung' : 'Experience',
+    skills: isDe ? 'Skills' : 'Skills',
+    contact: isDe ? 'Kontakt' : 'Contact',
+  };
+  const primaryLinks = PRIMARY_SECTIONS.map((id) => ({ ...sectionLinks.find((l) => l.id === id)!, short: SHORT[id] })).filter((l) => l.label);
+  const moreLinks = sectionLinks.filter((l) => !PRIMARY_SECTIONS.includes(l.id));
 
   // Scroll-spy: the section currently under the header, for the active link and aria-current.
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -139,15 +169,39 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeView, language]);
+  const activePrimary = activeId ? (PRIMARY_SECTIONS.includes(activeId) ? activeId : SECTION_GROUP[activeId] ?? null) : null;
 
-  // Close the mobile menu on Escape
+  // On narrow screens the key-link row scrolls sideways: keep the current section's link in view.
+  useEffect(() => {
+    const el = keyNavRef.current?.querySelector<HTMLElement>('[aria-current="location"]');
+    const nav = keyNavRef.current;
+    if (!el || !nav) return;
+    nav.scrollTo?.({ left: Math.max(0, el.offsetLeft - nav.clientWidth / 2 + el.offsetWidth / 2), behavior: 'auto' });
+  }, [activePrimary]);
+
+  // Opening the menu moves focus to its first link so keyboard users land inside it.
+  useEffect(() => {
+    if (menuOpen) window.setTimeout(() => firstMenuLinkRef.current?.focus({ preventScroll: true }), 60);
+  }, [menuOpen]);
+
+  // Menu: Escape closes it and returns focus to its button; a click outside the header closes it too.
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointer);
+    };
   }, [menuOpen]);
 
   /** Navigate to a section, switching to the showcase view first if the target only lives there. */
@@ -225,6 +279,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <img
                   src="./jeevan-dutta.jpg"
                   alt=""
+                  width={40}
+                  height={40}
+                  decoding="async"
                   className="w-full h-full object-cover object-top"
                   onError={() => setImageError(true)}
                 />
@@ -405,48 +462,65 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="hidden xl:inline">{t.getInTouch}</span>
             </button>
 
-            <button
-              onClick={() => setMenuOpen((o) => !o)}
-              className={`inline-flex lg:hidden ${ICON_BTN}`}
-              aria-label={menuOpen ? (isDe ? 'Menü schließen' : 'Close menu') : isDe ? 'Menü öffnen' : 'Open menu'}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-nav-panel"
-            >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </div>
         </div>
 
-        {/* Section links (desktop) */}
-        <nav
-          aria-label={isDe ? 'Abschnitte' : 'Sections'}
-          className="hidden lg:flex items-center gap-1 -mx-2 pb-2 overflow-x-auto text-sm font-medium text-muted [scrollbar-width:none]"
-        >
-          {sectionLinks.filter((link) => PRIMARY_SECTIONS.includes(link.id)).map((link) => {
-            const active = activeId === link.id;
-            return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => handleLinkClick(e, link.id)}
-                aria-current={active ? 'location' : undefined}
-                className={`relative shrink-0 px-2.5 py-1.5 rounded-md transition-colors ${FOCUS_RING} ${
-                  active ? 'text-fg' : 'hover:text-fg hover:bg-surface-2/60'
-                }`}
+        {/* Key sections: one tap away on every screen size, current section highlighted */}
+        <div className="flex items-center gap-1 -mx-2 pb-2 text-sm font-medium text-muted">
+          <nav
+            ref={keyNavRef}
+            aria-label={isDe ? 'Hauptabschnitte' : 'Main sections'}
+            className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]"
+          >
+            {primaryLinks.map((link) => {
+              const active = activePrimary === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  data-nav-id={link.id}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  aria-current={active ? 'location' : undefined}
+                  className={`relative shrink-0 px-2.5 sm:px-3 py-1.5 rounded-md transition-colors ${FOCUS_RING} ${
+                    active ? 'text-fg' : 'hover:text-fg hover:bg-surface-2/60'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="navActiveSection"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-md bg-surface-2 border border-line-strong"
+                      transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative">{link.short}</span>
+                </a>
+              );
+            })}
+            {onOpenResume && (
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className={`relative shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md text-accent-fg hover:text-fg hover:bg-surface-2/60 transition-colors ${FOCUS_RING}`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="navActiveSection"
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-md bg-surface-2 border border-line-strong"
-                    transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}
-                  />
-                )}
-                <span className="relative">{link.label}</span>
-              </a>
-            );
-          })}
-        </nav>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                {isDe ? 'Lebenslauf' : 'CV'}
+              </button>
+            )}
+          </nav>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-panel"
+            aria-label={isDe ? 'Alle Abschnitte' : 'All sections'}
+            className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md hover:text-fg hover:bg-surface-2/60 transition-colors ${FOCUS_RING}`}
+          >
+            {menuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+            <span className="hidden sm:inline">{isDe ? 'Alle Abschnitte' : 'All sections'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Reading progress: an aurora hairline along the bottom of the header */}
@@ -465,7 +539,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden overflow-hidden border-t border-line bg-bg"
+            className="overflow-hidden border-t border-line bg-bg"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {/* View switcher */}
@@ -490,14 +564,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               {/* Section links */}
-              <nav aria-label={isDe ? 'Abschnitte' : 'Sections'} className="grid grid-cols-2 gap-1">
-                {sectionLinks.map((link) => (
+              <nav aria-label={isDe ? 'Alle Abschnitte' : 'All sections'} className="grid grid-cols-2 sm:grid-cols-3 gap-1">
+                {[...primaryLinks, ...moreLinks].map((link, i) => (
                   <a
                     key={link.id}
                     href={`#${link.id}`}
+                    ref={i === 0 ? firstMenuLinkRef : undefined}
                     onClick={(e) => handleLinkClick(e, link.id)}
                     aria-current={activeId === link.id ? 'location' : undefined}
-                    className={`px-3 py-2 rounded-lg text-sm hover:text-fg hover:bg-surface-2/70 transition-colors ${FOCUS_RING} ${
+                    className={`px-3 py-2.5 rounded-lg text-sm hover:text-fg hover:bg-surface-2/70 transition-colors ${FOCUS_RING} ${
                       activeId === link.id ? 'text-fg font-semibold bg-surface-2' : 'text-muted'
                     }`}
                   >

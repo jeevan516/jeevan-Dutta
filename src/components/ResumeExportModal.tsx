@@ -23,8 +23,6 @@ import {
   RefreshCw,
   Eye
 } from 'lucide-react';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import confetti from 'canvas-confetti';
 import { playSuccessChime } from '../services/soundFx';
 import { PERSONAL_INFO, EXPERIENCES, CERTIFICATIONS, MASTER_THESIS_DETAILS } from '../data/portfolioData';
@@ -76,6 +74,8 @@ export const ResumeExportModal: React.FC<ResumeExportModalProps> = ({
     setExportError(null);
 
     try {
+      // The PDF libraries (~170 KB gzip) are fetched on the click, not with the page or the modal.
+      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([import('jspdf'), import('html2canvas')]);
       const element = resumeRef.current;
 
       // Capture at 2x scale. Render at a fixed A4-like width so phones get the same layout,
