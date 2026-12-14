@@ -390,6 +390,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                     alt={`${PERSONAL_INFO.name}, portrait`}
                     width={340}
                     height={400}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full aspect-[17/20] object-cover object-top"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[rgb(15_27_45/0.88)] to-transparent">

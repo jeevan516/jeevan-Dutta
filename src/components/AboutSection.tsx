@@ -103,6 +103,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ language = 'en' }) =
                   <img
                     src="./jeevan-dutta.jpg"
                     alt="Jeevan Dutta - Professional Profile"
+                    width={96}
+                    height={96}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>

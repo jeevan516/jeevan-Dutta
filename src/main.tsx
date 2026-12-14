@@ -11,6 +11,9 @@ try {
   /* storage blocked */
 }
 
+// Web fonts are fetched without blocking first paint (index.html loads the stylesheet as media="print").
+document.getElementById('gf-css')?.setAttribute('media', 'all');
+
 // Guard against benign browser ResizeObserver notification loop events
 window.addEventListener('error', (event: ErrorEvent) => {
   if (

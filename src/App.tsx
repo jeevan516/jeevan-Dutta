@@ -11,30 +11,64 @@ import { safeJsonParse } from './utils/security';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
-import { CSPlaygroundSection } from './components/CSPlaygroundSection';
-import { RecruiterFastTrackSection } from './components/RecruiterFastTrackSection';
 import { RecruiterCommandPalette } from './components/RecruiterCommandPalette';
 import { FloatingNavDock } from './components/FloatingNavDock';
 import { ContactPrefill } from './services/contactActions';
-import { MissionControl } from './components/MissionControl';
-import { LearningMap } from './components/LearningMap';
-import { ResearchVisualsSection } from './components/ResearchVisualsSection';
 import { RoleFilterBar } from './components/RoleFilterBar';
-import { NeuefischeJourney } from './components/NeuefischeJourney';
-import { AboutSection } from './components/AboutSection';
-import { EducationSection } from './components/EducationSection';
-import { MasterThesisSection } from './components/MasterThesisSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
-import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { CareerTrajectoryChartSection } from './components/CareerTrajectoryChartSection';
-import { AcademicReferenceSection } from './components/AcademicReferenceSection';
-import { InteractiveArchitectureStudio } from './components/graphics/InteractiveArchitectureStudio';
 import { ContactModal } from './components/ContactModal';
-import { JeevanChatbot } from './components/JeevanChatbot';
 import { Reveal } from './components/ui/Reveal';
+import { LazySection } from './components/ui/LazySection';
 import { Footer } from './components/Footer';
 
+// Everything below the hero is split into its own chunk and mounted when it nears the viewport (see LazySection).
+const CSPlaygroundSection = lazy(() =>
+  import('./components/CSPlaygroundSection').then((m) => ({ default: m.CSPlaygroundSection })),
+);
+const RecruiterFastTrackSection = lazy(() =>
+  import('./components/RecruiterFastTrackSection').then((m) => ({ default: m.RecruiterFastTrackSection })),
+);
+const MissionControl = lazy(() =>
+  import('./components/MissionControl').then((m) => ({ default: m.MissionControl })),
+);
+const LearningMap = lazy(() =>
+  import('./components/LearningMap').then((m) => ({ default: m.LearningMap })),
+);
+const ResearchVisualsSection = lazy(() =>
+  import('./components/ResearchVisualsSection').then((m) => ({ default: m.ResearchVisualsSection })),
+);
+const NeuefischeJourney = lazy(() =>
+  import('./components/NeuefischeJourney').then((m) => ({ default: m.NeuefischeJourney })),
+);
+const AboutSection = lazy(() =>
+  import('./components/AboutSection').then((m) => ({ default: m.AboutSection })),
+);
+const EducationSection = lazy(() =>
+  import('./components/EducationSection').then((m) => ({ default: m.EducationSection })),
+);
+const MasterThesisSection = lazy(() =>
+  import('./components/MasterThesisSection').then((m) => ({ default: m.MasterThesisSection })),
+);
+const ProjectsSection = lazy(() =>
+  import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
+);
+const SkillsSection = lazy(() =>
+  import('./components/SkillsSection').then((m) => ({ default: m.SkillsSection })),
+);
+const ExperienceTimeline = lazy(() =>
+  import('./components/ExperienceTimeline').then((m) => ({ default: m.ExperienceTimeline })),
+);
+const CareerTrajectoryChartSection = lazy(() =>
+  import('./components/CareerTrajectoryChartSection').then((m) => ({ default: m.CareerTrajectoryChartSection })),
+);
+const AcademicReferenceSection = lazy(() =>
+  import('./components/AcademicReferenceSection').then((m) => ({ default: m.AcademicReferenceSection })),
+);
+const InteractiveArchitectureStudio = lazy(() =>
+  import('./components/graphics/InteractiveArchitectureStudio').then((m) => ({ default: m.InteractiveArchitectureStudio })),
+);
+const JeevanChatbot = lazy(() =>
+  import('./components/JeevanChatbot').then((m) => ({ default: m.JeevanChatbot })),
+);
 const TechNewsSection = lazy(() =>
   import('./components/TechNewsSection').then((m) => ({ default: m.TechNewsSection })),
 );
@@ -78,6 +112,19 @@ export default function App() {
   const [isGitHubSyncOpen, setIsGitHubSyncOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [chatbotOpenSignal, setChatbotOpenSignal] = useState(0);
+  const [chatbotReady, setChatbotReady] = useState(false);
+  useEffect(() => {
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const arm = () => setChatbotReady(true);
+    const handle = idle ? idle(arm, { timeout: 4000 }) : window.setTimeout(arm, 2500);
+    return () => {
+      if (!idle) window.clearTimeout(handle);
+    };
+  }, []);
+  // A chatbot open request (e.g. from the command palette) must work even before the idle mount.
+  useEffect(() => {
+    if (chatbotOpenSignal > 0) setChatbotReady(true);
+  }, [chatbotOpenSignal]);
 
   const openContact = (prefill?: ContactPrefill) => {
     setContactPrefill(prefill ?? null);
@@ -282,95 +329,127 @@ export default function App() {
             {/* Dual-direction kinetic discipline & proof marquee */}
             <MarqueeRibbon language={language} />
 
+            {/* Every section below is deferred: its chunk loads when it nears the viewport or on an anchor jump. */}
+
             {/* Interactive CS Systems Architecture & Fault-Tolerance Playground */}
-            <Reveal>
-              <CSPlaygroundSection language={language} />
-            </Reveal>
+            <LazySection id="cs-playground" minHeight={900}>
+              <Reveal>
+                <CSPlaygroundSection language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Recruiter Fast-Track & Role-Match Engine */}
-            <Reveal>
-              <RecruiterFastTrackSection
-                onOpenContact={openContact}
-                onOpenResume={() => setIsResumeOpen(true)}
-                onOpenBrief={() => setIsBriefOpen(true)}
-                onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
-                onOpenPalette={() => setIsPaletteOpen(true)}
-                selectedTrack={selectedTrack}
-                onSelectTrack={setSelectedTrack}
-                language={language}
-              />
-            </Reveal>
+            <LazySection id="recruiter-fast-track" minHeight={900}>
+              <Reveal>
+                <RecruiterFastTrackSection
+                  onOpenContact={openContact}
+                  onOpenResume={() => setIsResumeOpen(true)}
+                  onOpenBrief={() => setIsBriefOpen(true)}
+                  onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+                  onOpenPalette={() => setIsPaletteOpen(true)}
+                  selectedTrack={selectedTrack}
+                  onSelectTrack={setSelectedTrack}
+                  language={language}
+                />
+              </Reveal>
+            </LazySection>
 
             {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
-            <NeuefischeJourney language={language} />
+            <LazySection id="neuefische-journey" minHeight={1200}>
+              <NeuefischeJourney language={language} />
+            </LazySection>
 
             {/* Learning map: the journey's projects as a neural network, layer = stage (src/data/learningMap.ts) */}
-            <LearningMap language={language} />
+            <LazySection id="learning-map" minHeight={800}>
+              <LearningMap language={language} />
+            </LazySection>
 
             {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
-            <MissionControl language={language} />
+            <LazySection id="mission-control" minHeight={900}>
+              <MissionControl language={language} />
+            </LazySection>
 
             {/* About & Dual Foundation Section */}
-            <Reveal>
-            <AboutSection language={language} />
-            </Reveal>
+            <LazySection id="about" minHeight={700}>
+              <Reveal>
+                <AboutSection language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Interactive research visualisations (VLSI, LSTM, IoT), moved out of the hero */}
-            <ResearchVisualsSection language={language} />
+            <LazySection id="research-visuals" minHeight={700}>
+              <ResearchVisualsSection language={language} />
+            </LazySection>
 
             {/* University Education & Master's Thesis Research Project */}
-            <Reveal>
-            <EducationSection language={language} />
-            </Reveal>
+            <LazySection id="education" minHeight={600}>
+              <Reveal>
+                <EducationSection language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Master's Thesis Dedicated Deep-Dive Block (TU Clausthal & Prof. Dr. Christian Siemers) */}
-            <Reveal>
-            <MasterThesisSection
-              onOpenContact={() => openContact()}
-              onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
-              language={language}
-            />
-            </Reveal>
+            <LazySection id="master-thesis" minHeight={800}>
+              <Reveal>
+                <MasterThesisSection
+                  onOpenContact={() => openContact()}
+                  onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+                  language={language}
+                />
+              </Reveal>
+            </LazySection>
 
             {/* Role filter: tailors the Projects and Skills sections below */}
             <RoleFilterBar activeRole={activeRole} setActiveRole={setActiveRole} language={language} />
 
             {/* Projects with Real-World Industrial & AI Impact */}
-            <Reveal>
-            <ProjectsSection activeRole={activeRole} language={language} />
-            </Reveal>
+            <LazySection id="projects" minHeight={1400}>
+              <Reveal>
+                <ProjectsSection activeRole={activeRole} language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Comprehensive Skills & Verified Certifications */}
-            <Reveal>
-            <SkillsSection activeRole={activeRole} language={language} />
-            </Reveal>
+            <LazySection id="skills" minHeight={900}>
+              <Reveal>
+                <SkillsSection activeRole={activeRole} language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Experience & Academic Trajectory (WaDaCon & TU Clausthal) */}
-            <Reveal>
-            <ExperienceTimeline />
-            </Reveal>
+            <LazySection id="experience" minHeight={900}>
+              <Reveal>
+                <ExperienceTimeline />
+              </Reveal>
+            </LazySection>
 
-            {/* Career Progression Trajectory & Impact Growth Line Chart (Recharts) */}
-            <Reveal>
-            <CareerTrajectoryChartSection language={language} />
-            </Reveal>
+            {/* Career Progression Trajectory & Impact Growth Line Chart (Recharts loads with this section only) */}
+            <LazySection id="career-trajectory" minHeight={700}>
+              <Reveal>
+                <CareerTrajectoryChartSection language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Academic Reference & Research Supervised by Prof. Dr. Christian Siemers */}
-            <Reveal>
-            <AcademicReferenceSection />
-            </Reveal>
+            <LazySection id="academic-reference" minHeight={600}>
+              <Reveal>
+                <AcademicReferenceSection />
+              </Reveal>
+            </LazySection>
 
             {/* Interactive Industrial Observability & System Architecture Studio */}
-            <Reveal>
-            <InteractiveArchitectureStudio language={language} />
-            </Reveal>
+            <LazySection id="observability" minHeight={900}>
+              <Reveal>
+                <InteractiveArchitectureStudio language={language} />
+              </Reveal>
+            </LazySection>
 
             {/* Dedicated Technology News & Google Search Grounding Block */}
-            <Reveal>
-              <Suspense fallback={null}>
+            <LazySection id="tech-news" minHeight={700}>
+              <Reveal>
                 <TechNewsSection language={language} />
-              </Suspense>
-            </Reveal>
+              </Reveal>
+            </LazySection>
           </>
         ) : activeView === 'classic' ? (
           /* Jeevan's Integrated Original / Classic Developer Portfolio */
@@ -404,14 +483,18 @@ export default function App() {
         />
       </div>
 
-      {/* AI Portfolio Career Chatbot */}
-      <JeevanChatbot
-        onOpenContact={() => openContact()}
-        onOpenBrief={() => setIsBriefOpen(true)}
-        onJumpToSection={jumpToSection}
-        openSignal={chatbotOpenSignal}
-        language={language}
-      />
+      {/* AI Portfolio Career Chatbot: its chunk loads once the page is idle (or on an anchor jump), never in the first paint */}
+      {chatbotReady && (
+        <Suspense fallback={null}>
+          <JeevanChatbot
+            onOpenContact={() => openContact()}
+            onOpenBrief={() => setIsBriefOpen(true)}
+            onJumpToSection={jumpToSection}
+            openSignal={chatbotOpenSignal}
+            language={language}
+          />
+        </Suspense>
+      )}
 
       {/* Floating Quick-Reachability & Navigation Dock */}
       <FloatingNavDock

@@ -3,19 +3,58 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-/** Smooth-scroll to a section by ID, compensating for the sticky header height. */
+const REVEAL_ALL_EVENT = 'jd:reveal-all'; // keep in sync with components/ui/LazySection
+
+/** Smooth scrolling unless the visitor asked the OS for reduced motion. */
+function scrollBehavior(): ScrollBehavior {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+}
+
+/**
+ * Scroll to a section by ID, compensating for the sticky header height. Deferred (lazy) sections are
+ * mounted first, and the position is re-aimed while they load and change the layout.
+ */
 export function scrollToSectionId(id: string, extraOffset = 8): boolean {
   const el = document.getElementById(id);
   if (!el) return false;
-  const header = document.querySelector('header');
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + extraOffset;
-  window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset), behavior: 'smooth' });
+  window.dispatchEvent(new Event(REVEAL_ALL_EVENT));
+  const top = () => {
+    const target = document.getElementById(id) ?? el;
+    const header = document.querySelector('header');
+    const offset = (header instanceof HTMLElement ? header.offsetHeight : 80) + extraOffset;
+    return Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+  };
+  window.scrollTo({ top: top(), behavior: scrollBehavior() });
+  // Deferred sections mount and change the page height while we scroll, so re-aim a few times until the target
+  // holds still. Any manual scroll input by the visitor cancels this immediately.
+  let ticks = 0;
+  let settled = 0;
+  const cancel = () => {
+    window.clearInterval(timer);
+    window.removeEventListener('wheel', cancel);
+    window.removeEventListener('touchstart', cancel);
+    window.removeEventListener('keydown', cancel);
+  };
+  const timer = window.setInterval(() => {
+    ticks += 1;
+    const delta = top() - window.scrollY;
+    if (Math.abs(delta) > 24) {
+      settled = 0;
+      window.scrollTo({ top: top(), behavior: scrollBehavior() });
+    } else {
+      settled += 1;
+    }
+    if (ticks > 40 || (ticks > 2 && settled >= 3)) cancel();
+  }, 450);
+  window.addEventListener('wheel', cancel, { passive: true });
+  window.addEventListener('touchstart', cancel, { passive: true });
+  window.addEventListener('keydown', cancel);
   return true;
 }
 
-/** Smooth-scroll back to the top of the page. */
+/** Scroll back to the top of the page. */
 export function scrollToTop(): void {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 
 /** Live Hamburg (Europe/Berlin) HH:MM clock updated every 30 seconds. */

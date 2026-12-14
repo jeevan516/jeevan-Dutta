@@ -14,7 +14,8 @@ const COPY = {
     body: 'A tiny 3D version of my desk. Drag to look around; the monitor scrolls through the projects I have shipped.',
     hint: 'Drag to rotate',
     pause: 'Pause rotation',
-    play: 'Resume rotation',
+    play: 'Start rotation',
+    loading: 'Loading 3D scene',
     skip: 'Skip 3D scene',
     alt: 'Interactive 3D illustration: a stylised developer with glasses, a white hoodie and sneakers sits on a black and lime gaming chair, typing at a white desk with a large dark-green monitor, above a glowing teal and purple ring on the floor. Drag to rotate the view.',
     staticAlt: 'Illustration: a stylised developer at a desk with a large monitor on a gaming chair, above a glowing teal and purple ring.',
@@ -26,7 +27,8 @@ const COPY = {
     body: 'Mein Schreibtisch als kleine 3D-Szene. Zum Umschauen ziehen; der Monitor zeigt durchlaufend die Projekte, die ich ausgeliefert habe.',
     hint: 'Zum Drehen ziehen',
     pause: 'Drehung anhalten',
-    play: 'Drehung fortsetzen',
+    play: 'Drehung starten',
+    loading: '3D-Szene wird geladen',
     skip: '3D-Szene überspringen',
     alt: 'Interaktive 3D-Illustration: Ein stilisierter Entwickler mit Brille, weißem Hoodie und Sneakern sitzt auf einem schwarz-limettengrünen Gaming-Stuhl und tippt an einem weißen Schreibtisch mit großem dunkelgrünem Monitor, über einem leuchtenden türkis-violetten Ring am Boden. Zum Drehen der Ansicht ziehen.',
     staticAlt: 'Illustration: ein stilisierter Entwickler am Schreibtisch mit großem Monitor auf einem Gaming-Stuhl, über einem leuchtenden türkis-violetten Ring.',
@@ -71,7 +73,8 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
   const [ready, setReady] = useState(false);
   const [engaged, setEngaged] = useState(false);
   const [touched, setTouched] = useState(false); // the hint fades for good after the first drag
-  const [userPaused, setUserPaused] = useState(false);
+  // null = follow the OS: rotating, unless the visitor asked for reduced motion. The button always lets them choose.
+  const [rotateChoice, setRotateChoice] = useState<boolean | null>(null);
   const [finePointer, setFinePointer] = useState(false);
 
   useEffect(() => {
@@ -86,20 +89,28 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
       setVisible(true);
       return;
     }
-    const io = new IntersectionObserver(
+    // Fetch the 3D chunk shortly before the card is on screen, but only draw frames while it is visible.
+    const nearIo = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setNear(true);
-          setVisible(e.isIntersecting);
-        }
+        if (entries.some((e) => e.isIntersecting)) setNear(true);
       },
-      { rootMargin: '240px 0px' },
+      { rootMargin: '300px 0px' },
     );
-    io.observe(el);
-    return () => io.disconnect();
+    const visibleIo = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) setVisible(e.isIntersecting);
+      },
+      { rootMargin: '120px 0px' },
+    );
+    nearIo.observe(el);
+    visibleIo.observe(el);
+    return () => {
+      nearIo.disconnect();
+      visibleIo.disconnect();
+    };
   }, []);
 
-  const animate = !reduce && !userPaused;
+  const animate = rotateChoice ?? !reduce;
   const show3d = near && webgl && !failed;
   const onReady = useCallback(() => setReady(true), []);
   const onEngage = useCallback(() => {
@@ -131,15 +142,15 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
               ))}
             </ul>
             <div className="mt-1 flex flex-wrap items-center gap-3">
-              {!reduce && show3d && (
+              {show3d && (
                 <button
                   type="button"
-                  onClick={() => setUserPaused((p) => !p)}
-                  aria-pressed={userPaused}
+                  onClick={() => setRotateChoice(!animate)}
+                  aria-pressed={animate}
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5fe8c8]"
                 >
-                  {userPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-                  {userPaused ? t.play : t.pause}
+                  {animate ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+                  {animate ? t.pause : t.play}
                 </button>
               )}
               <a
@@ -189,6 +200,15 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
                 </div>
               )}
             </div>
+            {show3d && !ready && (
+              <p
+                role="status"
+                className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b1426]/80 px-3 py-1.5 font-mono text-xs text-[#cfe0ee] backdrop-blur-sm"
+              >
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#5fe8c8]" aria-hidden="true" />
+                {t.loading}
+              </p>
+            )}
             {show3d && ready && (
               <p
                 aria-hidden="true"
