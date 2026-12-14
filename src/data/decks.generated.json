@@ -5103,8 +5103,8 @@
   "decks/fine-tuning-small-models-and-evaluation.pptx": {
     "file": "decks/fine-tuning-small-models-and-evaluation.pptx",
     "name": "fine-tuning-small-models-and-evaluation",
-    "slideCount": 13,
-    "sizeKB": 625,
+    "slideCount": 18,
+    "sizeKB": 954,
     "slides": [
       {
         "index": 1,
@@ -5173,6 +5173,64 @@
       },
       {
         "index": 6,
+        "title": "NEW: TRAIN TAB",
+        "lines": [
+          "Set LoRA in the browser, train, compare",
+          "Settings",
+          "Rank, alpha, dropout, target modules, epochs, learning rate, batch, length, seed; limits enforced on the server.",
+          "Presets",
+          "Quick (current), Stronger, Tiny. Parameter count and percent update live from the config alone.",
+          "One job",
+          "A background thread, 2 torch threads, one run at a time (409 otherwise), live loss, ETA, Cancel.",
+          "Saved runs",
+          "outputs/runs/<name>/ with config, loss history, timestamp and adapter; scored on the 4 held-out cases.",
+          "Compare",
+          "An adapter picker in Compare; the notebook 03 adapter stays as read-only baseline.",
+          "Your data",
+          "Optional editor for the 12 examples, saved per run; data/ is never overwritten; test questions are rejected."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "TRAIN",
+        "lines": [
+          "Every LoRA setting, with a live parameter count",
+          "q and v at rank 8 is 460,800 trainable parameters (0.341 %), computed before any training starts"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "TRAIN",
+        "lines": [
+          "Loss curve, elapsed time and ETA while it trains",
+          "A real run started from the UI in the Docker container; Cancel stops it after the current step"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "RUNS",
+        "lines": [
+          "Runs side by side against the base",
+          "Violet bars are adapter runs, the dashed copper line is the base model; best value per metric is marked"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "UI RUN",
+        "lines": [
+          "A real run trained from the page",
+          "Tiny preset",
+          "Rank 2 on q_proj only, 3 epochs: 69,120 trainable parameters (0.051 %)",
+          "0.161 to 0.183",
+          "Mean ROUGE-L, base to this run (baseline adapter: 0.244)",
+          "17.1 to 13.1",
+          "Mean perplexity of the ideal answers, base to this run",
+          "32 min",
+          "Wall time on a saturated shared CPU in the container (12 min when it was quiet)"
+        ]
+      },
+      {
+        "index": 11,
         "title": "TUNING BENCH",
         "lines": [
           "Ask both models the same question",
@@ -5180,7 +5238,7 @@
         ]
       },
       {
-        "index": 7,
+        "index": 12,
         "title": "JUDGE",
         "lines": [
           "Local first, labelled every time",
@@ -5188,7 +5246,7 @@
         ]
       },
       {
-        "index": 8,
+        "index": 13,
         "title": "EVALUATION",
         "lines": [
           "Chart, table and the training run",
@@ -5196,16 +5254,16 @@
         ]
       },
       {
-        "index": 9,
+        "index": 14,
         "title": "TRY IT",
         "lines": [
           "One command on 127.0.0.1:8825",
-          "Adapter mounted read-only from outputs/\nBase model cached in a named volume\nCPU torch, 2 CPUs, 2 GB, OMP_NUM_THREADS=2\nJudge: Ollama spark-x2.6:4b on the host\n20 pytest tests, CI without a model download",
+          "outputs/ mounted read-write: baseline adapter plus saved runs\nBase model cached in a named volume\nCPU torch, 2 CPUs, 3 GB (training peaks near 1.4 GB), OMP_NUM_THREADS=2\nJudge: Ollama spark-x2.6:4b on the host\n30 pytest tests, CI without a model download",
           "$ docker compose up -d\n$ curl 127.0.0.1:8825/healthz\n$ curl 127.0.0.1:8825/metrics"
         ]
       },
       {
-        "index": 10,
+        "index": 15,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -5220,14 +5278,14 @@
           "Added a local Ollama provider next to Groq and Mistral.",
           "4",
           "Playground",
-          "FastAPI, themed UI, tests, Docker, CI.",
+          "FastAPI, themed UI, tests, Docker, CI; then a Train tab for LoRA settings.",
           "5",
           "Ship",
           "Health check in the central alerting stack."
         ]
       },
       {
-        "index": 11,
+        "index": 16,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -5242,7 +5300,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 17,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -5252,12 +5310,12 @@
           "Try Qwen2.5-0.5B-Instruct as a second base (the page can switch).",
           "Safety cases",
           "Add refusal-style training data for the password failure.",
-          "Per-step loss",
-          "Save loss per step, not just epoch means."
+          "Sweeps",
+          "Queue several runs and plot them together instead of one at a time."
         ]
       },
       {
-        "index": 13,
+        "index": 18,
         "title": "TUNING BENCH",
         "lines": [
           "Look at the answers, not only the scores",
