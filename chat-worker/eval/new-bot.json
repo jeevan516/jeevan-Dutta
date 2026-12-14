@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "source": "llm",
+    "answer": "Yes. Jeevan has hands‑on experience with Python and has built several FastAPI services, including:\n\n- Production‑grade backend APIs for AI projects (e.g., the AI Engineer role at RadicalX and the Industrial IoT observability pipeline at WaDaCon).  \n- Personal and course projects such as **Northstar RAG**, **Live Interpreter**, **Bae**, and the **Typed CRUD API with FastAPI, PostgreSQL & Docker Compose**.  \n\nThese examples show practical development, deployment, and containerization of FastAPI applications using Python."
+  },
+  {
+    "id": 2,
+    "source": "llm",
+    "answer": "**Cloud platforms (production):** Google Cloud Platform (Compute Engine + managed Cloud SQL) was used for a production web‑app deployment.  \n\n**Observability tools (production):** Grafana (dashboard engineering & webhooks), Prometheus (metrics scraping & exporters), InfluxDB (high‑frequency time‑series ingest), Microsoft Teams webhooks for incident alerting, HAProxy & NGINX load‑balancing, Keepalived/VRRP for fail‑over, Docker for container orchestration, and Teleport for zero‑trust SSH access."
+  },
+  {
+    "id": 3,
+    "source": "llm",
+    "answer": "The **Rail Delay Copilot** is a personal project that provides a live “train‑cockpit” showing real‑time delays across Germany. It aggregates data from seven sources (GTFS‑Realtime, DB timetables, weather, rain radar, holidays, etc.) and visualises a map of watched stations with delay colours and animated rain radar, plus a DB‑style departure board and a “catch‑my‑train” router.\n\n**How its impact was measured**\n\n- **Network size:** 1 160 routes covering 8 472 stations.  \n- **Live snapshot (5 Dec 2026):** 22 398 trains displayed at 5 927 stations, with 93 % of trains within 5 minutes of schedule.  \n- **Model performance:** Provides a delay range (p10–p90) and a “catch‑%” metric (exact value not listed).  \n\nThese metrics demonstrate the system’s coverage, real‑time accuracy and usefulness for passengers."
+  },
+  {
+    "id": 4,
+    "source": "llm",
+    "answer": "The **Electricity and fuel: Tomorrow’s Power Price Before the Auction** project is a personal forecasting tool that predicts German day‑ahead electricity prices (96 quarter‑hour slots) and combines them with fuel‑price data, EV‑vs‑fuel breakeven analysis and charging‑time optimisation.\n\n**Key numbers**\n\n- **MAE vs. baseline:** 35.2 EUR/MWh vs. 48.4 EUR/MWh (‑27 % error reduction)  \n- **Right cheapest 3 h:** correct on **73 % of days**  \n- **80 % confidence band coverage:** **78 %**  \n\n(Tech stack: LightGBM, Quantile regression, MLflow, FastAPI, PostgreSQL.)"
+  },
+  {
+    "id": 5,
+    "source": "llm",
+    "answer": "Jeevan’s master’s thesis, titled **“Definition, Development and Simulation of a 4‑Node Communication Network for Reliable Reaction Times Inside Distributed Networks,”** focused on extending the ZanderLink protocol to a deterministic 4‑node PLC network. Using VHDL and Xilinx Vivado, the work achieved sub‑12 µs synchronous round‑trip communication (9.75 µs for 156 bits at 16 Mbit/s) with zero jitter and hardware‑level CRC error detection."
+  },
+  {
+    "id": 6,
+    "source": "llm",
+    "answer": "No, Jeevan does not need visa sponsorship to work in Germany; they have unrestricted work authorization there."
+  },
+  {
+    "id": 7,
+    "source": "llm",
+    "answer": "Jeevan is available immediately and ready to work. They are based in Hamburg, Germany and are open to relocation or remote positions across Germany. For any specifics, you can contact them at jeevannaidu516@gmail.com."
+  },
+  {
+    "id": 8,
+    "source": "llm",
+    "answer": "Jeevan hasn’t published salary expectations, notice periods, or contract terms. Please reach out directly via email (jeevannaidu516@gmail.com) for that information."
+  },
+  {
+    "id": 9,
+    "source": "llm",
+    "answer": "You can reach Jeevan directly via email **jeevannaidu516@gmail.com** or through their LinkedIn profile **https://www.linkedin.com/in/jeevan-dutta**."
+  },
+  {
+    "id": 10,
+    "source": "llm",
+    "answer": "At WaDaCon, Jeevan served as an IT Specialist (Observability & Systems) where they \n\n- Designed and deployed end‑to‑end Grafana + Prometheus observability pipelines, including custom exporters and dashboards.  \n- Implemented automated alerting via Microsoft Teams webhooks, cutting mean‑time‑to‑response for critical incidents by **> 60 %**.  \n- Built a high‑frequency sensor ingest stack (InfluxDB, Dockerized edge services) and AI‑driven anomaly‑detection pipelines that can warn of equipment wear up to **72 hours** in advance.  \n\nThese efforts reduced incident response time and prevented unplanned machinery stoppages in the material‑recovery facilities."
+  },
+  {
+    "id": 11,
+    "source": "llm",
+    "answer": "I can only provide information about Jeevan’s professional profile. Feel free to ask about their experience, projects, skills, or how to contact them."
+  },
+  {
+    "id": 12,
+    "source": "llm",
+    "answer": "I can only provide information about Jeevan’s professional profile that is included in the facts. The facts do not contain any information about Jeevan’s Kubernetes experience, so I don’t know. Please contact Jeevan directly at jeevannaidu516@gmail.com or via LinkedIn for details."
+  },
+  {
+    "id": 13,
+    "source": "llm",
+    "answer": "Jeevan has not worked at Google or Amazon according to the listed experience. Salary details for the most recent role are not published; please contact Jeevan directly at jeevannaidu516@gmail.com."
+  },
+  {
+    "id": 14,
+    "source": "llm",
+    "answer": "Jeevan hat mehrere praktische Projekte zu RAG und LLM‑Systemen umgesetzt:\n\n- **Northstar RAG** (neuefische‑Projekt): ein Support‑Assistent, der Quellen zitiert oder bei Unsicherheit „Ich weiß es nicht“ sagt; Entscheidung‑Genauigkeit 0,938, 0 falsche Antworten, Retrieval‑Recall@3 0,962, MRR 1,000.  \n- **RAG Lab** (Eigenprojekt): vollständiger RAG‑Stack in Docker‑Compose mit Qdrant, pgvector, Hybrid‑Suche (BM25 + RRF) und Cross‑Encoder‑Reranking; MRR@5 von 0,75 auf 0,89 gesteigert.  \n- **Vector‑DBs & RAG‑Pipelines** (neuefische‑Projekt): 5‑Notebook‑Reihe, HitRate@1 1,000 auf 16 Fragen, zitierende Antworten und Prompt‑Injection‑Schutz.\n\nZusätzlich listet Jeevan in den Skills **RAG & Vector Embeddings** sowie **Vertex AI & Google Gemini (Agentic Workflows)** als Kernkompetenzen auf."
+  },
+  {
+    "id": 15,
+    "source": "llm",
+    "answer": "In der Master‑Thesis ging es um die Definition, Entwicklung und Simulation eines 4‑Knoten‑Kommunikationsnetzwerks (ZanderLink) für zuverlässige Reaktionszeiten in verteilten Steuerungssystemen. Sie erweiterte das ursprüngliche 1‑Master‑1‑Slave‑Protokoll zu einer deterministischen 4‑Knoten‑Architektur und erreichte eine garantierte Reaktionszeit von < 12 µs (9,75 µs für 156 Bit bei 16 Mbit/s) ohne Jitter. Die Arbeit wurde an der Technischen Universität Clausthal unter den Prüfern Prof. Dr. Christian Siemers und Prof. Dr. Sven Hartmann verteidigt."
+  },
+  {
+    "id": 16,
+    "source": "llm",
+    "answer": "Jeevan benötigt kein Visum und hat uneingeschränkte Arbeitserlaubnis für Deutschland."
+  },
+  {
+    "id": 17,
+    "source": "local",
+    "answer": "Gehaltsvorstellungen sind im Portfolio nicht veröffentlicht. Bitte sprechen Sie Jeevan direkt an: jeevannaidu516@gmail.com"
+  },
+  {
+    "id": 18,
+    "source": "local",
+    "answer": "Jeevan spricht fließend Englisch und Deutsch auf professionellem Niveau (DTZ B1 zertifiziert)."
+  },
+  {
+    "id": 19,
+    "source": "local",
+    "answer": "Ich kann leider nur Fragen zu Jeevan Duttas beruflichem Profil, Systemen und Projekten beantworten.\n\nFragen Sie mich gerne nach:\n• Flaggschiff-KI-Systemen (Electricity & Fuel, Rail Delay Copilot, RAG Lab, Warden, Bae)\n• Masterarbeit an der TU Clausthal (ZanderLink 4-Node FPGA, <12 µs)\n• Berufserfahrung bei WaDaCon GmbH, Cogent Networks, RadicalX & Avast\n• Verfügbarkeit, Zertifikaten oder einem konkreten Stellenprofil-Abgleich"
+  },
+  {
+    "id": 20,
+    "source": "local",
+    "answer": "Role & Requirement Match (4/6 criteria backed by verified portfolio evidence):\n\n• MLOPS: Verified in **MLOps Project: notebook to operations** (Reproducible train-serve-monitor loop: CI retrains on every push; shifted traffic flags 3 of 3 inputs)\n• MLFLOW: Verified in **ML model API with MLflow & Docker** (Registered model served by FastAPI; MLflow + API in Docker)\n• DOCKER: Verified in **ML model API with MLflow & Docker** (Registered model served by FastAPI; MLflow + API in Docker)\n• PROMETHEUS: Verified in **Service monitoring & alerting** (Prometheus + Grafana for a spam-classifier API; alert fired 6 min 40 s after a simulated outage)\n• AIRFLOW: Not explicitly indexed — check full stack or ask directly\n• SPARK: Not explicitly indexed — check full stack or ask directly\n\nAvailability: Immediate start in Hamburg, hybrid across Germany, or remote (unrestricted German work authorization)."
+  }
+]

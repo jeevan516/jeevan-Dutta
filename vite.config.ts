@@ -1,39 +1,25 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, type Plugin} from 'vite';
+import {defineConfig, loadEnv, type Plugin} from 'vite';
+import {buildCsp} from './config/csp';
 
-// Content-Security-Policy for the published site (GitHub Pages cannot send headers, so it goes in a
-// <meta> tag). Only production builds get it: the dev server injects inline scripts for hot reload.
-// Allowed: our own files, Google Fonts, images over https, and the FormSubmit contact endpoint.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://formsubmit.co",
-  "form-action 'self' https://formsubmit.co",
-  "frame-src 'none'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  'upgrade-insecure-requests',
-].join('; ');
-
-const securityHeaders = (): Plugin => ({
+const securityHeaders = (chatApiUrl?: string): Plugin => ({
   name: 'security-meta',
   apply: 'build',
   transformIndexHtml: (html) =>
     html.replace(
       '<meta charset="UTF-8" />',
-      `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+      `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${buildCsp(chatApiUrl)}" />`,
     ),
 });
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  // CI passes VITE_CHAT_API_URL as a process env var; a local .env file works too.
+  const chatApiUrl = process.env.VITE_CHAT_API_URL || loadEnv(mode, process.cwd(), 'VITE_').VITE_CHAT_API_URL;
   return {
     base: './',
-    plugins: [react(), tailwindcss(), securityHeaders()],
+    plugins: [react(), tailwindcss(), securityHeaders(chatApiUrl)],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

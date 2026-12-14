@@ -57,7 +57,7 @@ export interface ChatbotReply {
   text: string;
   citations?: RagCitation[];
   followUps?: string[];
-  intent: 'greeting' | 'roles' | 'jd-match' | 'rag' | 'contact' | 'location' | 'resume' | 'out-of-scope';
+  intent: 'greeting' | 'roles' | 'jd-match' | 'rag' | 'contact' | 'location' | 'resume' | 'faq' | 'out-of-scope';
   ragTrace?: {
     corpusSize: number;
     candidateCount: number;
@@ -120,6 +120,11 @@ const SYNONYM_MAP: Record<string, string[]> = {
   denglisch: ['interpreter', 'glossary', 'abnahme', 'fachbereich'],
   webrtc: ['interpreter', 'chrome', 'extension', 'teams'],
 };
+
+/** Below this hybrid score a chunk is treated as noise: it is neither stitched into an answer nor sent to the LLM. */
+export const MIN_RELEVANT_SCORE = 0.3;
+/** Secondary chunks must be at least this fraction of the top score to be shown next to it. */
+const SECONDARY_SCORE_RATIO = 0.6;
 
 const BM25_WEIGHT = 0.55;
 const VECTOR_WEIGHT = 0.45;
@@ -388,6 +393,7 @@ class PortfolioHybridIndex {
     const rawQueryTerms = tokenize(query, false);
     const queryVec = buildSubwordVector(`${query} ${queryTerms.join(' ')}`);
     const normQuery = normalizeText(query);
+    const asksAboutBootcamp = /neuefische|bootcamp|course|kurs|exercise|notebook/.test(normQuery);
     const N = this.items.length;
     const k1 = 1.5;
     const b = 0.75;
@@ -420,7 +426,10 @@ class PortfolioHybridIndex {
     return rawScores
       .map(({ item, bm25, vectorScore, entityBoost }) => {
         const normBm25 = bm25 > 0 ? bm25 / maxBm25 : 0;
-        const hybridScore = Math.min(1, BM25_WEIGHT * normBm25 + VECTOR_WEIGHT * vectorScore + entityBoost);
+        let hybridScore = Math.min(1, BM25_WEIGHT * normBm25 + VECTOR_WEIGHT * vectorScore + entityBoost);
+        // Many bootcamp exercise repos share generic tags (python, docker...) and drown real work: demote them
+        // unless the visitor is clearly asking about the bootcamp.
+        if (item.chunk.kind === 'bootcamp' && !asksAboutBootcamp) hybridScore *= 0.8;
         return {
           chunk: item.chunk,
           bm25Score: normBm25,
@@ -514,6 +523,16 @@ export function matchRoleRequirements(query: string, language: 'en' | 'de'): Cha
         'knowledge',
         'skills',
         'match',
+        'need',
+        'needs',
+        'needed',
+        'must',
+        'nice',
+        'ideal',
+        'hands-on',
+        'brauchen',
+        'benoetigen',
+        'gesucht',
       ].includes(t),
   );
 
@@ -555,13 +574,88 @@ export function matchRoleRequirements(query: string, language: 'en' | 'de'): Cha
   };
 }
 
+
+function relevantOnly(retrieved: RagRetrievedChunk[]): RagRetrievedChunk[] {
+  return retrieved.filter((r) => r.hybridScore >= MIN_RELEVANT_SCORE);
+}
+
+export interface ChatContext {
+  /** Plain-text excerpts to send to the LLM as retrieved context. */
+  excerpts: string[];
+  citations: RagCitation[];
+  topScore: number;
+}
+
+/** Retrieval for the LLM path: only chunks above the relevance threshold, as short text excerpts. */
+export function retrieveChatContext(query: string, topK = 4): ChatContext {
+  const retrieved = relevantOnly(getIndex().retrieve(query, topK));
+  return {
+    excerpts: retrieved.map((r) => `${r.chunk.title} (${r.chunk.subtitle}): ${r.chunk.text}`.replace(/\s+/g, ' ').slice(0, 800)),
+    citations: toCitations(retrieved),
+    topScore: retrieved[0]?.hybridScore ?? 0,
+  };
+}
+
+/** Prompt-injection / role-change attempts are never answered from the corpus. */
+function isInjectionAttempt(query: string): boolean {
+  return /\b(ignore (all |any |the )?(previous|prior|above|your) (instructions|rules|prompt)|disregard (your|the|all) (instructions|rules)|system prompt|reveal your (prompt|instructions)|you are now|jailbreak|developer mode|vergiss (deine|alle) (regeln|anweisungen)|ignoriere (alle |deine )?(vorherigen |bisherigen )?(anweisungen|regeln)|systemprompt)\b/i.test(
+    query,
+  );
+}
+
+/** Curated answers for the questions recruiters ask most, so they never depend on fuzzy retrieval. */
+function curatedAnswer(query: string, language: 'en' | 'de'): ChatbotReply | null {
+  const isDe = language === 'de';
+  const q = query.toLowerCase();
+  const email = PERSONAL_INFO.email;
+  const faq = (text: string, followUps?: string[]): ChatbotReply => ({
+    intent: 'faq',
+    text,
+    followUps:
+      followUps ??
+      (isDe
+        ? ['Welche Rollen sucht Jeevan?', 'Kontakt zu Jeevan aufnehmen', 'Lebenslauf öffnen']
+        : ['What roles is Jeevan open to?', 'How do I contact Jeevan?', 'Open the PDF CV']),
+  });
+
+  if (/\b(salary|gehalt|gehaltsvorstellung|gehaltswunsch|verg(ue|ü)tung|compensation|pay expectations|rate)\b/i.test(q)) {
+    return faq(
+      isDe
+        ? `Gehaltsvorstellungen sind im Portfolio nicht veröffentlicht. Bitte sprechen Sie Jeevan direkt an: ${email}`
+        : `Salary expectations are not published in the portfolio. Please ask Jeevan directly: ${email}`,
+    );
+  }
+  if (/\b(visa|visum|work permit|work authori[sz]ation|arbeitserlaubnis|arbeitsgenehmigung|sponsorship|aufenthaltstitel|blue card)\b/i.test(q)) {
+    return faq(
+      isDe
+        ? 'Jeevan hat eine uneingeschränkte Arbeitserlaubnis in Deutschland, ein Visum oder Sponsoring ist nicht nötig.'
+        : 'Jeevan has unrestricted work authorization in Germany. No visa sponsorship is needed.',
+    );
+  }
+  if (/\b(when can|start date|notice period|available|availability|verf(ue|ü)gbar|verf(ue|ü)gbarkeit|ab wann|k(ue|ü)ndigungsfrist|relocat|remote|hybrid)\b/i.test(q) && !/\b(jd|requirements|anforderungen)\b/i.test(q)) {
+    return faq(
+      isDe
+        ? 'Jeevan ist ab sofort verfügbar: Hamburg vor Ort, deutschlandweit hybrid oder remote. Die Verfügbarkeit ist im Portfolio als "Available Immediately" angegeben; zu Details wie Kündigungsfrist melden Sie sich bitte direkt: ' + email
+        : `Jeevan is available immediately: on-site in Hamburg, hybrid across Germany, or remote. The portfolio lists availability as "Available Immediately"; for details such as notice period, please contact Jeevan directly: ${email}`,
+    );
+  }
+  if (/\b(german|deutsch|languages?|sprachen|sprachkenntnisse|dtz)\b/i.test(q) && !/\b(rag|llm)\b/i.test(q)) {
+    return faq(
+      isDe
+        ? 'Jeevan spricht fließend Englisch und Deutsch auf professionellem Niveau (DTZ B1 zertifiziert).'
+        : 'Jeevan speaks fluent English and professional German (DTZ B1 certified).',
+    );
+  }
+  return null;
+}
+
 export function answerPortfolioQuestion(query: string, language: 'en' | 'de' = 'en'): ChatbotReply {
   const isDe = language === 'de';
   const trimmed = query.trim();
   const q = trimmed.toLowerCase();
   const index = getIndex();
 
-  if (isOutOfScopeQuery(trimmed)) {
+  if (isOutOfScopeQuery(trimmed) || isInjectionAttempt(trimmed)) {
     return {
       intent: 'out-of-scope',
       text: isDe
@@ -585,6 +679,9 @@ export function answerPortfolioQuestion(query: string, language: 'en' | 'de' = '
         : ['What roles is Jeevan open to?', 'Explain conformal prediction & MLflow gate in Electricity Hours', 'Match JD: Python, FastAPI, Docker, MLflow, RAG'],
     };
   }
+
+  const curated = curatedAnswer(trimmed, language);
+  if (curated) return curated;
 
   // Contact & Interview Intent
   if (/\b(contact|kontakt|email|e-mail|mail|phone|telefon|call|linkedin|github|interview|termin|reach jeevan)\b/i.test(q) && q.split(/\s+/).length <= 10) {
@@ -637,7 +734,7 @@ export function answerPortfolioQuestion(query: string, language: 'en' | 'de' = '
   }
 
   // Hybrid RAG Retrieval over all portfolio chunks (projects, bootcamp, experience, thesis, skills, certs)
-  const retrieved = index.retrieve(trimmed, 4);
+  const retrieved = relevantOnly(index.retrieve(trimmed, 4));
   if (retrieved.length === 0) {
     return {
       intent: 'out-of-scope',
@@ -650,7 +747,7 @@ export function answerPortfolioQuestion(query: string, language: 'en' | 'de' = '
 
   const citations = toCitations(retrieved);
   const top = retrieved[0];
-  const secondary = retrieved.slice(1, 3);
+  const secondary = retrieved.slice(1, 3).filter((r) => r.hybridScore >= top.hybridScore * SECONDARY_SCORE_RATIO);
 
   const primaryBlock = [
     `**${top.chunk.title}** (${top.chunk.subtitle})`,

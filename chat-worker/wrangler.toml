@@ -1,0 +1,21 @@
+name = "portfolio-chat"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_FALLBACK_MODEL = "openai/gpt-oss-20b"
+# Exact origins only (no trailing slash, no path). The first is the live site, the others are local dev.
+ALLOWED_ORIGINS = "https://jeevan516.github.io,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173"
+RATE_LIMIT_MAX = "20"
+RATE_LIMIT_WINDOW_SECONDS = "600"
+
+# Per-IP rate limit counters. Create the namespace once and paste its id here:
+#   npx wrangler kv namespace create RATE_KV
+# Until then the Worker falls back to a weaker in-memory limiter, so do this before going public.
+# [[kv_namespaces]]
+# binding = "RATE_KV"
+# id = "<paste the id printed by the command above>"
+
+# GROQ_API_KEY is a secret: set it with `npx wrangler secret put GROQ_API_KEY`, never put it in this file.

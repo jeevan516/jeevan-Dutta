@@ -19,11 +19,8 @@ import {
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { copyText } from '../services/clientUtils';
 import { ui } from '../services/uiClasses';
-import {
-  answerPortfolioQuestion,
-  type ChatbotReply,
-  type RagCitation,
-} from '../services/portfolioRag';
+import { type ChatbotReply, type RagCitation } from '../services/portfolioRag';
+import { answerWithFallback, type ReplySource } from '../services/chatClient';
 
 interface ChatMessage {
   id: string;
@@ -34,6 +31,8 @@ interface ChatMessage {
   followUps?: string[];
   ragTrace?: ChatbotReply['ragTrace'];
   quickActions?: { label: string; action: () => void }[];
+  /** 'local' means the Worker was unavailable and the built-in answerer replied. */
+  source?: ReplySource;
 }
 
 interface JeevanChatbotProps {
@@ -49,7 +48,7 @@ function getWelcomeText(isDe: boolean): string {
   if (isDe) {
     return `Willkommen bei Jeevans Hybrid-RAG-Karriere- & Systemassistenten.
 
-Ich durchsuche Jeevans verifiziertes Portfolio live mittels **BM25 + Subword-Vektor-Ähnlichkeit** über alle Projekte, Stationen, die Masterarbeit und Zertifikate:
+Ich antworte ausschließlich aus Jeevans verifiziertem Portfolio (Suche mit **BM25 + Subword-Vektor-Ähnlichkeit**, formuliert von einem Sprachmodell) über alle Projekte, Stationen, die Masterarbeit und Zertifikate:
 
 • **KI- & MLOps-Systeme**: Electricity & Fuel (107 Tests, Conformal Quantile), Rail Delay Copilot (22.398 Züge, 139 Tests), RAG Lab (MRR@5 0,89), Warden (31 MCP-Tools) & Bae (2.000+ Tests).
 • **Masterarbeit (TU Clausthal)**: Deterministischer 4-Node-ZanderLink-Bus (<12 µs Reaktionszeit, VHDL/Vivado) bei Prof. Dr. Christian Siemers.
@@ -59,7 +58,7 @@ Ich durchsuche Jeevans verifiziertes Portfolio live mittels **BM25 + Subword-Vek
 
   return `Welcome to Jeevan Dutta's Hybrid RAG Portfolio Assistant.
 
-I search directly over Jeevan's verified portfolio data using **BM25 + subword vector similarity** across all systems, work experience, thesis research, bootcamp repos, and credentials:
+I answer only from Jeevan's verified portfolio (retrieval with **BM25 + subword vector similarity**, phrased by a language model) across all systems, work experience, thesis research, bootcamp repos, and credentials:
 
 • **Personal AI & MLOps Systems**: Electricity & fuel forecasting (107 tests, conformal bands), Rail Delay Copilot (22,398 live trains, 139 tests), RAG Lab (MRR@5 0.89), Warden (31 MCP tools) & Bae (2,000+ tests).
 • **Master’s Thesis (TU Clausthal)**: Synchronous 4-Node ZanderLink FPGA network (<12 µs deterministic reaction, zero jitter) under Prof. Dr. Christian Siemers.
@@ -103,6 +102,7 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const typingTimer = useRef<number | undefined>(undefined);
+  const requestSeq = useRef(0);
 
   useEffect(() => () => window.clearTimeout(typingTimer.current), []);
 
@@ -240,6 +240,7 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
 
   const handleResetChat = () => {
     window.clearTimeout(typingTimer.current);
+    requestSeq.current += 1;
     setIsTyping(false);
     setExpandedSources({});
     setMessages([makeWelcomeMessage(isDe)]);
@@ -261,12 +262,14 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
     if (!textToSend) setInputValue('');
     setIsTyping(true);
 
-    window.clearTimeout(typingTimer.current);
-    typingTimer.current = window.setTimeout(() => {
-      const reply = answerPortfolioQuestion(query, language);
-      const botId = `bot-${Date.now()}`;
+    const history = messages
+      .filter((m) => m.id !== 'welcome-1')
+      .map((m) => ({ sender: m.sender, text: m.text }));
+    const requestId = ++requestSeq.current;
+    void answerWithFallback(query, history, language).then(({ reply, source }) => {
+      if (requestId !== requestSeq.current) return; // chat was reset meanwhile
       const botMsg: ChatMessage = {
-        id: botId,
+        id: `bot-${Date.now()}`,
         sender: 'bot',
         text: reply.text,
         timestamp: isDe ? 'Gerade eben' : 'Just now',
@@ -274,10 +277,11 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
         followUps: reply.followUps,
         ragTrace: reply.ragTrace,
         quickActions: getQuickActions(query, reply),
+        source,
       };
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
-    }, 220);
+    });
   };
 
   return (
@@ -477,6 +481,15 @@ export const JeevanChatbot: React.FC<JeevanChatbotProps> = ({
                         </button>
                       )}
                     </div>
+
+                    {msg.source === 'local' && (
+                      <div
+                        className="px-1 text-[10px] font-mono text-subtle"
+                        title={isDe ? 'Der KI-Dienst ist nicht erreichbar; diese Antwort kommt aus der lokalen Suche.' : 'The AI service is unreachable; this answer comes from the built-in search.'}
+                      >
+                        {isDe ? 'Offline-Antworten' : 'offline answers'}
+                      </div>
+                    )}
 
                     {/* Grounded Hybrid RAG Citations Drawer */}
                     {msg.citations && msg.citations.length > 0 && (
