@@ -17,7 +17,7 @@ export const PALETTE = {
   purple: '#a78bfa',
 };
 
-const CHAIR_Z = 0.2;
+const CHAIR_Z = 0.12;
 
 /** Gaming chair in black with yellow-green piping. */
 export function GamingChair() {
@@ -61,7 +61,7 @@ export function GamingChair() {
       ))}
 
       {/* backrest */}
-      <group position={[0, 1.18, 0.31]} rotation={[0.12, 0, 0]}>
+      <group position={[0, 1.13, 0.3]} rotation={[0.1, 0, 0]}>
         <RoundedBox args={[0.64, 1.1, 0.14]} radius={0.06} smoothness={3} castShadow>
           <meshStandardMaterial color={PALETTE.chair} roughness={0.65} />
         </RoundedBox>
