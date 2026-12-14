@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Clean Code, OOP & Pydantic** (neuefische Course Project · neuefische project · Refactoring for maintainability)\n• Cleaner, typed, maintainable Python code.\n\nAdditional grounded matches:\n• **Typed CRUD API with FastAPI, PostgreSQL & Docker Compose** — Multi-container service that starts with a single command.\n• **Jeevan Dutta — Profile & Availability** — Location: Hamburg, Germany (Open to Relocation / Remote)"
+  },
+  {
+    "id": 2,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Web App Deployment on Google Cloud** (neuefische Course Project · neuefische project · Working in the cloud)\n• Web app running on cloud infrastructure backed by a managed database.\n\nAdditional grounded matches:\n• **Skills — Observability & Monitoring** — Grafana Dashboard Engineering (Production Stacks)\n• **IT Specialist (Observability & Systems) — WaDaCon GmbH** — Developed automated alerting systems integrated into Microsoft Teams via Grafana webhooks, enabling real-time system health notifications and reducing mean time to response for critical incidents by >60%."
+  },
+  {
+    "id": 3,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Rail Delay Copilot: Live Train Delays Across Germany** (Personal Project · Personal project · train-cockpit delay gauge, live delays, catch-my-train router, delay model & passenger-rights copilot)\n• One live snapshot on 5 December 2026: 22,398 trains at 5,927 stations, 93% within 5 minutes; at the watched stations the DB cause is shown next to each delayed or cancelled train.\n• Network: 1,160 routes · 8,472 stations\n• Live: 22,398 trains in one snapshot\n• Model: p10–p90 delay range · catch %\n\nAdditional grounded matches:\n• **Prompt Engineering, Measured: Five Notebooks with Real Model Calls** — On 12 labelled cases a prompt with one-line label definitions scored 12/12, against 10/12 for the short prompt.\n• **Northstar RAG: A Support Assistant That Cites Its Sources or Says It Does Not Know** — No unsupported question was answered (0 false answers) and decision accuracy is 0.938 on 16 final questions, up from 0.875 after adding a word-match route chosen on the practice questions only; the one remaining miss is analysed in the report instead of tuned away."
+  },
+  {
+    "id": 4,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Electricity and fuel: Tomorrow's Power Price Before the Auction** (Personal Project · Personal project · power forecast, fuel prices, EV & PV tools, assistant)\n• 27 % lower error than 'same as today' over a 112-day backtest; the right cheapest 3 hours on 73 % of days, EUR 4.06 saved per 30 kWh car charge vs 18:00.\n• MAE vs baseline: 35.2 vs 48.4 EUR/MWh\n• Right cheapest 3 h: 73 % of days\n• 80 % band holds: 78 %\n\nAdditional grounded matches:\n• **Project Slide Decks from One Python Script** — Consistent, up-to-date presentations without manual slide work.\n• **MLOps Project: notebook to operations** — Reproducible train-serve-monitor loop: CI retrains on every push; shifted traffic flags 3 of 3 inputs"
+  },
+  {
+    "id": 5,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Master Thesis: 4-Node Synchronous PLC Network** (Defended & Verified (TU Clausthal) · Definition, Development & Simulation of ZanderLink for Reliable Reaction Times)\n• Guarantees sub-12µs reaction time across distributed PLCs with zero jitter and hardware-level CRC error detection.\n• Examiner: Prof. Dr. Christian Siemers\n• Reaction Time: < 12 µs Guaranteed\n• RTL Synthesis: 1086 Nets / 832 Cells\n\nAdditional grounded matches:\n• **Master of Science (MSc) in Informatics · Master’s Thesis — Technische Universität Clausthal (Institute of Informatics)** — Thesis Title: \"Definition, Development and Simulation of a 4-Node Communication Network for Reliable Reaction Times Inside Distributed Networks\".\n• **Master's degree, Informatics (M.Sc. Informatik) in Distributed Systems, Telecommunications, Machine Learning & VLSI Microelectronics — Technische Universität Clausthal (TU Clausthal)** — Master’s Thesis: Researched, developed, and simulated a 4-node ZanderLink network in VHDL with Xilinx Vivado 2020.2 under Prof. Dr. Christian Siemers & Prof. Dr. Sven Hartmann."
+  },
+  {
+    "id": 6,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Jeevan Dutta — Profile & Availability** (AI Engineer · Agentic AI, LLMs & MLOps)\n• Location: Hamburg, Germany (Open to Relocation / Remote)\n• Work authorization: Unrestricted in Germany (no visa sponsorship required)\n• Languages: Fluent English, German (DTZ B1)\n• Status: Bootcamp at neuefische GmbH (AI, ML, Data Science, Data Eng & SE) · Ready for Work\n\nAdditional grounded matches:\n• **Information Technology Support Engineer — Cogent Networks** — Workstation & Peripheral Management: Expertly installed, configured, and supported workstation hardware, software, printers, and VoIP phones to ensure optimal user experience and productivity.\n• **Rail Delay Copilot: Live Train Delays Across Germany** — One live snapshot on 5 December 2026: 22,398 trains at 5,927 stations, 93% within 5 minutes; at the watched stations the DB cause is shown next to each delayed or cancelled train."
+  },
+  {
+    "id": 7,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Docker Portal: One Secure Page for Every Container** (Personal Project · Personal project · operations dashboard for all my stacks)\n• Full overview and control of all local services without ever exposing the Docker socket to the web app.\n• Docker access: Guard proxy only\n• Exposure: 127.0.0.1\n\nAdditional grounded matches:\n• **Jeevan Dutta — Profile & Availability** — Location: Hamburg, Germany (Open to Relocation / Remote)\n• **LLM foundations & embeddings** — Support router: 140/140 course questions kept, off-topic questions fall back"
+  },
+  {
+    "id": 8,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Testing for ML** (neuefische Course Project · neuefische project · MLOps & deployment)\n• 89% accuracy; behavioural, data and API tests; Prefect + MLflow\n• Accuracy: 0.89\n• Behaviour checks: 3 / 3\n\nAdditional grounded matches:\n• **Testing for ML** — 89% accuracy; behavioural, data and API tests; Prefect + MLflow"
+  },
+  {
+    "id": 9,
+    "answer": "You can reach Jeevan directly for interviews or technical follow-ups:\n\n• Email: jeevannaidu516@gmail.com\n• Phone: +49 176 36369761\n• LinkedIn: https://www.linkedin.com/in/jeevan-dutta\n• GitHub: https://github.com/jeevan516\n• Portfolio: https://jeevan516.github.io/jeevan-Dutta/\n\nYou can also click \"Contact Jeevan\" below to send an opportunity directly."
+  },
+  {
+    "id": 10,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**IT Specialist (Observability & Systems) — WaDaCon GmbH** (May 2025 — May 2026 · 1 yr 1 mo · Hamburg, Germany (Hybrid))\n• Developed automated alerting systems integrated into Microsoft Teams via Grafana webhooks, enabling real-time system health notifications and reducing mean time to response for critical incidents by >60%.\n• Built end-to-end Grafana + Prometheus observability pipelines — from metric scraping and custom exporters to dashboard design and threshold-based alerting — providing full operational visibility across industrial infrastructure.\n• Designed and maintained data ingestion pipelines for time-series workloads, processing high-frequency sensor data from industrial recycling machines into InfluxDB for downstream analytics and visualization.\n\nAdditional grounded matches:\n• **Industrial IoT Observability Pipeline** — Reduced industrial machinery incident response time by over 60% with instant automated anomaly alerts.\n• **AI Anomaly Detection for Plant Operations** — Prevents unplanned machinery stoppages by predicting component wear up to 72 hours ahead."
+  },
+  {
+    "id": 11,
+    "answer": "I can only answer questions about Jeevan Dutta's verified engineering profile, projects, and experience.\n\nTry asking about:\n• Flagship AI systems (Electricity & fuel, Rail Delay Copilot, RAG Lab, Warden, Bae)\n• MSc Thesis at TU Clausthal (ZanderLink 4-Node FPGA, <12 µs reaction)\n• Work experience at WaDaCon GmbH, Cogent Networks, RadicalX & Avast\n• Availability, certifications, or paste a job description to check fit"
+  },
+  {
+    "id": 12,
+    "answer": "Retrieved via Hybrid RAG (BM25 + vector similarity across 85 indexed portfolio sources):\n\n**Prompt Engineering, Measured: Five Notebooks with Real Model Calls** (Personal Project · Personal project · prompts tested like code)\n• On 12 labelled cases a prompt with one-line label definitions scored 12/12, against 10/12 for the short prompt.\n• Notebooks: 5 · real calls\n• Best prompt: 12/12\n• Guardrail cases: 5/5\n\nAdditional grounded matches:\n• **Prompt engineering with LangChain** — Structured JSON output parsed 5/5 with Groq\n• **Information Technology Support Engineer — Cogent Networks** — Workstation & Peripheral Management: Expertly installed, configured, and supported workstation hardware, software, printers, and VoIP phones to ensure optimal user experience and productivity."
+  },
+  {
+    "id": 13,
+    "answer": "Jeevan is available immediately across Germany (Hamburg on-site, nationwide hybrid, or remote) with full unrestricted German work authorization.\n\nTarget Engineering Roles:\n• AI Engineer · Agentic Workflows, RAG & LLM Systems\n• Forward Deployed (AI) Engineer / Full-Stack Applied AI\n• MLOps, Machine Learning & Data Pipeline Engineer\n• Observability, Site Reliability (SRE) & Linux Systems Engineer\n\nDifferentiator: Rare combination of production industrial telemetry ownership (WaDaCon: 60% faster MTTR), deterministic hardware/network rigor (TU Clausthal MSc, <12 µs FPGA), and thoroughly tested modern AI systems."
+  },
+  {
+    "id": 14,
+    "answer": "Gefunden über Hybrid-RAG (BM25 + Vektor-Ähnlichkeit, 4 relevante Quellen):\n\n**RAG Lab: Vector DBs, Evaluation, Agents & MCP** (Personal Project · Personal project · the full RAG stack in Docker Compose)\n• Reranking lifted MRR@5 from 0.75 to 0.89; fine-tuning on 322 synthetic pairs did not help, and the harness showed it.\n• MRR@5: 0.75 → 0.89\n• Golden set: 54 questions\n• Tokens: Per answer + spend log\n\nWeitere passende Nachweise:\n• **Northstar RAG: A Support Assistant That Cites Its Sources or Says It Does Not Know** — No unsupported question was answered (0 false answers) and decision accuracy is 0.938 on 16 final questions, up from 0.875 after adding a word-match route chosen on the practice questions only; the one remaining miss is analysed in the report instead of tuned away.\n• **Vector databases & RAG pipelines** — Chunk 18/3, HitRate@1 1.000 on 16 questions; cited RAG answers, a Playground UI and an injection guard"
+  },
+  {
+    "id": 15,
+    "answer": "Gefunden über Hybrid-RAG (BM25 + Vektor-Ähnlichkeit, 4 relevante Quellen):\n\n**Master Thesis: 4-Node Synchronous PLC Network** (Defended & Verified (TU Clausthal) · Definition, Development & Simulation of ZanderLink for Reliable Reaction Times)\n• Guarantees sub-12µs reaction time across distributed PLCs with zero jitter and hardware-level CRC error detection.\n• Examiner: Prof. Dr. Christian Siemers\n• Reaction Time: < 12 µs Guaranteed\n• RTL Synthesis: 1086 Nets / 832 Cells\n\nWeitere passende Nachweise:\n• **MSc Thesis — Definition, Development and Simulation of a 4-Node Communication Network for Reliable Reaction Times Inside Distributed Networks** — Guaranteed reaction time: < 12 µs (9.75 µs 156-bit roundtrip @ 16 Mbit/s + 2 µs delay), zero jitter\n• **Master's degree, Informatics (M.Sc. Informatik) in Distributed Systems, Telecommunications, Machine Learning & VLSI Microelectronics — Technische Universität Clausthal (TU Clausthal)** — Master’s Thesis: Researched, developed, and simulated a 4-node ZanderLink network in VHDL with Xilinx Vivado 2020.2 under Prof. Dr. Christian Siemers & Prof. Dr. Sven Hartmann."
+  },
+  {
+    "id": 16,
+    "answer": "Gefunden über Hybrid-RAG (BM25 + Vektor-Ähnlichkeit, 4 relevante Quellen):\n\n**Jeevan Dutta — Profile & Availability** (AI Engineer · Agentic AI, LLMs & MLOps)\n• Location: Hamburg, Germany (Open to Relocation / Remote)\n• Work authorization: Unrestricted in Germany (no visa sponsorship required)\n• Languages: Fluent English, German (DTZ B1)\n• Status: Bootcamp at neuefische GmbH (AI, ML, Data Science, Data Eng & SE) · Ready for Work\n\nWeitere passende Nachweise:\n• **Verified Certifications (21)** — Career Essentials in Business Analysis — Microsoft and LinkedIn (Mar 2024)\n• **Rail Delay Copilot: Live Train Delays Across Germany** — One live snapshot on 5 December 2026: 22,398 trains at 5,927 stations, 93% within 5 minutes; at the watched stations the DB cause is shown next to each delayed or cancelled train."
+  },
+  {
+    "id": 17,
+    "answer": "Dazu habe ich keinen passenden belegten Eintrag in Jeevans Portfolio gefunden.\n\nFragen Sie gerne gezielt nach Projekten (z. B. \"Electricity Hours\", \"Rail Delay Copilot\", \"Northstar RAG\", \"Warden\", \"Bae\", \"dbt\", \"Redpanda\"), Stationen (\"WaDaCon\", \"RadicalX\", \"Avast\"), der Masterarbeit (\"ZanderLink\", \"<12 µs\") oder Zertifikaten."
+  },
+  {
+    "id": 18,
+    "answer": "Gefunden über Hybrid-RAG (BM25 + Vektor-Ähnlichkeit, 1 relevante Quellen):\n\n**Verified Certifications (21)** (Anthropic · Microsoft · LinkedIn · TU Clausthal · BAMF)\n• Career Essentials in Business Analysis — Microsoft and LinkedIn (Mar 2024)\n• Career Essentials in Generative AI — Microsoft and LinkedIn (Sep 2023)\n• Claude Code in Action — Anthropic (2026)\n• Networking Foundations: Networking Basics — LinkedIn Learning (2026)"
+  },
+  {
+    "id": 19,
+    "answer": "Ich kann leider nur Fragen zu Jeevan Duttas beruflichem Profil, Systemen und Projekten beantworten.\n\nFragen Sie mich gerne nach:\n• Flaggschiff-KI-Systemen (Electricity & Fuel, Rail Delay Copilot, RAG Lab, Warden, Bae)\n• Masterarbeit an der TU Clausthal (ZanderLink 4-Node FPGA, <12 µs)\n• Berufserfahrung bei WaDaCon GmbH, Cogent Networks, RadicalX & Avast\n• Verfügbarkeit, Zertifikaten oder einem konkreten Stellenprofil-Abgleich"
+  },
+  {
+    "id": 20,
+    "answer": "Role & Requirement Match (5/6 criteria backed by verified portfolio evidence):\n\n• NEED: Verified in **Workflow orchestration with Prefect** (Prefect flows and a dbt project, all green in CI)\n• MLOPS: Verified in **MLOps Project: notebook to operations** (Reproducible train-serve-monitor loop: CI retrains on every push; shifted traffic flags 3 of 3 inputs)\n• MLFLOW: Verified in **ML model API with MLflow & Docker** (Registered model served by FastAPI; MLflow + API in Docker)\n• DOCKER: Verified in **ML model API with MLflow & Docker** (Registered model served by FastAPI; MLflow + API in Docker)\n• PROMETHEUS: Verified in **Service monitoring & alerting** (Prometheus + Grafana for a spam-classifier API; alert fired 6 min 40 s after a simulated outage)\n• AIRFLOW: Not explicitly indexed — check full stack or ask directly\n\nAvailability: Immediate start in Hamburg, hybrid across Germany, or remote (unrestricted German work authorization)."
+  }
+]

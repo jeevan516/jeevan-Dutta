@@ -39,8 +39,17 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Chat Worker tests
+        run: |
+          npm ci --prefix chat-worker
+          npm test --prefix chat-worker
+
       - name: Build
         run: npm run build
+        env:
+          # Optional repo variable (Settings > Secrets and variables > Actions > Variables). When empty the
+          # chatbot uses its built-in offline answerer and the CSP gets no extra connect-src origin.
+          VITE_CHAT_API_URL: ${{ vars.VITE_CHAT_API_URL }}
 
       - name: Keep server code off the public site
         run: rm -f dist/server.js
