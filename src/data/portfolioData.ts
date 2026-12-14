@@ -101,7 +101,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'MAE vs baseline', value: '35.2 vs 48.4 EUR/MWh' },
       { label: 'Right cheapest 3 h', value: '73 % of days' },
       { label: '80 % band holds', value: '78 %' },
-      { label: 'Tests', value: '123 · SQLite + PostgreSQL' },
+      { label: 'Tests', value: '133 · SQLite + PostgreSQL' },
     ],
     images: [
       { src: 'projects/electricity-hours/heatmap-calendar.webp', alt: 'Heatmap calendar of the hourly electricity price for the last 8 weeks, hour of day by day, with a bar chart of how many days each hour is at or below the chosen price and a threshold slider', caption: 'When is power cheap? Hour by day, with a live threshold slider' },
@@ -109,7 +109,8 @@ const CURATED_PROJECTS: Project[] = [
       { src: 'projects/electricity-hours/insights-mobile.webp', alt: 'The price heatmap calendar on a 390 pixel wide phone screen: legend, four weeks of hourly prices and the threshold slider', caption: 'Phone layout' },
       { src: 'projects/electricity-hours/fuel-spread.webp', alt: 'Fuel panel with a beeswarm of 96 station prices around the median and a brand spread chart showing lowest, median and highest price per brand', caption: 'Fuel price spread and brands' },
       { src: 'projects/electricity-hours/dashboard.webp', alt: 'Electricity and fuel: location bar, the cheapest-hours-today strip, price now and the 24-hour price clock', caption: 'Cheapest hours today and the price clock' },
-      { src: 'projects/electricity-hours/fuel-200km.webp', alt: 'Fuel panel: cheapest nearby station versus the best deal within 200 km after the detour, a ranking table and a map of stations coloured by price', caption: 'Best fuel deal within 200 km' },
+      { src: 'projects/electricity-hours/best-time.webp', alt: 'Best time to fuel card: the next recommended window, the expected saving per litre and for a 50 litre tank, a note that the history is still thin, and a line chart of the lowest price by time of day with the recommended and avoid windows', caption: 'Best time to fuel, with the saving' },
+      { src: 'projects/electricity-hours/fuel-panel.webp', alt: 'Fuel panel: fuel type buttons, the best time to fuel card, a result bar showing the fuel type, the cheapest station within the radius and the time the prices were checked, then the best deals after the detour', caption: 'Fuel type and checked-at time on every result' },
       { src: 'projects/electricity-hours/location-search.webp', alt: 'Location bar with address type-ahead suggestions and a Use my location button', caption: 'One location bar' },
       { src: 'projects/electricity-hours/river.webp', alt: 'The next 48 hours: published auction prices, then the forecast median with its 80 % band, the cheapest and greenest windows and the renewable share below', caption: '48 hours: auction, then forecast band' },
       { src: 'projects/electricity-hours/map-forecast.webp', alt: 'Europe map of 10 bidding zones coloured by mean price, next to a replayed day comparing forecast, real auction price and the same-as-yesterday baseline', caption: 'Zones and forecast vs reality' },
