@@ -5324,5 +5324,161 @@
         ]
       }
     ]
+  },
+  "decks/fine-tuning-with-rag-strategy.pptx": {
+    "file": "decks/fine-tuning-with-rag-strategy.pptx",
+    "name": "fine-tuning-with-rag-strategy",
+    "slideCount": 12,
+    "sizeKB": 581,
+    "slides": [
+      {
+        "index": 1,
+        "title": "RAG VS FINE-TUNING · NEUEFISCHE",
+        "lines": [
+          "Where should the\nknowledge live?",
+          "Six support requests, three strategies, one rubric, and a Strategy Lab page to try your own",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE QUESTION",
+        "lines": [
+          "Facts change, behaviour should not",
+          "What each one changes",
+          "RAG: what the model sees per request\nFine-tuning: how the model behaves\nHybrid: both, at higher cost\nFew-shot: behaviour proxy, no training",
+          "What to watch",
+          "A policy in the weights goes stale\nA fluent answer is not a cited one\nSix requests are a probe, not a proof\nA hybrid is a hypothesis to measure"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "NOTEBOOKS",
+        "lines": [
+          "Five steps from map to decision",
+          "01 Map",
+          "Baseline, RAG-only, style-only and the hybrid exercise on one refund question.",
+          "02 Data",
+          "Retrieval corpus, behaviour examples and held-out requests; billing has no example.",
+          "03 RAG",
+          "Sparse retriever, abstention below 0.08, citation validation; recall@1 0.83, @2 1.00.",
+          "04 Few-shot",
+          "Style without evidence: tone matches, but 4 of 6 claimed no evidence was needed.",
+          "05 Hybrid",
+          "18 live answers, one rubric, a reviewer draft checked against the table.",
+          "Strategy Lab",
+          "FastAPI and one page in Docker on 127.0.0.1:8826."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "RAG and hybrid tie; few-shot cites nothing",
+          "4/6 · 4/6",
+          "Expected source cited, RAG-only and hybrid. Losses were dropped citations.",
+          "0/6",
+          "Expected source cited by few-shot. It invented a refund time.",
+          "6/6",
+          "Retrieval hit: the right document always reached the prompt.",
+          "4 of 6",
+          "Requests where few-shot claimed it needed no policy evidence."
+        ]
+      },
+      {
+        "index": 5,
+        "title": "STRATEGY LAB",
+        "lines": [
+          "Three answers side by side",
+          "Cited evidence, abstention, rubric checks, latency and prompt size per strategy"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "NOTEBOOK 05 SCORES",
+        "lines": [
+          "The measured table as a chart",
+          "Three strategy colours checked for colour-blind separation; table view included"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "DECISION MATRIX",
+        "lines": [
+          "Weights decide the recommendation",
+          "Freshness, auditability, consistency, latency, cost and maintenance; latency and cost come from your run"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "TRY IT",
+        "lines": [
+          "One command on 127.0.0.1:8826",
+          "Web page at http://127.0.0.1:8826/\nDocker Compose or the Portainer stack\nRead-only non-root container, 768 MB, one CPU\nGroq, then Mistral, then local Ollama\nReplies are labelled live, simulated or fallback",
+          "$ docker compose up -d --no-build\n$ curl 127.0.0.1:8826/healthz\n$ uv run pytest"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Inventory",
+          "Five TODO cells and five written-answer blocks in notebooks and helpers.",
+          "2",
+          "Notebooks",
+          "Filled the exercises and ran all five with live calls.",
+          "3",
+          "Providers",
+          "Groq with pacing and a cache, Mistral, then local Ollama.",
+          "4",
+          "Decision",
+          "Checked the reviewer's draft against the table.",
+          "5",
+          "Lab",
+          "Page, tests, Docker, alert probe."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Groq parse errors",
+          "gpt-oss sometimes leaked its reasoning; retries and a flatter schema fixed it.",
+          "Mistral 402",
+          "The key had no credit; the chain skipped it.",
+          "Reviewer drift",
+          "It picked hybrid, then RAG-only; I trust the table.",
+          "Small free tier",
+          "About 8k tokens per minute; calls were paced and cached."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More requests",
+          "Six requests cannot separate a tie; use a larger held-out set.",
+          "Faithfulness check",
+          "Score each sentence against its source.",
+          "Real fine-tuning",
+          "Only after a behaviour failure that prompts cannot fix.",
+          "Better retriever",
+          "BM25 or embeddings; q6 ranks the wrong policy first."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "RAG VS FINE-TUNING",
+        "lines": [
+          "Put changing facts in documents",
+          "Cite or abstain · measure before a hybrid · fine-tune behaviour, not policy",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
