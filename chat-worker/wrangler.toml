@@ -11,11 +11,9 @@ ALLOWED_ORIGINS = "https://jeevan516.github.io,http://localhost:3000,http://loca
 RATE_LIMIT_MAX = "20"
 RATE_LIMIT_WINDOW_SECONDS = "600"
 
-# Per-IP rate limit counters. Create the namespace once and paste its id here:
-#   npx wrangler kv namespace create RATE_KV
-# Until then the Worker falls back to a weaker in-memory limiter, so do this before going public.
-# [[kv_namespaces]]
-# binding = "RATE_KV"
-# id = "<paste the id printed by the command above>"
+# Per-IP rate limit counters (created with `npx wrangler kv namespace create RATE_KV`).
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "2bfdbb5a693e42bc8b4de85bb3d68623"
 
 # GROQ_API_KEY is a secret: set it with `npx wrangler secret put GROQ_API_KEY`, never put it in this file.
