@@ -67,7 +67,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/pandas-and-numpy.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -99,7 +99,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Unit-integration-testing.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -132,7 +132,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/docker",
-      "deckUrl": "decks/docker.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -165,7 +165,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mle-refactoring-project",
-      "deckUrl": "decks/mle-refactoring-project.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -198,7 +198,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/model-review-board",
-      "deckUrl": "decks/model-review-board.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -231,7 +231,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/web-service-deployment.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -264,7 +264,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Data-pipeline-and-modelling.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -295,7 +295,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/datapipeline-with-dbt.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -328,7 +328,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Workflow-orchestration.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -365,7 +365,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Batch-and-Stream-processing.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -397,7 +397,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/Data-pipeline-project",
-      "deckUrl": "decks/Data-pipeline-project.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -428,7 +428,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/prompt-engineering.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -461,7 +461,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Basics-of-ml.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -494,7 +494,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/Testing-for-ml.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -527,7 +527,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/batch-and-stream-predictions.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -559,7 +559,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/api-ml-deployment.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -596,7 +596,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/model-deployment-project",
-      "deckUrl": "decks/model-deployment-project.pptx",
+      "deckUrl": null,
       "liveUrl": "https://huggingface.co/spaces/Jevannn5161/taxi-trip-time"
     },
     {
@@ -663,7 +663,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/service-monitoring-and-alerting.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -700,7 +700,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mlops-project",
-      "deckUrl": "decks/mlops-project.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -771,7 +771,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/rag-pipeline-project",
-      "deckUrl": "decks/rag-pipeline-project.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -882,7 +882,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/letter-explainer.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
