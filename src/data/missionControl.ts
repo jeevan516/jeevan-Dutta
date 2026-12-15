@@ -62,15 +62,15 @@ export const SERVICES: Service[] = [
     role: 'Secure multi-agent assistant and trader',
     status: 'demo',
     statusNote: 'Trading 212 demo account',
-    tests: '936 test functions',
-    updated: '2026-12-03',
+    tests: '1,404 test functions',
+    updated: '2026-12-15',
     result: '8 services · 7-step CI',
     repoUrl: 'https://github.com/jeevan516/training-agents',
     caseFile: {
       problem: 'A personal assistant that reads mail, calendar, jobs, news and a broker account is only useful if it can be trusted: least privilege, an audit trail, and no AI ever placing money orders.',
       data: 'My own mail drafts, calendar, job portal, news feeds, a filtered read-only mirror of my projects, and Trading 212 market and account data (demo account).',
       approach: 'Specialist agents with only the permissions they need. LLMs (Groq, Gemini, OpenRouter, local fallback) can read and summarise but never trade: a deterministic engine with a risk manager places orders. Strategy rules are backtested with sale-day booking before they run.',
-      engineering: 'FastAPI, PostgreSQL, a supervisor running every agent in parallel, audit logs, Prometheus + Alertmanager + Grafana. CI: gitleaks, ruff, pytest, pip-audit. Backtest 2018-2026 on 10 DAX shares (sale-day booking, costs in): Elder +36.23, Faber +70.06, RSI(2) alone -20.44, Faber + RSI(2) together +76.28 with the smallest drop (8.12); buy-and-hold +114.30.',
+      engineering: 'FastAPI, PostgreSQL, a supervisor running every agent in parallel, audit logs, Prometheus + Alertmanager + Grafana. CI: gitleaks, ruff, pytest, pip-audit. Backtest 2018-2026 on 10 DAX shares (sale-day booking, costs in): Elder +36.23, Faber +70.06, RSI(2) alone -20.44, Faber + RSI(2) together +76.28 with the smallest drop (8.12); buy-and-hold +114.30. Exits re-tested 2016-2026 after 15 demo trades lost money (1 win): the old -2 % stop with a 36 h holding limit made -21.18, a -10 % stop with no take-profit and no holding limit +38.20 with the drop halved to 11.21. Prices come from Yahoo first, Alpha Vantage as a capped fallback.',
       deployment: 'Eight hardened containers (read-only, capabilities dropped, internal networks) as one Docker / Portainer stack on my PC; the trader runs on the demo account only.',
       impact: 'Least-privilege agents with a full audit trail; the assistant keeps answering offline through a local model; running several rules at once (Faber + RSI(2)) cut the worst drop from 12.33 to 8.12, and a daily IPO calendar flags new listings for an O’Neil-style breakout rule. Honest result: simple holding still earned more.',
     },
@@ -223,7 +223,7 @@ export const SERVICES: Service[] = [
 
 /** Headline numbers for the stats strip, each with where it comes from. */
 export const MISSION_STATS: { value: string; label: string; source: string }[] = [
-  { value: '936', label: 'test functions in Bae', source: 'training-agents: 41 test files' },
+  { value: '1,404', label: 'test functions in Bae', source: 'training-agents: 89 test files' },
   { value: '95', label: 'tests in Warden', source: 'warden test suite' },
   { value: '0.852', label: 'RAG hit@1 after rerank', source: 'rag-lab golden set, 54 questions' },
   { value: '1', label: 'public model demo', source: 'Hugging Face Space' },

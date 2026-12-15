@@ -24,6 +24,16 @@ npm run preview             # serve the built site locally
   notes and `run-info/<project>.json` "portfolio" block, together with the decks in
   `public/decks/`. `src/data/journey.ts` merges it into the project cards.
 
+## Chatbot
+
+The chat window finds the relevant portfolio passages in the browser (BM25 + vectors) and sends
+them with the question to a small Cloudflare Worker in `chat-worker/`, which asks Groq for the
+answer (`openai/gpt-oss-120b`, falling back to `gpt-oss-20b`). The Groq key stays a Worker
+secret and never reaches the browser. The Worker only answers this site's origin and allows 20
+questions per visitor every 10 minutes (counters in Workers KV). If it is down or the limit is
+hit, the chat answers from the local retrieval instead. The site finds the Worker through the
+repository variable `VITE_CHAT_API_URL`; setup steps are in [chat-worker/README.md](chat-worker/README.md).
+
 ## Deploy
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs the type check and build on every pull
