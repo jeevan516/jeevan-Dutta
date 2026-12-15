@@ -186,7 +186,7 @@ const SYSTEMS: SystemFlow[] = [
         id: 'exec',
         label: 'Audited MCP Execution',
         tech: '31 MCP Tools · CI Tested',
-        metric: '95 Warden + 936 Bae tests',
+        metric: '95 Warden + 1,404 Bae tests',
         normalDetail: 'Agents execute strictly scoped read/branch operations with hourly automated repo health checks.',
         faultDetail: 'Supervisor alerts operator in Grafana/Alertmanager with zero secret exposure.',
       },
