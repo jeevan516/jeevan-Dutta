@@ -1,4 +1,5 @@
 import { buildSystemPrompt } from './prompt';
+import { cleanText } from './promptSafety';
 import { LIMITS, validateChatRequest } from './validate';
 
 export interface Env {
@@ -136,7 +137,7 @@ async function handleChat(request: Request, env: Env, origin: string): Promise<R
       break;
     }
     const data = (await res.json().catch(() => null)) as { choices?: { message?: { content?: string } }[] } | null;
-    const reply = data?.choices?.[0]?.message?.content?.trim();
+    const reply = cleanText(data?.choices?.[0]?.message?.content).trim();
     if (reply) return json(200, { reply: reply.slice(0, MAX_REPLY_CHARS), model }, origin);
   }
   return json(502, { error: 'upstream_unavailable' }, origin);

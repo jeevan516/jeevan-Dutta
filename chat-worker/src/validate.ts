@@ -1,4 +1,5 @@
 import type { Lang } from './prompt';
+import { cleanText, hasInjectionHint } from './promptSafety';
 
 export const LIMITS = {
   bodyBytes: 16_000,
@@ -34,9 +35,12 @@ export function validateChatRequest(raw: unknown): Validation {
     if (!m || typeof m !== 'object') return { ok: false, error: 'invalid_message' };
     const { role, content } = m as Record<string, unknown>;
     if (role !== 'user' && role !== 'assistant') return { ok: false, error: 'invalid_role' };
-    if (typeof content !== 'string' || content.trim().length === 0) return { ok: false, error: 'invalid_message' };
+    if (typeof content !== 'string') return { ok: false, error: 'invalid_message' };
     if (content.length > LIMITS.maxMessageChars) return { ok: false, error: 'message_too_long' };
-    messages.push({ role, content: content.trim() });
+    const clean = cleanText(content).trim();
+    if (clean.length === 0) return { ok: false, error: 'invalid_message' };
+    if (hasInjectionHint(clean)) console.warn(`[prompt-safety] possible prompt-injection phrase in ${role} turn (kept)`);
+    messages.push({ role, content: clean });
   }
   if (messages[messages.length - 1].role !== 'user') return { ok: false, error: 'last_must_be_user' };
 
@@ -46,9 +50,10 @@ export function validateChatRequest(raw: unknown): Validation {
   if (body.context !== undefined) {
     if (!Array.isArray(body.context)) return { ok: false, error: 'invalid_context' };
     context = body.context
-      .filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
-      .slice(0, LIMITS.maxContextItems)
-      .map((c) => c.trim().slice(0, LIMITS.maxContextChars));
+      .filter((c): c is string => typeof c === 'string')
+      .map((c) => cleanText(c, LIMITS.maxContextChars).trim())
+      .filter((c) => c.length > 0)
+      .slice(0, LIMITS.maxContextItems);
   }
 
   return { ok: true, value: { messages, lang, context } };
