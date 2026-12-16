@@ -103,6 +103,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Tide lag found', value: 'Stade +150 min' },
       { label: 'Tests', value: '27 pytest · 19 vitest' },
     ],
+    liveUrl: 'https://jeevan516.github.io/live-demos/flood/',
     images: [
       { src: 'projects/flood-early-warning/dashboard.webp', alt: 'Pegelwache Stade dark theme: the current level at Stadersand, 501 cm and rising, over an animated water scene with clouds and a gauge showing mean low water, mean high water and the record high', caption: 'Live level over the animated water scene' },
       { src: 'projects/flood-early-warning/level-chart.webp', alt: 'Water level chart for the last 48 hours at Stadersand with four tidal curves, marked high and low water times and dashed mean high and mean low water lines', caption: '1-minute levels with marked high and low water' },
@@ -131,6 +132,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: '80 % band holds', value: '78 %' },
       { label: 'Tests', value: '133 · SQLite + PostgreSQL' },
     ],
+    liveUrl: 'https://jeevan516.github.io/live-demos/electricity/',
     images: [
       { src: 'projects/electricity-hours/heatmap-calendar.webp', alt: 'Heatmap calendar of the hourly electricity price for the last 8 weeks, hour of day by day, with a bar chart of how many days each hour is at or below the chosen price and a threshold slider', caption: 'When is power cheap? Hour by day, with a live threshold slider' },
       { src: 'projects/electricity-hours/neighbour-zones.webp', alt: 'Ten small line charts, one per bidding zone, with the same price scale and Germany as a dashed reference line, each showing its price gap to Germany now', caption: 'Neighbour zones on one price scale' },
@@ -165,6 +167,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Copilot', value: 'cited answers · 6 tools' },
       { label: 'Quality', value: '157 tests · dbt 39 checks · CI' },
     ],
+    liveUrl: 'https://jeevan516.github.io/live-demos/rail/',
     images: [
       { src: 'projects/rail-delay-copilot/cockpit-desktop.webp', alt: 'The Cockpit tab, a train driver cab desk: a large delay gauge with the needle at the predicted delay and colour zones with a number and a word, the stops ahead with a forecast for each, a signal mast with lamps for delay risk, live data and model confidence, data source lamps, a cab screen with the next departures and a windscreen with the animated track', caption: 'Cockpit: the predicted delay on a gauge' },
       { src: 'projects/rail-delay-copilot/cockpit-mobile.webp', alt: 'The Cockpit on a phone: route, delay gauge, signal lamps, the stops ahead with their forecast, departures and data source lamps in one column', caption: 'Cockpit on a phone' },
@@ -232,6 +235,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Tests', value: '136 · CI on every pull request' },
     ],
     githubUrl: 'https://github.com/jeevan516/rag-pipeline-project',
+    liveUrl: 'https://jeevan516.github.io/live-demos/northstar/',
     images: [
       { src: 'projects/northstar-rag-pipeline/playground.webp', alt: 'The Northstar RAG Playground after asking what a client should do after an HTTP 429 response: a hero line, example question chips, and a seven-step strip (question, input check, retrieval, evidence gate passed by lexical support 0.896, prompt, answer check marked as needing a look, cited answer), then a sky-of-evidence chart, retrieved chunks, the evidence gate with its two deciding signals, an entailment note saying the live answer was replaced by the extractive one, and an evidence ledger with an entailment badge on each sentence', caption: 'Playground: one question, start to finish, with the seven-step strip' },
       { src: 'projects/northstar-rag-pipeline/break-it.webp', alt: 'The Break it tab: a summary of nine attacks run through the gates and nine cards, each showing the four gates with the one that acted highlighted, such as override attempts stopped at the input check, a planted instruction removed by the evidence gate, simulated compromised models stopped by the output check, and a polite paraphrase marked as a known gap', caption: 'Break it: which gate stopped which attack' },
@@ -321,6 +325,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Tests', value: '65 · CI without provider calls' },
     ],
     githubUrl: 'https://github.com/jeevan516/fine-tuning-with-rag-strategy',
+    liveUrl: 'https://jeevan516.github.io/live-demos/strategy-lab/',
     images: [
       { src: 'projects/nf-strategy-lab/retrieval.webp', alt: 'Strategy Lab lesson 3 in dark mode: a retrieval playground with top-k and relevance threshold sliders, ranked policy documents with highlighted matching words, and an abstain notice because the best score is below the threshold', caption: 'Lesson 3: ranked documents, matched words and abstention' },
       { src: 'projects/nf-strategy-lab/fine-tuning-style.webp', alt: 'Strategy Lab lesson 4 in dark mode: the few-shot answer with an invented billing-terms citation and the numbers 5 and 7 marked as found in no policy document, beside the RAG answer from the refund policy', caption: 'Lesson 4: the voice learns, the facts do not' },
