@@ -5480,5 +5480,202 @@
         ]
       }
     ]
+  },
+  "decks/flood-early-warning.pptx": {
+    "file": "decks/flood-early-warning.pptx",
+    "name": "flood-early-warning",
+    "slideCount": 17,
+    "sizeKB": 776,
+    "slides": [
+      {
+        "index": 1,
+        "title": "CAPSTONE · FLOOD EARLY WARNING",
+        "lines": [
+          "Pegelwache Stade",
+          "Live water levels from 13 gauges on the tidal Elbe, with tide, weather and a clear \"not an official warning\"",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Water that rises with the tide and the wind",
+          "Questions",
+          "How high is the Elbe at Stade right now?\nIs that normal for this tide, or a surge?\nWhen does the high water reach Hamburg?\nIs the sensor right, or is it a glitch?",
+          "What the answer needs",
+          "Many gauges, from Cuxhaven to Hamburg\n1-minute levels, kept as history\nEach gauge compared with its own mean high water\nOfficial warnings stay with BSH and NLWKN"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "THE APP",
+        "lines": [
+          "One page: level now, tide, map, chart, weather",
+          "Stadersand at 501 cm and rising, shown on an animated water scene. Right: the same page on a phone."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "DATA",
+        "lines": [
+          "Free, open data and one small collector",
+          "13 gauges",
+          "9 on the Elbe, Cuxhaven to Hamburg, with Stadersand at Stade. 4 on the tributaries Lühe, Este and Oste.",
+          "1-minute levels",
+          "PEGELONLINE REST API, no key. Only about 31 days are kept, so the collector backfills at once.",
+          "Polled every 5 minutes",
+          "Only the gap since the last value. Idempotent writes into PostgreSQL, one failing gauge never stops the others.",
+          "Weather"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RIVER MAP",
+        "lines": [
+          "The whole estuary at a glance",
+          "Each gauge is coloured by its level relative to its own mean high water\nColour plus shape (circle, diamond, triangle), never colour alone\nClick a gauge to select it; a plain lat/lon fallback works for any gauge set\nBuilt so it can grow beyond the Elbe: region config, data-driven picker"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "TIDE INSIGHTS",
+        "lines": [
+          "High and low water, found in the data",
+          "Today's high and low waters detected from the measured curve, not predicted\nLast tidal range and 31-day extremes\nTide travel upriver: Stade about 150 min after Cuxhaven, Hamburg about 205 min\nThe lag is shown along the Elbe gauges with a gentle pulse"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "LEVEL CHART",
+        "lines": [
+          "6 hours to 31 days, with reference lines",
+          "48 h at Stadersand: high and low water markers, mean high water, mean low water. Compare mode overlays up to 3 gauges."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "DATA QUALITY",
+        "lines": [
+          "A 19-minute glitch that never reached the chart",
+          "751 cm",
+          "faulty plateau at Stadersand on 18 Nov, 19 minutes long",
+          "40 cm / 30 min",
+          "the despike rule: a jump of 40 cm that reverts within 30 minutes is dropped",
+          "Raw kept",
+          "the database holds every raw value; only analysis and the chart skip the glitches",
+          "Surges kept"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "STORM SURGE",
+        "lines": [
+          "BSH classes above mean high water",
+          "MThw + 1.5 m",
+          "storm surge: the surge reference line and status chip",
+          "MThw + 2.5 m",
+          "severe storm surge",
+          "MThw + 3.5 m",
+          "very severe storm surge",
+          "Coral = surge"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "WEATHER AND THEMES",
+        "lines": [
+          "Open-Meteo card, light and dark, reduced motion",
+          "Temperature, wind with compass arrow and Beaufort, gusts, rain, cloud cover and 24 h mini charts. Open-Meteo CC BY 4.0."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "LIGHT THEME",
+        "lines": [
+          "Same page, light theme",
+          "Tested at 1920, 1440, 1366 and 390 px with no horizontal scroll; 44 px touch targets; animation can be paused."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "OPERATIONS",
+        "lines": [
+          "Monitored and hardened like the other projects",
+          "Prometheus probes",
+          "Blackbox probes on /healthz and /health, plus /metrics: rows, lag, last success, newest level.",
+          "Alert rules",
+          "FloodGaugeDataStale when a gauge goes quiet; FloodCollectorStationsFailing when gauges fail to collect.",
+          "Hardened container",
+          "Non-root user, pinned base image, no-new-privileges, pid and memory limits, healthcheck, secrets only in .env.",
+          "Compose and Portainer"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "QUALITY",
+        "lines": [
+          "Tested on both sides of the API",
+          "27",
+          "pytest tests: collector, API, despike, tide detection, ruff clean",
+          "19",
+          "vitest tests for the UI, plus a WCAG contrast script in CI",
+          "13",
+          "gauges collected every 5 minutes, about 31 days of history",
+          "Not official"
+        ]
+      },
+      {
+        "index": 14,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Study the data source",
+          "Read the PEGELONLINE API, found the 31-day limit and picked the gauges.",
+          "2",
+          "Collector first",
+          "Backfill, 5-minute polling, idempotent upserts, retries, per-gauge isolation.",
+          "3"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Only 31 days of history",
+          "PEGELONLINE drops older raw values. Fix: backfill immediately, keep everything.",
+          "A faulty sensor plateau",
+          "751 cm for 19 minutes at Stadersand. Fix: a 40 cm / 30 min despike rule.",
+          "No gauge on the Schwinge",
+          "Stade's own stream is not in PEGELONLINE. Fix: say so, use Lühe, Este and Oste.",
+          "Honesty about warnings"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Forecast model",
+          "Step 2, planned for February 2027: tide is predictable, the surge residual is the target.",
+          "Longer history",
+          "Wait for a full storm-surge season before trusting a model.",
+          "Germany-wide",
+          "More regions and gauges; the picker and map are already data-driven.",
+          "Assistant"
+        ]
+      },
+      {
+        "index": 17,
+        "title": "PEGELWACHE STADE",
+        "lines": [
+          "Know the water before it rises",
+          "13 gauges · 1-minute levels every 5 minutes · tide lag Stade ~150 min, Hamburg ~205 min · 27 + 19 tests · not an official warning",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }

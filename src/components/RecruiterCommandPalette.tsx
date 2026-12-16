@@ -235,6 +235,17 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
         run: () => onJumpToSection('project-card-rail-delay-copilot'),
       },
       {
+        id: 'jump-flood',
+        group: 'navigate',
+        label: 'Project · Pegelwache Stade: Elbe Water Levels (Personal Project)',
+        labelDe: 'Projekt · Pegelwache Stade: Elbe-Pegel (Eigenes Projekt)',
+        hint: '13 gauges',
+        hintDe: '13 Pegel',
+        keywords: 'flood early warning water level pegel elbe stade tide pegelonline storm surge hochwasser',
+        icon: ArrowRight,
+        run: () => onJumpToSection('project-card-flood-early-warning'),
+      },
+      {
         id: 'jump-electricity',
         group: 'navigate',
         label: 'Project · Electricity & Fuel AI (Personal Project)',
