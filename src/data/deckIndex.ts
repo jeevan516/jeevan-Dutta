@@ -14,6 +14,7 @@ export const KNOWN_DECK_FILES = new Set<string>([
   'decks/datapipeline-with-dbt.pptx',
   'decks/docker.pptx',
   'decks/electricity-hours.pptx',
+  'decks/flood-early-warning.pptx',
   'decks/github-actions-and-cicd.pptx',
   'decks/mle-real-time-ml-monitoring.pptx',
   'decks/mle-refactoring-project.pptx',
