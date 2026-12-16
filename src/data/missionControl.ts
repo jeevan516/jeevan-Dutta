@@ -35,7 +35,7 @@ export interface Service {
   caseFile?: CaseFile;
 }
 
-export const MISSION_CONTROL_UPDATED = '2026-12-06';
+export const MISSION_CONTROL_UPDATED = '2026-12-16';
 
 export const SERVICES: Service[] = [
   {
@@ -167,10 +167,11 @@ export const SERVICES: Service[] = [
     id: 'rail-delay-copilot',
     name: 'rail-delay-copilot',
     role: 'Personal project: will I make my connection?',
-    status: 'in-progress',
-    statusNote: 'Collecting live · all of Germany · catch my train',
-    tests: '139 tests',
-    updated: '2026-12-08',
+    status: 'demo',
+    statusNote: 'Snapshot demo online · collecting live on the local stack',
+    tests: '181 tests',
+    updated: '2026-12-16',
+    demoUrl: 'https://jeevan516.github.io/live-demos/rail/',
     result: '22,398 trains live across Germany, 93% on time in one snapshot',
     caseFile: {
       problem: 'Trains in Germany are often late, and passengers miss connections without knowing their chances or their refund rights. This personal project predicts delays and connection chances across Germany, starting with my own line, Stade to Hamburg.',
@@ -185,10 +186,11 @@ export const SERVICES: Service[] = [
     id: 'electricity-hours',
     name: 'Electricity and fuel',
     role: "Personal project: tomorrow's power price before the auction, fuel & EV/PV tools",
-    status: 'local',
-    statusNote: 'Forecasting daily · fuel & EV/PV tools · web UI · assistant',
-    tests: '107 tests · 93% cov',
-    updated: '2026-12-08',
+    status: 'demo',
+    statusNote: 'Snapshot demo online · forecasting daily on the local stack',
+    tests: '136 tests',
+    updated: '2026-12-15',
+    demoUrl: 'https://jeevan516.github.io/live-demos/electricity/',
     result: "27 % lower error than 'same as today'; right cheapest 3 h on 73 % of days",
     caseFile: {
       problem: 'The day-ahead electricity price changes every 15 minutes and is only published at about 13:00 for the next day. With a dynamic tariff, a heat pump or an electric car, moving a few hours of use saves money and uses more wind and solar power, but nobody checks a price table before switching on the dishwasher, and nobody knows tomorrow before 13:00.',
@@ -219,6 +221,49 @@ export const SERVICES: Service[] = [
       impact: 'Delivers zero-cloud local privacy mode by default (with strict DSGVO gate keeping cloud ASR/LLM off in local-only mode), preventing self-echo loops while bridging corporate terminology across Teams Desktop and Chrome.',
     },
   },
+  {
+    id: 'flood-early-warning',
+    name: 'Pegelwache Stade',
+    role: 'Personal project: live water levels on the Elbe estuary, tide analytics and an animated flood scene',
+    status: 'demo',
+    statusNote: 'Live demo in the browser (PEGELONLINE) · collector local',
+    tests: '27 pytest · 19 Vitest',
+    updated: '2026-12-16',
+    demoUrl: 'https://jeevan516.github.io/live-demos/flood/',
+    result: '13 gauges at 1-minute resolution; high tide reaches Stade about 150 minutes after Cuxhaven',
+  },
+  {
+    id: 'northstar-rag',
+    name: 'Northstar RAG',
+    role: 'Support assistant that cites its sources or says it does not know',
+    status: 'demo',
+    statusNote: 'Recorded-runs demo online · Docker 127.0.0.1:8823',
+    tests: '136 tests',
+    updated: '2026-12-16',
+    demoUrl: 'https://jeevan516.github.io/live-demos/northstar/',
+    result: 'Decision accuracy 0.938 on 16 final questions, 0 false answers',
+    repoUrl: 'https://github.com/jeevan516/rag-pipeline-project',
+  },
+  {
+    id: 'strategy-lab',
+    name: 'Strategy Lab',
+    role: 'Learn when to use RAG, fine-tuning or both: lessons, playground and decision matrix',
+    status: 'demo',
+    statusNote: 'Lessons demo online · Docker 127.0.0.1:8826',
+    tests: '68 tests',
+    updated: '2026-12-16',
+    demoUrl: 'https://jeevan516.github.io/live-demos/strategy-lab/',
+    result: 'Expected source cited: RAG 4/6, hybrid 4/6, few-shot 0/6',
+  },
+  {
+    id: 'briefklar',
+    name: 'Briefklar',
+    role: 'Explains a German authority letter on your own computer: local OCR, deadlines, cited answers',
+    status: 'local',
+    statusNote: 'Local only by design · letters never leave the machine',
+    updated: '2026-12-16',
+    result: 'Letter type macro-F1 0.845; 8/8 private letters refused, 6/6 phishing flagged',
+  },
 ];
 
 /** Headline numbers for the stats strip, each with where it comes from. */
@@ -226,5 +271,5 @@ export const MISSION_STATS: { value: string; label: string; source: string }[] =
   { value: '1,404', label: 'test functions in Bae', source: 'training-agents: 89 test files' },
   { value: '95', label: 'tests in Warden', source: 'warden test suite' },
   { value: '0.852', label: 'RAG hit@1 after rerank', source: 'rag-lab golden set, 54 questions' },
-  { value: '1', label: 'public model demo', source: 'Hugging Face Space' },
+  { value: '7', label: 'public demos to try', source: 'live-demos on GitHub Pages, the Live Interpreter page and the Hugging Face Space' },
 ];
