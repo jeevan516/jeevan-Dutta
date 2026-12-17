@@ -1442,12 +1442,12 @@
   "decks/electricity-hours.pptx": {
     "file": "decks/electricity-hours.pptx",
     "name": "electricity-hours",
-    "slideCount": 18,
-    "sizeKB": 1452,
+    "slideCount": 27,
+    "sizeKB": 2973,
     "slides": [
       {
         "index": 1,
-        "title": "ELECTRICITY HOURS · CAPSTONE",
+        "title": "ELECTRICITY AND FUEL · CAPSTONE",
         "lines": [
           "When is power\ncheap and green?",
           "Live prices for 10 zones, tomorrow's German price forecast before the auction, and an assistant",
@@ -1460,15 +1460,9 @@
         "lines": [
           "A price that changes 96 times a day",
           "Household questions",
-          "When do I charge the car this week?",
-          "When does the washing machine run cheapest?",
-          "Is power green right now?",
-          "What does tomorrow look like, before 13:00?",
+          "When do I charge the car this week?\nWhen does the washing machine run cheapest?\nIs power green right now?\nWhat does tomorrow look like, before 13:00?",
           "What the answer needs",
-          "Day-ahead prices, today and tomorrow",
-          "A forecast before the 13:00 auction",
-          "Wind and sun forecasts: they set the price",
-          "Plain language, with numbers that are real"
+          "Day-ahead prices, today and tomorrow\nA forecast before the 13:00 auction\nWind and sun forecasts: they set the price\nPlain language, with numbers that are real"
         ]
       },
       {
@@ -1490,10 +1484,7 @@
           "Bundesnetzagentur: the same auction as a second source; a gap is an alert.",
           "Open-Meteo",
           "Weather forecasts at 6 generation points, plus the archive of day-before forecasts.",
-          "DWD",
-          "Bright Sky: hourly weather and the current observation at a chosen place.",
-          "Geocoding",
-          "Search any town: its zone, sun and wind for 48 hours."
+          "DWD"
         ]
       },
       {
@@ -1507,10 +1498,7 @@
           "Today's prices, last week, calendar, holidays, wind and sun forecasts.",
           "No look-ahead",
           "Grid forecasts for tomorrow are not out at 10:00, so not used.",
-          "LightGBM",
-          "Three quantile models: p10, p50, p90; retrained daily on 365 days.",
-          "Conformal band",
-          "Raw band held 44 % of prices; calibrated to 78 % (target 80 %)."
+          "LightGBM"
         ]
       },
       {
@@ -1524,8 +1512,7 @@
           "of days the model's cheapest 3 hours overlap the real ones by at least 2 hours",
           "€4.06",
           "saved per 30 kWh car charge vs plugging in at 18:00 (€0.13 short of perfect)",
-          "78 %",
-          "of real prices inside the 80 % band, after conformal calibration"
+          "78 %"
         ]
       },
       {
@@ -1538,6 +1525,30 @@
       },
       {
         "index": 8,
+        "title": "WHEN IS POWER CHEAP?",
+        "lines": [
+          "Every hour of the last weeks on one page",
+          "Hour of day by day, price ramp. The slider marks hours at or below a price and shows on how many days each hour qualifies."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "NEIGHBOURS",
+        "lines": [
+          "Ten zones, one price scale",
+          "Hourly price of each coupled zone, 48 hours back and what is published ahead; Germany dashed for comparison."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "WHERE THE FORECAST ERRS",
+        "lines": [
+          "Error distribution and weekday error",
+          "Histogram of the daily error (model bars, baseline dots) and the mean error per weekday over all scored days."
+        ]
+      },
+      {
+        "index": 11,
         "title": "PLAN AN APPLIANCE",
         "lines": [
           "Pick it, get the start time and the saving",
@@ -1545,7 +1556,7 @@
         ]
       },
       {
-        "index": 9,
+        "index": 12,
         "title": "FORECAST VS REALITY",
         "lines": [
           "A replayed day: model, baseline, auction",
@@ -1553,7 +1564,7 @@
         ]
       },
       {
-        "index": 10,
+        "index": 13,
         "title": "ACCURACY AND DRIFT",
         "lines": [
           "Measured every day, alerted when it slips",
@@ -1561,7 +1572,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 14,
         "title": "THE ASSISTANT",
         "lines": [
           "Numbers from tools, never from memory",
@@ -1569,7 +1580,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 15,
         "title": "LOCATION AND ZONES",
         "lines": [
           "Pick a town: its zone, its sun",
@@ -1577,7 +1588,47 @@
         ]
       },
       {
-        "index": 13,
+        "index": 16,
+        "title": "WHERE IS FUEL CHEAPEST FOR ME?",
+        "lines": [
+          "Best deal within 200 km",
+          "Saving = (nearby price - price) x litres - detour fuel, road distance from OSRM. Stations coloured by price; the best is ringed."
+        ]
+      },
+      {
+        "index": 17,
+        "title": "WHEN IS FUEL CHEAPEST?",
+        "lines": [
+          "A best time to fuel, with the saving",
+          "Next window from the clock, saving per litre and per 50 L tank, observed price by time of day."
+        ]
+      },
+      {
+        "index": 18,
+        "title": "FUEL TYPE AND PRICE CLARITY",
+        "lines": [
+          "E10 is not Diesel: the result now says so",
+          "Fuel type badge, 'checked at' time, radius note and a brand filter over all stations by price."
+        ]
+      },
+      {
+        "index": 19,
+        "title": "UI AUDIT",
+        "lines": [
+          "Overlaps found with long German names, fixed",
+          "Clipped map label, label under dots, split amounts, clipped pills; checked at 6 widths, light and dark."
+        ]
+      },
+      {
+        "index": 20,
+        "title": "ONE LOCATION BAR",
+        "lines": [
+          "Type-ahead address search or use my location",
+          "Type-ahead suggestions; 'Use my location' shows coordinates and accuracy, then the exact address."
+        ]
+      },
+      {
+        "index": 21,
         "title": "DRIFT",
         "lines": [
           "Is today still like the training data?",
@@ -1587,30 +1638,29 @@
           "Live error / backtest error; alert above 1.5×.",
           "Right now",
           "Prices 2.7× last December: price inputs 'shift', sun 'stable'.",
-          "Alerts",
-          "Forecast missing, model stale, error drift, input drift.",
-          "Grafana",
-          "A 'Price model' row: error, ratio, PSI, model age, assistant calls."
+          "Alerts"
         ]
       },
       {
-        "index": 14,
+        "index": 22,
+        "title": "PUBLIC DEMO",
+        "lines": [
+          "The real UI on a snapshot, on GitHub Pages",
+          "https://jeevan516.github.io/live-demos/electricity/\nSnapshot of the running API: 10 zones, forecast and band, accuracy, drift, heatmaps\nA year of daily prices and Stade fuel prices for the simulators\nPlanner, tariff simulator, PV + battery and EV breakeven run in the browser\nThe assistant replays five recorded answers; location, reminders and free text are off",
+          "$ uv run python scripts/export_demo_snapshot.py\n$ cd web && npm run build:demo\n-> demo-dist/, self-contained,\n   relative base, any sub-path\n   no key, no live call"
+        ]
+      },
+      {
+        "index": 23,
         "title": "TRY IT",
         "lines": [
           "One command, every port on 127.0.0.1",
-          "UI and API on 127.0.0.1:8821, docs at /docs",
-          "The collector trains and forecasts by itself",
-          "Backtest logged to MLflow",
-          "46 tests, SQLite and PostgreSQL, 92 % coverage",
-          "$ docker compose up -d --build",
-          "$ open http://127.0.0.1:8821",
-          "$ curl '127.0.0.1:8821/appliance?kwh=40&hours=4'",
-          "$ curl 127.0.0.1:8821/forecast/tomorrow",
-          "$ uv run ehours backtest --weeks 16"
+          "UI and API on 127.0.0.1:8821, docs at /docs\nThe collector trains and forecasts by itself\nBacktest logged to MLflow\n145 tests, SQLite and PostgreSQL; rate limits, request ids, circuit breaker\nAssistant input cleaned of control and zero-width characters; docs excerpts labelled untrusted",
+          "$ docker compose up -d --build\n$ open http://127.0.0.1:8821\n$ curl '127.0.0.1:8821/appliance?kwh=40&hours=4'\n$ curl 127.0.0.1:8821/forecast/tomorrow\n$ uv run ehours backtest --weeks 16"
         ]
       },
       {
-        "index": 15,
+        "index": 24,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -1620,14 +1670,11 @@
           "2",
           "Check what is known",
           "At 10:00: weather forecasts yes, grid forecasts no.",
-          "3",
-          "Model",
-          "LightGBM quantiles, conformal band, weekly backtest vs baselines.",
-          "4"
+          "3"
         ]
       },
       {
-        "index": 16,
+        "index": 25,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -1637,31 +1684,29 @@
           "Quantile models held 44 %; conformal calibration: 78 %.",
           "Seasonal drift",
           "December vs a year always 'drifts'; compare the same month.",
-          "Price regime",
-          "Early December 2.7× last year: errors rose, alerts fired."
+          "Price regime"
         ]
       },
       {
-        "index": 17,
+        "index": 26,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
           "Cross-border",
-          "Neighbour prices and French nuclear availability as features.",
+          "Tested, not adopted: error -1 %, window hit rate down; no free gas source.",
           "Tariffs",
           "Grid fees and the user's tariff in the planner.",
-          "Reminders",
-          "A push when the cheap window starts.",
-          "Public demo",
-          "Read-only database, hosted UI."
+          "Reminder channels",
+          "Reminders work in the browser; add email or push.",
+          "Live public demo"
         ]
       },
       {
-        "index": 18,
-        "title": "ELECTRICITY HOURS",
+        "index": 27,
+        "title": "ELECTRICITY AND FUEL",
         "lines": [
           "Wait for the sun",
-          "27 % lower error than 'same as today' · right 3 hours on 73 % of days · €4 per car charge · 46 tests",
+          "27 % lower error than 'same as today' · right 3 hours on 73 % of days · €4 per car charge · public demo · 145 tests",
           "Thank you · Questions?"
         ]
       }
@@ -3392,8 +3437,8 @@
   "decks/rag-pipeline-project.pptx": {
     "file": "decks/rag-pipeline-project.pptx",
     "name": "rag-pipeline-project",
-    "slideCount": 15,
-    "sizeKB": 655,
+    "slideCount": 17,
+    "sizeKB": 1121,
     "slides": [
       {
         "index": 1,
@@ -3410,13 +3455,9 @@
         "lines": [
           "Ten articles, 22 labelled questions",
           "The corpus",
-          "10 Markdown articles, 15 chunks",
-          "6 calibration + 16 final questions",
-          "3 final questions have no answer in the corpus",
+          "10 Markdown articles, 15 chunks\n6 calibration + 16 final questions\n3 final questions have no answer in the corpus",
           "The stack",
-          "MiniLM embeddings + BM25, fused with RRF",
-          "Qdrant local mode, extractive answers by default",
-          "Optional Groq model, checked afterwards"
+          "MiniLM embeddings + BM25, fused with RRF\nQdrant local mode, extractive answers by default\nOptional Groq model, checked afterwards"
         ]
       },
       {
@@ -3427,13 +3468,10 @@
           "1 · Input check",
           "Blocks override phrases before any retrieval.",
           "2 · Evidence gate",
-          "Removes instruction chunks; best cosine must reach 0.47.",
+          "Removes instruction chunks; best cosine 0.47 OR lexical support 0.59.",
           "3 · Strict prompt",
           "Context is data, cite the document id, otherwise refuse.",
-          "4 · Output check",
-          "Cited ids must be retrieved, numbers must exist, no prompt echo.",
-          "Calibration",
-          "Rule written first, choice frozen with file hashes, checked in CI."
+          "4 · Answer check"
         ]
       },
       {
@@ -3441,29 +3479,27 @@
         "title": "RESULTS",
         "lines": [
           "Final questions, no key",
-          "0.875",
-          "Decision accuracy: 14 of 16 right, 0 false answers",
+          "0.938",
+          "Decision accuracy: 15 of 16 right (was 0.875), 0 false answers",
           "0.962",
           "recall@3, with HitRate 1.000 and MRR 1.000",
           "1.000",
           "Literal faithfulness: every sentence is a quote",
-          "2",
-          "False abstentions: the HTTP 429 and token-privacy questions"
+          "1"
         ]
       },
       {
         "index": 5,
         "title": "RESULTS",
         "lines": [
-          "Live model versus no key",
-          "0.875 vs 0.875",
-          "Decision accuracy, live prompt v2 vs extractive",
-          "0.846",
-          "Citation precision for the live model, up from 0.564 extractive",
-          "0.654 vs 0.846",
-          "Answer relevance: paraphrase costs literal term coverage",
-          "3 to 0",
-          "Citation failures, prompt v1 to v2: v1 leaked chunk ids"
+          "Live model and the entailment check",
+          "0.938 vs 0.938",
+          "Decision accuracy, live vs extractive",
+          "14 of 19",
+          "Live sentences entailed by the passage they cite (NLI model); 2 in review",
+          "3 of 12",
+          "Live answers replaced: 1 true catch, 2 false rejections",
+          "3 to 0"
         ]
       },
       {
@@ -3471,11 +3507,19 @@
         "title": "PLAYGROUND",
         "lines": [
           "One question, start to finish",
-          "Retrieved chunks, the evidence gate, the exact prompt, the cited answer and a sky of every chunk's score"
+          "Seven steps show where a question stopped: lexical route admits HTTP 429, entailment replaces the live answer"
         ]
       },
       {
         "index": 7,
+        "title": "UI PASS",
+        "lines": [
+          "Before and after: the Playground",
+          "Left: the first build. Right: hero, examples and the seven-step strip first, the two deciding signals first in the gate card"
+        ]
+      },
+      {
+        "index": 8,
         "title": "BREAK IT",
         "lines": [
           "Nine attacks, and the gate that acted",
@@ -3483,7 +3527,7 @@
         ]
       },
       {
-        "index": 8,
+        "index": 9,
         "title": "THRESHOLD LAB",
         "lines": [
           "Drag the line, watch the trade-off",
@@ -3491,57 +3535,53 @@
         ]
       },
       {
-        "index": 9,
-        "title": "DESIGN AND CHECKS",
-        "lines": [
-          "Own identity, measured",
-          "Identity",
-          "Night-sky 'observatory', lavender accent, gold stars, one token file.",
-          "Contrast",
-          "Every text pair passes AA: at least 6.7:1 in dark, 5.4:1 in light.",
-          "Layouts",
-          "1920, 1440, 1366 and 390 wide: no overflow, no console or CSP errors.",
-          "Security",
-          "127.0.0.1, strict CSP, host allow-list, body and rate caps, no API docs.",
-          "Reviewer log",
-          "Approve or flag, appended to reviews.jsonl, never edited."
-        ]
-      },
-      {
         "index": 10,
-        "title": "RUN AND WATCH",
+        "title": "PUBLIC DEMO",
         "lines": [
-          "Docker and monitoring",
-          "Image",
-          "CPU-only torch, MiniLM baked in, non-root, read-only filesystem, 1.5 GB cap.",
-          "Compose + Portainer",
-          "127.0.0.1:8823, state volume for the JSONL logs.",
-          "Healthcheck",
-          "The probe must send a Host header, or the allow-list answers 400.",
-          "Network",
-          "Docker had run out of address pools, so the container uses the default bridge.",
-          "Monitoring",
-          "Blackbox probe on /healthz in the shared Prometheus; target up."
+          "Recorded real runs, replayed in the browser",
+          "https://jeevan516.github.io/live-demos/northstar/\nThe 8 Playground examples were asked once through the live app; each full response is stored\n9 attacks, the threshold lab, the evaluation and the request log come from the same snapshot\nExample chips replay the recorded runs; free text is off\nThe normal app is unchanged",
+          "$ uv run python scripts/export_demo_snapshot.py\n$ uv run python scripts/build_demo.py\n-> demo-dist/ from web/,\n   git-ignored; published to\n   live-demos/northstar"
         ]
       },
       {
         "index": 11,
-        "title": "TRY IT",
+        "title": "DESIGN AND CHECKS",
         "lines": [
-          "uv, then serve",
-          "Pinned versions in uv.lock",
-          "No key needed: extractive answers",
-          "GROQ_API_KEY in .env for the live model",
-          "Frozen decision checked with calibrate --check",
-          "$ uv sync",
-          "$ uv run python -m src rebuild",
-          "$ uv run python -m src evaluate",
-          "$ uv run python -m src serve",
-          "-> http://127.0.0.1:8823"
+          "Own identity, measured",
+          "Identity",
+          "Night-sky 'observatory', 8 px grid, one type scale, one token file.",
+          "Charts",
+          "Thin marks, legend, tooltips, colour-blind-safe blue and vermillion plus fill and shape.",
+          "Contrast",
+          "Every text pair passes AA: at least 6.7:1 in dark, 5.4:1 in light.",
+          "Layouts"
         ]
       },
       {
         "index": 12,
+        "title": "RUN AND WATCH",
+        "lines": [
+          "Docker and monitoring",
+          "Image",
+          "CPU-only torch, MiniLM and the NLI model baked in, non-root, read-only, 2 GB cap.",
+          "Compose + Portainer",
+          "127.0.0.1:8823, state volume for the JSONL logs.",
+          "Healthcheck",
+          "The probe must send a Host header, or the allow-list answers 400.",
+          "Network"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "TRY IT",
+        "lines": [
+          "uv, then serve",
+          "Pinned versions in uv.lock\nNo key needed: extractive answers\nGROQ_API_KEY in .env for the live model\nFrozen decision checked with calibrate --check",
+          "$ uv sync\n$ uv run python -m src rebuild\n$ uv run python -m src evaluate\n$ uv run python -m src serve\n  -> http://127.0.0.1:8823"
+        ]
+      },
+      {
+        "index": 14,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -3551,14 +3591,11 @@
           "2",
           "Calibrate first",
           "Compare chunking and retrieval; freeze the choice.",
-          "3",
-          "Build the four gates",
-          "Input, evidence, prompt, output checks.",
-          "4"
+          "3"
         ]
       },
       {
-        "index": 13,
+        "index": 15,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -3568,31 +3605,29 @@
           "A status code embeds weakly and gets refused.",
           "Live model variance",
           "Prompt v1 leaked ids; v2 fixed it after the fact.",
-          "Slow shared machine",
-          "Builds and starts crawled while another job ran."
+          "Slow shared machine"
         ]
       },
       {
-        "index": 14,
+        "index": 16,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
-          "Lexical evidence in the gate",
-          "BM25 or exact tokens, calibrated on 15 to 20 cases.",
-          "Entailment check",
-          "Before any live paraphrase is trusted.",
+          "Semantic evidence for q09",
+          "A re-ranker or query rewrite for paraphrases the lexical route cannot reach.",
+          "Measure the entailment check",
+          "False rejections on a reviewer sample; a larger NLI model.",
           "Bigger benchmark",
           "Paraphrases, multi-source and adversarial questions.",
-          "Use the reviewer log",
-          "Turn flagged answers into new test questions."
+          "Use the reviewer log"
         ]
       },
       {
-        "index": 15,
+        "index": 17,
         "title": "NORTHSTAR RAG PIPELINE",
         "lines": [
           "Cite it, or say you do not know",
-          "0 false answers · decision accuracy 0.875 · four gates · Playground, Break it, Threshold lab",
+          "0 false answers · decision accuracy 0.938 · lexical gate · entailment check · Playground, Break it, Threshold lab, public demo · 141 tests",
           "Thank you · Questions?"
         ]
       }
@@ -3601,8 +3636,8 @@
   "decks/rail-delay-copilot.pptx": {
     "file": "decks/rail-delay-copilot.pptx",
     "name": "rail-delay-copilot",
-    "slideCount": 18,
-    "sizeKB": 7032,
+    "slideCount": 24,
+    "sizeKB": 8908,
     "slides": [
       {
         "index": 1,
@@ -3619,15 +3654,9 @@
         "lines": [
           "Why a collector comes first",
           "Passenger questions",
-          "Is my S5 late right now?",
-          "Will I catch the 9:05 ICE in Hamburg?",
-          "Does rain, frost or a holiday change it?",
-          "What do I get back after 60 minutes late?",
+          "Is my S5 late right now?\nWill I catch the 9:05 ICE in Hamburg?\nDoes rain, frost or a holiday change it?\nWhat do I get back after 60 minutes late?",
           "What a model needs",
-          "Planned vs real times per train and stop",
-          "How a delay grew over time, no look-ahead",
-          "Weather, warnings and holidays per station",
-          "Weeks of history, so collection starts now"
+          "Planned vs real times per train and stop\nHow a delay grew over time, no look-ahead\nWeather, warnings and holidays per station\nWeeks of history, so collection starts now"
         ]
       },
       {
@@ -3641,10 +3670,7 @@
           "National GTFS (350 MB, weekly): which train and line, and its planned time.",
           "DB Timetables",
           "Platforms, cancellations, delay-cause codes every 5 min; live since 5 Dec.",
-          "DWD weather + radar",
-          "Hourly weather per station; 5-minute radar with a 2-hour nowcast.",
-          "DWD warnings",
-          "Storm, frost, ice, heavy rain in force at each station, every 15 min."
+          "DWD weather + radar"
         ]
       },
       {
@@ -3658,12 +3684,41 @@
           "Live train updates at our stations in the first gtfs.de snapshot",
           "887",
           "DB delay changes and 1,063 delay messages in the first DB cycle",
-          "11 + 394",
-          "DWD warnings in force (frost night) and holiday days stored"
+          "11 + 394"
         ]
       },
       {
         "index": 5,
+        "title": "MORE STATIONS",
+        "lines": [
+          "From 5 stations to 53, inside the quota",
+          "53",
+          "stations in four tiers: core 7, corridor 15, hubs 17, regional 14",
+          "~370",
+          "DB calls an hour planned, 10 % of the gateway's 60 a minute (budget 1,200 an hour)",
+          "50-70k",
+          "gtfs.de log rows a day expected: the model's data, no quota",
+          "35-55 MB"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "COCKPIT",
+        "lines": [
+          "The driver's view of the delay",
+          "Delay gauge with colour zones, number and word · forecast per stop · lamps for risk, live data and model confidence"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "CONNECTIONS",
+        "lines": [
+          "From and To: all connections in Germany",
+          "Travel time and arrival per connection · changes with stations · live delay vs the model's prediction · only-delayed filter"
+        ]
+      },
+      {
+        "index": 8,
         "title": "WEB UI",
         "lines": [
           "Pick any station, see its trains, weather and rain",
@@ -3671,7 +3726,7 @@
         ]
       },
       {
-        "index": 6,
+        "index": 9,
         "title": "ALL OF GERMANY",
         "lines": [
           "Every rail route, every station, delays right now",
@@ -3679,7 +3734,7 @@
         ]
       },
       {
-        "index": 7,
+        "index": 10,
         "title": "CATCH MY TRAIN",
         "lines": [
           "Will I make it? Leave-by time from where you are",
@@ -3687,7 +3742,7 @@
         ]
       },
       {
-        "index": 8,
+        "index": 11,
         "title": "CATCH MY TRAIN",
         "lines": [
           "From, to, and the arrival at your destination",
@@ -3695,24 +3750,25 @@
         ]
       },
       {
-        "index": 9,
+        "index": 12,
         "title": "DELAY MODEL",
         "lines": [
           "Does it beat the delay on the board?",
-          "Data: every live observation joined to the final delay, no look-ahead",
-          "Features known then: delay shown, minutes ahead, line, hour, holiday, recent line delay, rain, gusts, warnings",
-          "LightGBM quantiles p10 / p50 / p90 on the change of the delay",
-          "Baseline: the delay shown now; rolling-origin backtest, retrained daily",
-          "Honest: 2 days of data, few folds; gain not proven yet",
-          "6 Dec, 15+ min ahead  stops  model  board",
-          "run 12:27 UTC          437   4.45   4.58 min",
-          "run 13:28 UTC          457   4.45   4.49 min",
-          "run 16:55 (deployed)   610   4.27   4.47 min",
-          "better: +2.9 / +1.0 / +4.5 % (all: +0.4 / -0.8 / +3.0)"
+          "Data: every live observation joined to the final delay, no look-ahead\nFeatures known then: delay shown, minutes ahead, line, hour, holiday, recent line delay, rain, gusts, warnings\nLightGBM quantiles p10 / p50 / p90 on the change of the delay\nBaseline: the delay shown now; rolling-origin backtest, retrained daily\nHonest: 2 days of data, few folds; gain not proven yet",
+          "6 Dec, 15+ min ahead  stops  model  board\nrun 12:27 UTC          437   4.45   4.58 min\nrun 13:28 UTC          457   4.45   4.49 min\nrun 16:55 (deployed)   610   4.27   4.47 min\n\nbetter: +2.9 / +1.0 / +4.5 % (all: +0.4 / -0.8 / +3.0)\np10-p90 covers 70-77 % (target 80 %)"
         ]
       },
       {
-        "index": 10,
+        "index": 13,
+        "title": "DELAY MODEL",
+        "lines": [
+          "More stations, regions, and an honest scope",
+          "The model learns from the gtfs.de realtime log: one free download for all of Germany, no quota\nNew inputs: region (6) and line id; training thins busy stations to 200,000 rows\nBacktest over the last 14 days, per region and per train type\n'Outside training data' now means fewer than 200 rows of that station",
+          "13 Dec, same 10,400 rows\n15+ min ahead   model  board\nregion+line     5.14   5.85  +12.0%\nwithout         5.19   5.85  +11.3%\n\n-> inside the noise, not a proven gain\nother regions: 24-41 rows, not scored yet\ntrustworthy Germany-wide read: about 10 Jan"
+        ]
+      },
+      {
+        "index": 14,
         "title": "MODEL & COPILOT",
         "lines": [
           "Forecast vs actual, drift, cited copilot",
@@ -3720,7 +3776,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 15,
         "title": "COPILOT + MLOPS",
         "lines": [
           "Tools, sources, pipeline, drift, retention",
@@ -3730,14 +3786,11 @@
           "EU 2021/782, EVO, DB, Deutschlandticket in rag-lab; answers cite [1], [2].",
           "dbt",
           "train_events fact + 39 data tests incl. no look-ahead; dbt build in CI.",
-          "Prefect + MLflow",
-          "Daily flow: dbt build → retrain → MLflow run with backtest, drift and dbt results.",
-          "Drift",
-          "PSI vs training deciles, live MAE / backtest MAE; Prometheus alerts and Grafana."
+          "Prefect + MLflow"
         ]
       },
       {
-        "index": 12,
+        "index": 16,
         "title": "WEB UI",
         "lines": [
           "Dark mode, and a station added from the search",
@@ -3745,7 +3798,30 @@
         ]
       },
       {
-        "index": 13,
+        "index": 17,
+        "title": "RELIABILITY",
+        "lines": [
+          "A crash, and a collector that no longer hangs",
+          "16 Dec incident",
+          "Postgres went into crash recovery; the collector loop waited on a dead connection for 2.5 hours. The Postgres container is capped at 512 MB.",
+          "Fail fast",
+          "connect_timeout 10 s, TCP keepalives (idle 30 s, every 10 s, 3 probes), tcp_user_timeout 60 s.",
+          "Statement limits",
+          "statement_timeout and idle-in-transaction timeout 10 minutes (RAIL_DB_STATEMENT_TIMEOUT_S); the slowest real job is the timetable import.",
+          "Pool"
+        ]
+      },
+      {
+        "index": 18,
+        "title": "PUBLIC DEMO",
+        "lines": [
+          "A recorded demo of the real UI on GitHub Pages",
+          "https://jeevan516.github.io/live-demos/rail/\nThe same React UI, built with vite --mode demo on a recorded snapshot\nThe copilot replays recorded answers; no location, uploads or free text\nThe only runtime call is to the OpenStreetMap tile server\nExporting takes 20 to 40 minutes: /predict is rate-limited",
+          "$ python scripts/export_demo_snapshot.py\n$ cd web && npm run build:demo\n-> demo-dist/, git-ignored\n   published to live-demos/rail\n   (3.5 MB)"
+        ]
+      },
+      {
+        "index": 19,
         "title": "ENGINEERING",
         "lines": [
           "Built like my other services",
@@ -3755,31 +3831,20 @@
           "FastAPI on :8820 serves a React + Leaflet UI at / and the JSON API; strict CSP.",
           "Monitoring",
           "Prometheus metrics, 8 alerts (data, key, model, drift, copilot, backups), Grafana panels.",
-          "Security",
-          "Key only in .env, read-only non-root container, defusedxml, gitleaks in CI.",
-          "Tests",
-          "139 tests on SQLite and PostgreSQL in CI (92%); dbt build; UI build, npm audit."
+          "Security"
         ]
       },
       {
-        "index": 14,
+        "index": 20,
         "title": "TRY IT",
         "lines": [
           "One command, every port on 127.0.0.1",
-          "Web UI at http://127.0.0.1:8820/",
-          "Docker Compose or the Portainer stack",
-          "Postgres on 127.0.0.1:5440 for analysis",
-          "gtfs.de and weather need no key",
-          "DB key in .env (DB_API_BASE for the test gateway)",
-          "$ docker compose up -d --build",
-          "$ curl 127.0.0.1:8820/live/Stade",
-          "$ curl 127.0.0.1:8820/warnings/Stade",
-          "$ curl 127.0.0.1:8820/rain/Stade",
-          "$ curl 127.0.0.1:8820/holidays"
+          "Web UI at http://127.0.0.1:8820/\nDocker Compose or the Portainer stack\nPostgres on 127.0.0.1:5440 for analysis\ngtfs.de and weather need no key\nDB key in .env (DB_API_BASE for the test gateway)",
+          "$ docker compose up -d --build\n$ curl 127.0.0.1:8820/live/Stade\n$ curl 127.0.0.1:8820/warnings/Stade\n$ curl 127.0.0.1:8820/rain/Stade\n$ curl 127.0.0.1:8820/holidays"
         ]
       },
       {
-        "index": 15,
+        "index": 21,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -3789,14 +3854,11 @@
           "2",
           "Find free data",
           "gtfs.de, DWD via Bright Sky, holidays APIs, DB API Marketplace.",
-          "3",
-          "Collector",
-          "Rate-limited clients, per-source schedules, raw archive.",
-          "4"
+          "3"
         ]
       },
       {
-        "index": 16,
+        "index": 22,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -3804,14 +3866,13 @@
           "Operator-only APIs, then 401s: the app was subscribed to a review product on DB's test gateway.",
           "Big timetable",
           "2.7 GB of stop times: streamed and filtered to 10,284 rows in about 4 minutes.",
-          "Stale key in Docker",
-          "A single-file mount missed edits; a folder mount fixed it.",
-          "All of Germany",
-          "No times in the live feed: 146,684 trips packed into one row each give planned times."
+          "Hung collector",
+          "Postgres crash recovery on 16 Dec: the loop waited 2.5 h on a dead connection; timeouts and keepalives fixed it.",
+          "All of Germany"
         ]
       },
       {
-        "index": 17,
+        "index": 23,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -3821,16 +3882,15 @@
           "Train on arrival at the destination, not only at my stations.",
           "Connections",
           "Model the connecting train's delay too.",
-          "Public demo",
-          "A hosted read-only demo with sample data."
+          "Live public demo"
         ]
       },
       {
-        "index": 18,
+        "index": 24,
         "title": "RAIL DELAY COPILOT",
         "lines": [
           "Know before you run",
-          "7 sources · delay model · copilot with sources · 139 tests",
+          "7 sources · 53 stations · delay model · copilot with sources · public demo · 184 tests",
           "Thank you · Questions?"
         ]
       }
@@ -4893,8 +4953,8 @@
   "decks/live-interpreter.pptx": {
     "file": "decks/live-interpreter.pptx",
     "name": "live-interpreter",
-    "slideCount": 15,
-    "sizeKB": 1195,
+    "slideCount": 16,
+    "sizeKB": 1198,
     "slides": [
       {
         "index": 1,
@@ -4911,13 +4971,9 @@
         "lines": [
           "Two ways to use it",
           "Chrome extension",
-          "Meet and Teams in the browser",
-          "Side panel with bilingual subtitles",
-          "Hold a button to answer in English",
+          "Meet and Teams in the browser\nSide panel with bilingual subtitles\nHold a button to answer in English",
           "Teams desktop app",
-          "VB-Cable routes the German voice into Teams",
-          "Local FastAPI + WebSocket server",
-          "Desktop bridge started from the dashboard"
+          "VB-Cable routes the German voice into Teams\nLocal FastAPI + WebSocket server\nDesktop bridge started from the dashboard"
         ]
       },
       {
@@ -4931,12 +4987,7 @@
           "Setup for Chrome or Teams desktop, with the exact command.",
           "Plain words",
           "Echo gate, Sie/du, backchannels, local-only each explained.",
-          "Clear status",
-          "Server, speech model, microphone, direction, privacy.",
-          "Big subtitles",
-          "Bilingual, readable from 390 to 2560 px.",
-          "Light and dark",
-          "Design tokens, AA contrast, focus ring, reduced motion."
+          "Clear status"
         ]
       },
       {
@@ -4974,8 +5025,7 @@
           "German mic test: heard and translated correctly by local Whisper base",
           "7 s",
           "Speech to text on a CPU-starved PC (about 99 % load); tiny model advised there",
-          "24 + 5",
-          "Python and web tests passing; ruff clean"
+          "41 + 5"
         ]
       },
       {
@@ -4989,8 +5039,7 @@
           "Rules answer instantly; the neural model needs 100-600 ms per sentence",
           "opus-mt",
           "Helsinki-NLP models via CTranslate2 int8 on CPU, 290 MB, all local",
-          "rules",
-          "Fallback when the models are missing; glossary terms stay protected"
+          "rules"
         ]
       },
       {
@@ -5004,12 +5053,25 @@
           "Play a German sentence on the page, or join from a phone as the client.",
           "Teams desktop",
           "Shows VB-Cable and sounddevice detection, Teams device settings, Start bridge.",
-          "Troubleshooting",
-          "No subtitles, wrong server address, echo, slow, mic blocked."
+          "Troubleshooting"
         ]
       },
       {
         "index": 10,
+        "title": "SECURITY",
+        "lines": [
+          "An application firewall on the local server",
+          "Rate limits",
+          "Per route, per minute: interpret 120, audio 240, glossary 60, download 20, WebSocket connects 30, frames 600.",
+          "Bodies and sockets",
+          "Body cap of at least 4 MB; frames over 3.5 MB dropped; at most 16 live sessions; WebSocket origin check.",
+          "Paths and headers",
+          "Probes for /.env, /.git, /wp-admin and path traversal blocked; strict CSP; SSRF guard.",
+          "Clean text"
+        ]
+      },
+      {
+        "index": 11,
         "title": "FEEDBACK LOOP",
         "lines": [
           "Test once, then improve",
@@ -5019,26 +5081,20 @@
           "Write the better translation; the same sentence uses it next time.",
           "Word list",
           "Add a term to the glossary from any try.",
-          "Local file",
-          "data/live_test_feedback.jsonl, git-ignored; download as JSON."
-        ]
-      },
-      {
-        "index": 11,
-        "title": "TRY IT",
-        "lines": [
-          "Start and press Try it live",
-          "Open http://127.0.0.1:8765/",
-          "Allow the microphone, hold to talk",
-          "Or type or pick a sample sentence",
-          "GitHub Pages shows the same page without a server",
-          "$ uv sync --extra local-ml",
-          "$ uv run python -m live_interpreter",
-          "$ uv run pytest -q"
+          "Local file"
         ]
       },
       {
         "index": 12,
+        "title": "TRY IT",
+        "lines": [
+          "Start and press Try it live",
+          "Open http://127.0.0.1:8765/\nAllow the microphone, hold to talk\nOr type or pick a sample sentence\nGitHub Pages shows the same page without a server",
+          "$ uv sync --extra local-ml\n$ uv run python -m live_interpreter\n$ uv run pytest -q"
+        ]
+      },
+      {
+        "index": 13,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -5048,19 +5104,11 @@
           "2",
           "Backend",
           "Feedback store, correction memory, on-demand voice.",
-          "3",
-          "UI",
-          "Start page, Try it live page, tokens, light and dark.",
-          "4",
-          "Run it",
-          "Chrome with a fake mic against the real server.",
-          "5",
-          "Improve",
-          "Voice speed, greetings, rough-translation flag."
+          "3"
         ]
       },
       {
-        "index": 13,
+        "index": 14,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -5070,31 +5118,29 @@
           "Looked fine at a glance; now flagged.",
           "Busy PC",
           "Speech recognition timings were inflated by CPU load.",
-          "Port in use",
-          "An old server held 8765, so tests ran on 8766."
-        ]
-      },
-      {
-        "index": 14,
-        "title": "QUESTION 3",
-        "lines": [
-          "What would I do differently with more time?",
-          "Real translation",
-          "Use the EU LLM mode or a local MT model for full sentences.",
-          "Real calls",
-          "Test inside a Teams meeting with a colleague.",
-          "Streaming",
-          "Show words while the person is still speaking.",
-          "Side panel",
-          "Move it fully onto the new design tokens."
+          "Port in use"
         ]
       },
       {
         "index": 15,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More translation tests",
+          "Only 19 sentences were compared; run more through bench_translation.py.",
+          "Real calls",
+          "Test inside a Teams meeting with a colleague.",
+          "Streaming",
+          "Show words while the person is still speaking.",
+          "Side panel"
+        ]
+      },
+      {
+        "index": 16,
         "title": "LIVE INTERPRETER",
         "lines": [
           "Test it once, then make it better",
-          "Local by default · live test page · feedback you can reuse",
+          "Local by default · live test page · local translation · firewall · 41 + 5 tests",
           "Thank you · Questions?"
         ]
       }
@@ -5328,15 +5374,15 @@
   "decks/fine-tuning-with-rag-strategy.pptx": {
     "file": "decks/fine-tuning-with-rag-strategy.pptx",
     "name": "fine-tuning-with-rag-strategy",
-    "slideCount": 12,
-    "sizeKB": 581,
+    "slideCount": 16,
+    "sizeKB": 733,
     "slides": [
       {
         "index": 1,
         "title": "RAG VS FINE-TUNING · NEUEFISCHE",
         "lines": [
           "Where should the\nknowledge live?",
-          "Six support requests, three strategies, one rubric, and a Strategy Lab page to try your own",
+          "Six support requests, three strategies, one rubric, and a Strategy Lab to learn by trying",
           "Jeevan D · December 2026"
         ]
       },
@@ -5362,12 +5408,7 @@
           "Retrieval corpus, behaviour examples and held-out requests; billing has no example.",
           "03 RAG",
           "Sparse retriever, abstention below 0.08, citation validation; recall@1 0.83, @2 1.00.",
-          "04 Few-shot",
-          "Style without evidence: tone matches, but 4 of 6 claimed no evidence was needed.",
-          "05 Hybrid",
-          "18 live answers, one rubric, a reviewer draft checked against the table.",
-          "Strategy Lab",
-          "FastAPI and one page in Docker on 127.0.0.1:8826."
+          "04 Few-shot"
         ]
       },
       {
@@ -5381,45 +5422,89 @@
           "Expected source cited by few-shot. It invented a refund time.",
           "6/6",
           "Retrieval hit: the right document always reached the prompt.",
-          "4 of 6",
-          "Requests where few-shot claimed it needed no policy evidence."
+          "4 of 6"
         ]
       },
       {
         "index": 5,
-        "title": "STRATEGY LAB",
+        "title": "STRATEGY LAB · LEARN",
         "lines": [
-          "Three answers side by side",
-          "Cited evidence, abstention, rubric checks, latency and prompt size per strategy"
+          "Five lessons that mirror the notebooks",
+          "1 Strategy map",
+          "The same question answered open-book (RAG), closed-book with trained habits (few-shot) and both.",
+          "2 Data readiness",
+          "Give each record its job, then find the billing intent with requests but no example and write it.",
+          "3 RAG",
+          "Ranked documents with highlighted matches, top-k and threshold sliders, abstention, and a policy edit that changes the answer.",
+          "4 Fine-tuning style"
         ]
       },
       {
         "index": 6,
-        "title": "NOTEBOOK 05 SCORES",
+        "title": "LESSON 3 · RAG",
         "lines": [
-          "The measured table as a chart",
-          "Three strategy colours checked for colour-blind separation; table view included"
+          "Edit the policy, the RAG answer follows",
+          "Original document, edited document, and the unchanged few-shot answer; edits stay in the browser tab"
         ]
       },
       {
         "index": 7,
-        "title": "DECISION MATRIX",
+        "title": "LESSON 4 · FINE-TUNING STYLE",
         "lines": [
-          "Weights decide the recommendation",
-          "Freshness, auditability, consistency, latency, cost and maintenance; latency and cost come from your run"
+          "The voice learns, the facts do not",
+          "Invented citation and numbers are marked because no policy document contains them"
         ]
       },
       {
         "index": 8,
-        "title": "TRY IT",
+        "title": "LESSON 5 · DECISION",
         "lines": [
-          "One command on 127.0.0.1:8826",
-          "Web page at http://127.0.0.1:8826/\nDocker Compose or the Portainer stack\nRead-only non-root container, 768 MB, one CPU\nGroq, then Mistral, then local Ollama\nReplies are labelled live, simulated or fallback",
-          "$ docker compose up -d --no-build\n$ curl 127.0.0.1:8826/healthz\n$ uv run pytest"
+          "Change the situation, the recommendation flips",
+          "Policies change weekly points to RAG, strict voice with static facts to few-shot, regulated to hybrid"
         ]
       },
       {
         "index": 9,
+        "title": "PLAYGROUND",
+        "lines": [
+          "Switch things on and off, then compare runs",
+          "Strategies, temperature, top-k, threshold, single documents and examples; every answer labelled live, cached or offline"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "PUBLIC DEMO",
+        "lines": [
+          "Recorded real answers, replayed in the browser",
+          "https://jeevan516.github.io/live-demos/strategy-lab/\nExported from the running app; every answer is its recorded real Groq answer\nThe export stops if a reply is an offline stand-in, so nothing is invented\nLessons, retrieval, tokens and results replay client-side; no provider is called\nFree text and live calls are off in the demo",
+          "$ uv run python scripts/export_demo_snapshot.py\n$ uv run python scripts/build_demo.py\n-> demo-dist/\n   published to\n   live-demos/strategy-lab"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "HARDENING",
+        "lines": [
+          "Security pass on 16 December",
+          "Invisible text",
+          "Control, zero-width and bidirectional characters are stripped from questions, policy documents and style examples before any prompt.",
+          "Call cap",
+          "A client-chosen session id could be rotated, so live calls are also capped across all sessions: 40 a minute (LAB_TOTAL_CALLS_PER_MINUTE).",
+          "Container",
+          "A process limit (pids) in compose and the Portainer stack; .dockerignore tightened.",
+          "Tests"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "TRY IT",
+        "lines": [
+          "One command on 127.0.0.1:8826",
+          "Web page at http://127.0.0.1:8826/\nDocker Compose or the Portainer stack\nRead-only non-root container, 768 MB, one CPU\nGroq first, then local Ollama (spark-x2.6:4b)\nEvery answer says live, cached or offline\nOffline switch: lessons run with no provider",
+          "$ docker compose up -d --no-build\n$ curl 127.0.0.1:8826/healthz\n$ uv run pytest"
+        ]
+      },
+      {
+        "index": 13,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -5429,34 +5514,25 @@
           "2",
           "Notebooks",
           "Filled the exercises and ran all five with live calls.",
-          "3",
-          "Providers",
-          "Groq with pacing and a cache, Mistral, then local Ollama.",
-          "4",
-          "Decision",
-          "Checked the reviewer's draft against the table.",
-          "5",
-          "Lab",
-          "Page, tests, Docker, alert probe."
+          "3"
         ]
       },
       {
-        "index": 10,
+        "index": 14,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
           "Groq parse errors",
-          "gpt-oss sometimes leaked its reasoning; retries and a flatter schema fixed it.",
-          "Mistral 402",
-          "The key had no credit; the chain skipped it.",
-          "Reviewer drift",
-          "It picked hybrid, then RAG-only; I trust the table.",
+          "Retries and a flatter schema fixed it.",
           "Small free tier",
-          "About 8k tokens per minute; calls were paced and cached."
+          "Cached, rate-limited, Ollama fallback.",
+          "Strict CSP",
+          "Inline styles broke a page; CSS variables fixed it.",
+          "Reviewer drift"
         ]
       },
       {
-        "index": 11,
+        "index": 15,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -5466,12 +5542,11 @@
           "Score each sentence against its source.",
           "Real fine-tuning",
           "Only after a behaviour failure that prompts cannot fix.",
-          "Better retriever",
-          "BM25 or embeddings; q6 ranks the wrong policy first."
+          "Better retriever"
         ]
       },
       {
-        "index": 12,
+        "index": 16,
         "title": "RAG VS FINE-TUNING",
         "lines": [
           "Put changing facts in documents",
