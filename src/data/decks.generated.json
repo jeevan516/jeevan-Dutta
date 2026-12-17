@@ -5677,5 +5677,238 @@
         ]
       }
     ]
+  },
+  "decks/fine-tuning-rag-project.pptx": {
+    "file": "decks/fine-tuning-rag-project.pptx",
+    "name": "fine-tuning-rag-project",
+    "slideCount": 18,
+    "sizeKB": 650,
+    "slides": [
+      {
+        "index": 1,
+        "title": "FINE-TUNING + RAG · NEUEFISCHE",
+        "lines": [
+          "Is the adapter\nworth its cost?",
+          "Baseline RAG against a LoRA hybrid on the same evidence, with Twin Desk to compare them side by side",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Facts belong in retrieval, habits in the adapter",
+          "What changes between systems",
+          "rag-base: SmolLM2-135M-Instruct with evidence\nrag-lora: the same model plus a LoRA adapter\nSame evidence, same prompt, greedy decoding\nOnly the adapter differs",
+          "What would count as a win",
+          "More answers served with valid citations\nBetter faithfulness and decision accuracy\nRule fixed before the run, not after\nTraining loss is not an input"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "DATA",
+        "lines": [
+          "Three separate files, one leak removed",
+          "Knowledge base",
+          "Six policy articles split into paragraph chunks: refunds, shipping, subscriptions, incidents, account security, response style.",
+          "Training",
+          "16 supplied examples. One (train-subscription-02) is a near duplicate of an eval case (Jaccard 0.62) and is excluded: 15 used.",
+          "Held-out evaluation",
+          "14 cases: 10 supported and 4 unsupported that should abstain. Never used to choose anything.",
+          "Calibration"
+        ]
+      },
+      {
+        "index": 4,
+        "title": "ARCHITECTURE",
+        "lines": [
+          "Retrieve, gate, generate, check the citation",
+          "1 · Index",
+          "all-MiniLM-L6-v2 (revision pinned) embeddings in Qdrant local mode, cosine, top-3.",
+          "2 · Gate",
+          "Answer only if cosine and lexical support both reach frozen thresholds; otherwise abstain with no model call.",
+          "3 · Generate",
+          "Both systems get the same evidence and prompt; one loaded model, adapter switched off for the baseline.",
+          "4 · Citation check"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "GATE AND CALIBRATION",
+        "lines": [
+          "Cosine alone cannot see the near-domain traps",
+          "0.37 + 0.10",
+          "Dense and lexical thresholds, chosen on 26 calibration questions, frozen",
+          "0.846",
+          "Calibration decision accuracy of the frozen pair",
+          "-0.143",
+          "Dense gap: weakest supported 0.407 is below strongest unsupported 0.550",
+          "10/10 · 2/4"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "LORA TRAINING AND COST",
+        "lines": [
+          "0.34% of the weights, 16 minutes on a CPU",
+          "460,800",
+          "Trainable of 134,975,808 (0.3414%); q_proj, v_proj, rank 8",
+          "1.530 → 0.590",
+          "Mean loss per epoch, 8 epochs, 15 examples, answer tokens only",
+          "957 s",
+          "CPU training (upper bound, other services were running); peak RSS 1,090 MB",
+          "1.8 MB"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "COMPARISON METHOD",
+        "lines": [
+          "One retrieval, three systems, paired cases",
+          "Retrieval once, shared by every system\nbase-only, rag-base and rag-lora on 14 cases\nDeterministic rubric: coverage, faithfulness, style, decision accuracy\nRaw versus served coverage\nPaired wins, losses and ties on the 10 supported cases\nOptional Groq judge, never used for the decision",
+          "$ uv run python -m src calibrate --check\n$ uv run python -m src train\n$ uv run python -m src evaluate\n$ uv run python -m src serve\n$ uv run pytest      # 81 tests"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "RESULTS",
+        "lines": [
+          "rag-lora serves 4 answers, rag-base serves none",
+          "0/2/12 → 4/2/8",
+          "Answered / abstained / rejected, rag-base to rag-lora, on 14 cases",
+          "0.600 → 0.650",
+          "Raw coverage: the content barely moves",
+          "0.143 → 0.357",
+          "Faithfulness, and decision accuracy rises by the same amount",
+          "1.000 · 1.000"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "TWIN DESK",
+        "lines": [
+          "One question, two answers, same evidence",
+          "Ask view with status, citations and withheld text, next to the Benchmark view with filters and the threshold scatter"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "PER-CASE HIGHLIGHTS",
+        "lines": [
+          "Three cases changed, one is a clear win",
+          "eval-standard-shipping",
+          "rag-base rejected (raw coverage 1.00, no citation); rag-lora answered with coverage 1.00. The one win.",
+          "eval-refund-ticket",
+          "rag-lora's text is right (raw 1.00) but uncited, so it is withheld. rag-base invented 30 days after the workshop.",
+          "eval-duplicate-payment",
+          "Both texts are right and both are withheld for a missing citation: a format failure, not a content failure.",
+          "eval-passport"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "FAILURE ANALYSIS",
+        "lines": [
+          "The shared gate is the real limit",
+          "What fine-tuning cannot fix",
+          "eval-bank-chargeback and eval-shipping-compensation pass the gate\nCosine 0.662 and 0.549, lexical 0.232 and 0.264\nBoth models answer from the nearest weak match\nStopped only by a missing citation, not by knowing",
+          "What the adapter leaves open",
+          "Cited but off-target answers (passport, packed address)\nCitation habit transfers only partly\n135M model copies whole context sentences\nHypothesis: short training contexts versus full chunks"
+        ]
+      },
+      {
+        "index": 12,
+        "title": "RECOMMENDATION",
+        "lines": [
+          "REVISE: the gain is mostly citation format",
+          "Measured",
+          "Cases won 1, lost 0, tied 9. Served coverage +0.100, raw coverage +0.050, faithfulness +0.214, decision accuracy +0.214.",
+          "Rule outcome",
+          "Keep needs 3 net wins and +0.15 served coverage. Anything between keep and reject is revise.",
+          "Why not keep",
+          "Raw content barely moves, and both systems answer both near-domain unsupported questions.",
+          "Why not reject"
+        ]
+      },
+      {
+        "index": 13,
+        "title": "THE FIVE QUESTIONS",
+        "lines": [
+          "What the report answers",
+          "1 · What changed?",
+          "3 of 10 supported cases differ: passport and packed address now answered, standard shipping a win.",
+          "2 · Evidence or style?",
+          "Evidence use (citation behaviour) more than style: faithfulness +0.214, style +0.056 raw.",
+          "3 · What limits both?",
+          "Answerability, not retrieval: recall@3 and MRR are 1.000; 2 of 4 unsupported pass the gate.",
+          "4 · Justified?"
+        ]
+      },
+      {
+        "index": 14,
+        "title": "NEXT EXPERIMENTS",
+        "lines": [
+          "Reduce uncertainty before spending more",
+          "Larger held-out set",
+          "At least 60 supported and 30 unsupported cases, written by someone who has not seen the training file.",
+          "Seeds and variants",
+          "3 to 5 seeds, on supplied one-sentence contexts and on retrieval-shaped contexts including unsupported examples with a fallback answer.",
+          "Bootstrap intervals",
+          "Paired per-case differences against rag-base for served coverage, faithfulness and rejection rate.",
+          "Better gate"
+        ]
+      },
+      {
+        "index": 15,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Data audit",
+          "Validated three files, found one near-duplicate leak, excluded it in code.",
+          "2",
+          "Index and gate",
+          "MiniLM and Qdrant, then a two-signal gate calibrated and frozen on 26 questions.",
+          "3"
+        ]
+      },
+      {
+        "index": 16,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Near-domain questions",
+          "Cosine cannot separate them; a lexical signal helps but still overlaps.",
+          "Tiny model",
+          "135M copies context and often forgets to cite.",
+          "Small test set",
+          "14 cases: one case moves a mean by about 0.1.",
+          "CPU only"
+        ]
+      },
+      {
+        "index": 17,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "More cases",
+          "At least 60 supported and 30 unsupported, written blind.",
+          "Several seeds",
+          "Check the gain is stable, with bootstrap intervals.",
+          "Retrieval-shaped training",
+          "Train on the chunks the retriever really returns.",
+          "Stronger gate"
+        ]
+      },
+      {
+        "index": 18,
+        "title": "FINE-TUNING + RAG",
+        "lines": [
+          "Keep facts in retrieval, measure the adapter",
+          "Revise: the gain is citation format · the gate is the limit · test bigger before spending more",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }

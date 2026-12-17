@@ -235,6 +235,17 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
         run: () => onJumpToSection('project-card-rail-delay-copilot'),
       },
       {
+        id: 'jump-twin-desk',
+        group: 'navigate',
+        label: 'Project · Twin Desk: Fine-tuning + RAG (neuefische)',
+        labelDe: 'Projekt · Twin Desk: Fine-Tuning + RAG (neuefische)',
+        hint: 'verdict: revise',
+        hintDe: 'Urteil: überarbeiten',
+        keywords: 'twin desk fine-tuning lora peft rag adapter smollm2 qdrant evaluation answerability gate',
+        icon: ArrowRight,
+        run: () => onJumpToSection('project-card-nf-twin-desk'),
+      },
+      {
         id: 'jump-flood',
         group: 'navigate',
         label: 'Project · Pegelwache Stade: Elbe Water Levels (Personal Project)',
