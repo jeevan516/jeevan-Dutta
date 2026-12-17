@@ -704,6 +704,79 @@
       "liveUrl": null
     },
     {
+      "id": "nf-fine-tuning-small-models-and-evaluation",
+      "folder": "fine-tuning-small-models-and-evaluation",
+      "title": "Tuning Bench: local LoRA fine-tuning and evaluation",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "Real LoRA run on SmolLM2-135M (CPU); ROUGE-L 0.161 -> 0.244 on held-out cases, plus a judge that catches a reversed policy",
+      "description": "Tuning Bench: a real local LoRA run on SmolLM2-135M, base vs adapter on held-out cases (ROUGE-L, BLEU, perplexity), a local-first LLM judge, and a page that trains adapters on demand.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Transformers",
+        "PEFT",
+        "FastAPI",
+        "Ollama",
+        "Docker",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "ROUGE-L base -> adapter",
+          "value": "0.161 -> 0.244"
+        },
+        {
+          "label": "Perplexity",
+          "value": "17.1 -> 14.8"
+        },
+        {
+          "label": "BLEU",
+          "value": "4.43 -> 6.58"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/fine-tuning-small-models-and-evaluation.pptx",
+      "liveUrl": null
+    },
+    {
+      "id": "nf-fine-tuning-with-rag-strategy",
+      "folder": "fine-tuning-with-rag-strategy",
+      "title": "Strategy Lab: RAG vs fine-tuning vs hybrid",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "RAG-only and hybrid 4/6 cited, few-shot 0/6 and invents facts; recommendation RAG-only with hybrid as next experiment",
+      "description": "Strategy Lab: RAG vs fine-tuning-style vs hybrid on one support domain, measured with live Groq answers, a citation check and an invented-fact check; a full-screen learning page with a playground.",
+      "stack": [
+        "Python",
+        "LangChain",
+        "Groq",
+        "FastAPI",
+        "Jupyter",
+        "Docker",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "RAG-only cited",
+          "value": "4/6"
+        },
+        {
+          "label": "Hybrid cited",
+          "value": "4/6"
+        },
+        {
+          "label": "Few-shot cited",
+          "value": "0/6"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": null,
+      "liveUrl": "https://jeevan516.github.io/live-demos/strategy-lab/"
+    },
+    {
       "id": "nf-llm-foundations-and-embeddings-",
       "folder": "llm-foundations-and-embeddings-",
       "title": "LLM foundations & embeddings",
@@ -884,6 +957,80 @@
       "githubUrl": null,
       "deckUrl": null,
       "liveUrl": null
+    },
+    {
+      "id": "nf-flood-early-warning",
+      "folder": "flood-early-warning",
+      "title": "Pegelwache Stade (capstone): live Elbe water levels",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-16",
+      "headline": "13 PEGELONLINE gauges around Stade collected every 5 minutes into PostgreSQL, with an API and an animated live water, tide and weather UI; not an official warning",
+      "description": "Pegelwache Stade: collects 13 PEGELONLINE water-level gauges around Stade on the tidal Elbe every 5 minutes, with an API and an animated live water, tide and weather UI. Not an official warning; the forecast comes in step 2.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "TypeScript",
+        "Prometheus",
+        "Docker",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "Gauges collected",
+          "value": "13"
+        },
+        {
+          "label": "Poll interval",
+          "value": "5 min"
+        },
+        {
+          "label": "Raw rows per day",
+          "value": "~19k"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/flood-early-warning.pptx",
+      "liveUrl": "https://jeevan516.github.io/live-demos/flood/"
+    },
+    {
+      "id": "nf-fine-tuning-rag-project",
+      "folder": "fine-tuning-rag-project",
+      "title": "Twin Desk: fine-tuning + RAG",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-12-17",
+      "headline": "LoRA hybrid vs baseline RAG on 14 held-out cases: faithfulness 0.143 to 0.357, verdict REVISE (gain is mostly citation format)",
+      "description": "Is a LoRA adapter worth its cost on top of RAG? Baseline RAG and a LoRA hybrid answer the same question side by side, with a frozen answerability gate and an honest REVISE verdict.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Qdrant",
+        "Sentence Transformers",
+        "PEFT LoRA",
+        "SmolLM2",
+        "MLflow",
+        "Docker"
+      ],
+      "metrics": [
+        {
+          "label": "Trainable params",
+          "value": "0.34%"
+        },
+        {
+          "label": "Faithfulness",
+          "value": "0.143 → 0.357"
+        },
+        {
+          "label": "recall@3",
+          "value": "1.000"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/fine-tuning-rag-project.pptx",
+      "liveUrl": "https://jeevan516.github.io/live-demos/hybrid-desk/"
     },
     {
       "id": "nf-github-actions-and-cicd",

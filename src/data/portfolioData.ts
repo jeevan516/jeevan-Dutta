@@ -90,6 +90,33 @@ export const MASTER_THESIS_IMAGES: ProjectImage[] = [
 
 const CURATED_PROJECTS: Project[] = [
   {
+    id: 'nf-twin-desk',
+    title: 'Twin Desk: Is a LoRA Adapter Worth Its Cost on Top of RAG?',
+    tagline: 'neuefische project · baseline RAG against a RAG + LoRA hybrid, side by side on the same evidence',
+    description: "A support assistant for a fictional company answers from six policy documents. Two systems get exactly the same retrieved evidence and prompt: baseline RAG (SmolLM2-135M) and the same model with a LoRA adapter I trained on a CPU (460,800 of 134,975,808 parameters, 0.34%, 15 examples after removing one near-duplicate of a test case). An answerability gate that needs both cosine and lexical support is calibrated on 26 separate questions and frozen before the 14 held-out cases are scored, and every answer must cite a retrieved source or it is withheld. Plainly: the adapter helped citation behaviour more than content, so the written recommendation is REVISE, not keep. The Twin Desk web app shows both answers, the gate, the benchmark and the threshold evidence; a public demo replays recorded real answers.",
+    category: 'ai-ml',
+    tags: ['Python', 'PEFT LoRA', 'SmolLM2', 'RAG', 'Qdrant', 'Sentence Transformers', 'FastAPI', 'Evaluation', 'MLflow', 'Docker', 'pytest'],
+    impact: 'On 14 held-out cases the adapter lifts served answers from 0 to 4 and faithfulness from 0.143 to 0.357, but raw content barely moves (0.600 to 0.650) and both systems still answer two near-domain unsupported questions, so the verdict is REVISE.',
+    metrics: [
+      { label: 'Trainable parameters', value: '0.34% · loss 1.530 → 0.590' },
+      { label: 'Answered / abstained / rejected', value: '0/2/12 → 4/2/8' },
+      { label: 'Faithfulness', value: '0.143 → 0.357' },
+      { label: 'Retrieval', value: 'recall@3 1.000 · MRR 1.000' },
+      { label: 'Tests', value: '81' },
+    ],
+    liveUrl: 'https://jeevan516.github.io/live-demos/hybrid-desk/',
+    images: [
+      { src: 'projects/nf-twin-desk/ask.webp', alt: 'Twin Desk Ask view in dark mode: one support question about standard shipping time, the shared evidence with the cosine and lexical gate scores passing, and two answers side by side, rag-base rejected with its text withheld and rag-lora answered with a valid shipping citation', caption: 'One question, two answers on the same evidence' },
+      { src: 'projects/nf-twin-desk/benchmark.webp', alt: 'Twin Desk Benchmark view in dark mode: the aggregate table for base-only, rag-base and rag-lora with coverage, faithfulness, decision accuracy and answered, abstained and rejected counts', caption: 'Benchmark on 14 held-out cases' },
+      { src: 'projects/nf-twin-desk/chart.webp', alt: 'Threshold evidence scatter plot of dense cosine against lexical overlap for 26 calibration questions and the held-out cases, with the frozen thresholds 0.37 and 0.1 drawn as dashed lines and supported and unsupported questions overlapping', caption: 'Why no single threshold separates the questions' },
+      { src: 'projects/nf-twin-desk/about.webp', alt: 'Twin Desk How it works view in dark mode: the pipeline from retrieval through the answerability gate to generation and the citation check, with the honest limits of the project', caption: 'How it works and its limits' },
+    ],
+    docs: [{ label: 'Slides', url: 'decks/fine-tuning-rag-project.pptx' }],
+    featured: true,
+    status: 'neuefische Course Project',
+    viewsCount: 0,
+  },
+  {
     id: 'flood-early-warning',
     title: 'Pegelwache Stade: Live Water Levels on the Elbe Estuary',
     tagline: 'Personal project · live gauges, tide analytics, weather and animated flood scene',

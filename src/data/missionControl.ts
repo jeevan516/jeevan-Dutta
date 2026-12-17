@@ -35,7 +35,7 @@ export interface Service {
   caseFile?: CaseFile;
 }
 
-export const MISSION_CONTROL_UPDATED = '2026-12-16';
+export const MISSION_CONTROL_UPDATED = '2026-12-17';
 
 export const SERVICES: Service[] = [
   {
@@ -256,6 +256,17 @@ export const SERVICES: Service[] = [
     result: 'Expected source cited: RAG 4/6, hybrid 4/6, few-shot 0/6',
   },
   {
+    id: 'twin-desk',
+    name: 'Twin Desk',
+    role: 'Baseline RAG against a RAG + LoRA hybrid on the same evidence, with a frozen answerability gate',
+    status: 'demo',
+    statusNote: 'Recorded-answers demo online · Docker 127.0.0.1:8828',
+    tests: '81 tests',
+    updated: '2026-12-17',
+    demoUrl: 'https://jeevan516.github.io/live-demos/hybrid-desk/',
+    result: 'Served answers 0 → 4 of 14, faithfulness 0.143 → 0.357; verdict REVISE (gain is mostly citation format)',
+  },
+  {
     id: 'briefklar',
     name: 'Briefklar',
     role: 'Explains a German authority letter on your own computer: local OCR, deadlines, cited answers',
@@ -271,5 +282,5 @@ export const MISSION_STATS: { value: string; label: string; source: string }[] =
   { value: '1,404', label: 'test functions in Bae', source: 'training-agents: 89 test files' },
   { value: '95', label: 'tests in Warden', source: 'warden test suite' },
   { value: '0.852', label: 'RAG hit@1 after rerank', source: 'rag-lab golden set, 54 questions' },
-  { value: '7', label: 'public demos to try', source: 'live-demos on GitHub Pages, the Live Interpreter page and the Hugging Face Space' },
+  { value: '8', label: 'public demos to try', source: 'live-demos on GitHub Pages, the Live Interpreter page and the Hugging Face Space' },
 ];
