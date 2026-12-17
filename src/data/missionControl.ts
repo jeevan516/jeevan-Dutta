@@ -46,7 +46,6 @@ export const SERVICES: Service[] = [
     statusNote: 'Docker Compose · 127.0.0.1',
     updated: '2026-12-03',
     result: 'hit@1 0.648 → 0.741 → 0.852',
-    repoUrl: 'https://github.com/jeevan516/rag-lab',
     caseFile: {
       problem: 'RAG advice is mostly copied settings from blog posts. I wanted to know which parts of a RAG stack actually move answer quality, and what each costs.',
       data: 'A 54-section handbook about RAG (10 documents) and 54 hand-written, paraphrased golden questions, each labelled with the section that answers it. Plus any PDF / .txt / .md a user uploads.',
@@ -65,7 +64,6 @@ export const SERVICES: Service[] = [
     tests: '1,404 test functions',
     updated: '2026-12-15',
     result: '8 services · 7-step CI',
-    repoUrl: 'https://github.com/jeevan516/training-agents',
     caseFile: {
       problem: 'A personal assistant that reads mail, calendar, jobs, news and a broker account is only useful if it can be trusted: least privilege, an audit trail, and no AI ever placing money orders.',
       data: 'My own mail drafts, calendar, job portal, news feeds, a filtered read-only mirror of my projects, and Trading 212 market and account data (demo account).',
@@ -84,7 +82,6 @@ export const SERVICES: Service[] = [
     tests: '95 tests',
     updated: '2026-12-03',
     result: '31 MCP tools · hourly checks',
-    repoUrl: 'https://github.com/jeevan516/warden',
     caseFile: {
       problem: 'Coding agents need vetted skills and someone has to keep 26+ repositories tested. Doing that by hand does not scale, and untrusted agent skills are a security risk.',
       data: 'Every project in my Projects folder (tests, todos, git state) and community agent skills submitted for use.',
@@ -150,7 +147,6 @@ export const SERVICES: Service[] = [
     statusNote: 'Notebooks · Groq',
     updated: '2026-12-03',
     result: '12/12 with defined labels',
-    repoUrl: 'https://github.com/jeevan516/prompt-e',
   },
   {
     id: 'langchain-examples',
