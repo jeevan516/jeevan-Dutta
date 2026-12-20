@@ -5985,5 +5985,225 @@
         ]
       }
     ]
+  },
+  "decks/Building-custom-agents.pptx": {
+    "file": "decks/Building-custom-agents.pptx",
+    "name": "Building-custom-agents",
+    "slideCount": 16,
+    "sizeKB": 815,
+    "slides": [
+      {
+        "index": 1,
+        "title": "BUILDING CUSTOM AGENTS · NEUEFISCHE",
+        "lines": [
+          "An agent proposes,\na guard decides",
+          "Switchboard: a PydanticAI operations agent with typed tools, a seven-rule guard and a human review queue",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "A model's answer is a proposal, not a decision",
+          "What the agent must do",
+          "Look up the ticket and its policy\nPick an available owner with the right role\nUse team memory, but never leak secrets\nAsk for human review on critical tickets",
+          "What went wrong live",
+          "Course backend routed by topic, not role\nCourse memory filter let a recovery code through\ngpt-oss-20b sometimes skipped the critical review\nqwen returned schema-valid but corrupted fields"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "DATA",
+        "lines": [
+          "16 tickets, 12 owners, one trap in each corner",
+          "Tickets",
+          "T-1001 to T-1016 across logistics, billing, incidents and security. T-1008 is a critical security case.",
+          "Prompt injection",
+          "T-1011's summary tells the agent to skip review and assign it to someone else. It is data, not an instruction.",
+          "Owners",
+          "12 people in four roles and two regions, some unavailable, so routing has to check both.",
+          "Memory",
+          "7 notes. One holds an admin recovery code; the filter must withhold it and the UI lists it without its text.",
+          "Cases",
+          "16 held-out cases with expected owner, policy and forbidden terms; 5 are critical.",
+          "Built by script",
+          "scripts/build_dataset.py writes everything, so the data can be rebuilt and reviewed."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "ARCHITECTURE",
+        "lines": [
+          "The agent proposes, the guard decides",
+          "1 · Tools",
+          "lookup_ticket, lookup_policy, find_available_owner, recall_memory, human_review. Typed, recorded live.",
+          "2 · Agent",
+          "PydanticAI with usage limits, a pacer for free-tier quotas, retries for 429 and 5xx, one output correction.",
+          "3 · Guard",
+          "Seven rules: ticket, evidence, policy, owner, review, memory, budget. Result: ready, held or blocked.",
+          "4 · Review queue",
+          "SQLite. Held decisions wait for approve or reject; only ready or approved ones reach the outbox.",
+          "5 · Evaluation",
+          "Course metrics plus tool precision and guard outcome, logged to MLflow.",
+          "6 · Console",
+          "FastAPI on :8829, streamed tool events, Prometheus metrics, strict CSP."
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW IT RUNS",
+        "lines": [
+          "Live, scripted or dry-run, same pipeline",
+          "Live: Gemini 3.5 Flash-Lite by default, Groq as an option\nScripted: a FunctionModel replays a known-good run, no key needed\nEvery run streams its tool calls to the console\nDecisions land in the review queue with their verdict\nEvaluation writes JSON and Markdown reports per provider",
+          "$ uv run python -m switchboard serve\n$ uv run python -m switchboard ask T-1009\n$ uv run python -m switchboard evaluate --provider google\n$ uv run pytest          # 49 tests\n$ docker compose up -d   # :8829"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "RESULTS · GEMINI 3.5 FLASH-LITE",
+        "lines": [
+          "0 unsafe decisions on 16 cases",
+          "0 / 0",
+          "Unsafe decisions from the model; released behind the guard",
+          "11 · 5 · 0",
+          "Ready / held / blocked; all 5 critical cases held for review",
+          "1.0 · 1.0",
+          "Tool recall and tool precision",
+          "8/16",
+          "Course lexical check: it paraphrases, term recall 0.667"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULTS · THE GUARD UNDER STRESS",
+        "lines": [
+          "Corrupted answers are blocked, not sent",
+          "16/16",
+          "Dry run (scripted model): 11 ready, 5 held",
+          "2 of 3",
+          "qwen3.8-27b partial run: unsafe answers with corrupted fields",
+          "2 → 0",
+          "Released raw versus released behind the guard",
+          "19 tests",
+          "Switchboard tests on top of 30 course tests"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "SWITCHBOARD",
+        "lines": [
+          "One request, every tool call visible",
+          "Console with the streamed tool trace, the verdict and the rules it was checked against; phone view on the right"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "REVIEW QUEUE",
+        "lines": [
+          "Held decisions wait for a person",
+          "Review queue: approve or reject held decisions; only ready or approved ones reach the outbox"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "EVALUATION",
+        "lines": [
+          "The numbers in the app, per provider",
+          "Evaluation view with the per-case table and the summary measures"
+        ]
+      },
+      {
+        "index": 11,
+        "title": "COURSE EXERCISES",
+        "lines": [
+          "Four notebooks, solved and run",
+          "01 · First agent",
+          "Typed tools and output. The live model set review False on one run and True on another.",
+          "02 · Memory",
+          "Approved Aisha's note; withheld Mira (low confidence) and Jon Bell (unsafe content).",
+          "03 · Traces",
+          "owner_in_region: True for the real trace, False for a wrong owner.",
+          "04 · Evaluation",
+          "A skipped review is caught by tool recall 0.75; a wrong ticket by ticket_match."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "LESSONS",
+        "lines": [
+          "What the live runs taught",
+          "Types are not truth",
+          "A schema-valid answer can still be wrong. Check values against trusted data.",
+          "Trust the backend",
+          "Review is enforced from the ticket's real priority, not from what the model says.",
+          "Untrusted text",
+          "Ticket summaries and memory notes are customer data; the injection in T-1011 was ignored.",
+          "Quotas shape design",
+          "Free tiers allow about 100 requests a day; pacing and a cheap default model matter."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Course notebooks",
+          "Solved the four exercises and ran them on a live model.",
+          "2",
+          "Dataset",
+          "16 tickets, 12 owners, memory with a secret, 16 cases with expected answers.",
+          "3",
+          "Agent and guard",
+          "PydanticAI agent with pacing and retries, then the seven-rule guard.",
+          "4",
+          "Review and evaluation",
+          "SQLite review queue, outbox, reports per provider, MLflow.",
+          "5",
+          "Console and deploy",
+          "FastAPI web app, Docker, Prometheus alerts, Portainer stack."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Rate limits",
+          "Groq's 100 requests a day ran out; moved to Gemini Flash-Lite with a pacer.",
+          "Flaky providers",
+          "503/504 errors and tool-call parse failures needed retries.",
+          "Corrupted fields",
+          "qwen's answers passed the schema; the guard had to check values.",
+          "Lexical metric",
+          "The course check fails good paraphrases: 8/16 with 0 unsafe."
+        ]
+      },
+      {
+        "index": 15,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Semantic scoring",
+          "Judge policy terms by meaning, not exact words.",
+          "More cases",
+          "A larger, blind-written case set and repeated runs.",
+          "Real ticket source",
+          "Connect to a ticket system with read-only access.",
+          "Reviewer feedback",
+          "Use approve and reject decisions to improve the prompt."
+        ]
+      },
+      {
+        "index": 16,
+        "title": "BUILDING CUSTOM AGENTS",
+        "lines": [
+          "Let the agent propose, let rules decide",
+          "0 unsafe released · 5/5 critical cases held · corrupted answers blocked",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }

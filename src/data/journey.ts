@@ -153,6 +153,33 @@ export const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
       caption: 'Daily green-taxi revenue (Jan–Mar 2025)',
     },
   ],
+  'nf-building-custom-agents': [
+    {
+      src: 'projects/switchboard/console.webp',
+      alt: 'Switchboard console: a ticket list, the agent trajectory for T-1011 with five tool calls (lookup_ticket, lookup_policy, recall_memory, find_available_owner, human_review), and the decision held for human review with seven guard checks ticked: ticket, evidence, policy, owner, review, memory, budget',
+      caption: 'Every tool call visible, every decision checked',
+    },
+    {
+      src: 'projects/switchboard/review.webp',
+      alt: 'Review queue with four critical decisions held for human review, each showing ticket, owner, next action, cited policy and the guard checks, with Approve and Reject buttons and a reviewer note field',
+      caption: 'Critical tickets wait for a person',
+    },
+    {
+      src: 'projects/switchboard/evaluation.webp',
+      alt: 'Evaluation on 16 held-out tickets with Gemini 3.5 Flash-Lite: 0 unsafe decisions from the raw agent, 0 released behind the guard, 8 of 16 passing the course trajectory check, 11 ready and 5 held, and a per-case table with expected owners and tools called',
+      caption: 'Evaluation: 0 unsafe released on 16 cases',
+    },
+    {
+      src: 'projects/switchboard/dark.webp',
+      alt: 'The Switchboard console in the dark theme',
+      caption: 'Dark theme',
+    },
+    {
+      src: 'projects/switchboard/phone.webp',
+      alt: 'The Switchboard console on a 390 pixel wide phone screen',
+      caption: 'Phone layout',
+    },
+  ],
   'nf-vector-databases-and-rag-pipelines': [
     {
       src: 'projects/vector-databases-and-rag-pipelines/playground.webp',

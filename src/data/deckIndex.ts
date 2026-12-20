@@ -1,6 +1,7 @@
 /** Auto-generated registry of bundled .pptx decks so UI cards stay lazy without pulling decks.generated.json. */
 export const KNOWN_DECK_FILES = new Set<string>([
   'decks/Basics-of-ml.pptx',
+  'decks/Building-custom-agents.pptx',
   'decks/Batch-and-Stream-processing.pptx',
   'decks/Data-pipeline-and-modelling.pptx',
   'decks/Data-pipeline-project.pptx',
