@@ -35,7 +35,7 @@
           "value": "4 / 4"
         }
       ],
-      "githubUrl": null,
+      "githubUrl": "https://github.com/jeevan516/Opps",
       "deckUrl": "decks/Opps.pptx",
       "liveUrl": null
     },
@@ -774,6 +774,43 @@
       "liveUrl": null
     },
     {
+      "id": "nf-building-custom-agents",
+      "folder": "Building-custom-agents",
+      "title": "Switchboard: custom AI agent with a safety guard",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "PydanticAI agent on 16 held-out tickets: 0 unsafe decisions released; malformed model output blocked, critical reviews enforced in code",
+      "description": "An LLM agent may propose, not decide: a PydanticAI support-routing agent whose every decision is checked against trusted data, with critical tickets held for a person.",
+      "stack": [
+        "Python",
+        "PydanticAI",
+        "FastAPI",
+        "Gemini",
+        "Groq",
+        "SQLite",
+        "MLflow",
+        "Prometheus"
+      ],
+      "metrics": [
+        {
+          "label": "Unsafe released",
+          "value": "0 / 16"
+        },
+        {
+          "label": "Critical held",
+          "value": "5 / 5"
+        },
+        {
+          "label": "Tool recall",
+          "value": "1.0"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/Building-custom-agents.pptx",
+      "liveUrl": ""
+    },
+    {
       "id": "nf-fine-tuning-small-models-and-evaluation",
       "folder": "fine-tuning-small-models-and-evaluation",
       "title": "Tuning Bench: local LoRA fine-tuning and evaluation",
@@ -1098,7 +1135,7 @@
           "value": "1.000"
         }
       ],
-      "githubUrl": null,
+      "githubUrl": "https://github.com/jeevan516/fine-tuning-rag-project",
       "deckUrl": "decks/fine-tuning-rag-project.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/hybrid-desk/"
     }
