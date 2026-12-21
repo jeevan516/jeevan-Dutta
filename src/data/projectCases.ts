@@ -128,9 +128,9 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
     result: null,
   },
   'job-search-portal': {
-    problem: 'Checking dozens of career pages by hand for AI, cloud, DevOps, data and IT roles is slow.',
-    solution: 'Scrapers collect openings, the portal ranks them, alerts on new matches and tailors CV and cover-letter drafts to each job with Gemini, with a local LLM as fallback.',
-    result: null,
+    problem: 'Checking dozens of career pages is slow, fixed "98 % ATS" scores said nothing, and an old auto-apply marked 1,040 jobs as submitted without any confirmed delivery.',
+    solution: 'Every job is scored against my 13 real CVs, a review agent writes fit, gaps, letter and answers from CV facts only behind a fact guard, and nothing is sent until I approve and press Send in Gmail.',
+    result: '0 applications sent automatically; 400 jobs × 13 CVs scored in under 1.5 s.',
   },
   'docker-portal': {
     problem: 'A web page that controls Docker usually needs access to the Docker socket.',

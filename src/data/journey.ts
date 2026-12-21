@@ -44,6 +44,7 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   Opps: 'nf-clean-code-oop',
   'web-service-deployment': 'nf-gcp-deployment',
   'rag-pipeline-project': 'nf-northstar-rag-pipeline',
+  Jobsearch: 'job-search-portal',
 };
 
 export const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {

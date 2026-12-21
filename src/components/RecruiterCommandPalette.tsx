@@ -257,6 +257,17 @@ export const RecruiterCommandPalette: React.FC<RecruiterCommandPaletteProps> = (
         run: () => onJumpToSection('project-card-flood-early-warning'),
       },
       {
+        id: 'jump-jobsearch',
+        group: 'navigate',
+        label: 'Project · Jobsearch: Honest Job Matching (Personal Project)',
+        labelDe: 'Projekt · Jobsearch: Ehrliches Job-Matching (Eigenes Projekt)',
+        hint: '13 CVs',
+        hintDe: '13 Lebensläufe',
+        keywords: 'jobsearch job search portal cv resume matching ats enhancv application approval agent bewerbung',
+        icon: ArrowRight,
+        run: () => onJumpToSection('project-card-job-search-portal'),
+      },
+      {
         id: 'jump-electricity',
         group: 'navigate',
         label: 'Project · Electricity & Fuel AI (Personal Project)',
