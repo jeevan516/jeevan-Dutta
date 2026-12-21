@@ -45,6 +45,8 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   'web-service-deployment': 'nf-gcp-deployment',
   'rag-pipeline-project': 'nf-northstar-rag-pipeline',
   Jobsearch: 'job-search-portal',
+  'flood-early-warning': 'flood-early-warning',
+  'letter-explainer': 'nf-letter-explainer',
 };
 
 export const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
