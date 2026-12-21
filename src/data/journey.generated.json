@@ -8,6 +8,43 @@
   ],
   "projects": [
     {
+      "id": "nf-jobsearch",
+      "folder": "Jobsearch",
+      "title": "Jobsearch (capstone): honest matching and approve-to-apply",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-09-16",
+      "headline": "Scores every job against my 13 real CVs, prepares letter, answers and CV, and sends nothing until I approve; 1,040 unconfirmed 'submitted' records corrected",
+      "description": "Jobsearch: finds IT and AI jobs around Hamburg and Stade, scores each one honestly against my real CVs, prepares the application and waits for my approval. Nothing is sent automatically.",
+      "stack": [
+        "TypeScript",
+        "Express",
+        "React",
+        "Vite",
+        "Tailwind",
+        "Gemini",
+        "Ollama",
+        "Prometheus"
+      ],
+      "metrics": [
+        {
+          "label": "CVs matched per job",
+          "value": "13"
+        },
+        {
+          "label": "Tests",
+          "value": "78 / 78"
+        },
+        {
+          "label": "Sent automatically",
+          "value": "0"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/Jobsearch.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-opps",
       "folder": "Opps",
       "title": "Clean code, OOP & Pydantic",
