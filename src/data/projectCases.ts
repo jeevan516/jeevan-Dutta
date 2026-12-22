@@ -98,6 +98,70 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
     problem: 'Code tests alone cannot show whether a model change is safe to merge.',
     solution: 'Every pull request runs the unit tests, checks the data version against DVC, trains the XGBoost model and posts its metrics as a comment with CML.',
   },
+  'nf-jobsearch': {
+    problem: 'Checking career pages by hand is slow, and an old auto-apply had marked 1,040 jobs as submitted without any confirmed delivery.',
+    solution: 'Every IT and AI job around Hamburg and Stade is scored against my 13 real CVs; letter, answers and CV are prepared from CV facts only and nothing is sent until I approve.',
+  },
+  'nf-mle-real-time-ml-monitoring': {
+    problem: 'Is a deployed taxi trip-duration model still seeing the data it was trained on?',
+    solution: 'The FastAPI model service forwards every prediction to an Evidently service that compares the latest 250 events with a reference set; Prometheus scrapes both and Grafana shows the drift.',
+  },
+  'nf-monitoring-in-ml': {
+    problem: 'Taxi trips get longer and busy zones change, so a trip-duration model drifts unless something measures it and raises an alert.',
+    solution: 'A Prefect flow scores each new month, runs Evidently and stores the drift in Postgres; Prometheus rules and Grafana raise alerts, and the model is retrained when drift justifies it.',
+  },
+  'nf-service-monitoring-and-alerting': {
+    problem: 'Is a deployed model service up, fast and error-free, and does someone hear about it when it is not?',
+    solution: 'A FastAPI spam classifier exposes request metrics; Prometheus scrapes them and fires an InstanceDown alert, and the Grafana dashboard got two new panels for failed requests and p95 latency.',
+  },
+  'nf-mlops-project': {
+    problem: 'A green-taxi trip-duration notebook has to become a reproducible train, serve and monitor workflow.',
+    solution: 'Training code versioned with DVC and MLflow, a FastAPI API with Prometheus metrics and a Grafana dashboard, Evidently drift checks on logged requests, and CI that retrains on every push.',
+  },
+  'nf-building-custom-agents': {
+    problem: 'Can an LLM agent route support tickets safely?',
+    solution: 'A PydanticAI agent proposes ticket, owner, policy and reply; a guard with seven rules checks it against trusted data, holds critical tickets for a person and releases only approved or verified decisions.',
+  },
+  'nf-fine-tuning-small-models-and-evaluation': {
+    problem: 'Does fine-tuning a small language model really make it better, and how do you check that honestly?',
+    solution: 'Trained a LoRA adapter for SmolLM2-135M on CPU and compared base and adapter on held-out cases with ROUGE-L, BLEU, perplexity and an LLM judge, in a local page called Tuning Bench.',
+  },
+  'nf-fine-tuning-with-rag-strategy': {
+    problem: 'Should a support assistant use RAG, fine-tuning-style adaptation or a hybrid of both?',
+    solution: 'Ran RAG-only, few-shot examples (the fine-tuning stand-in) and hybrid on the same support questions with a real Groq model, checked citations and invented facts, and built a learning page, Strategy Lab.',
+  },
+  'nf-llm-foundations-and-embeddings-': {
+    problem: 'How do LLMs and embeddings work underneath, without ML libraries or an API key?',
+    solution: 'Six plain-Python notebooks on tokens and cost, TF-IDF vectors and cosine similarity, a local retrieval index over 72 lessons, and a support router that falls back on weak matches.',
+  },
+  'nf-mcp': {
+    problem: 'How does an LLM host discover, call and secure tools in a standard way?',
+    solution: 'Built a local MCP server with the official Python SDK (one tool, one resource, one prompt), used it through a real stdio client, and covered transports, OAuth and approval controls.',
+  },
+  'nf-rag-pipeline-project': {
+    problem: 'A support assistant must answer only from approved articles, cite them, and say “I do not know” when the evidence is missing.',
+    solution: 'Hybrid retrieval over ten articles, settings chosen on calibration questions before evaluation, and four gates (input, evidence, prompt, citation), evaluated on 16 final questions in a FastAPI playground.',
+  },
+  'nf-vector-databases-and-rag-pipelines': {
+    problem: 'How is a retrieval-augmented generation system built, from chunks to cited answers?',
+    solution: 'Five notebooks on one 12-policy handbook: a tuned chunk splitter, cosine search, exact and approximate FAISS indexes, and a LangChain RAG pipeline that answers with citations from a real Groq model.',
+  },
+  'nf-rail-delay-copilot': {
+    problem: 'Trains in Germany are often late, and passengers miss connections without knowing their odds.',
+    solution: 'A collector gathers live GTFS-Realtime, DB timetables, weather, radar and holidays around the clock into PostgreSQL, behind a map UI with live delays and a “will I make my train?” check.',
+  },
+  'nf-letter-explainer': {
+    problem: 'People need to know what a German official letter asks of them and by when, without sending a private letter to the cloud.',
+    solution: 'Local OCR, a classifier for eight letter types, rules for deadline, amount and requested documents, and answers cited from official sources behind four gates that can abstain or flag a scam.',
+  },
+  'nf-flood-early-warning': {
+    problem: 'How high is the tidal Elbe around Stade now, and how high will it be in the next 6 to 24 hours?',
+    solution: 'Step 1 collects 13 PEGELONLINE gauges every 5 minutes into PostgreSQL after a 31-day backfill, with a FastAPI API and a live water-level page; forecasting follows once weeks of history exist.',
+  },
+  'nf-fine-tuning-rag-project': {
+    problem: 'Is a LoRA adapter worth its cost on top of RAG?',
+    solution: 'Compared baseline RAG with a RAG + LoRA hybrid (SmolLM2-135M) on the same 14 held-out cases, same evidence and prompt, after a leakage audit and a gate calibrated on separate questions.',
+  },
   // Bootcamp card with no generated journey entry
   'nf-notebook-to-python': {
     problem: 'Feature engineering written in notebook cells is hard to reuse and can leak information from new data into training.',
