@@ -6995,8 +6995,8 @@
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
-          "Render",
-          "Deploy the dry service and measure the real cold start after 15 idle minutes.",
+          "Render live",
+          "Switch the live Render service to Groq with a key and add uptime checks.",
           "Merge misses",
           "One provider call per cache key in flight, to cut the live p95.",
           "Shared cache",
