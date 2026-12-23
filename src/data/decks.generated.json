@@ -4770,8 +4770,8 @@
   "decks/letter-explainer.pptx": {
     "file": "decks/letter-explainer.pptx",
     "name": "letter-explainer",
-    "slideCount": 13,
-    "sizeKB": 2812,
+    "slideCount": 12,
+    "sizeKB": 63,
     "slides": [
       {
         "index": 1,
@@ -4788,15 +4788,9 @@
         "lines": [
           "Why local, why cautious",
           "What people need",
-          "What kind of letter is this?",
-          "By when do I have to act?",
-          "What exactly do they want?",
-          "Is it even real? (phishing)",
+          "What kind of letter is this?\nBy when do I have to act?\nWhat exactly do they want?\nIs it even real? (phishing)",
           "What is at stake",
-          "Letters hold names, IBANs, tax IDs",
-          "A wrong date can cost a right (objection)",
-          "A made-up legal claim is worse than none",
-          "So: local only, cite or stay silent"
+          "Letters hold names, IBANs, tax IDs\nA wrong date can cost a right (objection)\nA made-up legal claim is worse than none\nSo: local only, cite or stay silent"
         ]
       },
       {
@@ -4830,11 +4824,41 @@
           "100%",
           "Citations valid; 6 statements left out for lack of a source",
           "8/8 · 6/6",
-          "Private letters abstained · phishing flagged"
+          "Private letters get no sourced answer · phishing flagged"
         ]
       },
       {
         "index": 5,
+        "title": "NEW SKILLS · 22 DEC 2026",
+        "lines": [
+          "Any letter, in English, with contacts",
+          "Any letter",
+          "Outside the eight types: who, what, what they want, by when, what if ignored.",
+          "In English",
+          "Local Opus-MT, paragraph by paragraph; numbers and names must survive or it stays German.",
+          "Contacts",
+          "Sender, person, phone, e-mail, hours, references; IBAN checksum; reader's data withheld.",
+          "Search, if asked",
+          "De-identified query, user confirms the words; official sites first, else abstain."
+        ]
+      },
+      {
+        "index": 6,
+        "title": "NEW SKILLS · RESULTS",
+        "lines": [
+          "Measured on 104 synthetic letters",
+          "96/96",
+          "Any-letter explanations; 5/5 questions answered, 0 invented dates or amounts",
+          "1.00",
+          "Contact precision and recall after tuning (first run F1 0.94 dev, 0.88 held out)",
+          "99.0%",
+          "Of 1,168 translated sentences verified; 400/400 names and contacts unchanged",
+          "0",
+          "Personal words in 768 suggested search queries; 617/617 edited leaks blocked"
+        ]
+      },
+      {
+        "index": 7,
         "title": "CALIBRATION",
         "lines": [
           "A cautious evidence gate",
@@ -4844,51 +4868,21 @@
           "Supported test queries accepted at threshold 0.855",
           "100%",
           "Unsupported test queries rejected",
-          "75%",
-          "End-to-end answered and deadline correct on 48 test letters"
-        ]
-      },
-      {
-        "index": 6,
-        "title": "WEB UI",
-        "lines": [
-          "Drop a letter, a photo or paste text",
-          "Paper, ink, red stamp and highlighter; light and dark; reduced-motion aware"
-        ]
-      },
-      {
-        "index": 7,
-        "title": "RESULT",
-        "lines": [
-          "Type, deadline, checklist, sources",
-          "The deadline shows how it was found; sources open the official page"
+          "1.00",
+          "Deadline correct end to end on 48 test letters (sourced answer 0.75)"
         ]
       },
       {
         "index": 8,
-        "title": "EVALUATION TAB",
+        "title": "TRY IT",
         "lines": [
-          "The numbers live in the app",
-          "Grouped bars with value labels, a confusion matrix and a table view"
+          "One command on 127.0.0.1:8824",
+          "Web UI at http://127.0.0.1:8824/\nDocker Compose or the Portainer stack\nRead-only non-root container, loopback only\nTranslation runs locally (Opus-MT); Ollama only as LLM fallback\nYour own letters in data/private/ (git-ignored)",
+          "$ docker compose up -d --no-build\n$ curl 127.0.0.1:8824/healthz\n$ PYTHONPATH=src uv run python -m letterx eval-private"
         ]
       },
       {
         "index": 9,
-        "title": "TRY IT",
-        "lines": [
-          "One command on 127.0.0.1:8824",
-          "Web UI at http://127.0.0.1:8824/",
-          "Docker Compose or the Portainer stack",
-          "Read-only non-root container, loopback only",
-          "Ollama on the host for fallback and translation",
-          "Your own letters in data/private/ (git-ignored)",
-          "$ docker compose up -d --no-build",
-          "$ curl 127.0.0.1:8824/healthz",
-          "$ PYTHONPATH=src uv run python -m letterx eval-private"
-        ]
-      },
-      {
-        "index": 10,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -4910,7 +4904,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 10,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -4925,7 +4919,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 11,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -4935,12 +4929,12 @@
           "Only 25 pages and 30 queries so far.",
           "Phone photos",
           "Perspective correction and harder OCR tests.",
-          "Other-author labels",
-          "Someone else writes extraction tests."
+          "Real search keys",
+          "Measure how often official snippets pass the gates."
         ]
       },
       {
-        "index": 13,
+        "index": 12,
         "title": "BRIEFKLAR",
         "lines": [
           "Understand it before you answer it",
