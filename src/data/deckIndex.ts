@@ -2,6 +2,7 @@
 export const KNOWN_DECK_FILES = new Set<string>([
   'decks/MCP.pptx',
   'decks/llm-webservice.pptx',
+  'decks/llm-deployment.pptx',
   'decks/Agents-project.pptx',
   'decks/Jobsearch.pptx',
   'decks/Basics-of-ml.pptx',

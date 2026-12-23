@@ -130,6 +130,10 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
     problem: 'How do you serve a local LLM as a dependable web API and answer questions about one report without making things up?',
     solution: 'FastAPI over a local model with a Redis cache, fully mocked tests, and a RAG endpoint over a climate report that cites the retrieved pages or answers "I don\'t know".',
   },
+  'nf-llm-deployment': {
+    problem: 'What does it take to run an LLM API as a container you can trust, and to tell an outage from a failing provider?',
+    solution: 'Ran an async FastAPI LLM service in Docker through health and readiness checks, load tests, a deliberate outage and a bad provider key, measured cache hits and cost, and added a keyless local-model provider, a web UI and Portainer stacks.',
+  },
   'nf-fine-tuning-small-models-and-evaluation': {
     problem: 'Does fine-tuning a small language model really make it better, and how do you check that honestly?',
     solution: 'Trained a LoRA adapter for SmolLM2-135M on CPU and compared base and adapter on held-out cases with ROUGE-L, BLEU, perplexity and an LLM judge, in a local page called Tuning Bench.',

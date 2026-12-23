@@ -113,3 +113,4 @@ finishes and deploys itself on every push.
   finds `dist/` and loads Vite only in development. Runs on the Mac so it can be stopped on Windows.
 - 22 Dec 2026 (PR #81): Agents-project (Northstar ops assistant) and llm-webservice added to the bootcamp journey (37 projects exported), case lines for both, Letter Explainer's new skills in its case, and the decks of Jobsearch, MCP, Agents-project and llm-webservice registered; `npm test` 38/38.
 - 23 Dec 2026: journey refreshed from the hub (llm-webservice now has My documents; Letter Explainer deck with the new-skills slides).
+- 23 Dec 2026 (PR #83 merged; this PR): llm-deployment added to the bootcamp journey (38 projects exported) with its case line and deck.
