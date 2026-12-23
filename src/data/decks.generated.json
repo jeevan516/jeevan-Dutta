@@ -6233,7 +6233,7 @@
           "Six parts",
           "1",
           "Fetch",
-          "Job boards and Apify actors, deduplicated; views for Today, Hamburg and aviation roles.",
+          "Arbeitsagentur, 10 employer boards, remote boards and Apify, deduplicated; no logged-in scraping.",
           "2",
           "Honest match",
           "Skills 60, role 20, level 10, language 10, against my synced Enhancv CVs only; German above B1 flagged.",
@@ -6262,8 +6262,8 @@
           "Hardcoded 98% scores left; 0 applications sent without my approval",
           "13 / 13",
           "CVs whose screen page count equals the printed PDF",
-          "78 / 78",
-          "Tests: match, guard, pipeline, CV layout, security"
+          "101 / 101",
+          "Tests: match, guard, pipeline, CV layout, security, job sources"
         ]
       },
       {
@@ -6332,7 +6332,7 @@
         "title": "JOBSEARCH",
         "lines": [
           "Honest scores,\nhuman decisions",
-          "13 CVs · 4-skill review agent · fact guard · 78 / 78 tests · nothing sent automatically",
+          "13 CVs · 4-skill review agent · fact guard · 101 / 101 tests · nothing sent automatically",
           "Thank you · Questions?"
         ]
       }

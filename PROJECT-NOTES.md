@@ -117,3 +117,4 @@ finishes and deploys itself on every push.
 - 23 Dec 2026 (PR #85): llm-deployment deck and outline refreshed after its stack moved to port 8831.
 - 23 Dec 2026: llm-deployment deck refreshed after its UI redesign (outline in decks.generated.json); lint, 38 tests and build pass.
 - 23 Dec 2026: letter-explainer deck refreshed (search now Brave Search); lint, tests and build pass.
+- 23 Dec 2026: Jobsearch and letter-explainer decks refreshed (new job sources; SearXNG/Tavily search).
