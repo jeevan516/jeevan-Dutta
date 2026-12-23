@@ -1,19 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Activity, 
-  Database, 
-  Server, 
-  Cpu, 
-  ShieldCheck, 
-  Terminal, 
-  Radio, 
-  Lock, 
-  Zap, 
-  CheckCircle2, 
-  ArrowRight,
-  TrendingUp,
-  RefreshCw
-} from 'lucide-react';
+import { Radio } from 'lucide-react';
 
 interface PipelineNode {
   id: string;

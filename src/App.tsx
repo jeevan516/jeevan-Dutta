@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { scrollToSectionId } from './services/clientUtils';
@@ -554,8 +554,6 @@ export default function App() {
           />
         </Suspense>
       )}
-
-
 
     </div>
     </MotionConfig>

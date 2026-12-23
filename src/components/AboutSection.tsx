@@ -1,19 +1,12 @@
 import React from 'react';
-import { PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import { SystemArchitectureVisualizer } from './graphics/SystemArchitectureVisualizer';
-import { 
-  Database, 
-  Server, 
-  Cpu, 
-  MapPin, 
-  Calendar, 
-  CheckCircle2, 
-  Sparkles, 
-  ShieldCheck, 
-  Layers, 
-  Terminal,
-  Activity
+import {
+  Database,
+  Server,
+  CheckCircle2,
+  Sparkles,
+  ShieldCheck
 } from 'lucide-react';
 
 interface AboutSectionProps {

@@ -1,17 +1,14 @@
 import React from 'react';
 import { EDUCATION_DATA, PERSONAL_INFO } from '../data/portfolioData';
-import { 
-  GraduationCap, 
-  BookOpen, 
-  Award, 
-  ExternalLink, 
-  Github, 
-  Globe, 
-  Calendar, 
-  MapPin, 
-  CheckCircle2, 
-  Cpu, 
-  FileText, 
+import {
+  GraduationCap,
+  BookOpen,
+  Award,
+  ExternalLink,
+  Calendar,
+  MapPin,
+  CheckCircle2,
+  Cpu,
   Linkedin,
   Sparkles,
   ChevronRight,
