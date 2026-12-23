@@ -94,7 +94,6 @@ export const VLSIIntegratedCircuitGraphic: React.FC = () => {
 
         // Draw Interconnect Buses / Signal Traces
         const busY1 = height * 0.38;
-        const busY2 = height * 0.72;
         ctx.strokeStyle = 'rgba(60, 192, 180, 0.4)';
         ctx.lineWidth = 1.5;
 

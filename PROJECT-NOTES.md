@@ -81,7 +81,6 @@ finishes and deploys itself on every push.
 ## Future engineering
 - Screenshots for the generated bootcamp cards (the journey shows metrics and slides already).
 - Add screenshots for the other neuefische projects (only one has images).
-- Add tests: a type-safe data check for `PROJECTS_DATA` and a few component tests (Vitest).
 - GitHub Pages serves only static files: confirm which features need the Express server
   (Gemini news, visitor tracker, GitHub sync) and host it or remove those calls.
 - Visitor numbers come from a committed file (`data/visitor-stats.json`), not live analytics; switch to a real analytics source.
@@ -92,6 +91,9 @@ finishes and deploys itself on every push.
 - German versions of the problem/solution lines (they are English only, like the card descriptions; under the German UI they carry `lang="en"` so screen readers pronounce them correctly).
 - Confirm the WaDaCon result figures shown on three cards (-60% response time, 99.99% availability at 50k+ req/s, wear predicted up to 72 h ahead); no project notes cover them.
 - The Classic and Pipeline views were recoloured with the tokens but not redesigned.
+- Integrations: a second live news source (e.g. an RSS or Hacker News adapter) behind the helpers in
+  `server/news.ts`; real analytics (Plausible or Cloudflare Web Analytics) instead of the visitor file;
+  a contact-form backend on the chat Worker; Lighthouse CI.
 
 ## Update log
 - 8 Oct 2026: repository created; project structure and base app.
@@ -123,3 +125,4 @@ finishes and deploys itself on every push.
 - 23 Dec 2026: Jobsearch deck refreshed again (188 tests: no made-up salaries, Prepare labels).
 - 23 Dec 2026: Jobsearch deck refreshed (191 tests: CV preview fix).
 - 23 Dec 2026: Jobsearch deck refreshed (195 tests: local fonts, answer cleanup).
+- 23 Dec 2026: cleanup — security checks, duplicate code, chat-worker Vitest 3 to 5.1.2 (2 critical dev advisories), server helpers moved to `server/news.ts` with tests, `GEMINI_MODEL` env, unused imports removed, `.env.example` synced.

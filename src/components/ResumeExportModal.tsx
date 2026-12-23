@@ -7,21 +7,16 @@ import {
   Check,
   FileText,
   Sparkles,
-  Globe,
   Mail,
   Phone,
   MapPin,
   Linkedin,
   Github,
-  ExternalLink,
   Award,
   GraduationCap,
   Briefcase,
   Cpu,
-  Layers,
-  CheckCircle2,
-  RefreshCw,
-  Eye
+  RefreshCw
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { playSuccessChime } from '../services/soundFx';
@@ -43,7 +38,6 @@ export const ResumeExportModal: React.FC<ResumeExportModalProps> = ({
   language: initialLang = 'en',
 }) => {
   const [lang, setLang] = useState<'en' | 'de'>(initialLang);
-  const [themeStyle, setThemeStyle] = useState<'executive' | 'modern'>('executive');
   const [isExporting, setIsExporting] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);

@@ -13,7 +13,15 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
 import fs from 'fs';
-import { CURATED_TECH_NEWS, TechNewsArticle } from './src/services/techNewsData.js';
+import { TechNewsArticle } from './src/services/techNewsData.js';
+import {
+  DEFAULT_GEMINI_MODEL,
+  filterCuratedNews,
+  isSafeHttpUrl,
+  newsPromptTopic,
+  normalizeNewsParams,
+  sanitizeTrackerField,
+} from './server/news.js';
 
 dotenv.config();
 
@@ -72,24 +80,6 @@ function saveVisitorStats(stats: VisitorStats) {
   }
 }
 
-function isSafeHttpUrl(url: unknown): url is string {
-  if (typeof url !== 'string' || !url.trim()) return false;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
-
-const VALID_NEWS_CATEGORIES = new Set(['all', 'ai', 'cloud', 'iot', 'chips', 'security']);
-
-function sanitizeTrackerField(value: unknown, fallback: string, maxLen = 50): string {
-  if (typeof value !== 'string') return fallback;
-  const cleaned = value.replace(/[\x00-\x1F\x7F<>]/g, '').trim().slice(0, maxLen);
-  return cleaned || fallback;
-}
-
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
@@ -117,12 +107,7 @@ async function startServer() {
    */
   app.get('/api/tech-news', async (req: Request, res: Response) => {
     // Sanitize and constrain input parameters against allowlist
-    const rawCategory = typeof req.query.category === 'string' ? req.query.category.slice(0, 30) : 'all';
-    const rawQuery = typeof req.query.query === 'string' ? req.query.query.slice(0, 100) : '';
-
-    const normalizedCategory = rawCategory.replace(/[^\w-]/g, '').toLowerCase();
-    const category = VALID_NEWS_CATEGORIES.has(normalizedCategory) ? normalizedCategory : 'all';
-    const searchQuery = rawQuery.replace(/[<>{}\\]/g, '').trim();
+    const { category, query: searchQuery } = normalizeNewsParams(req.query.category, req.query.query);
 
     const apiKey = process.env.GEMINI_API_KEY;
     const isCoolingDown = Date.now() < geminiQuotaCooldownUntil;
@@ -131,20 +116,7 @@ async function startServer() {
       try {
         const ai = new GoogleGenAI({ apiKey });
         
-        let promptTopic = 'top breaking technology news today in artificial intelligence, cloud infrastructure, semiconductors, industrial IoT, or distributed systems';
-        if (searchQuery) {
-          promptTopic = `latest technology news specifically regarding "${searchQuery}"`;
-        } else if (category === 'ai') {
-          promptTopic = 'latest breaking technology news in Artificial Intelligence, LLMs, and neural agents';
-        } else if (category === 'cloud') {
-          promptTopic = 'latest technology news in Cloud Infrastructure, Kubernetes, DevOps, and high availability systems';
-        } else if (category === 'iot') {
-          promptTopic = 'latest technology news in Industrial IoT, edge computing, smart factories, and sensor telemetry';
-        } else if (category === 'chips') {
-          promptTopic = 'latest technology news in semiconductors, microelectronics, VLSI hardware, and chip manufacturing';
-        } else if (category === 'security') {
-          promptTopic = 'latest technology news in cybersecurity, zero-trust infrastructure, and network defense';
-        }
+        const promptTopic = newsPromptTopic(category, searchQuery);
 
         const prompt = `You are a real-time technology news analyst. Search Google for the ${promptTopic}.
 Return between 3 and 5 recent news articles.
@@ -166,9 +138,9 @@ Provide the response strictly as valid JSON in this exact structure:
 ]
 Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
 
-        // Use gemini-3.8-flash with googleSearch tool for real-time search grounding
+        // Gemini with the googleSearch tool for real-time search grounding (model: GEMINI_MODEL)
         const response = await ai.models.generateContent({
-          model: 'gemini-3.8-flash',
+          model: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
           contents: prompt,
           config: {
             tools: [{ googleSearch: {} }]
@@ -219,18 +191,7 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
     }
 
     // High-Fidelity Verified Fallback when API key is unconfigured or quota-limited
-    let filtered = CURATED_TECH_NEWS;
-    if (category !== 'all') {
-      filtered = CURATED_TECH_NEWS.filter(a => a.category === category);
-    }
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      filtered = filtered.filter(a => 
-        a.title.toLowerCase().includes(q) || 
-        a.summary.toLowerCase().includes(q) || 
-        a.tags.some(t => t.toLowerCase().includes(q))
-      );
-    }
+    const filtered = filterCuratedNews(category, searchQuery);
 
     return res.json({
       success: true,

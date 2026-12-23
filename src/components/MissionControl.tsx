@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ExternalLink, FolderOpen, Github, X, Activity } from 'lucide-react';
+import { FolderOpen, Github, X, Activity } from 'lucide-react';
 import { MISSION_CONTROL_UPDATED, MISSION_STATS, SERVICES, type Service, type ServiceStatus } from '../data/missionControl';
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { useModalA11y } from '../services/useModalA11y';
