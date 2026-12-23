@@ -1246,7 +1246,7 @@
       ],
       "githubUrl": null,
       "deckUrl": "decks/llm-deployment.pptx",
-      "liveUrl": ""
+      "liveUrl": "https://llm-deployment-12sk.onrender.com/ui/"
     },
     {
       "id": "nf-llm-webservice",
