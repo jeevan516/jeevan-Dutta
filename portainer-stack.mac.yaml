@@ -1,0 +1,37 @@
+# Portfolio as a Portainer stack on macOS (Docker Desktop + Portainer extension).
+# Portainer > Stacks > Add stack > name "portfolio" > Web editor: paste this file > set the environment
+# variables below in the stack's "Environment variables" section (names as in .env.example; values only
+# there, never in this file) > Deploy. Without GEMINI_API_KEY the site shows the curated tech news.
+# Windows: use portainer-stack.windows.yaml (same stack and image).
+#
+# Build the image into the local registry once (Terminal):
+#   cd ~/Projects/Porfolio && docker build -t localhost:5000/portfolio:latest . && docker push localhost:5000/portfolio:latest
+# VITE_CHAT_API_URL (chat Worker) is baked in at build time: add --build-arg VITE_CHAT_API_URL=<url> to the build.
+# No host folders are mounted (the visitor counter lives in the named volume). Project folder: /Users/jeevandutta/Projects/Porfolio
+name: portfolio
+
+services:
+  portfolio:
+    container_name: portfolio
+    image: localhost:5000/portfolio:latest
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      DEFAULT_APP_PORT: "3000"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      APP_URL: ${APP_URL:-http://127.0.0.1:4180}
+    volumes:
+      - portfolio-data:/app/data
+    ports:
+      - "127.0.0.1:4180:3000"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 384m
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+
+volumes:
+  portfolio-data:

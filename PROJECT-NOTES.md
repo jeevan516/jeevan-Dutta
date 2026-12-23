@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 23 Nov 2026_
+_Last updated: 22 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -49,7 +49,16 @@ finishes and deploys itself on every push.
    reveals, button press and arrow micro-interactions; all calm under `prefers-reduced-motion`.
    Fixed: on phones the Projects section never appeared (`Reveal` waited for 8% of a section taller
    than 12 screens); it now uses a fixed pixel margin.
-9. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+9. **Docker on the Mac (22 Dec 2026):** multi-stage `Dockerfile` (pinned `node:22.21.1-alpine`, `npm ci
+   --legacy-peer-deps`, `npm run build`, dev dependencies pruned, non-root `node` user) runs the production
+   bundle `dist/server.js` (static site + `/api/tech-news` + visitor tracker) on `HOST=0.0.0.0`. Two fixes in
+   `server.ts`: the bundled server looked for the site in `dist/dist` (it now resolves the project root from
+   `dist/`), and Vite is imported only in development, so the image needs no dev dependencies.
+   `compose.yml` binds 127.0.0.1:4180 (`PORTFOLIO_PORT` overrides), reads `.env` if present, keeps the
+   visitor counter in the `portfolio-data` volume and passes `VITE_CHAT_API_URL` as a build argument (the
+   chatbot URL is baked in at build time). `portainer-stack.mac.yaml` / `.windows.yaml` run
+   `localhost:5000/portfolio:latest` with `GEMINI_API_KEY` as a stack variable. GitHub Pages is unchanged.
+10. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -64,6 +73,7 @@ finishes and deploys itself on every push.
 | React components | 25 in `src/components/` (+ `ui/CountUp`, `ui/Reveal`, `ui/SpotlightCard`) |
 | Screenshots | 1 project so far (Batch & Stream, 4 WebP images) |
 | CI "Build & Deploy" | last 4 runs passed (31 Oct–3 Nov); first 4 failed. The 31 Oct failure was "Get Pages site failed: Not Found" (Pages not yet enabled) |
+| Docker (Mac, 22 Dec) | image `localhost:5000/portfolio:latest` 797 MB; site 200 on 127.0.0.1:4180; `npm run lint` and `npm run build` pass; `npm test` 37/38 (the one failure, a missing `decks/Jobsearch.pptx` registry entry, is already on `main`) |
 | Automated tests | none; CI checks security audit, type check and build only |
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
@@ -99,3 +109,5 @@ finishes and deploys itself on every push.
 - 23 Nov 2026: problem -> solution -> result on every project card; scroll-spy section nav, reading progress, heading rhythm and staggered reveals; fixed the Projects section staying invisible on phones.
 - 23 Nov 2026: review fixes: model-deployment solution names the served HistGradientBoosting model instead of calling it the winner; four cards whose impact is not a measurement no longer show a Result line; case rail marked lang="en" in German mode.
 - 23 Nov 2026: project tiles show a plain explanation first; problem -> solution -> result unfolds when the tile (or its "Problem & solution" button) is clicked, with an animated expand, cascading steps, a hover light sweep and a nudging hint (all off under reduced motion). Checked on 53 tiles at 1440 and 390 px.
+- 22 Dec 2026: Docker image, compose.yml (127.0.0.1:4180) and Portainer stacks for Mac and Windows; bundled server now
+  finds `dist/` and loads Vite only in development. Runs on the Mac so it can be stopped on Windows.
