@@ -811,6 +811,43 @@
       "liveUrl": null
     },
     {
+      "id": "nf-agents-project",
+      "folder": "Agents-project",
+      "title": "Northstar ops agent: cite, abstain or hand off",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-11-30",
+      "headline": "Bounded PydanticAI support agent: 7/7 labelled cases, 9/9 injected planner failures stopped safely, every citation checked against retrieved evidence",
+      "description": "Northstar operations assistant: a bounded PydanticAI agent with typed tools, cited policy retrieval, scoped memory and an outcome gate that abstains or hands off instead of guessing.",
+      "stack": [
+        "Python",
+        "PydanticAI",
+        "FastAPI",
+        "TF-IDF retrieval",
+        "llama.cpp",
+        "Docker",
+        "uv",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "label": "Supplied cases",
+          "value": "7 / 7"
+        },
+        {
+          "label": "Injected failures safe",
+          "value": "9 / 9"
+        },
+        {
+          "label": "Citation validity",
+          "value": "1.00"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/Agents-project.pptx",
+      "liveUrl": "https://jeevan516.github.io/live-demos/northstar-ops/"
+    },
+    {
       "id": "nf-building-custom-agents",
       "folder": "Building-custom-agents",
       "title": "Switchboard: custom AI agent with a safety guard",
@@ -1107,8 +1144,8 @@
       "stage": "Machine learning",
       "category": "ai-ml",
       "startDate": "2026-12-09",
-      "headline": "Local OCR + classifier + cited answers; 8/8 private letters abstained, 6/6 phishing flagged, honest synthetic evaluation",
-      "description": "Briefklar explains German official letters locally: OCR, letter type, deadline, cited answer, scam check. It abstains when it cannot support a statement, and no letter leaves the computer.",
+      "headline": "Local OCR, English translation and contact card for any German letter; cited answers for 8 official types; 6/6 phishing flagged, 0 of 768 search queries with personal data",
+      "description": "Briefklar explains any German letter locally: OCR, the whole letter in English, a contact card with validated phone, e-mail and IBAN, deadlines, cited answers for official letters and a scam check. A web search runs only when you ask and confirm de-identified words, and no letter leaves the computer.",
       "stack": [
         "Python",
         "FastAPI",
@@ -1134,7 +1171,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": "decks/letter-explainer.pptx",
+      "deckUrl": null,
       "liveUrl": null
     },
     {
@@ -1173,6 +1210,43 @@
       "githubUrl": null,
       "deckUrl": "decks/flood-early-warning.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/flood/"
+    },
+    {
+      "id": "nf-llm-webservice",
+      "folder": "llm-webservice",
+      "title": "LLM web service: cached inference and grounded RAG",
+      "stage": "Machine learning",
+      "category": "ai-ml",
+      "startDate": "2026-12-16",
+      "headline": "FastAPI over a local LLM: Redis cache hits in 8.9 ms vs 812 ms misses; climate RAG cites retrieved pages and abstains on all out-of-scope questions",
+      "description": "A local LLM served by FastAPI: streamed answers, Redis caching that survives a Redis outage, and a climate-report RAG endpoint that cites pages or abstains.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Ollama API",
+        "llama.cpp",
+        "Redis",
+        "Qdrant",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "label": "Cache hit vs miss",
+          "value": "8.9 ms / 812 ms"
+        },
+        {
+          "label": "Threshold cases",
+          "value": "6 / 6"
+        },
+        {
+          "label": "Tests on llm_app (mocked)",
+          "value": "98 (78 new)"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/llm-webservice.pptx",
+      "liveUrl": ""
     },
     {
       "id": "nf-fine-tuning-rag-project",

@@ -122,6 +122,14 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
     problem: 'Can an LLM agent route support tickets safely?',
     solution: 'A PydanticAI agent proposes ticket, owner, policy and reply; a guard with seven rules checks it against trusted data, holds critical tickets for a person and releases only approved or verified decisions.',
   },
+  'nf-agents-project': {
+    problem: 'Can a support assistant act on tickets from approved policy only, remember follow-ups and say so when no policy answers?',
+    solution: 'A bounded PydanticAI agent with six typed tools, policy retrieval with stable source IDs and checked citations, customer-scoped memory, step and tool budgets, and an outcome check in code that abstains or hands off.',
+  },
+  'nf-llm-webservice': {
+    problem: 'How do you serve a local LLM as a dependable web API and answer questions about one report without making things up?',
+    solution: 'FastAPI over a local model with a Redis cache, fully mocked tests, and a RAG endpoint over a climate report that cites the retrieved pages or answers "I don\'t know".',
+  },
   'nf-fine-tuning-small-models-and-evaluation': {
     problem: 'Does fine-tuning a small language model really make it better, and how do you check that honestly?',
     solution: 'Trained a LoRA adapter for SmolLM2-135M on CPU and compared base and adapter on held-out cases with ROUGE-L, BLEU, perplexity and an LLM judge, in a local page called Tuning Bench.',
@@ -152,7 +160,7 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'nf-letter-explainer': {
     problem: 'People need to know what a German official letter asks of them and by when, without sending a private letter to the cloud.',
-    solution: 'Local OCR, a classifier for eight letter types, rules for deadline, amount and requested documents, and answers cited from official sources behind four gates that can abstain or flag a scam.',
+    solution: 'Local OCR and English translation for any German letter, a contact card, deadline and amount rules, cited answers for eight official types behind four gates, a scam check, and a search that sends nothing personal.',
   },
   'nf-flood-early-warning': {
     problem: 'How high is the tidal Elbe around Stade now, and how high will it be in the next 6 to 24 hours?',

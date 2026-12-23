@@ -6205,5 +6205,644 @@
         ]
       }
     ]
+  },
+  "decks/Jobsearch.pptx": {
+    "file": "decks/Jobsearch.pptx",
+    "name": "Jobsearch",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "JOBSEARCH",
+        "lines": [
+          "Prepare everything,\nsend nothing alone",
+          "An AI job-application workspace with honest scores and a human approval gate",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The problem",
+          "What went wrong before",
+          "Every job showed a '98% ATS match'\nAuto-apply marked 1,040 jobs 'submitted'\nNo delivery was ever confirmed",
+          "What it does now",
+          "Scores each job against my 13 real CVs\nPicks the best CV, names the gaps\nPrepares the package, I approve and send"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Six parts",
+          "1",
+          "Fetch",
+          "Job boards and Apify actors, deduplicated; views for Today, Hamburg and aviation roles.",
+          "2",
+          "Honest match",
+          "Skills 60, role 20, level 10, language 10, against my synced Enhancv CVs only; German above B1 flagged.",
+          "3",
+          "Review agent",
+          "Four skills: fit summary, gaps, cover letter, form answers. A guard deletes claims my CVs don't support.",
+          "4",
+          "Approve → package",
+          "Letter, answers, best CV and contact email prepared; Claude makes Gmail drafts, I press Send.",
+          "5",
+          "CV layout",
+          "Sidebar template modelled on my own CV; one A4 page if it fits, else two; the badge matches the printed PDF.",
+          "6",
+          "Reminder",
+          "08:00 Telegram message through my alerting stack when jobs wait for a decision."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Measured, not claimed",
+          "484 → 256",
+          "'Strong' matches of 500 jobs before and after the honest score",
+          "0",
+          "Hardcoded 98% scores left; 0 applications sent without my approval",
+          "13 / 13",
+          "CVs whose screen page count equals the printed PDF",
+          "78 / 78",
+          "Tests: match, guard, pipeline, CV layout, security"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "THE GUARD",
+        "lines": [
+          "No invented claims",
+          "Prompt holds only CV facts\nThe ad is fenced as untrusted data\nSentences with unknown skills are removed\nSo are numbers, employers, language levels",
+          "known = cv.skills | skills_in(cv.text)\nfor sentence in answer:\n    if names_skill_not_in(known)\n       or says_german_above('B1')\n       or has_number_not_in(cv)\n       or names_org_not_in(cv, company):\n        drop(sentence)   # and log it"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Gate",
+          "Remove auto-apply; approval for every application.",
+          "2",
+          "Enhancv",
+          "Real CVs and saved jobs synced into the portal.",
+          "3",
+          "Match",
+          "Honest score and best-CV pick, fast enough for 4k jobs.",
+          "4",
+          "Agent",
+          "Four skills behind a fact guard.",
+          "5",
+          "CV",
+          "Sidebar template from my own CV, 1 page if possible."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Fake confidence",
+          "Every job was 'strong'. Fix: minimum evidence, generic words don't count.",
+          "Server froze",
+          "Scoring re-read every CV per job. Fix: prepare once, one regex pass.",
+          "3-page PDFs",
+          "Blocks jumped pages in print. Fix: break between bullets, keep a slack.",
+          "No live AI",
+          "Local model times out. Fix: honest error and Retry; key needed."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Live AI",
+          "A Gemini key so reviews answer in seconds.",
+          "Job-market add-ons",
+          "Salary and demand trends from the fetched ads.",
+          "Replies",
+          "Detect interview replies from Gmail labels.",
+          "Docker",
+          "Same image + Portainer stack as my other capstones."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "JOBSEARCH",
+        "lines": [
+          "Honest scores,\nhuman decisions",
+          "13 CVs · 4-skill review agent · fact guard · 78 / 78 tests · nothing sent automatically",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/Agents-project.pptx": {
+    "file": "decks/Agents-project.pptx",
+    "name": "Agents-project",
+    "slideCount": 12,
+    "sizeKB": 63,
+    "slides": [
+      {
+        "index": 1,
+        "title": "AGENT PROJECT · NEUEFISCHE",
+        "lines": [
+          "Cite it, abstain,\nor hand it off",
+          "Northstar operations assistant: typed tools, cited policy retrieval, scoped memory and bounded control",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Knowing when not to answer",
+          "What the brief asks for",
+          "Typed tools for ticket, customer, policy, on-call, drafts\nCitations in [source-id] form, checked against evidence\nMemory for 'the same customer' without leaking others\nStep and tool budgets, abstain or hand off when unsure",
+          "The data",
+          "6 approved policies, 7 tickets, 7 customers, 4 queues\n7 labelled evaluation cases (left unchanged)\nSeeded memory about Maya Chen's MFA lockout\nTraps: a cafeteria question, an instruction attack, an unavailable owner"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "ARCHITECTURE",
+        "lines": [
+          "The planner proposes, the gate decides",
+          "1 · Validation",
+          "Pydantic schemas and 11 relationship checks before anything runs, including memory leaks.",
+          "2 · Typed tools",
+          "Six tools, every call traced and counted against the budget before it runs.",
+          "3 · Retrieval",
+          "TF-IDF over policy paragraphs; MIN_SCORE 0.15 floor, MIN_COVERAGE 0.35 no-answer rule.",
+          "4 · Memory",
+          "Conversation turns plus durable JSON case memory, scoped per customer; policy-like notes quarantined.",
+          "5 · Planner",
+          "One PydanticAI loop: a scripted FunctionModel offline, a real model live. Same tools, same limits.",
+          "6 · Outcome gate",
+          "Checks trace, citations, handoff queue and owner availability in code. Anything unsafe: review_required."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "HOW IT RUNS",
+        "lines": [
+          "Offline by default, live when asked",
+          "Every test and the report run without a model\nLimits: 8 model steps, 6 tool calls per run\nDrafts are never sent; escalations re-check the roster\nWeb console on :8830 with trace, evidence and verdict\nDocker image in the local registry, Portainer stacks",
+          "$ uv run northstar inspect-data\n$ uv run northstar run-case checkout_incident_escalation\n$ uv run northstar evaluate\n$ uv run northstar --provider local evaluate --live\n$ uv run pytest -q\n$ uv run northstar serve      # :8830"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS · OFFLINE",
+        "lines": [
+          "Every supplied case passes all twelve checks",
+          "7/7",
+          "Supplied cases: status, tools, arguments, sources, memory, budgets",
+          "12/13",
+          "Author stress cases; the miss is a paraphrase that safely abstains",
+          "9/9",
+          "Injected planner failures stopped with a visible reason",
+          "1.00 · 1.00",
+          "Citation validity, supplied and stress"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "RETRIEVAL THRESHOLD",
+        "lines": [
+          "Similarity alone was not enough",
+          "Development set",
+          "40 queries I wrote: 25 answerable by a policy, 15 not. The supplied cases were not used for tuning.",
+          "Cosine fails",
+          "'Can I bring my dog to the workshop?' scores higher than real refund questions: one shared word.",
+          "Coverage works",
+          "Share of the request's terms found in the evidence. 0.35 sits in the only fully separating range.",
+          "Fragile",
+          "That range is 0.34 to 0.36; the instruction-attack case passes at 0.352. Evidence, not calibration."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULTS · LIVE SPARK-X2.5-1.7B",
+        "lines": [
+          "A small local model, the same gate",
+          "1/7",
+          "Supplied cases passing all checks (llama.cpp, 1.7B, thinking off)",
+          "5/13",
+          "Stress cases passing all checks",
+          "0.29",
+          "Task completion on supplied cases",
+          "0",
+          "Answered or escalated when it should not have"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "LESSONS",
+        "lines": [
+          "What the build and the runs taught",
+          "Decide in code",
+          "Handoff, citations and owner availability are checked from trusted data, not the model's claim.",
+          "One shared word",
+          "Lexical similarity rewards short off-topic queries; coverage of the request is a better no-answer rule.",
+          "Memory is context",
+          "Notes resolve 'that incident' but are never citable, and policy-like notes are quarantined.",
+          "Thinking budgets",
+          "With thinking on, the local model used 4,096 tokens before its first tool call."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Brief and data",
+          "Policies, fixtures, 7 labelled cases, the course reference.",
+          "2",
+          "Validation and tools",
+          "Schemas, relationship checks, six typed tools with a trace and budget.",
+          "3",
+          "Retrieval",
+          "TF-IDF chunks with source IDs; a dev set to choose two thresholds.",
+          "4",
+          "Agent, memory, gate",
+          "One PydanticAI loop, durable scoped memory, an outcome gate in code.",
+          "5",
+          "Evaluate and ship",
+          "Stress cases, injected failures, live run, report, web console, Docker."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Weak matches",
+          "Cosine accepted off-topic questions; added request coverage as the no-answer rule.",
+          "Local model",
+          "It thought past its token budget, then cited chunk IDs; thinking off, IDs normalised.",
+          "Honest scoring",
+          "Kept the supplied labels; documented the paraphrase miss instead of tuning for it.",
+          "Two test suites",
+          "Course and project tests share file names; switched pytest to importlib mode."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Semantic retrieval",
+          "Dense or hybrid search, same citation contract, held-out calibration.",
+          "Precise failures",
+          "Promote tool rejections such as an unavailable owner into named results.",
+          "Stronger live model",
+          "Repeat runs on a better tool-calling model and measure editing effort.",
+          "Real systems",
+          "Authenticated, audited tool APIs; drafts stay drafts until a person sends them."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "NORTHSTAR OPERATIONS ASSISTANT",
+        "lines": [
+          "Answer with evidence,\nor hand it to a person",
+          "7/7 supplied cases · 9/9 injected failures safe · citations always checked",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/llm-webservice.pptx": {
+    "file": "decks/llm-webservice.pptx",
+    "name": "llm-webservice",
+    "slideCount": 14,
+    "sizeKB": 487,
+    "slides": [
+      {
+        "index": 1,
+        "title": "LLM INFERENCE APIS · NEUEFISCHE",
+        "lines": [
+          "A local LLM,\ncached and grounded",
+          "FastAPI over a local model through Ollama, Redis caching for repeated prompts, and a climate-report RAG endpoint that cites pages or abstains",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "A model on its own is not a service",
+          "What an API layer must add",
+          "Typed, validated requests before any model call\nAsync calls so one slow generation does not block others\nClear errors: 504 on timeout, 502 on model failure\nNo wasted compute on repeated identical prompts",
+          "What a RAG answer must add",
+          "Evidence from the supplied document, with page labels\nA relevance threshold, because nearest neighbours always exist\nAbstain instead of guessing when evidence is missing\nRetrieved text treated as evidence, never as instructions"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "DATA AND MODELS",
+        "lines": [
+          "One PDF, two local models",
+          "Document",
+          "Understanding Climate Change: 33 pages, split into 173 chunks of 500 characters with 80 overlap; page metadata kept.",
+          "Embeddings",
+          "mxbai-embed-large, 1024 dimensions, cosine distance in Qdrant.",
+          "Generation",
+          "Course default qwen3.5:2b. This Mac has no Ollama, so it ran Spark-X2.5 1.7B on llama.cpp.",
+          "Bridge",
+          "tools/ollama_bridge.py speaks the Ollama API on :11434 and forwards to llama.cpp, with token streaming.",
+          "Cache",
+          "Redis, key = SHA-256 of model, temperature, max tokens, prompt and reasoning flag; TTL 3600 s.",
+          "Thinking off",
+          "reasoning=False, passed on as enable_thinking=false, so the token budget goes to the answer."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "ARCHITECTURE",
+        "lines": [
+          "Two request paths, every boundary replaceable",
+          "1 · Validate",
+          "Pydantic: prompt 1-8000 characters, question 1-2000, temperature 0-2, max tokens 1-4096.",
+          "2 · Cache",
+          "Redis GET with a 1 s deadline. Hit: return. Down: log and go on (X-Cache: BYPASS).",
+          "3 · Generate",
+          "OllamaLLM.ainvoke or astream; empty output is a 502 and never cached.",
+          "4 · Retrieve",
+          "Qdrant cosine search, k=5, score >= 0.60, scores kept; one retry on a dropped connection.",
+          "5 · Ground",
+          "Prompt with [page-N] labels; answer must cite retrieved pages or it becomes the abstention.",
+          "6 · Serve",
+          "FastAPI: /generate, /generate/stream, /climate-change, /health, web UI at /ui/."
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW IT RUNS",
+        "lines": [
+          "From uv to a Portainer stack",
+          "Local models: Ollama, or llama.cpp plus the bridge script\nRedis and Qdrant in Docker, localhost ports only\nDev: index the PDF once, then uvicorn on :8841\nDocker: same image as Portainer stack llm-webservice on :8840\n168 tests run without any model or network",
+          "# dev, on the host\n$ ./scripts/local-models.sh\n$ docker compose up -d redis qdrant\n$ uv run python -m llm_app.index\n$ uv run uvicorn \\\n    llm_app.fastapi_llms:app \\\n    --port 8841   # /ui/ on :8841\n# Docker: build + push, Portainer stack\n$ open http://127.0.0.1:8840/ui/"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "RESULTS · CACHING",
+        "lines": [
+          "A repeated prompt skips the model",
+          "812 ms",
+          "Median cache miss on /generate (3 prompts, 671-1,020 ms)",
+          "8.9 ms",
+          "Median cache hit for the same prompts, about 90x faster",
+          "881 ms",
+          "First streamed token on a miss in the web UI",
+          "BYPASS",
+          "Redis down or slow: the answer still comes back, uncached"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULTS · GROUNDED ANSWERS",
+        "lines": [
+          "Cite the report or say I don't know",
+          "6 / 6",
+          "Labelled questions behave right at threshold 0.60",
+          "0.709 vs 0.435",
+          "Lowest in-scope top score vs highest out-of-scope",
+          "page-3, page-4",
+          "Sea-level answer cites retrieved pages",
+          "0 chunks",
+          "World Cup and Bitcoin questions: abstained, model never called"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "WEB UI",
+        "lines": [
+          "Prompt, stream, see the cache",
+          "UI end to end on the loaded Docker stack: desktop with session stats; phone while a cache miss streams"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "CLIMATE Q&A",
+        "lines": [
+          "Sources with scores, and a clear abstention",
+          "UI end to end on the loaded Docker stack: grounded answer with citation chips and source cards; abstention"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "TESTING",
+        "lines": [
+          "Every boundary mocked, every failure named",
+          "Cache",
+          "Hit skips the model; miss stores; Redis read or write failure still answers; empty never cached.",
+          "Streaming",
+          "Token events, cache on completion, 502 and 504 as error events, validation before streaming.",
+          "RAG",
+          "Grounded answer with sources; no chunks means no model call; six unsupported answers abstain.",
+          "Failures",
+          "Missing index 503, Qdrant down 502, timeouts 504, one retry on a dropped connection."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Lessons 01-03",
+          "Traced a request, ran the cache by hand, read and ran the supplied tests.",
+          "2",
+          "Notebook",
+          "Completed the starter notebook: pages, chunks, Qdrant index, retrieval, grounded answer.",
+          "3",
+          "Service",
+          "RAG helpers, /climate-change, citation check, lifespan cleanup, tests.",
+          "4",
+          "Extras",
+          "Streaming endpoint, cache headers, health, threshold calibration, web UI.",
+          "5",
+          "Deploy",
+          "Dockerfile, compose, Portainer stacks; image pushed and stack running on :8840."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "No Ollama",
+          "Only llama.cpp on this Mac: wrote an Ollama-compatible bridge instead of changing the code.",
+          "Loaded Docker",
+          "With ~50 containers, Qdrant calls took seconds and once dropped: added one retry.",
+          "Hidden UI states",
+          "CSS display rules overrode [hidden], so the abstention box showed on grounded answers.",
+          "Notebook test",
+          "Top-level await broke the notebook config test; moved the await to its own cell."
+        ]
+      },
+      {
+        "index": 13,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Cache RAG answers",
+          "Key on question, model, threshold and index fingerprint.",
+          "Semantic check",
+          "Entailment or an LLM judge per cited sentence, to catch reversed claims.",
+          "Real qwen3.5:2b",
+          "Run the course model on Ollama and compare with Spark-X2.5.",
+          "Access control",
+          "Authentication and rate limits before leaving localhost."
+        ]
+      },
+      {
+        "index": 14,
+        "title": "LLM WEB SERVICE",
+        "lines": [
+          "Fast when it can, honest when it must",
+          "Cache hit 8.9 ms vs miss 812 ms · 6/6 threshold cases · abstains on out-of-scope questions",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
+  },
+  "decks/MCP.pptx": {
+    "file": "decks/MCP.pptx",
+    "name": "MCP",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MODEL CONTEXT PROTOCOL",
+        "lines": [
+          "How agents find\nand call tools",
+          "Building and testing an MCP server and client with the official Python SDK",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "The project",
+          "The problem",
+          "Every agent wired tools in its own way\nMCP: one protocol between host, client and server\nTools, resources and prompts, over JSON-RPC",
+          "The setup",
+          "A local 'Northstar operations' server\n1 tool, 1 resource, 1 prompt\n3 tickets, 3 policies, 3 systems as fixtures"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Four notebooks",
+          "1",
+          "Architecture",
+          "Host, client and server roles; the JSON-RPC messages behind one tool call; protocol errors vs tool errors.",
+          "2",
+          "Server",
+          "Decorated Python functions become a tool, a resource and a prompt with generated JSON schemas.",
+          "3",
+          "Client",
+          "A real stdio client launches the server, lists every primitive and calls them.",
+          "4",
+          "Security",
+          "stdio vs Streamable HTTP, OAuth for remote servers, and the controls for each risk."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "What the exercises showed",
+          "2 sources",
+          "No ticket id: the SDK's schema check. MCP-9999: the tool itself",
+          "3 / 3",
+          "Results passed to the model as text, failures included, no fake plan",
+          "4 boundaries",
+          "Remote incident tool reviewed: server trust, scopes, tool output, approval",
+          "5 / 5",
+          "Repository tests pass; all 4 notebooks execute without errors"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW A HOST HANDS RESULTS TO THE MODEL",
+        "lines": [
+          "result_for_model",
+          "Success: the structured content as JSON text\nTool error: 'Tool error: ' plus the message\nNever raises for a failed tool call\nThe model sees failures and can say so",
+          "async def result_for_model(client, name, args):\n    result = await client.call_tool(name, args)\n    if result.is_error:\n        msg = ' '.join(c.text for c in\n                       result.content)\n        return f'Tool error: {msg}'\n    return json.dumps(\n        result.structured_content)"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Protocol",
+          "Roles, primitives and the JSON-RPC exchange.",
+          "2",
+          "Server",
+          "Tool, resource and prompt from Python functions.",
+          "3",
+          "Client",
+          "stdio client: discover, read, call, handle errors.",
+          "4",
+          "Security",
+          "Transports, OAuth scopes, injection, approval."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Two kinds of error",
+          "Schema errors and tool errors look alike. Fix: read the message to see which layer raised it.",
+          "Errors as data",
+          "A failed call must still reach the model. Fix: return 'Tool error: ...' text, not an exception.",
+          "Trusting output",
+          "A tool result can carry instructions. Fix: treat it as data and keep tokens out of the model's context."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Streamable HTTP",
+          "Serve Northstar over HTTP with OAuth scopes.",
+          "Real backends",
+          "Replace the JSON fixtures with a ticket API.",
+          "Approval in the host",
+          "Pause on requires_human_approval before acting.",
+          "Reuse",
+          "Same pattern as my rag-lab MCP server on :8011."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "MODEL CONTEXT PROTOCOL",
+        "lines": [
+          "Discover, describe,\ninvoke, secure",
+          "1 tool · 1 resource · 1 prompt · 3 exercises solved · 5 / 5 tests",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
