@@ -1442,8 +1442,8 @@
   "decks/electricity-hours.pptx": {
     "file": "decks/electricity-hours.pptx",
     "name": "electricity-hours",
-    "slideCount": 27,
-    "sizeKB": 2973,
+    "slideCount": 29,
+    "sizeKB": 4305,
     "slides": [
       {
         "index": 1,
@@ -1597,6 +1597,22 @@
       },
       {
         "index": 17,
+        "title": "FUEL ON A STREET MAP",
+        "lines": [
+          "Every station as a price pin, one click to the route",
+          "OpenStreetMap tiles · pins coloured cheap to dear, closed stations struck through · popup: address, distance, direction, Google Maps route"
+        ]
+      },
+      {
+        "index": 18,
+        "title": "FIVE COUNTRIES, YOUR REAL LOCATION",
+        "lines": [
+          "Address, distance and a route for every station",
+          "Germany, Austria, France, Italy, Spain · each row: address, km + direction, Route ↗ · location fixes worse than 2 km are not used"
+        ]
+      },
+      {
+        "index": 19,
         "title": "WHEN IS FUEL CHEAPEST?",
         "lines": [
           "A best time to fuel, with the saving",
@@ -1604,7 +1620,7 @@
         ]
       },
       {
-        "index": 18,
+        "index": 20,
         "title": "FUEL TYPE AND PRICE CLARITY",
         "lines": [
           "E10 is not Diesel: the result now says so",
@@ -1612,7 +1628,7 @@
         ]
       },
       {
-        "index": 19,
+        "index": 21,
         "title": "UI AUDIT",
         "lines": [
           "Overlaps found with long German names, fixed",
@@ -1620,7 +1636,7 @@
         ]
       },
       {
-        "index": 20,
+        "index": 22,
         "title": "ONE LOCATION BAR",
         "lines": [
           "Type-ahead address search or use my location",
@@ -1628,7 +1644,7 @@
         ]
       },
       {
-        "index": 21,
+        "index": 23,
         "title": "DRIFT",
         "lines": [
           "Is today still like the training data?",
@@ -1642,7 +1658,7 @@
         ]
       },
       {
-        "index": 22,
+        "index": 24,
         "title": "PUBLIC DEMO",
         "lines": [
           "The real UI on a snapshot, on GitHub Pages",
@@ -1651,16 +1667,16 @@
         ]
       },
       {
-        "index": 23,
+        "index": 25,
         "title": "TRY IT",
         "lines": [
           "One command, every port on 127.0.0.1",
-          "UI and API on 127.0.0.1:8821, docs at /docs\nThe collector trains and forecasts by itself\nBacktest logged to MLflow\n145 tests, SQLite and PostgreSQL; rate limits, request ids, circuit breaker\nAssistant input cleaned of control and zero-width characters; docs excerpts labelled untrusted",
+          "UI and API on 127.0.0.1:8821, docs at /docs\nThe collector trains and forecasts by itself\nBacktest logged to MLflow\n166 tests, SQLite and PostgreSQL; rate limits, request ids, circuit breaker\nAssistant input cleaned of control and zero-width characters; docs excerpts labelled untrusted",
           "$ docker compose up -d --build\n$ open http://127.0.0.1:8821\n$ curl '127.0.0.1:8821/appliance?kwh=40&hours=4'\n$ curl 127.0.0.1:8821/forecast/tomorrow\n$ uv run ehours backtest --weeks 16"
         ]
       },
       {
-        "index": 24,
+        "index": 26,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -1674,7 +1690,7 @@
         ]
       },
       {
-        "index": 25,
+        "index": 27,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -1688,7 +1704,7 @@
         ]
       },
       {
-        "index": 26,
+        "index": 28,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -1702,11 +1718,11 @@
         ]
       },
       {
-        "index": 27,
+        "index": 29,
         "title": "ELECTRICITY AND FUEL",
         "lines": [
           "Wait for the sun",
-          "27 % lower error than 'same as today' · right 3 hours on 73 % of days · €4 per car charge · public demo · 145 tests",
+          "27 % lower error than 'same as today' · right 3 hours on 73 % of days · €4 per car charge · public demo · 166 tests",
           "Thank you · Questions?"
         ]
       }
@@ -3636,8 +3652,8 @@
   "decks/rail-delay-copilot.pptx": {
     "file": "decks/rail-delay-copilot.pptx",
     "name": "rail-delay-copilot",
-    "slideCount": 24,
-    "sizeKB": 8908,
+    "slideCount": 26,
+    "sizeKB": 9050,
     "slides": [
       {
         "index": 1,
@@ -3751,6 +3767,14 @@
       },
       {
         "index": 12,
+        "title": "OPEN IN MAPS",
+        "lines": [
+          "Every way to the station opens as a route",
+          "Walk, bike, bus or car to the platform · each option links to Google Maps from where you are to the station, in that travel mode"
+        ]
+      },
+      {
+        "index": 13,
         "title": "DELAY MODEL",
         "lines": [
           "Does it beat the delay on the board?",
@@ -3759,7 +3783,7 @@
         ]
       },
       {
-        "index": 13,
+        "index": 14,
         "title": "DELAY MODEL",
         "lines": [
           "More stations, regions, and an honest scope",
@@ -3768,7 +3792,7 @@
         ]
       },
       {
-        "index": 14,
+        "index": 15,
         "title": "MODEL & COPILOT",
         "lines": [
           "Forecast vs actual, drift, cited copilot",
@@ -3776,7 +3800,15 @@
         ]
       },
       {
-        "index": 15,
+        "index": 16,
+        "title": "PREDICT IN ONE CLICK",
+        "lines": [
+          "The model tab works from the first click",
+          "Starts on Stade, the first watched station · 'Predicting…' while it runs · hints explain what to pick · model lgbm-202612231747"
+        ]
+      },
+      {
+        "index": 17,
         "title": "COPILOT + MLOPS",
         "lines": [
           "Tools, sources, pipeline, drift, retention",
@@ -3790,7 +3822,7 @@
         ]
       },
       {
-        "index": 16,
+        "index": 18,
         "title": "WEB UI",
         "lines": [
           "Dark mode, and a station added from the search",
@@ -3798,12 +3830,12 @@
         ]
       },
       {
-        "index": 17,
+        "index": 19,
         "title": "RELIABILITY",
         "lines": [
           "A crash, and a collector that no longer hangs",
           "16 Dec incident",
-          "Postgres went into crash recovery; the collector loop waited on a dead connection for 2.5 hours. The Postgres container is capped at 512 MB.",
+          "Demo export loaded /predict; Postgres (512 MB) lost backends at 16:32, 16:45 UTC. Collector hung 2 h 23 min: no DB timeout.",
           "Fail fast",
           "connect_timeout 10 s, TCP keepalives (idle 30 s, every 10 s, 3 probes), tcp_user_timeout 60 s.",
           "Statement limits",
@@ -3812,7 +3844,7 @@
         ]
       },
       {
-        "index": 18,
+        "index": 20,
         "title": "PUBLIC DEMO",
         "lines": [
           "A recorded demo of the real UI on GitHub Pages",
@@ -3821,7 +3853,7 @@
         ]
       },
       {
-        "index": 19,
+        "index": 21,
         "title": "ENGINEERING",
         "lines": [
           "Built like my other services",
@@ -3835,7 +3867,7 @@
         ]
       },
       {
-        "index": 20,
+        "index": 22,
         "title": "TRY IT",
         "lines": [
           "One command, every port on 127.0.0.1",
@@ -3844,7 +3876,7 @@
         ]
       },
       {
-        "index": 21,
+        "index": 23,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -3858,7 +3890,7 @@
         ]
       },
       {
-        "index": 22,
+        "index": 24,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -3872,7 +3904,7 @@
         ]
       },
       {
-        "index": 23,
+        "index": 25,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -3886,7 +3918,7 @@
         ]
       },
       {
-        "index": 24,
+        "index": 26,
         "title": "RAIL DELAY COPILOT",
         "lines": [
           "Know before you run",
