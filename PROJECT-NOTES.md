@@ -115,3 +115,4 @@ finishes and deploys itself on every push.
 - 23 Dec 2026: journey refreshed from the hub (llm-webservice now has My documents; Letter Explainer deck with the new-skills slides).
 - 23 Dec 2026 (PR #83 merged; this PR): llm-deployment added to the bootcamp journey (38 projects exported) with its case line and deck.
 - 23 Dec 2026 (PR #85): llm-deployment deck and outline refreshed after its stack moved to port 8831.
+- 23 Dec 2026: llm-deployment deck refreshed after its UI redesign (outline in decks.generated.json); lint, 38 tests and build pass.
