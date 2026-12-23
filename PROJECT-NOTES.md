@@ -122,3 +122,4 @@ finishes and deploys itself on every push.
 - 23 Dec 2026: Jobsearch deck refreshed (127, then 184 tests, separate blocks); llm-deployment card links to the live Render site; es-toolkit updated for GHSA-mc5p-3gj7-h877 so the security audit passes.
 - 23 Dec 2026: Jobsearch deck refreshed again (188 tests: no made-up salaries, Prepare labels).
 - 23 Dec 2026: Jobsearch deck refreshed (191 tests: CV preview fix).
+- 23 Dec 2026: Jobsearch deck refreshed (195 tests: local fonts, answer cleanup).
