@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 22 Dec 2026_
+_Last updated: 23 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -73,8 +73,8 @@ finishes and deploys itself on every push.
 | React components | 25 in `src/components/` (+ `ui/CountUp`, `ui/Reveal`, `ui/SpotlightCard`) |
 | Screenshots | 1 project so far (Batch & Stream, 4 WebP images) |
 | CI "Build & Deploy" | last 4 runs passed (31 Oct–3 Nov); first 4 failed. The 31 Oct failure was "Get Pages site failed: Not Found" (Pages not yet enabled) |
-| Docker (Mac, 22 Dec) | image `localhost:5000/portfolio:latest` 797 MB; site 200 on 127.0.0.1:4180; `npm run lint` and `npm run build` pass; `npm test` 37/38 (the one failure, a missing `decks/Jobsearch.pptx` registry entry, is already on `main`) |
-| Automated tests | none; CI checks security audit, type check and build only |
+| Docker (Mac, 22 Dec) | image `localhost:5000/portfolio:latest` 797 MB; site 200 on 127.0.0.1:4180; `npm run lint` and `npm run build` pass; `npm test` 37/38 at the time; fixed in PR #81 (38/38) |
+| Automated tests | `npm test` (vitest, `tests/portfolioIntegrity.test.ts`): 38/38 pass on 22 Dec after PR #81 (journey entries, case lines and deck registry for every exported project) |
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
 
@@ -111,3 +111,5 @@ finishes and deploys itself on every push.
 - 23 Nov 2026: project tiles show a plain explanation first; problem -> solution -> result unfolds when the tile (or its "Problem & solution" button) is clicked, with an animated expand, cascading steps, a hover light sweep and a nudging hint (all off under reduced motion). Checked on 53 tiles at 1440 and 390 px.
 - 22 Dec 2026: Docker image, compose.yml (127.0.0.1:4180) and Portainer stacks for Mac and Windows; bundled server now
   finds `dist/` and loads Vite only in development. Runs on the Mac so it can be stopped on Windows.
+- 22 Dec 2026 (PR #81): Agents-project (Northstar ops assistant) and llm-webservice added to the bootcamp journey (37 projects exported), case lines for both, Letter Explainer's new skills in its case, and the decks of Jobsearch, MCP, Agents-project and llm-webservice registered; `npm test` 38/38.
+- 23 Dec 2026: journey refreshed from the hub (llm-webservice now has My documents; Letter Explainer deck with the new-skills slides).
