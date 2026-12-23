@@ -6262,8 +6262,8 @@
           "Hardcoded 98% scores left; 0 applications sent without my approval",
           "13 / 13",
           "CVs whose screen page count equals the printed PDF",
-          "127 / 127",
-          "Tests: match, guard, pipeline, CV templates and projects, security, job sources"
+          "184 / 184",
+          "Tests: match, guard, CV templates, profile facts, blocks, sources"
         ]
       },
       {
@@ -6332,7 +6332,7 @@
         "title": "JOBSEARCH",
         "lines": [
           "Honest scores,\nhuman decisions",
-          "13 CVs · 4-skill review agent · fact guard · 127 / 127 tests · nothing sent automatically",
+          "13 CVs · 4-skill review agent · fact guard · 184 / 184 tests · nothing sent automatically",
           "Thank you · Questions?"
         ]
       }
