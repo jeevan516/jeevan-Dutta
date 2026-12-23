@@ -807,7 +807,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mlops-project",
-      "deckUrl": null,
+      "deckUrl": "decks/mlops-project.pptx",
       "liveUrl": null
     },
     {
@@ -954,7 +954,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/fine-tuning-with-rag-strategy.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/strategy-lab/"
     },
     {
@@ -1060,7 +1060,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/rag-pipeline-project",
-      "deckUrl": null,
+      "deckUrl": "decks/rag-pipeline-project.pptx",
       "liveUrl": null
     },
     {
@@ -1171,7 +1171,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/letter-explainer.pptx",
       "liveUrl": null
     },
     {
