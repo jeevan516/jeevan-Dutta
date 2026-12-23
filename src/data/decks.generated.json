@@ -6844,5 +6844,182 @@
         ]
       }
     ]
+  },
+  "decks/llm-deployment.pptx": {
+    "file": "decks/llm-deployment.pptx",
+    "name": "llm-deployment",
+    "slideCount": 12,
+    "sizeKB": 63,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MLOPS & DEPLOYMENT · NEUEFISCHE",
+        "lines": [
+          "One container,\nany LLM provider",
+          "An async LLM API packaged in Docker with health checks, bounded concurrency, an exact-match cache and a cost estimate on every answer",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "Running locally is not the same as deployed",
+          "What a container must promise",
+          "One port, published only on localhost\nSettings and secrets from the environment, never the image\nA health check that is cheap and frequent\nA readiness route that shows the real configuration",
+          "What operations must answer",
+          "How long the first request waits after idle\nIs it an outage or a failing provider?\nDo more replicas help, or only cost more?\nWhat does a month of traffic cost?"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Supplied service, plus three additions",
+          "Service",
+          "FastAPI: /generate, /health, /ready. Semaphore of 4 upstream calls, 30 s deadline including queue time.",
+          "Cache",
+          "Exact-match TTL cache: key = SHA-256 of model, temperature, max tokens and prompt; 300 s, 1,024 entries.",
+          "Cost",
+          "Every answer reports tokens and an estimate from configured per-million prices; hits cost 0.",
+          "New · local provider",
+          "Any OpenAI-compatible server on the host, no key: thinking off, reply-in-your-language rule.",
+          "New · browser UI",
+          "/ui/ on the JD design system: status, prompt form, cache, latency, tokens, cost, session table.",
+          "New · Portainer",
+          "Mac and Windows stacks on port 8850, free on both machines; read-only, no capabilities, 256 MB."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "HOW IT RUNS",
+        "lines": [
+          "Same image, different environment",
+          "Lessons: dry run on port 8000, no key needed\nMODEL_PROVIDER switches provider at runtime, no rebuild\nLoad probe reports successful requests next to speed\nPortainer stack llm-deployment on :8850\n84 tests run without any provider",
+          "$ MODEL_PROVIDER=dry docker compose \\\n    up --build --wait\n$ curl 127.0.0.1:8000/ready\n$ uv run python scripts/load_test.py \\\n    --requests 30 --concurrency 6\n# Portainer (Mac / Windows):\n$ docker build -t localhost:5000/llm-deployment .\n$ open http://127.0.0.1:8850/ui/"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS · CONTAINER CONTRACT",
+        "lines": [
+          "Healthy in seconds, configured at runtime",
+          "27.4 s",
+          "Image build until healthy (image 514 MB)",
+          "0.66 → 0.10 ms",
+          "Dry /generate: cache miss, then hit for the same prompt",
+          "0.86–1.13 s",
+          "Local cold start: stop, start, until /health answers (3 runs)",
+          "422",
+          "Whitespace-only prompt rejected before the handler runs"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "RESULTS · FAILURE DIAGNOSIS",
+        "lines": [
+          "Same error rate, different evidence",
+          "0 / 30",
+          "Outage: no successful request, yet 808 rps and p95 3.7 ms",
+          "502",
+          "Invalid Groq key: /health and /ready 200, /generate 502",
+          "162 ms",
+          "p95 with the bad key: each failure is a round trip to Groq (401)",
+          "410–759 rps",
+          "Healthy dry baseline, 30 / 30 successful, p95 7.7–29.5 ms"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULTS · LIVE AND COST",
+        "lines": [
+          "A local model behind the same contract",
+          "671 ms",
+          "Live English answer, spark-x2.5-1.7b on llama.cpp",
+          "German",
+          "A German prompt answered in German (1,058 ms)",
+          "p95 11.1 s",
+          "Live load 30 req: identical in-flight misses are not merged",
+          "$0.10",
+          "Month: 2,000 requests, 80% hits, $1 / $3 per M tokens"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "TESTING AND CHECKS",
+        "lines": [
+          "Every claim checked twice",
+          "Unit tests",
+          "84 passed: 78 supplied plus 6 new for the local provider, its request payload, language rule and UI.",
+          "Lint",
+          "ruff, ruff format, rumdl and ty all clean.",
+          "Stacks",
+          "Mac stack healthy with a live answer in 516 ms; Windows file tried on the Mac in dry mode.",
+          "UI",
+          "1440 and 390 px, light and dark: miss 579 ms then hit 0.2 ms, 422 shown as text, no overflow."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Read",
+          "Four lessons and the supplied service; ran the 78 supplied tests.",
+          "2",
+          "Extend",
+          "Local OpenAI-compatible provider, browser UI, configurable host port.",
+          "3",
+          "Run",
+          "Every lesson in Docker: contract, cold start, load, outage, bad key, cache, cost.",
+          "4",
+          "Ship",
+          "Mac and Windows Portainer stacks on 8850; registry image; Mac stack live.",
+          "5",
+          "Document",
+          "Results log, README section, project notes, this deck."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "No provider key",
+          "Added a local provider so live answers need no account or money.",
+          "Thinking model",
+          "Spark-X2.5 spent all 400 tokens reasoning: turned thinking off in the request.",
+          "Read-only stack",
+          "uv run needed a writable cache: start uvicorn from the venv instead.",
+          "Hidden .env",
+          "Compose filled the stack from the lesson .env (groq); Portainer has none."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Render",
+          "Deploy the dry service and measure the real cold start after 15 idle minutes.",
+          "Merge misses",
+          "One provider call per cache key in flight, to cut the live p95.",
+          "Shared cache",
+          "Redis so replicas keep one hit rate; API key and rate limit on /generate.",
+          "Windows live",
+          "Run the Windows stack against Ollama (untested) and record its numbers."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "LLM DEPLOYMENT",
+        "lines": [
+          "Same container, honest numbers",
+          "Cold start ~1 s locally · outage vs bad key told apart · live local answers in ~0.7 s · $0.10 a month estimate",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }

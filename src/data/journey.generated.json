@@ -1212,6 +1212,43 @@
       "liveUrl": "https://jeevan516.github.io/live-demos/flood/"
     },
     {
+      "id": "nf-llm-deployment",
+      "folder": "llm-deployment",
+      "title": "Containerized LLM deployment",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-16",
+      "headline": "LLM API in Docker: cold start ~1 s, outage and failing provider told apart under load, live local answers in 671 ms, $0.10/month cost estimate",
+      "description": "An async LLM API in Docker with health and readiness checks, bounded concurrency, an exact-match cache and a cost estimate on every answer; runs keyless against a local model.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Docker",
+        "Render",
+        "llama.cpp",
+        "pytest",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "Local cold start",
+          "value": "0.86–1.13 s"
+        },
+        {
+          "label": "Cache miss vs hit (dry)",
+          "value": "0.66 / 0.10 ms"
+        },
+        {
+          "label": "Tests",
+          "value": "84"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/llm-deployment.pptx",
+      "liveUrl": ""
+    },
+    {
       "id": "nf-llm-webservice",
       "folder": "llm-webservice",
       "title": "LLM web service: cached inference and grounded RAG",
