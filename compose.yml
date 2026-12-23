@@ -1,0 +1,35 @@
+# Portfolio in Docker (Mac or Windows, Docker Desktop).
+#   docker compose -p portfolio up -d --build      -> http://127.0.0.1:4180/
+# Secrets: GEMINI_API_KEY (live tech news; without it the curated news is shown) in .env next to this file.
+# VITE_CHAT_API_URL (optional chat Worker URL) is read from .env at BUILD time and baked into the site.
+name: portfolio
+
+services:
+  portfolio:
+    container_name: portfolio
+    build:
+      context: .
+      args:
+        VITE_CHAT_API_URL: ${VITE_CHAT_API_URL:-}
+    image: localhost:5000/portfolio:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      DEFAULT_APP_PORT: "3000"
+    volumes:
+      - portfolio-data:/app/data
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-4180}:3000"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 384m
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "3"}
+
+volumes:
+  portfolio-data:

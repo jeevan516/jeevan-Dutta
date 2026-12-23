@@ -8,7 +8,6 @@
  */
 
 import express, { Request, Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -20,6 +19,8 @@ dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+// Project root: the folder of server.ts (dev), or the parent of dist/ when running the bundled dist/server.js.
+const ROOT_DIR = path.basename(__dirname) === 'dist' ? path.dirname(__dirname) : __dirname;
 
 let geminiQuotaCooldownUntil = 0;
 
@@ -37,7 +38,7 @@ interface VisitorStats {
   }>;
 }
 
-const STATS_FILE = path.resolve(__dirname, 'data', 'visitor-stats.json');
+const STATS_FILE = path.resolve(ROOT_DIR, 'data', 'visitor-stats.json');
 
 function getVisitorStats(): VisitorStats {
   try {
@@ -333,7 +334,7 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
       const resMain = await execFileAsync(
         'git',
         ['-c', `http.https://github.com/.extraheader=${authHeader}`, 'push', repoUrl, 'main'],
-        { cwd: __dirname, env: gitEnv }
+        { cwd: ROOT_DIR, env: gitEnv }
       );
 
       let resGhPages = { stdout: '', stderr: '' };
@@ -341,7 +342,7 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
         resGhPages = await execFileAsync(
           'git',
           ['-c', `http.https://github.com/.extraheader=${authHeader}`, 'push', repoUrl, 'gh-pages'],
-          { cwd: __dirname, env: gitEnv }
+          { cwd: ROOT_DIR, env: gitEnv }
         );
       } catch (ghPagesErr: any) {
         console.warn('gh-pages push notice:', scrubSecrets(ghPagesErr?.message || ''));
@@ -364,11 +365,13 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
 
   // Mount Vite in development or static in production
   if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.resolve(__dirname, 'dist')));
+    app.use(express.static(path.resolve(ROOT_DIR, 'dist')));
     app.get('*', (req, res) => {
-      res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
+      res.sendFile(path.resolve(ROOT_DIR, 'dist', 'index.html'));
     });
   } else {
+    // Loaded only in development: production images ship without Vite
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa'

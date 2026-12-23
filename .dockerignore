@@ -1,0 +1,19 @@
+# Never send secrets or local builds into the image
+.git
+.github
+.claude
+node_modules
+dist
+coverage
+.env*
+!.env.example
+auth_credentials.json
+presentation
+docs
+tests
+chat-worker/node_modules
+*.log
+.DS_Store
+Dockerfile
+compose.yml
+portainer-stack*.yaml
