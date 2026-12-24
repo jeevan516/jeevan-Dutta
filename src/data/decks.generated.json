@@ -3653,7 +3653,7 @@
     "file": "decks/rail-delay-copilot.pptx",
     "name": "rail-delay-copilot",
     "slideCount": 26,
-    "sizeKB": 9050,
+    "sizeKB": 9049,
     "slides": [
       {
         "index": 1,
@@ -3899,7 +3899,7 @@
           "Big timetable",
           "2.7 GB of stop times: streamed and filtered to 10,284 rows in about 4 minutes.",
           "Hung collector",
-          "Postgres crash recovery on 16 Dec: the loop waited 2.5 h on a dead connection; timeouts and keepalives fixed it.",
+          "16 Dec: the loop waited 2.5 h on a dead connection; timeouts fixed it. Since 24 Dec /healthz turns 503 and pages.",
           "All of Germany"
         ]
       },
@@ -3922,7 +3922,7 @@
         "title": "RAIL DELAY COPILOT",
         "lines": [
           "Know before you run",
-          "7 sources · 53 stations · delay model · copilot with sources · public demo · 184 tests",
+          "7 sources · 53 stations · delay model · copilot with sources · public demo · 188 tests",
           "Thank you · Questions?"
         ]
       }
@@ -5585,8 +5585,8 @@
   "decks/flood-early-warning.pptx": {
     "file": "decks/flood-early-warning.pptx",
     "name": "flood-early-warning",
-    "slideCount": 17,
-    "sizeKB": 776,
+    "slideCount": 18,
+    "sizeKB": 779,
     "slides": [
       {
         "index": 1,
@@ -5684,6 +5684,20 @@
       },
       {
         "index": 10,
+        "title": "WEATHER HISTORY · 24 DEC 2026",
+        "lines": [
+          "Storing the surge drivers for the forecast",
+          "2,221 h",
+          "of wind, pressure and rain per point, back to 23 Sep",
+          "2 points",
+          "Cuxhaven at the sea, where the surge builds, and Stadersand at Stade",
+          "Hourly",
+          "only the missing hours are fetched; forecast hours are never stored as history",
+          "Never blocks"
+        ]
+      },
+      {
+        "index": 11,
         "title": "WEATHER AND THEMES",
         "lines": [
           "Open-Meteo card, light and dark, reduced motion",
@@ -5691,7 +5705,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 12,
         "title": "LIGHT THEME",
         "lines": [
           "Same page, light theme",
@@ -5699,7 +5713,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 13,
         "title": "OPERATIONS",
         "lines": [
           "Monitored and hardened like the other projects",
@@ -5713,13 +5727,13 @@
         ]
       },
       {
-        "index": 13,
+        "index": 14,
         "title": "QUALITY",
         "lines": [
           "Tested on both sides of the API",
-          "27",
-          "pytest tests: collector, API, despike, tide detection, ruff clean",
-          "19",
+          "35",
+          "pytest tests: collector, weather history, API, despike, tide detection, ruff clean",
+          "46",
           "vitest tests for the UI, plus a WCAG contrast script in CI",
           "13",
           "gauges collected every 5 minutes, about 31 days of history",
@@ -5727,7 +5741,7 @@
         ]
       },
       {
-        "index": 14,
+        "index": 15,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -5741,7 +5755,7 @@
         ]
       },
       {
-        "index": 15,
+        "index": 16,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -5755,12 +5769,12 @@
         ]
       },
       {
-        "index": 16,
+        "index": 17,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
           "Forecast model",
-          "Step 2, planned for February 2027: tide is predictable, the surge residual is the target.",
+          "Step 2, planned for February 2027: harmonic tide baseline plus a surge-residual model on the stored wind and pressure.",
           "Longer history",
           "Wait for a full storm-surge season before trusting a model.",
           "Germany-wide",
@@ -5769,11 +5783,11 @@
         ]
       },
       {
-        "index": 17,
+        "index": 18,
         "title": "PEGELWACHE STADE",
         "lines": [
           "Know the water before it rises",
-          "13 gauges · 1-minute levels every 5 minutes · tide lag Stade ~150 min, Hamburg ~205 min · 27 + 19 tests · not an official warning",
+          "13 gauges · 1-minute levels · tide lag Stade ~150 min · wind and pressure stored hourly · 35 + 46 tests · not an official warning",
           "Thank you · Questions?"
         ]
       }

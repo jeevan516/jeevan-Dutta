@@ -120,7 +120,7 @@ const CURATED_PROJECTS: Project[] = [
     id: 'flood-early-warning',
     title: 'Pegelwache Stade: Live Water Levels on the Elbe Estuary',
     tagline: 'Personal project · live gauges, tide analytics, weather and animated flood scene',
-    description: "How high is the Elbe at Stade right now, and is it unusual? A collector polls 13 official PEGELONLINE gauges from Cuxhaven to Hamburg, plus the Oste, Lühe and Este tributaries, every 5 minutes and keeps every 1-minute water level in PostgreSQL (about 31 days back). Each level is set against the gauge's own reference values: mean high and low water, the record high and the BSH storm-surge classes (1.5, 2.5 and 3.5 m above mean high water). A despike filter removes faulty sensor plateaus; it was tightened after a 19-minute 751 cm glitch at Stadersand that the neighbouring gauges did not show, and a test now replays those exact readings. The React + SVG UI has its own identity: an animated water scene whose waves, rain, wind and clouds follow the live weather at the gauge (reduced motion and a pause button respected), a clickable river map coloured by each gauge's level, a zoomable 1-minute chart with marked high and low water, compare mode and a table view, tide insights (today's high and low water, tidal range, how the tide travels upriver: Stade about 150 minutes after Cuxhaven) and an Open-Meteo weather card. Light and dark themes pass WCAG AA, checked by a script. FastAPI, Prometheus probes and alert rules for stale gauges, a hardened Docker container. Clearly labelled as not an official warning; no invented forecast is shown. Built to extend to all German federal waterways; a water-level forecast model is the next step.",
+    description: "How high is the Elbe at Stade right now, and is it unusual? A collector polls 13 official PEGELONLINE gauges from Cuxhaven to Hamburg, plus the Oste, Lühe and Este tributaries, every 5 minutes and keeps every 1-minute water level in PostgreSQL (about 31 days back). Each level is set against the gauge's own reference values: mean high and low water, the record high and the BSH storm-surge classes (1.5, 2.5 and 3.5 m above mean high water). A despike filter removes faulty sensor plateaus; it was tightened after a 19-minute 751 cm glitch at Stadersand that the neighbouring gauges did not show, and a test now replays those exact readings. The React + SVG UI has its own identity: an animated water scene whose waves, rain, wind and clouds follow the live weather at the gauge (reduced motion and a pause button respected), a clickable river map coloured by each gauge's level, a zoomable 1-minute chart with marked high and low water, compare mode and a table view, tide insights (today's high and low water, tidal range, how the tide travels upriver: Stade about 150 minutes after Cuxhaven) and an Open-Meteo weather card. Light and dark themes pass WCAG AA, checked by a script. FastAPI, Prometheus probes and alert rules for stale gauges, a hardened Docker container. Clearly labelled as not an official warning; no invented forecast is shown. Built to extend to all German federal waterways; a water-level forecast model is the next step, and the collector already stores hourly wind and air pressure (the storm-surge drivers) for Cuxhaven and Stade as its training data.",
     category: 'data-eng',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'PEGELONLINE', 'Open-Meteo', 'React', 'TypeScript', 'SVG animation', 'Time series', 'Prometheus', 'Docker', 'WCAG AA'],
     impact: '13 gauges at 1-minute resolution, about 45,000 readings each; a faulty 751 cm reading that would have shown as the 31-day high is now filtered, and the real high (749 cm on 11 Dec) is confirmed by neighbouring gauges.',
@@ -128,7 +128,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Gauges', value: '13 · every 5 min' },
       { label: 'Resolution', value: '1-minute levels' },
       { label: 'Tide lag found', value: 'Stade +150 min' },
-      { label: 'Tests', value: '27 pytest · 19 vitest' },
+      { label: 'Tests', value: '35 pytest · 46 vitest' },
     ],
     liveUrl: 'https://jeevan516.github.io/live-demos/flood/',
     images: [
@@ -218,7 +218,7 @@ const CURATED_PROJECTS: Project[] = [
       { label: 'Live', value: '22,398 trains in one snapshot' },
       { label: 'Model', value: 'p10–p90 delay range · catch %' },
       { label: 'Copilot', value: 'cited answers · 6 tools' },
-      { label: 'Quality', value: '184 tests · dbt 39 checks · CI' },
+      { label: 'Quality', value: '188 tests · dbt 39 checks · CI' },
     ],
     liveUrl: 'https://jeevan516.github.io/live-demos/rail/',
     images: [
