@@ -216,3 +216,26 @@ describe('prompt-injection hygiene', () => {
     warn.mockRestore();
   });
 });
+
+describe('project details lookup', () => {
+  it('adds the description of the project the visitor asks about', () => {
+    const p = buildSystemPrompt('en', [], 'Which countries does the fuel price map cover?');
+    expect(p).toContain('=== PROJECT DETAILS ===');
+    const details = p.slice(p.indexOf('=== PROJECT DETAILS ==='));
+    expect(details).toContain('### Electricity and fuel');
+    expect(details).toContain('Austria');
+  });
+
+  it('adds at most two projects and none for an unrelated question', () => {
+    const p = buildSystemPrompt('en', [], 'Tell me about RAG, LoRA, fuel, trains and letters');
+    expect((p.match(/^### /gm) ?? []).length).toBeLessThanOrEqual(2);
+    expect(buildSystemPrompt('en', [], 'hello there')).not.toContain('=== PROJECT DETAILS ===');
+  });
+
+  it('passes the last user question from the request into the prompt', async () => {
+    fetchMock.mockResolvedValue(groqOk('ok'));
+    await worker.fetch(req({ messages: [{ role: 'user', content: 'Which fuel stations does the map show?' }] }, { ip: '203.0.113.77' }), makeEnv());
+    const sent = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(sent.messages[0].content).toContain('=== PROJECT DETAILS ===');
+  });
+});

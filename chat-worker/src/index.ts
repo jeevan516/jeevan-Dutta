@@ -121,7 +121,8 @@ async function handleChat(request: Request, env: Env, origin: string): Promise<R
   if (!v.ok) return json(400, { error: v.error }, origin);
 
   const { messages, lang, context } = v.value;
-  const payload = [{ role: 'system', content: buildSystemPrompt(lang, context) }, ...messages];
+  const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
+  const payload = [{ role: 'system', content: buildSystemPrompt(lang, context, lastUser) }, ...messages];
 
   const models = [env.GROQ_MODEL || DEFAULT_MODEL, env.GROQ_FALLBACK_MODEL || DEFAULT_FALLBACK_MODEL];
   for (const model of models) {
