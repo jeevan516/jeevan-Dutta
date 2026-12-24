@@ -1249,6 +1249,42 @@
       "liveUrl": "https://llm-deployment-12sk.onrender.com/ui/"
     },
     {
+      "id": "nf-llm-service-obsrvibility",
+      "folder": "llm-service-obsrvibility",
+      "title": "LLM service observability",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-16",
+      "headline": "Traced a v1.1.0 regression to the generation stage: p95 310 → 1,450 ms, quality 0.91 → 0.53; error-aware sampling kept the rare failure in 5 of 5 runs vs 1 of 5",
+      "description": "Traces for an LLM support assistant: stage timings, tokens, cost and quality scores turned into a dashboard, alert rules, a release-level incident diagnosis and an error-aware sampling policy.",
+      "stack": [
+        "Python",
+        "Pydantic",
+        "Langfuse SDK",
+        "JSONL traces",
+        "Docker",
+        "pytest",
+        "uv"
+      ],
+      "metrics": [
+        {
+          "label": "p95 v1.0.0 → v1.1.0",
+          "value": "310 → 1,450 ms"
+        },
+        {
+          "label": "Mean quality",
+          "value": "0.91 → 0.53"
+        },
+        {
+          "label": "Tests",
+          "value": "40"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/llm-service-obsrvibility.pptx",
+      "liveUrl": null
+    },
+    {
       "id": "nf-llm-webservice",
       "folder": "llm-webservice",
       "title": "LLM web service: cached inference and grounded RAG",

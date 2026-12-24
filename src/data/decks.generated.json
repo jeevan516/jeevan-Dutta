@@ -7047,5 +7047,182 @@
         ]
       }
     ]
+  },
+  "decks/llm-service-obsrvibility.pptx": {
+    "file": "decks/llm-service-obsrvibility.pptx",
+    "name": "llm-service-obsrvibility",
+    "slideCount": 12,
+    "sizeKB": 63,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MLOPS & DEPLOYMENT · NEUEFISCHE",
+        "lines": [
+          "Which release,\nwhich stage?",
+          "Traces of an LLM support assistant turned into a dashboard, alert rules and an incident diagnosis",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "THE PROBLEM",
+        "lines": [
+          "A 200 OK can still be slow, costly or wrong",
+          "What a status code hides",
+          "Which stage the time went to\nWhat a failed call still cost\nWhether the answer was any good\nWhich release the change came with",
+          "What a trace records",
+          "Root span plus retrieval and generation spans\nModel, input and output tokens, cost\nA quality score for successful answers\nRelease, environment, user and session IDs"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Lessons, exercises in code, and a dashboard",
+          "Lessons 01-04",
+          "Read traces, dashboard metrics, incident diagnosis, quality and sampling; every output matched.",
+          "Quality checks",
+          "answer_format_valid and answer_has_source; an upstream error returns None, outside the denominator.",
+          "Sampling",
+          "Random head sampling against error-aware tail sampling that keeps every error.",
+          "Release split",
+          "summarize_by_release and a by-release CLI command.",
+          "Dashboard",
+          "KPI gauges, stacked stage latency, quality-vs-latency scatter, release panels, sampling dot grid.",
+          "Container",
+          "Non-root, read-only, no keys; Portainer stacks for Mac and Windows on port 8842."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "HOW IT RUNS",
+        "lines": [
+          "One CLI, one small server",
+          "JSONL traces validated line by line with Pydantic\nsummarize, diagnose and by-release on any trace file\nserve: dashboard and JSON API from the standard library\nStrict CSP, named datasets only, 10 KB input cap\nPortainer stack llm-observability on :8842",
+          "$ uv run python -m observability_lab \\\n    diagnose --path data/sample_traces.jsonl\n- High error rate: 16.7%\n- Low quality on 2 of 5 successful responses\n- High p95 latency: 1450 ms\n$ uv run python -m observability_lab serve\n$ open http://127.0.0.1:8842/"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "RESULTS · THE INCIDENT",
+        "lines": [
+          "Every signal moved with v1.1.0",
+          "0% → 25%",
+          "Error rate, v1.0.0 to v1.1.0 (1 of 4 requests)",
+          "310 → 1,450 ms",
+          "p95 latency (×4.7)",
+          "0.91 → 0.53",
+          "Mean quality over successful answers",
+          "3 of 3",
+          "Alert rules breached on the incident file"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "RESULTS · THE STAGE",
+        "lines": [
+          "Retrieval flat, generation slow",
+          "38–62 ms",
+          "Retrieval on v1.1.0 (40–45 ms on v1.0.0)",
+          "1,128–1,395 ms",
+          "Generation in the slow v1.1.0 requests (240–265 ms before)",
+          "$0.0000027",
+          "Cost of the failed call: 18 input tokens, 0 output",
+          "318 ms · 0.88",
+          "sample-06 on the same release: fast and healthy"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "RESULTS · QUALITY AND SAMPLING",
+        "lines": [
+          "Keep every error, sample the rest",
+          "1 of 5",
+          "Runs where random 20% sampling kept the only failure",
+          "5 of 5",
+          "Runs where error-aware sampling kept it",
+          "3 outcomes",
+          "answer_has_source: pass, fail, or None for an upstream error",
+          "0.78 over 9",
+          "Walkthrough mean quality: the failure is in the error rate, not the mean"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "TESTING AND CHECKS",
+        "lines": [
+          "Exercises pinned by tests",
+          "Tests",
+          "40 passed: 21 supplied plus 19 for the checks, sampling, release split and the server.",
+          "Lint",
+          "ruff, ruff format, ty and rumdl clean on the new code and docs.",
+          "Server",
+          "Health, both datasets, 404 for unknown paths and datasets, 400 and 413 on bad check input.",
+          "UI",
+          "1440 and 390 px, light and dark, no sideways scroll, keyboard tooltips; container healthy as appuser."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Read",
+          "Four lessons, the trace schema and the supplied loader; 21 tests green.",
+          "2",
+          "Run",
+          "Every lesson command; recorded the outputs; all matched the expected text.",
+          "3",
+          "Solve",
+          "Exercises as code: quality checks, sampling policies, release split, with tests.",
+          "4",
+          "Show",
+          "Dashboard with charts in the JD design, container and Mac/Windows stacks on 8842.",
+          "5",
+          "Document",
+          "SOLUTIONS.md, README section, project notes, this deck."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Right population",
+          "Quality only over successful answers; errors in the error rate; requests = root spans.",
+          "Tiny samples",
+          "p95 over four requests is the slowest one: reported counts next to every metric.",
+          "Private text",
+          "The dashboard API sends text lengths, never the prompt or answer.",
+          "No Langfuse keys",
+          "Kept the optional export out; the local dashboard answers the same questions."
+        ]
+      },
+      {
+        "index": 11,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Langfuse",
+          "Export the traces and build the same widgets in Langfuse Cloud or self-hosted.",
+          "Real spans",
+          "Instrument the llm-deployment API so durations measure real work.",
+          "LLM judge",
+          "A judge score next to the deterministic checks, validated on labelled answers.",
+          "Tail sampling",
+          "Keep every error in an OpenTelemetry Collector; alerts to ntfy or Alertmanager."
+        ]
+      },
+      {
+        "index": 12,
+        "title": "LLM SERVICE OBSERVABILITY",
+        "lines": [
+          "From a slow 200 to the stage that caused it",
+          "p95 310 → 1,450 ms and quality 0.91 → 0.53 on v1.1.0 · slowdown in generation · error-aware sampling keeps the failure 5 of 5",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
