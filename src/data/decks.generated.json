@@ -7301,8 +7301,8 @@
           "Mean rubric over 5 live answers (min 0.8); the judge gave 1.0",
           "313 ms",
           "Live p95 for 40 requests × 5 in flight, 0% errors (target 2,000 ms)",
-          "7 vs 3",
-          "Provider calls in the live load run for 3 distinct prompts: same-moment misses"
+          "114 ms",
+          "Hosted p95 on Render (Free, dry), 40/40, 0% errors; live in 47 s"
         ]
       },
       {
@@ -7320,9 +7320,9 @@
         "lines": [
           "Recommendation: revise",
           "Why not deploy yet",
-          "Rate limit = failed request (trace e442d8c6)\nHosted Render run still untested\nLangfuse delivery not verified",
+          "Rate limit = failed request (trace e442d8c6)\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
           "What would flip it to deploy",
-          "Retry with backoff in place\nCases + load on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+          "Retry with backoff in place\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
         ]
       },
       {
@@ -7359,7 +7359,7 @@
           "Same-moment misses",
           "7 provider calls for 3 prompts under load: found in the traces.",
           "Render access",
-          "The new private repo was not visible to Render's GitHub app."
+          "The new private repo was not visible to Render's GitHub app; granted, then live in 47 s."
         ]
       },
       {
@@ -7374,7 +7374,7 @@
           "Stronger judge",
           "A different model than the one answering, plus human review samples.",
           "Hosted evidence",
-          "Render load run and a Langfuse dashboard for latency, cost and quality."
+          "Live cases on Render and a Langfuse dashboard for latency, cost and quality."
         ]
       },
       {
@@ -7382,7 +7382,7 @@
         "title": "NORTHSTAR SUPPORT ASSISTANT",
         "lines": [
           "Measured, then decided",
-          "FastAPI · Groq · TTL cache · masked traces · Docker · 5/5 cases · p95 313 ms",
+          "FastAPI · Groq · TTL cache · masked traces · Docker · Render · 5/5 cases · p95 313 ms",
           "Thank you · Questions?"
         ]
       }

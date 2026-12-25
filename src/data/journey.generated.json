@@ -1218,7 +1218,7 @@
       "stage": "MLOps & deployment",
       "category": "ai-ml",
       "startDate": "2026-12-16",
-      "headline": "Capstone LLM service: 5/5 cases live on Groq, 40/40 load requests with live p95 313 ms, masked traces and a measured 'revise' decision",
+      "headline": "Capstone LLM service: 5/5 cases live on Groq, live p95 313 ms, live on Render (40/40, p95 114 ms) and a measured 'revise' decision",
       "description": "Northstar support assistant: a typed FastAPI LLM service with a policy-aware cache, bounded concurrency, masked traces and an evidence-based deployment report (neuefische capstone).",
       "stack": [
         "Python",
@@ -1246,7 +1246,7 @@
       ],
       "githubUrl": null,
       "deckUrl": "decks/llm-appllication-project.pptx",
-      "liveUrl": null
+      "liveUrl": "https://northstar-assistant.onrender.com/"
     },
     {
       "id": "nf-llm-deployment",

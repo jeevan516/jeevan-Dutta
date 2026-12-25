@@ -140,7 +140,7 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'nf-llm-appllication-project': {
     problem: 'Is a prototype LLM support assistant ready to deploy, and what evidence would prove it?',
-    solution: 'Built a typed FastAPI service with a policy-aware cache, bounded provider calls and masked traces, ran all five shared cases live on Groq (5/5, rubric 0.96) and the load profile (40/40, p95 313 ms), and used a rate-limit trace to recommend "revise".',
+    solution: 'Built a typed FastAPI service with a policy-aware cache, bounded provider calls and masked traces, ran all five shared cases live on Groq (5/5, rubric 0.96) and the load profile (40/40, p95 313 ms live, 114 ms hosted on Render), and used a rate-limit trace to recommend "revise".',
   },
   'nf-fine-tuning-small-models-and-evaluation': {
     problem: 'Does fine-tuning a small language model really make it better, and how do you check that honestly?',
