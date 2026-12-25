@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 24 Dec 2026_
+_Last updated: 25 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -128,3 +128,4 @@ finishes and deploys itself on every push.
 - 23 Dec 2026: cleanup — security checks, duplicate code, chat-worker Vitest 3 to 5.1.2 (2 critical dev advisories), server helpers moved to `server/news.ts` with tests, `GEMINI_MODEL` env, unused imports removed, `.env.example` synced.
 - 24 Dec 2026: journey and decks refreshed after the all-repo cleanup (#101), electricity-hours deck re-exported.
 - 24 Dec 2026: chat prompt adds matching project descriptions per question (#104); LLM service observability added to the journey with case line, deck and outline (#105, 43 tests pass).
+- 25 Dec 2026: Pegelwache weather history deck (18 slides) and rail healthz deck refreshed with their outlines (#107); nightly sync re-exported the Jobsearch, electricity-hours, github-actions-and-cicd, letter-explainer and live-interpreter decks.
