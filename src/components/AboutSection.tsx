@@ -77,7 +77,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ language = 'en' }) =
                 </div>
                 <p className="text-muted leading-relaxed text-sm">{t.availDesc}</p>
                 <ul className="flex flex-wrap gap-2 pt-1 text-xs text-muted">
-                  <li className="px-2.5 py-1 rounded-md bg-surface-2/80 border border-line-strong">neuefische GmbH: AI, ML, Data Science, Data Eng &amp; SE</li>
+                  <li className="px-2.5 py-1 rounded-md bg-surface-2/80 border border-line-strong">neuefische AI &amp; ML Engineering bootcamp · completed Dec 2026</li>
                   <li className="px-2.5 py-1 rounded-md bg-surface-2/80 border border-line-strong">Full-Time / Contract</li>
                   <li className="px-2.5 py-1 rounded-md bg-surface-2/80 border border-line-strong">Hamburg · On-site / Hybrid / Remote</li>
                   <li className="px-2.5 py-1 rounded-md bg-surface-2/80 border border-line-strong">Full work authorization in Germany</li>

@@ -169,7 +169,7 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface/80 border border-accent/30 text-xs text-accent-fg mb-6">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden="true" />
-            {isDe ? 'Sofort verfügbar · KI- & ML-Bootcamp' : 'Available immediately · AI & ML Bootcamp'}
+            {isDe ? 'Sofort verfügbar · KI- & ML-Bootcamp abgeschlossen' : 'Available immediately · AI & ML Bootcamp completed'}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

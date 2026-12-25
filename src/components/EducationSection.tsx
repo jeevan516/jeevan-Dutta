@@ -121,7 +121,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ language = '
                             : 'bg-teal-soft text-teal border-teal/60'
                         }`}>
                           {isBootcamp 
-                            ? (isDe ? 'Bootcamp (aktuell)' : 'Bootcamp (current)')
+                            ? (isDe ? 'Bootcamp (abgeschlossen)' : 'Bootcamp (completed)')
                             : isMaster 
                             ? 'Master of Science (M.Sc.)' 
                             : 'Bachelor of Science (B.Sc.)'}
