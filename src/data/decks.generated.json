@@ -3931,8 +3931,8 @@
   "decks/service-monitoring-and-alerting.pptx": {
     "file": "decks/service-monitoring-and-alerting.pptx",
     "name": "service-monitoring-and-alerting",
-    "slideCount": 9,
-    "sizeKB": 55,
+    "slideCount": 10,
+    "sizeKB": 58,
     "slides": [
       {
         "index": 1,
@@ -4011,6 +4011,21 @@
       },
       {
         "index": 6,
+        "title": "SINCE THEN: 25 DEC 2026",
+        "lines": [
+          "One alerting stack watches every project",
+          "55",
+          "Apps probed by the central Prometheus; 11 always-on ones page me on Telegram",
+          "44",
+          "On-demand course stacks, incl. 5 added on 25 Dec: checked, no page when stopped",
+          "3",
+          "Public pages probed over the internet every 5 min: portfolio, demos, chat",
+          "44",
+          "Alert rules (plus Bae's 7), routed through Alertmanager to Telegram"
+        ]
+      },
+      {
+        "index": 7,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -4027,7 +4042,7 @@
         ]
       },
       {
-        "index": 7,
+        "index": 8,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -4042,7 +4057,7 @@
         ]
       },
       {
-        "index": 8,
+        "index": 9,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -4057,7 +4072,7 @@
         ]
       },
       {
-        "index": 9,
+        "index": 10,
         "title": "SERVICE MONITORING & ALERTING",
         "lines": [
           "Know before the users do",
