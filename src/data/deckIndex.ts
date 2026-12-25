@@ -4,6 +4,7 @@ export const KNOWN_DECK_FILES = new Set<string>([
   'decks/llm-webservice.pptx',
   'decks/llm-deployment.pptx',
   'decks/llm-service-obsrvibility.pptx',
+  'decks/llm-appllication-project.pptx',
   'decks/Agents-project.pptx',
   'decks/Jobsearch.pptx',
   'decks/Basics-of-ml.pptx',

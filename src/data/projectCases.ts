@@ -138,6 +138,10 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
     problem: 'When an LLM service gets slower and worse after a release, which numbers show it, and which dashboards hide it?',
     solution: 'Traced every request into spans with tokens, cost and a quality score, split metrics by release (p95 310 → 1,450 ms, quality 0.91 → 0.53), showed error-aware sampling keeps the failure that random sampling drops, and built a chart dashboard in a hardened container.',
   },
+  'nf-llm-appllication-project': {
+    problem: 'Is a prototype LLM support assistant ready to deploy, and what evidence would prove it?',
+    solution: 'Built a typed FastAPI service with a policy-aware cache, bounded provider calls and masked traces, ran all five shared cases live on Groq (5/5, rubric 0.96) and the load profile (40/40, p95 313 ms), and used a rate-limit trace to recommend "revise".',
+  },
   'nf-fine-tuning-small-models-and-evaluation': {
     problem: 'Does fine-tuning a small language model really make it better, and how do you check that honestly?',
     solution: 'Trained a LoRA adapter for SmolLM2-135M on CPU and compared base and adapter on held-out cases with ROUGE-L, BLEU, perplexity and an LLM judge, in a local page called Tuning Bench.',
