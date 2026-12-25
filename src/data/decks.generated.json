@@ -7238,5 +7238,154 @@
         ]
       }
     ]
+  },
+  "decks/llm-appllication-project.pptx": {
+    "file": "decks/llm-appllication-project.pptx",
+    "name": "llm-appllication-project",
+    "slideCount": 10,
+    "sizeKB": 58,
+    "slides": [
+      {
+        "index": 1,
+        "title": "MLOPS & DEPLOYMENT · NEUEFISCHE CAPSTONE",
+        "lines": [
+          "Deploy, revise\nor stop?",
+          "Turning the Northstar support assistant prototype into a measured deployment candidate",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "A prototype is not a release",
+          "The problem and data",
+          "Four approved support policies\nFive shared cases, incl. a repeat and an unsupported question\nLoad profile: 40 requests, 5 in flight",
+          "The goal and objectives",
+          "Same container locally, in Portainer and on Render\np95 ≤ 2,000 ms, errors ≤ 2%, quality ≥ 0.8\nA report with evidence and a recommendation"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "The Northstar service",
+          "1",
+          "Typed API",
+          "FastAPI with Pydantic contracts. Bad input is a 422 before any provider call; 502, 504 and 503 for upstream, deadline and config.",
+          "2",
+          "Provider boundary",
+          "Groq gpt-oss-20b through LangChain, or a keyless dry provider for tests.",
+          "3",
+          "Cache",
+          "Exact-match TTL cache keyed on provider, model, policy version and prompt.",
+          "4",
+          "Capacity",
+          "4 calls in flight and a 30 s deadline that includes queue time.",
+          "5",
+          "Traces",
+          "Root plus 4 stages, tokens, cost, release, quality. Prompt and answer stored only as hash and length.",
+          "6",
+          "Ship it",
+          "Locked Python 3.13 image, non-root, health check; Mac and Windows stacks on port 8843; a web page at /."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Measured on 25 Dec 2026",
+          "5/5",
+          "Shared cases pass, dry and live; the refund repeat is a cache hit with 0 tokens",
+          "0.96",
+          "Mean rubric over 5 live answers (min 0.8); the judge gave 1.0",
+          "313 ms",
+          "Live p95 for 40 requests × 5 in flight, 0% errors (target 2,000 ms)",
+          "114 ms",
+          "Hosted p95 on Render (Free, dry), 40/40, 0% errors; live in 47 s"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "TRACE-BASED FAILURE",
+        "lines": [
+          "One rate limit, one failed request",
+          "Live run 1: unsupported_policy failed in 93 ms\nAnother project used the same Groq key\nNo retry: one 429 became one 502\nNot cached, not counted as a quality sample\nRun 2 after 70 s: 5/5",
+          "trace e442d8c6  status=error\n  cache-lookup        ok      0.19 ms\n  prompt-preparation  ok      0.00 ms\n  llm-generation      error  92.52 ms\n    provider error: RateLimitError\n  tokens 0/0   cost $0\n  quality_sampled=false"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "DECISION",
+        "lines": [
+          "Recommendation: revise",
+          "Why not deploy yet",
+          "Rate limit = failed request (trace e442d8c6)\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
+          "What would flip it to deploy",
+          "Retry with backoff in place\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Contract and provider",
+          "Typed FastAPI routes; a dry provider for tests and Groq for live.",
+          "2",
+          "Cost and capacity",
+          "Policy-aware TTL cache, semaphore of 4, 30 s deadline.",
+          "3",
+          "Observability",
+          "Masked traces with nested stages, usage, cost and quality; JSONL or Langfuse.",
+          "4",
+          "Evidence",
+          "5 cases dry and live; load profile dry local, dry container and live local.",
+          "5",
+          "Ship and decide",
+          "Docker image, Portainer stacks, report and recommendation."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Shared rate limit",
+          "A 429 from another project's test failed a case. Kept it as the failure trace and reran after 70 s.",
+          "Rubric false positives",
+          "\"Send a password reset link\" looked unsafe. Fix: only flag requests for the customer's own secrets.",
+          "Same-moment misses",
+          "7 provider calls for 3 prompts under load: found in the traces.",
+          "Render access",
+          "The new private repo was not visible to Render's GitHub app; granted, then live in 47 s."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Retry with backoff",
+          "Respect retry-after inside the deadline; a dedicated key.",
+          "Single-flight + Redis",
+          "One call per prompt in flight, and a cache shared across instances.",
+          "Stronger judge",
+          "A different model than the one answering, plus human review samples.",
+          "Hosted evidence",
+          "Live cases on Render and a Langfuse dashboard for latency, cost and quality."
+        ]
+      },
+      {
+        "index": 10,
+        "title": "NORTHSTAR SUPPORT ASSISTANT",
+        "lines": [
+          "Measured, then decided",
+          "FastAPI · Groq · TTL cache · masked traces · Docker · Render · 5/5 cases · p95 313 ms",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }

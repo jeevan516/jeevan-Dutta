@@ -807,7 +807,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mlops-project",
-      "deckUrl": null,
+      "deckUrl": "decks/mlops-project.pptx",
       "liveUrl": null
     },
     {
@@ -954,7 +954,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/fine-tuning-with-rag-strategy.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/strategy-lab/"
     },
     {
@@ -1060,7 +1060,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/rag-pipeline-project",
-      "deckUrl": null,
+      "deckUrl": "decks/rag-pipeline-project.pptx",
       "liveUrl": null
     },
     {
@@ -1171,7 +1171,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/letter-explainer.pptx",
       "liveUrl": null
     },
     {
@@ -1210,6 +1210,43 @@
       "githubUrl": null,
       "deckUrl": "decks/flood-early-warning.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/flood/"
+    },
+    {
+      "id": "nf-llm-appllication-project",
+      "folder": "llm-appllication-project",
+      "title": "Northstar LLM support assistant",
+      "stage": "MLOps & deployment",
+      "category": "ai-ml",
+      "startDate": "2026-12-16",
+      "headline": "Capstone LLM service: 5/5 cases live on Groq, live p95 313 ms, live on Render (40/40, p95 114 ms) and a measured 'revise' decision",
+      "description": "Northstar support assistant: a typed FastAPI LLM service with a policy-aware cache, bounded concurrency, masked traces and an evidence-based deployment report (neuefische capstone).",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Groq",
+        "Langfuse",
+        "Docker",
+        "Render",
+        "pytest"
+      ],
+      "metrics": [
+        {
+          "label": "Live p95 (40 × 5)",
+          "value": "313 ms"
+        },
+        {
+          "label": "Mean quality (rubric)",
+          "value": "0.96"
+        },
+        {
+          "label": "Tests",
+          "value": "103"
+        }
+      ],
+      "githubUrl": null,
+      "deckUrl": "decks/llm-appllication-project.pptx",
+      "liveUrl": "https://northstar-assistant.onrender.com/"
     },
     {
       "id": "nf-llm-deployment",
