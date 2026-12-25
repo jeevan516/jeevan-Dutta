@@ -82,8 +82,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact, onOpenBrief, lang
             </div>
             <p className="text-muted text-sm leading-relaxed max-w-sm">
               {isDe
-                ? 'AI Engineer (Agentic AI, LLMs, MLOps) aus Hamburg. Weiterbildung bei neuefische GmbH (KI, Data Science & SE). Ab sofort verfügbar.'
-                : 'AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Bootcamp at neuefische GmbH (AI, Data Science & SE). Available immediately.'}
+                ? 'AI Engineer (Agentic AI, LLMs, MLOps) aus Hamburg. Bootcamp für KI- & ML-Engineering bei neuefische abgeschlossen (40 Projekte). Ab sofort verfügbar.'
+                : 'AI Engineer (agentic AI, LLMs, MLOps) based in Hamburg, Germany. Completed the neuefische AI & ML Engineering bootcamp (40 projects). Available immediately.'}
             </p>
             {hamburgTime && (
               <div className="flex items-center gap-2 font-mono text-xs text-muted">

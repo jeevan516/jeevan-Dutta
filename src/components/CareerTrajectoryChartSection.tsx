@@ -108,16 +108,16 @@ const TRAJECTORY_DATA: MilestonePoint[] = [
   {
     year: '2026+',
     displayYear: '2026 (Now)',
-    role: 'neuefische Bootcamp (AI/ML/Data/SE) · Ready for Work',
-    roleDe: 'neuefische Bootcamp (KI/ML/Data/SE) · Sofort Einsatzbereit',
+    role: 'neuefische AI & ML Engineering Bootcamp (completed) · Ready for Work',
+    roleDe: 'neuefische Bootcamp KI- & ML-Engineering (abgeschlossen) · Sofort einsatzbereit',
     company: 'Next Engineering Chapter',
     location: 'Across Germany',
     impactScore: 100,
     cycleReduction: 65,
     throughputK: 55,
     highlight: true,
-    keyAchievement: 'Attending neuefische GmbH Bootcamp covering AI, ML, Data Science, Data Engineering & SE while available immediately across Germany.',
-    keyAchievementDe: 'Im Bootcamp bei neuefische GmbH (KI, ML, Data Science, Data Engineering & Software Engineering) und ab sofort einsatzbereit.'
+    keyAchievement: 'Completed the neuefische AI & ML Engineering bootcamp: 40 projects, from data pipelines to a deployed, traced LLM service. Available immediately across Germany.',
+    keyAchievementDe: 'neuefische Bootcamp für KI- & ML-Engineering abgeschlossen: 40 Projekte, von Datenpipelines bis zum bereitgestellten, überwachten LLM-Service. Ab sofort einsatzbereit.'
   }
 ];
 
@@ -224,8 +224,8 @@ export const CareerTrajectoryChartSection: React.FC<CareerTrajectoryChartSection
       title: isDe ? 'neuefische Bootcamp' : 'neuefische Bootcamp',
       meta: 'AI · ML · Data Science · Data Eng · SE',
       body: isDe
-        ? 'Vertieft KI, Machine Learning, Data Science, Data Engineering und Software Engineering bei neuefische GmbH. Sofort einsatzbereit in Deutschland.'
-        : 'Upskilling at neuefische GmbH across AI, ML, Data Science, Data Engineering and Software Engineering. Available immediately across Germany.',
+        ? 'Bootcamp für KI- & ML-Engineering bei neuefische GmbH abgeschlossen (Dezember 2026): 40 Projekte von Python bis MLOps. Sofort einsatzbereit in Deutschland.'
+        : 'Completed the neuefische AI & ML Engineering bootcamp (December 2026): 40 projects from Python to MLOps. Available immediately across Germany.',
       featured: true,
     },
   ];

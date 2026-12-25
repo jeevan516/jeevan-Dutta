@@ -21,7 +21,7 @@ export const TRANSLATIONS = {
     },
     hero: {
       statusLabel: 'Status:',
-      statusValue: 'Bootcamp at neuefische GmbH (AI, ML, Data Science, Data Eng & SE) · Ready for Work',
+      statusValue: 'neuefische AI & ML Engineering bootcamp completed (Dec 2026) · Ready for Work',
       locationLabel: 'Location:',
       locationValue: 'Hamburg, Germany (Open to Relocation / Remote)',
       name: 'Jeevan Dutta',
@@ -32,7 +32,7 @@ export const TRANSLATIONS = {
       headlineData: 'Data Intelligence',
       headlineAnd: '&',
       headlineInfra: 'IT Engineering',
-      bio: "IT professional with an MSc in Informatics from TU Clausthal and hands-on experience in data analysis and IT engineering. Currently in the neuefische AI, Data & Software Engineering bootcamp — available immediately across Germany.",
+      bio: "IT professional with an MSc in Informatics from TU Clausthal and hands-on experience in data analysis and IT engineering. Completed the neuefische AI & ML Engineering bootcamp (December 2026, 40 projects) — available immediately across Germany.",
       filterHeading: 'Filter Skills & Evidence by Hiring Discipline:',
       filterSub: 'Tailors projects & skill views below',
       allRoles: 'All Disciplines',
@@ -51,9 +51,9 @@ export const TRANSLATIONS = {
         thesis: 'Master Thesis',
         thesisVal: 'ZanderLink 4-Node',
         thesisDetail: 'Supervised by Prof. Dr. Siemers',
-        status: 'Active Bootcamp',
+        status: 'Bootcamp Completed',
         statusVal: 'neuefische GmbH',
-        statusDetail: 'AI, ML, Data Science & SE · Available Now',
+        statusDetail: 'AI & ML Engineering · 40 projects · Dec 2026',
         ttr: 'Incident TTR Reduction',
         ttrVal: '60% Quicker',
         ttrDetail: 'Grafana + InfluxDB Alerting',
@@ -70,8 +70,8 @@ export const TRANSLATIONS = {
       pillar2Title: 'Resilient IT Infrastructure',
       pillar2Desc: 'Docker containerization, zero-trust Teleport SSH edge access, Prometheus scraping, and automated incident webhooks.',
       availTitle: 'Status: Available Immediately & Ready for Work',
-      availBadge: 'Bootcamp @ neuefische GmbH · Available Immediately',
-      availDesc: 'Currently attending an intensive professional engineering bootcamp at neuefische GmbH covering Artificial Intelligence, Machine Learning, Data Science, Data Engineering pipelines, and modern Software Engineering. Fully authorized for employment across Germany, based in Hamburg, and ready for immediate onboarding in full-time or high-impact contract roles (On-site, Hybrid, or Remote).'
+      availBadge: 'neuefische bootcamp completed · Available Immediately',
+      availDesc: 'Completed the neuefische AI & ML Engineering bootcamp in December 2026: 40 tested projects across Python, APIs & cloud, data engineering, machine learning and MLOps, ending with an LLM support service deployed on Render. Fully authorized for employment across Germany, based in Hamburg, and ready for immediate onboarding in full-time or high-impact contract roles (On-site, Hybrid, or Remote).'
     },
     architecture: {
       tag: 'End-to-End System Architecture & High Availability',
@@ -153,7 +153,7 @@ export const TRANSLATIONS = {
     },
     hero: {
       statusLabel: 'Status:',
-      statusValue: 'Bootcamp bei neuefische GmbH (KI, ML, Data Science, Data Eng & SE) · Sofort einsatzbereit',
+      statusValue: 'neuefische Bootcamp KI- & ML-Engineering abgeschlossen (Dez. 2026) · Sofort einsatzbereit',
       locationLabel: 'Standort:',
       locationValue: 'Hamburg, Deutschland (Bereit für Vor-Ort / Hybrid / Remote)',
       name: 'Jeevan Dutta',
@@ -164,7 +164,7 @@ export const TRANSLATIONS = {
       headlineData: 'Datenintelligenz',
       headlineAnd: '&',
       headlineInfra: 'IT-Engineering',
-      bio: 'IT-Spezialist mit M.Sc. in Informatik der TU Clausthal und Praxiserfahrung in Datenanalyse und IT-Engineering. Derzeit im neuefische Bootcamp für KI, Data & Software Engineering – ab sofort in ganz Deutschland verfügbar.',
+      bio: 'IT-Spezialist mit M.Sc. in Informatik der TU Clausthal und Praxiserfahrung in Datenanalyse und IT-Engineering. Bootcamp für KI- & ML-Engineering bei neuefische abgeschlossen (Dezember 2026, 40 Projekte) – ab sofort in ganz Deutschland verfügbar.',
       filterHeading: 'Kompetenzen & Nachweise nach Profil filtern:',
       filterSub: 'Passt die Projekt- & Skill-Ansichten unten an',
       allRoles: 'Alle Fachbereiche',
@@ -183,9 +183,9 @@ export const TRANSLATIONS = {
         thesis: 'Masterarbeit',
         thesisVal: 'ZanderLink 4-Knoten',
         thesisDetail: 'Betreut durch Prof. Dr. Siemers',
-        status: 'Aktives Bootcamp',
+        status: 'Bootcamp abgeschlossen',
         statusVal: 'neuefische GmbH',
-        statusDetail: 'KI, ML, Data Science & SE · Sofort',
+        statusDetail: 'KI- & ML-Engineering · 40 Projekte · Dez. 2026',
         ttr: 'Störungsbehebung (MTTR)',
         ttrVal: '60% Schneller',
         ttrDetail: 'Grafana + InfluxDB Alerting',
@@ -202,8 +202,8 @@ export const TRANSLATIONS = {
       pillar2Title: 'Resiliente IT-Infrastruktur',
       pillar2Desc: 'Docker-Containerisierung, Zero-Trust-SSH mit Teleport, Prometheus-Scraping und automatisierte Incident-Webhooks.',
       availTitle: 'Status: Sofort verfügbar & einsatzbereit',
-      availBadge: 'Bootcamp @ neuefische GmbH · Sofort einsatzbereit',
-      availDesc: 'Absolviert derzeit ein intensives Software- und Data-Bootcamp bei der neuefische GmbH (Künstliche Intelligenz, Machine Learning, Data Science, Data Engineering Pipelines und moderne Softwareentwicklung). Uneingeschränkte Arbeitserlaubnis in Deutschland, wohnhaft in Hamburg und ab sofort einsatzbereit für neue Vollzeit- oder Projektaufgaben (Vor-Ort, Hybrid oder Remote).'
+      availBadge: 'neuefische Bootcamp abgeschlossen · Sofort einsatzbereit',
+      availDesc: 'Hat im Dezember 2026 das neuefische Bootcamp für KI- & ML-Engineering abgeschlossen: 40 getestete Projekte in Python, APIs & Cloud, Data Engineering, Machine Learning und MLOps, zum Abschluss ein auf Render bereitgestellter LLM-Support-Service. Uneingeschränkte Arbeitserlaubnis in Deutschland, wohnhaft in Hamburg und ab sofort einsatzbereit für neue Vollzeit- oder Projektaufgaben (Vor-Ort, Hybrid oder Remote).'
     },
     architecture: {
       tag: 'End-to-End Systemarchitektur & Hochverfügbarkeit',

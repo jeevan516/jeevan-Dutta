@@ -213,8 +213,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
 
             <motion.p variants={rise} className="mt-4 text-lg sm:text-xl leading-relaxed text-muted max-w-2xl">
               {isDe
-                ? 'Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. Mit M.Sc. in Informatik (TU Clausthal) und einem Hintergrund in Datenanalyse und IT-Engineering.'
-                : 'I take AI from a real business problem to a system that runs: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics from TU Clausthal, with a background in data analysis and IT engineering.'}
+                ? 'Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. Mit M.Sc. in Informatik (TU Clausthal), abgeschlossenem neuefische Bootcamp für KI- & ML-Engineering (40 Projekte) und einem Hintergrund in Datenanalyse und IT-Engineering.'
+                : 'I take AI from a real business problem to a system that runs: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics from TU Clausthal, a completed neuefische AI & ML Engineering bootcamp (40 projects), and a background in data analysis and IT engineering.'}
             </motion.p>
 
             <motion.p variants={rise} className="mt-3 flex items-center gap-2 text-base text-muted">

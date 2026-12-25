@@ -136,7 +136,7 @@ CERTIFICATIONS:
                 </div>
               </div>
               <div className="text-xs font-mono text-muted sm:text-right space-y-0.5">
-                <div>{PERSONAL_INFO.location} · AI & ML Bootcamp · Ready for Work</div>
+                <div>{PERSONAL_INFO.location} · AI & ML Bootcamp completed · Ready for Work</div>
                 <div>{PERSONAL_INFO.email} · {PERSONAL_INFO.phone}</div>
               </div>
             </div>
@@ -223,7 +223,7 @@ CERTIFICATIONS:
           {/* Certifications footer */}
           <div className="pt-4 border-t border-line text-xs font-mono text-muted flex flex-wrap justify-between items-center gap-2">
             <span>{isDe ? 'Zertifikate: Anthropic (Claude Code), Microsoft & LinkedIn (GenAI), Accenture (Data Analytics)' : 'Verified Credentials: Anthropic (Claude Code), Microsoft & LinkedIn (GenAI), Accenture (Data Analytics)'}</span>
-            <span className="font-semibold text-accent-fg">{isDe ? 'Ab sofort verfügbar · Hamburg & Remote' : 'AI & ML Bootcamp · Ready for Work'}</span>
+            <span className="font-semibold text-accent-fg">{isDe ? 'Ab sofort verfügbar · Hamburg & Remote' : 'AI & ML Bootcamp completed · Ready for Work'}</span>
           </div>
 
         </div>

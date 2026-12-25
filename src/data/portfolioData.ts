@@ -5,12 +5,12 @@ export const PERSONAL_INFO = {
   name: 'Jeevan Dutta',
   title: 'AI Engineer · Agentic AI, LLMs & MLOps',
   tagline: 'I build LLM agents, RAG systems and ML pipelines that are tested, monitored and secure',
-  bio: 'Results-oriented IT professional with a dual foundation in Data Analysis and IT Engineering. With an MSc in Informatics from TU Clausthal and hands-on industry experience, I specialize in transforming complex technical processes into streamlined, impactful outcomes. Previously at WaDaCon GmbH in Hamburg, building Next-Gen MRF solutions through observability pipelines, AI-driven anomaly detection, and industrial IoT data engineering. Available for new roles across Germany.',
+  bio: 'Results-oriented IT professional with a dual foundation in Data Analysis and IT Engineering. With an MSc in Informatics from TU Clausthal and hands-on industry experience, I specialize in transforming complex technical processes into streamlined, impactful outcomes. Previously at WaDaCon GmbH in Hamburg, building Next-Gen MRF solutions through observability pipelines, AI-driven anomaly detection, and industrial IoT data engineering. Completed the neuefische AI & ML Engineering bootcamp in December 2026: 40 tested projects across Python, APIs & cloud, data engineering, machine learning and MLOps, ending with an LLM support service deployed on Render. Available for new roles across Germany.',
   currentCompany: 'WaDaCon GmbH (Former)',
   currentRole: 'IT Specialist & AI Engineer',
   location: 'Hamburg, Germany (Open to Relocation / Remote)',
-  status: 'Bootcamp at neuefische GmbH (AI, ML, Data Science, Data Eng & SE) · Ready for Work',
-  availability: 'Available Immediately & Ready for Work · Attending Bootcamp at neuefische GmbH (AI, Machine Learning, Data Science, Data Engineering & Software Engineering) · Germany-Wide / Remote',
+  status: 'neuefische AI & ML Engineering bootcamp completed (Dec 2026) · Ready for Work',
+  availability: 'Available Immediately & Ready for Work · Completed the neuefische AI & ML Engineering bootcamp (Dec 2026, 40 projects from data pipelines to deployed LLM services) · Germany-Wide / Remote',
   email: 'jeevannaidu516@gmail.com',
   phone: '+49 176 36369761',
   linkedin: 'https://www.linkedin.com/in/jeevan-dutta',
@@ -20,7 +20,7 @@ export const PERSONAL_INFO = {
   stats: [
     { label: 'Academic Credential', value: 'MSc Informatics', detail: 'TU Clausthal (Grade 2023)' },
     { label: 'Master Thesis', value: 'ZanderLink 4-Node', detail: 'Supervised by Prof. Dr. Siemers' },
-    { label: 'Active Bootcamp', value: 'neuefische GmbH', detail: 'AI, ML, Data Science, Data Eng & SE' },
+    { label: 'Bootcamp Completed', value: 'neuefische GmbH', detail: 'AI & ML Engineering · 40 projects · Dec 2026' },
     { label: 'Incident TTR Reduction', value: '60% Quicker', detail: 'Grafana + InfluxDB Alerting' },
   ],
 };
@@ -1159,7 +1159,7 @@ export const EDUCATION_DATA: EducationItem[] = [
     fieldOfStudy: 'Artificial Intelligence, Machine Learning, Data Science, Data Engineering & Modern Software Engineering',
     institution: 'neuefische GmbH — School and Pool for Digital Talent',
     location: 'Germany (Hybrid / Remote)',
-    period: 'Current / In Progress (2026)',
+    period: 'Completed · December 2026',
     skillsAcquired: [
       'Artificial Intelligence & Machine Learning',
       'Data Science & Predictive Modeling',
@@ -1168,14 +1168,17 @@ export const EDUCATION_DATA: EducationItem[] = [
       'Python, PyTorch & Scikit-Learn',
       'SQL, Vector Databases & RAG',
       'Docker, Git, CI/CD & Production MLOps',
-      'REST APIs & Microservices'
+      'REST APIs & Microservices',
+      'LLM Apps, RAG, Agents & Fine-Tuning',
+      'Monitoring & LLM Observability (Prometheus, Grafana, Langfuse)'
     ],
-    description: 'Intensive professional engineering bootcamp by neuefische GmbH covering advanced machine learning, predictive data science, scalable data engineering pipelines, and production-grade software engineering architectures.',
+    description: 'Intensive professional AI & ML engineering bootcamp by neuefische GmbH, completed in December 2026. 40 projects in five stages: Python foundations, APIs & cloud, data engineering, machine learning, and MLOps & deployment. The capstone, a cached, traced LLM support service with an evidence-based deployment report, runs on Render.',
     highlights: [
       'Hands-on machine learning, transformer architectures, and deep neural network training using Python and PyTorch.',
       'Scalable data engineering practices: structuring robust data pipelines, data transformation, SQL modeling, and storage engines.',
       'Applied software engineering: clean code principles, test-driven development, modular backend APIs, and CI/CD container automation.',
-      'Active learning in parallel with immediate availability for full-time roles across Germany.'
+      'Production LLM work: RAG with cited answers, agents, LoRA fine-tuning, LLM observability, and a capstone LLM service deployed on Render (5/5 shared cases, live p95 313 ms).',
+      'Completed in December 2026; available immediately for full-time roles across Germany.'
     ],
     verifiedOnLinkedIn: true,
   },
