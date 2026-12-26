@@ -7281,8 +7281,8 @@
   "decks/llm-appllication-project.pptx": {
     "file": "decks/llm-appllication-project.pptx",
     "name": "llm-appllication-project",
-    "slideCount": 10,
-    "sizeKB": 58,
+    "slideCount": 11,
+    "sizeKB": 61,
     "slides": [
       {
         "index": 1,
@@ -7355,17 +7355,32 @@
       },
       {
         "index": 6,
-        "title": "DECISION",
+        "title": "FIXES",
         "lines": [
-          "Recommendation: revise",
-          "Why not deploy yet",
-          "Rate limit = failed request (trace e442d8c6)\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
-          "What would flip it to deploy",
-          "Retry with backoff in place\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+          "Retry and single-flight, measured on 26 Dec 2026",
+          "7 → 3",
+          "Provider calls in the live load run: identical requests in flight share one call",
+          "−58%",
+          "Live load cost: $0.00031 → $0.00013 (1,233/130 tokens)",
+          "505 ms",
+          "Live p95, 40/40, 0% errors: waiters now wait for the shared call",
+          "5/5",
+          "Live cases again (rubric 0.96, judge 1.0); 429s retried up to 2 times"
         ]
       },
       {
         "index": 7,
+        "title": "DECISION",
+        "lines": [
+          "Recommendation: revise",
+          "Why not deploy yet",
+          "Retry tested, but no live 429 seen yet\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
+          "What would flip it to deploy",
+          "Retry and single-flight in place (done)\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+        ]
+      },
+      {
+        "index": 8,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -7383,11 +7398,14 @@
           "5 cases dry and live; load profile dry local, dry container and live local.",
           "5",
           "Ship and decide",
-          "Docker image, Portainer stacks, report and recommendation."
+          "Docker image, Portainer stacks, report and recommendation.",
+          "6",
+          "Fix and re-measure",
+          "Rate-limit retries and single-flight; live cases and load again."
         ]
       },
       {
-        "index": 8,
+        "index": 9,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -7402,14 +7420,14 @@
         ]
       },
       {
-        "index": 9,
+        "index": 10,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
-          "Retry with backoff",
-          "Respect retry-after inside the deadline; a dedicated key.",
-          "Single-flight + Redis",
-          "One call per prompt in flight, and a cache shared across instances.",
+          "Dedicated key + alert",
+          "Own Groq key for the service and an alert on the 429 rate.",
+          "Redis",
+          "Cache and in-flight map shared across instances.",
           "Stronger judge",
           "A different model than the one answering, plus human review samples.",
           "Hosted evidence",
@@ -7417,11 +7435,11 @@
         ]
       },
       {
-        "index": 10,
+        "index": 11,
         "title": "NORTHSTAR SUPPORT ASSISTANT",
         "lines": [
           "Measured, then decided",
-          "FastAPI · Groq · TTL cache · masked traces · Docker · Render · 5/5 cases · p95 313 ms",
+          "FastAPI · Groq · TTL cache · single-flight · retries · masked traces · Docker · Render · 5/5 cases",
           "Thank you · Questions?"
         ]
       }
