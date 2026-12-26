@@ -4817,8 +4817,8 @@
   "decks/letter-explainer.pptx": {
     "file": "decks/letter-explainer.pptx",
     "name": "letter-explainer",
-    "slideCount": 12,
-    "sizeKB": 63,
+    "slideCount": 15,
+    "sizeKB": 983,
     "slides": [
       {
         "index": 1,
@@ -4921,6 +4921,30 @@
       },
       {
         "index": 8,
+        "title": "WEB UI",
+        "lines": [
+          "Drop a letter, a photo or paste text",
+          "Paper, ink, red stamp and highlighter; light and dark; reduced-motion aware"
+        ]
+      },
+      {
+        "index": 9,
+        "title": "RESULT",
+        "lines": [
+          "Type, deadline, checklist, sources",
+          "The deadline shows how it was found; sources open the official page"
+        ]
+      },
+      {
+        "index": 10,
+        "title": "EVALUATION TAB",
+        "lines": [
+          "The numbers live in the app",
+          "Grouped bars with value labels, a confusion matrix and a table view"
+        ]
+      },
+      {
+        "index": 11,
         "title": "TRY IT",
         "lines": [
           "One command on 127.0.0.1:8824",
@@ -4929,7 +4953,7 @@
         ]
       },
       {
-        "index": 9,
+        "index": 12,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -4951,7 +4975,7 @@
         ]
       },
       {
-        "index": 10,
+        "index": 13,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -4966,7 +4990,7 @@
         ]
       },
       {
-        "index": 11,
+        "index": 14,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -4981,7 +5005,7 @@
         ]
       },
       {
-        "index": 12,
+        "index": 15,
         "title": "BRIEFKLAR",
         "lines": [
           "Understand it before you answer it",
