@@ -7281,12 +7281,12 @@
   "decks/llm-appllication-project.pptx": {
     "file": "decks/llm-appllication-project.pptx",
     "name": "llm-appllication-project",
-    "slideCount": 10,
-    "sizeKB": 58,
+    "slideCount": 12,
+    "sizeKB": 64,
     "slides": [
       {
         "index": 1,
-        "title": "MLOPS & DEPLOYMENT · NEUEFISCHE CAPSTONE",
+        "title": "MLOPS & DEPLOYMENT · NEUEFISCHE PROJECT",
         "lines": [
           "Deploy, revise\nor stop?",
           "Turning the Northstar support assistant prototype into a measured deployment candidate",
@@ -7355,17 +7355,47 @@
       },
       {
         "index": 6,
-        "title": "DECISION",
+        "title": "FIXES",
         "lines": [
-          "Recommendation: revise",
-          "Why not deploy yet",
-          "Rate limit = failed request (trace e442d8c6)\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
-          "What would flip it to deploy",
-          "Retry with backoff in place\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+          "Retry and single-flight, measured on 26 Dec 2026",
+          "7 → 3",
+          "Provider calls in the live load run: identical requests in flight share one call",
+          "−58%",
+          "Live load cost: $0.00031 → $0.00013 (1,233/130 tokens)",
+          "505 ms",
+          "Live p95, 40/40, 0% errors: waiters now wait for the shared call",
+          "5/5",
+          "Live cases again (rubric 0.96, judge 1.0); 429s retried up to 2 times"
         ]
       },
       {
         "index": 7,
+        "title": "DOCUMENT Q&A",
+        "lines": [
+          "Ask your own files, measured on 26 Dec 2026",
+          "0.8",
+          "hit@3: the right passage in the top 3 for 4 of 5 answerable questions",
+          "1.0",
+          "Groundedness and judge: every answer sentence backed by a cited passage",
+          "1.0",
+          "Decline accuracy live: off-topic questions get 'not covered', no guessing",
+          "7 s",
+          "Live p95, almost all of it Groq 429 retry waits (generation 0.2–0.6 s)"
+        ]
+      },
+      {
+        "index": 8,
+        "title": "DECISION",
+        "lines": [
+          "Recommendation: revise",
+          "Why not deploy yet",
+          "Live 429s retried and answered, but 6 s waits\nHosted live answers untested (Render runs dry)\nLangfuse delivery not verified",
+          "What would flip it to deploy",
+          "Retry and single-flight in place (done)\n5 cases live on Render: 0 errors, p95 ≤ 2 s\nTraces and scores visible in Langfuse"
+        ]
+      },
+      {
+        "index": 9,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -7383,11 +7413,14 @@
           "5 cases dry and live; load profile dry local, dry container and live local.",
           "5",
           "Ship and decide",
-          "Docker image, Portainer stacks, report and recommendation."
+          "Docker image, Portainer stacks, report and recommendation.",
+          "6",
+          "Extend and re-measure",
+          "Retries, single-flight, then Document Q&A with metrics."
         ]
       },
       {
-        "index": 8,
+        "index": 10,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -7397,31 +7430,31 @@
           "\"Send a password reset link\" looked unsafe. Fix: only flag requests for the customer's own secrets.",
           "Same-moment misses",
           "7 provider calls for 3 prompts under load: found in the traces.",
-          "Render access",
-          "The new private repo was not visible to Render's GitHub app; granted, then live in 47 s."
+          "Wrong answer language",
+          "Groq answered English questions in German; groundedness scored 0 and exposed it. The prompt now pins the language."
         ]
       },
       {
-        "index": 9,
+        "index": 11,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
-          "Retry with backoff",
-          "Respect retry-after inside the deadline; a dedicated key.",
-          "Single-flight + Redis",
-          "One call per prompt in flight, and a cache shared across instances.",
-          "Stronger judge",
-          "A different model than the one answering, plus human review samples.",
+          "Dedicated key + alert",
+          "Own Groq key for the service and an alert on the 429 rate.",
+          "Redis",
+          "Cache and in-flight map shared across instances.",
+          "Hybrid retrieval",
+          "BM25 plus multilingual embeddings for cross-language and synonym questions.",
           "Hosted evidence",
           "Live cases on Render and a Langfuse dashboard for latency, cost and quality."
         ]
       },
       {
-        "index": 10,
+        "index": 12,
         "title": "NORTHSTAR SUPPORT ASSISTANT",
         "lines": [
           "Measured, then decided",
-          "FastAPI · Groq · TTL cache · masked traces · Docker · Render · 5/5 cases · p95 313 ms",
+          "FastAPI · Groq · TTL cache · single-flight · retries · masked traces · document Q&A · Docker · Render",
           "Thank you · Questions?"
         ]
       }
