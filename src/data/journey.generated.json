@@ -104,7 +104,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/pandas-and-numpy.pptx",
       "liveUrl": null
     },
     {
@@ -136,7 +136,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Unit-integration-testing.pptx",
       "liveUrl": null
     },
     {
@@ -169,7 +169,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/docker",
-      "deckUrl": null,
+      "deckUrl": "decks/docker.pptx",
       "liveUrl": null
     },
     {
@@ -202,7 +202,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mle-refactoring-project",
-      "deckUrl": null,
+      "deckUrl": "decks/mle-refactoring-project.pptx",
       "liveUrl": null
     },
     {
@@ -235,7 +235,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/model-review-board",
-      "deckUrl": null,
+      "deckUrl": "decks/model-review-board.pptx",
       "liveUrl": null
     },
     {
@@ -268,7 +268,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/web-service-deployment.pptx",
       "liveUrl": null
     },
     {
@@ -301,7 +301,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Data-pipeline-and-modelling.pptx",
       "liveUrl": null
     },
     {
@@ -332,7 +332,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/datapipeline-with-dbt.pptx",
       "liveUrl": null
     },
     {
@@ -365,7 +365,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Workflow-orchestration.pptx",
       "liveUrl": null
     },
     {
@@ -402,7 +402,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Batch-and-Stream-processing.pptx",
       "liveUrl": null
     },
     {
@@ -434,7 +434,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/Data-pipeline-project",
-      "deckUrl": null,
+      "deckUrl": "decks/Data-pipeline-project.pptx",
       "liveUrl": null
     },
     {
@@ -465,7 +465,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/prompt-engineering.pptx",
       "liveUrl": null
     },
     {
@@ -498,7 +498,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Basics-of-ml.pptx",
       "liveUrl": null
     },
     {
@@ -531,7 +531,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/Testing-for-ml.pptx",
       "liveUrl": null
     },
     {
@@ -564,7 +564,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/batch-and-stream-predictions.pptx",
       "liveUrl": null
     },
     {
@@ -596,7 +596,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/api-ml-deployment.pptx",
       "liveUrl": null
     },
     {
@@ -633,7 +633,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/model-deployment-project",
-      "deckUrl": null,
+      "deckUrl": "decks/model-deployment-project.pptx",
       "liveUrl": "https://huggingface.co/spaces/Jevannn5161/taxi-trip-time"
     },
     {
@@ -770,7 +770,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/service-monitoring-and-alerting.pptx",
       "liveUrl": null
     },
     {
@@ -807,7 +807,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/mlops-project",
-      "deckUrl": null,
+      "deckUrl": "decks/mlops-project.pptx",
       "liveUrl": null
     },
     {
@@ -954,7 +954,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/fine-tuning-with-rag-strategy.pptx",
       "liveUrl": "https://jeevan516.github.io/live-demos/strategy-lab/"
     },
     {
@@ -1060,7 +1060,7 @@
         }
       ],
       "githubUrl": "https://github.com/jeevan516/rag-pipeline-project",
-      "deckUrl": null,
+      "deckUrl": "decks/rag-pipeline-project.pptx",
       "liveUrl": null
     },
     {
@@ -1171,7 +1171,7 @@
         }
       ],
       "githubUrl": null,
-      "deckUrl": null,
+      "deckUrl": "decks/letter-explainer.pptx",
       "liveUrl": null
     },
     {
