@@ -356,6 +356,20 @@ main > div > section.border-t::before {
   box-shadow: 0 18px 42px -14px color-mix(in srgb, var(--card-c, var(--c-mlops)) 48%, transparent), var(--jd-shadow-2);
 }
 
+/* Lift-card: small cards (Mission Control on phones) rise a touch on hover/focus, like accent cards. */
+.lift-card {
+  transition: transform var(--jd-dur) var(--jd-ease), box-shadow var(--jd-dur) var(--jd-ease), border-color var(--jd-dur) var(--jd-ease);
+}
+.lift-card:hover,
+.lift-card:focus-within {
+  border-color: var(--jd-border-strong, var(--jd-border));
+  box-shadow: var(--jd-shadow-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lift-card:hover,
+  .lift-card:focus-within { transform: translateY(-2px); }
+}
+
 /* ==========================================================================================
    Case-study rail: problem -> solution -> result (src/components/ui/CaseSteps.tsx)
    ========================================================================================== */

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useReducedMotion } from 'framer-motion';
 import {
-  BarChart3,
   Mail,
   FileText,
   Github,
@@ -23,7 +22,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { isSoundFxEnabled, setSoundFxEnabled, playTactileClick } from '../services/soundFx';
 import { scrollToSectionId, scrollToTop } from '../services/clientUtils';
 
-type View = 'showcase' | 'classic' | 'tracker';
+type View = 'showcase' | 'classic';
 
 interface NavbarProps {
   activeView: View;
@@ -31,7 +30,6 @@ interface NavbarProps {
   onOpenContact: () => void;
   onOpenBrief: () => void;
   onOpenResume?: () => void;
-  onOpenGitHubSync?: () => void;
   onOpenPalette?: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
@@ -57,9 +55,6 @@ const SECTION_GROUP: Record<string, string> = {
   'learning-map': 'projects',
   'mission-control': 'projects',
   'research-visuals': 'projects',
-  'career-trajectory': 'experience',
-  observability: 'skills',
-  'tech-news': 'contact',
 };
 
 const ICON_BTN = `items-center justify-center w-10 h-10 rounded-lg text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`;
@@ -70,7 +65,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenContact,
   onOpenBrief,
   onOpenResume,
-  onOpenGitHubSync,
   onOpenPalette,
   theme,
   onToggleTheme,
@@ -96,10 +90,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const t = TRANSLATIONS[language].nav;
   const isDe = language === 'de';
 
-  // The GitHub sync flow needs the local Express server (/api/*), which does not exist on GitHub Pages.
-  // (Cast because the project has no vite/client type reference; Vite still statically replaces import.meta.env.DEV.)
-  const isDev = (import.meta as unknown as { env: { DEV: boolean } }).env.DEV === true;
-  const showGitHubSync = isDev && !!onOpenGitHubSync;
 
   const sectionLinks: { id: string; label: string }[] = [
     { id: 'cs-playground', label: isDe ? 'Playground' : 'Playground' },
@@ -112,10 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'skills', label: t.skills },
     { id: 'experience', label: t.experience },
     { id: 'research-visuals', label: isDe ? 'Forschung interaktiv' : 'Research visuals' },
-    { id: 'career-trajectory', label: isDe ? 'Werdegang' : 'Trajectory' },
     { id: 'academic-reference', label: t.academicRef },
-    { id: 'observability', label: 'Observability' },
-    { id: 'tech-news', label: isDe ? 'Tech-News' : 'Tech News' },
     { id: 'contact', label: t.contact },
   ];
 
@@ -257,7 +244,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const views: { id: View; label: string; short: string; icon: typeof Sparkles }[] = [
     { id: 'showcase', label: t.showcaseView, short: isDe ? 'Übersicht' : 'Showcase', icon: Sparkles },
     { id: 'classic', label: isDe ? 'Klassisches Portfolio' : 'Classic Portfolio', short: isDe ? 'Klassisch' : 'Classic', icon: Code2 },
-    { id: 'tracker', label: t.trackerView, short: 'Pipeline', icon: BarChart3 },
   ];
 
   return (
@@ -415,18 +401,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
-
-            {showGitHubSync && (
-              <button
-                id="navbar-github-sync-btn"
-                onClick={onOpenGitHubSync}
-                className={`hidden xl:inline-flex items-center gap-1.5 h-10 px-3 rounded-lg text-sm font-semibold border border-dashed border-line-strong text-muted hover:text-fg hover:border-accent/60 transition-colors ${FOCUS_RING}`}
-                title="Dev only: sync & push to GitHub"
-              >
-                <Github className="w-3.5 h-3.5 text-accent-fg" />
-                <span>Sync</span>
-              </button>
-            )}
 
             {onOpenResume && (
               <button

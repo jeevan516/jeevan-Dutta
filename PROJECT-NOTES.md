@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 26 Dec 2026_
+_Last updated: 27 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -58,7 +58,15 @@ finishes and deploys itself on every push.
    visitor counter in the `portfolio-data` volume and passes `VITE_CHAT_API_URL` as a build argument (the
    chatbot URL is baked in at build time). `portainer-stack.mac.yaml` / `.windows.yaml` run
    `localhost:5000/portfolio:latest` with `GEMINI_API_KEY` as a stack variable. GitHub Pages is unchanged.
-10. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+10. **Visitor-facing cleanup (27 Dec 2026):** removed what a recruiter does not need: the Tech News,
+   Career trajectory chart (synthetic impact scores), Observability architecture studio (illustrative specs
+   and IPs) sections, the Pipeline view, the visitor counter and the dev-only GitHub sync button. Local
+   URLs, ports and Portainer stack names are gone from Mission Control and the project texts; the deck
+   preview hides setup/run-command lines (the .pptx keeps them); project cards show at most 6 tags.
+   New `Stagger`/`StaggerItem` helpers (`ui/Reveal.tsx`) stagger the Mission Control stats, rows and phone
+   cards; Learning map, Mission Control and Research visuals now reveal on scroll; small cards lift on
+   hover. All motion is off under `prefers-reduced-motion`.
+11. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -74,6 +82,7 @@ finishes and deploys itself on every push.
 | Screenshots | 1 project so far (Batch & Stream, 4 WebP images) |
 | CI "Build & Deploy" | last 4 runs passed (31 Oct–3 Nov); first 4 failed. The 31 Oct failure was "Get Pages site failed: Not Found" (Pages not yet enabled) |
 | Docker (Mac, 22 Dec) | image `localhost:5000/portfolio:latest` 797 MB; site 200 on 127.0.0.1:4180; `npm run lint` and `npm run build` pass; `npm test` 37/38 at the time; fixed in PR #81 (38/38) |
+| UI cleanup (27 Dec) | 5 sections/views and 6 component files removed; `npm run lint` and `npm run build` pass; `npm test` 43/43 |
 | Automated tests | `npm test` (vitest, `tests/portfolioIntegrity.test.ts`): 38/38 pass on 22 Dec after PR #81 (journey entries, case lines and deck registry for every exported project) |
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
@@ -81,8 +90,7 @@ finishes and deploys itself on every push.
 ## Future engineering
 - Screenshots for the generated bootcamp cards (the journey shows metrics and slides already).
 - Add screenshots for the other neuefische projects (only one has images).
-- GitHub Pages serves only static files: confirm which features need the Express server
-  (Gemini news, visitor tracker, GitHub sync) and host it or remove those calls.
+- The Express server still has the `/api/tech-news` and visitor endpoints; the UI no longer calls them, so they can be removed.
 - Visitor numbers come from a committed file (`data/visitor-stats.json`), not live analytics; switch to a real analytics source.
 - Rename the package from `react-example`.
 - Lighthouse check for performance and accessibility in CI.
@@ -90,7 +98,7 @@ finishes and deploys itself on every push.
   older sections to `.jd-*` components.
 - German versions of the problem/solution lines (they are English only, like the card descriptions; under the German UI they carry `lang="en"` so screen readers pronounce them correctly).
 - Confirm the WaDaCon result figures shown on three cards (-60% response time, 99.99% availability at 50k+ req/s, wear predicted up to 72 h ahead); no project notes cover them.
-- The Classic and Pipeline views were recoloured with the tokens but not redesigned.
+- The Classic view was recoloured with the tokens but not redesigned.
 - Integrations: a second live news source (e.g. an RSS or Hacker News adapter) behind the helpers in
   `server/news.ts`; real analytics (Plausible or Cloudflare Web Analytics) instead of the visitor file;
   a contact-form backend on the chat Worker; Lighthouse CI.
@@ -133,3 +141,4 @@ finishes and deploys itself on every push.
 - 25 Dec 2026: bootcamp marked completed (Dec 2026, 40 projects) across hero, about, education, career chart, CV export, recruiter brief, classic view, timeline and footer, English and German.
 - 26 Dec 2026: deck links restored for mlops-project, fine-tuning-with-rag-strategy, rag-pipeline-project and letter-explainer (the 25 Dec nightly sync had cleared them); letter-explainer deck back to its version with app screenshots (15 slides) plus its outline.
 - 26 Dec 2026: Northstar card shows rate-limit retries and single-flight (7 → 3 provider calls); its deck is now 11 slides (outline regenerated).
+- 27 Dec 2026: visitor-facing cleanup (Tech News, career chart, architecture studio, Pipeline view, visitor counter, GitHub sync removed; local URLs/ports/Portainer names stripped; deck preview hides run commands; tags capped at 6) and staggered reveal/hover-lift motion; lint, build and 43/43 tests pass.

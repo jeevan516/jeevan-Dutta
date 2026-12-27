@@ -19,9 +19,6 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS_DATA, SKILL_CATEGORIES, EXPERIENCES, CERTIFICATIONS } from '../data/portfolioData';
 import { NeuralNetworkCanvas } from './graphics/NeuralNetworkCanvas';
-import { CareerTrajectoryChartSection } from './CareerTrajectoryChartSection';
-import { TechNewsSection } from './TechNewsSection';
-import { VisitorTrackerBlock } from './VisitorTrackerBlock';
 
 interface ClassicPortfolioViewProps {
   onOpenContact: () => void;
@@ -410,7 +407,6 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
         </div>
       </section>
 
-      <CareerTrajectoryChartSection language={language} />
 
       {/* Education & Certifications */}
       <section className="py-16 sm:py-20 border-t border-line/80">
@@ -459,9 +455,6 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
           </div>
         </div>
       </section>
-
-      <TechNewsSection language={language} />
-      <VisitorTrackerBlock language={language} />
 
       {/* Contact */}
       <section className="py-16 sm:py-20 border-t border-line/80">

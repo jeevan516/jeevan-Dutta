@@ -43,6 +43,9 @@ const resolveLiveUrl = (url?: string): { href: string; internal: boolean } | nul
   return { href: url, internal: false };
 };
 
+/** Cards show the first few tags so the stack does not bury the result. */
+const MAX_TAGS = 6;
+
 /** Shorter display labels for long status strings. */
 const statusLabel = (status: string, isDe: boolean) => {
   if (status.startsWith('Production')) return isDe ? 'Produktiv · WaDaCon' : 'Production · WaDaCon';
@@ -235,7 +238,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
 
                     <div className="pt-5 mt-5 border-t border-line space-y-4">
                       <div className="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
+                        {project.tags.slice(0, MAX_TAGS).map((tag) => (
                           <span
                             key={tag}
                             className="px-2 py-0.5 rounded-md text-xs font-mono bg-surface-2/70 text-muted border"
@@ -244,6 +247,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                             {tag}
                           </span>
                         ))}
+                        {project.tags.length > MAX_TAGS && (
+                          <span className="px-2 py-0.5 rounded-md text-xs font-mono text-subtle">
+                            +{project.tags.length - MAX_TAGS}
+                          </span>
+                        )}
                       </div>
 
                       {(project.githubUrl || live || project.docs?.length) && (

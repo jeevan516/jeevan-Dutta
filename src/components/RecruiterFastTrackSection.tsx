@@ -144,7 +144,7 @@ const ROLE_TRACKS: RoleTrack[] = [
     proofs: [
       { label: 'WaDaCon GmbH Production Telemetry', value: '60% faster MTTR · Teleport SSH', targetId: 'experience' },
       { label: 'MSc Thesis (TU Clausthal)', value: '<12 µs reaction · 0 hardware jitter', targetId: 'master-thesis' },
-      { label: 'Prometheus + Grafana Playbooks', value: 'Live alert runbooks across apps', targetId: 'observability' },
+      { label: 'Prometheus + Grafana Playbooks', value: 'Live alert runbooks across apps', targetId: 'mission-control' },
     ],
     stack: ['Prometheus', 'Grafana', 'InfluxDB', 'Teleport SSH', 'Linux', 'Docker', 'VHDL / FPGA', 'Alertmanager'],
     inviteMessage:
