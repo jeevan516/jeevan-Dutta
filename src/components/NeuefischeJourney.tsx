@@ -126,13 +126,13 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
           </div>
 
           <div className="grid grid-cols-3 gap-3 w-full sm:w-auto">
-            <div className="jd-card !p-4 text-center sm:min-w-[110px]">
+            <div className="pro-kpi text-center sm:min-w-[120px]" style={{ '--kpi-c': 'var(--c-python)' } as React.CSSProperties}>
               <span className="block font-display text-3xl sm:text-4xl font-bold text-fg tabular-nums leading-none">
                 <CountUp to={projects.length} />
               </span>
               <span className="block mt-2 text-[13px] font-semibold text-muted">{isDe ? 'Projekte' : 'Projects'}</span>
             </div>
-            <div className="jd-card !p-4 text-center sm:min-w-[110px]">
+            <div className="pro-kpi text-center sm:min-w-[120px]" style={{ '--kpi-c': 'var(--c-data)' } as React.CSSProperties}>
               <span className="block font-display text-3xl sm:text-4xl font-bold text-fg tabular-nums leading-none">
                 <CountUp to={stages.length} />
               </span>
@@ -143,7 +143,8 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
               onClick={() => setShowDecks((v) => !v)}
               aria-expanded={showDecks}
               aria-controls="neuefische-decks"
-              className={`jd-card jd-card--interactive !p-4 text-center sm:min-w-[110px] ${showDecks ? '!border-accent !bg-accent-soft' : ''}`}
+              className={`pro-kpi text-center sm:min-w-[120px] cursor-pointer ${showDecks ? '!border-accent !bg-none !bg-accent-soft' : ''}`}
+              style={{ '--kpi-c': 'var(--c-mlops)' } as React.CSSProperties}
             >
               <span className="block font-display text-3xl sm:text-4xl font-bold text-accent-fg tabular-nums leading-none">
                 <CountUp to={decks} />

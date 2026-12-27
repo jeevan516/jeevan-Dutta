@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 26 Dec 2026_
+_Last updated: 27 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -58,7 +58,20 @@ finishes and deploys itself on every push.
    visitor counter in the `portfolio-data` volume and passes `VITE_CHAT_API_URL` as a build argument (the
    chatbot URL is baked in at build time). `portainer-stack.mac.yaml` / `.windows.yaml` run
    `localhost:5000/portfolio:latest` with `GEMINI_API_KEY` as a stack variable. GitHub Pages is unchanged.
-10. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+10. **Pro design layer (27 Dec 2026):** the look of the approved Northstar pilot (`jd-pro.css`) ported to
+   `src/styles/pro.css` (JD tokens and the shared `--c-*` palette only). Header reorganised without dropping
+   a control: row 1 is the name, a search pill (⌘K), one glass icon cluster (language, theme, "More") and the
+   three recruiter actions (Recruiter Brief, Resume, amber Get in touch); GitHub, LinkedIn, sound, the brief,
+   CV, console and the dev-only Sync sit in the "More" popover; row 2 holds the key sections with a sliding
+   pill plus "All sections", and the Showcase / Classic / Pipeline switcher with an amber sliding ink.
+   Hero: drifting aurora glows and a faint grid, gradient CTA with glow and light sweep, pill buttons that
+   lift, glass KPI tiles with colour bars that count up (RAG hit@1 now counts to 0.852), a portrait with a
+   breathing glow and two slow orbit rings, glass metric chips with pulsing dots. Site-wide: layered glass
+   shadows on cards, a cursor spotlight on project and journey cards, a stronger section rise-in, an aurora
+   rule under big section titles, journey stats as KPI tiles, the page spotlight now follows the cursor and
+   the theme switch opens as a circle from the toggle (View Transitions). All motion stops under
+   `prefers-reduced-motion`; nothing was removed.
+11. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -129,8 +142,9 @@ finishes and deploys itself on every push.
 - 24 Dec 2026: journey and decks refreshed after the all-repo cleanup (#101), electricity-hours deck re-exported.
 - 24 Dec 2026: chat prompt adds matching project descriptions per question (#104); LLM service observability added to the journey with case line, deck and outline (#105, 43 tests pass).
 - 25 Dec 2026: Pegelwache weather history deck (18 slides) and rail healthz deck refreshed with their outlines (#107); nightly sync re-exported the Jobsearch, electricity-hours, github-actions-and-cicd, letter-explainer and live-interpreter decks.
-- 25 Dec 2026: Northstar LLM capstone (llm-appllication-project) added to the journey with case line, deck and outline; four already-bundled decks now linked from their cards (#109, 43 tests pass); the card now shows the Render result (hosted p95 114 ms).
+- 25 Dec 2026: Northstar LLM project (llm-appllication-project) added to the journey with case line, deck and outline; four already-bundled decks now linked from their cards (#109, 43 tests pass); the card now shows the Render result (hosted p95 114 ms).
 - 25 Dec 2026: bootcamp marked completed (Dec 2026, 40 projects) across hero, about, education, career chart, CV export, recruiter brief, classic view, timeline and footer, English and German.
 - 26 Dec 2026: deck links restored for mlops-project, fine-tuning-with-rag-strategy, rag-pipeline-project and letter-explainer (the 25 Dec nightly sync had cleared them); letter-explainer deck back to its version with app screenshots (15 slides) plus its outline.
 - 26 Dec 2026: Northstar card shows rate-limit retries and single-flight (7 → 3 provider calls); its deck is now 11 slides (outline regenerated).
 - 27 Dec 2026: The UI cleanup of #115 was reverted on the owner's request (too much removed, too plain); a more professional design comes next.
+- 27 Dec 2026: pro redesign on branch `ui/pro-redesign` (Northstar pilot look: grouped header, aurora hero, KPI tiles, card spotlight, circular theme reveal); every section, view and control kept; lint, 43 tests and build pass.
