@@ -5,7 +5,6 @@ import { MISSION_CONTROL_UPDATED, MISSION_STATS, SERVICES, type Service, type Se
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { useModalA11y } from '../services/useModalA11y';
 import { ui } from '../services/uiClasses';
-import { Stagger, StaggerItem } from './ui/Reveal';
 
 interface MissionControlProps {
   language?: 'en' | 'de';
@@ -145,14 +144,14 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
             </p>
 
             {/* Stats strip */}
-            <Stagger as="dl" className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-5">
+            <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-5">
               {stats.map((s) => (
-                <StaggerItem key={s.label} className="bg-surface px-4 py-3 last:col-span-2 lg:last:col-span-1">
+                <div key={s.label} className="bg-surface px-4 py-3 last:col-span-2 lg:last:col-span-1" title={s.source}>
                   <dt className="text-xs text-muted">{s.label}</dt>
                   <dd className="font-mono text-2xl font-semibold tabular-nums text-fg">{s.value}</dd>
-                </StaggerItem>
+                </div>
               ))}
-            </Stagger>
+            </dl>
 
             {/* Service table (md and up) */}
             <div className="mt-6 hidden md:block">
@@ -168,9 +167,9 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
                     <th scope="col" className="py-2 font-medium"><span className="sr-only">{isDe ? 'Aktionen' : 'Actions'}</span></th>
                   </tr>
                 </thead>
-                <Stagger as="tbody">
+                <tbody>
                   {SERVICES.map((s) => (
-                    <StaggerItem as="tr" key={s.id} className="border-b border-line/70 align-middle transition-colors hover:bg-surface-2/50">
+                    <tr key={s.id} className="border-b border-line/70 align-middle transition-colors hover:bg-surface-2/50">
                       <th scope="row" className="py-3 pr-3 font-normal">
                         <span className="block font-mono text-sm text-fg">{s.name}</span>
                         <span className="block text-xs text-muted">{s.role}</span>
@@ -183,16 +182,16 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
                       <td className="py-3 pr-3 font-mono text-xs text-muted whitespace-nowrap">{fmtDate(s.updated, isDe)}</td>
                       <td className="py-3 pr-3 font-mono text-xs text-fg">{s.result}</td>
                       <td className="py-3"><Actions s={s} isDe={isDe} onOpen={setOpen} /></td>
-                    </StaggerItem>
+                    </tr>
                   ))}
-                </Stagger>
+                </tbody>
               </table>
             </div>
 
             {/* Cards (phones) */}
-            <Stagger as="ul" className="mt-6 space-y-3 md:hidden">
+            <ul className="mt-6 space-y-3 md:hidden">
               {SERVICES.map((s) => (
-                <StaggerItem as="li" key={s.id} className="lift-card rounded-xl border border-line bg-bg/40 p-4">
+                <li key={s.id} className="rounded-xl border border-line bg-bg/40 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-mono text-sm text-fg break-words">{s.name}</p>
@@ -205,9 +204,9 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
                     {[s.tests, s.statusNote, fmtDate(s.updated, isDe)].filter(Boolean).join(' · ')}
                   </p>
                   <div className="mt-3"><Actions s={s} isDe={isDe} onOpen={setOpen} /></div>
-                </StaggerItem>
+                </li>
               ))}
-            </Stagger>
+            </ul>
           </div>
         </div>
       </div>
