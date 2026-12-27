@@ -1172,12 +1172,12 @@ export const EDUCATION_DATA: EducationItem[] = [
       'LLM Apps, RAG, Agents & Fine-Tuning',
       'Monitoring & LLM Observability (Prometheus, Grafana, Langfuse)'
     ],
-    description: 'Intensive professional AI & ML engineering bootcamp by neuefische GmbH, completed in December 2026. 40 projects in five stages: Python foundations, APIs & cloud, data engineering, machine learning, and MLOps & deployment. The capstone, a cached, traced LLM support service with an evidence-based deployment report, runs on Render.',
+    description: 'Intensive professional AI & ML engineering bootcamp by neuefische GmbH, completed in December 2026. 40 projects in five stages: Python foundations, APIs & cloud, data engineering, machine learning, and MLOps & deployment. Among them: a cached, traced LLM support service with an evidence-based deployment report, running on Render.',
     highlights: [
       'Hands-on machine learning, transformer architectures, and deep neural network training using Python and PyTorch.',
       'Scalable data engineering practices: structuring robust data pipelines, data transformation, SQL modeling, and storage engines.',
       'Applied software engineering: clean code principles, test-driven development, modular backend APIs, and CI/CD container automation.',
-      'Production LLM work: RAG with cited answers, agents, LoRA fine-tuning, LLM observability, and a capstone LLM service deployed on Render (5/5 shared cases, live p95 313 ms).',
+      'Production LLM work: RAG with cited answers, agents, LoRA fine-tuning, LLM observability, and an LLM support service deployed on Render (5/5 shared cases, live p95 313 ms).',
       'Completed in December 2026; available immediately for full-time roles across Germany.'
     ],
     verifiedOnLinkedIn: true,
