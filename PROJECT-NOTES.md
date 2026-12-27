@@ -132,3 +132,4 @@ finishes and deploys itself on every push.
 - 25 Dec 2026: Northstar LLM capstone (llm-appllication-project) added to the journey with case line, deck and outline; four already-bundled decks now linked from their cards (#109, 43 tests pass); the card now shows the Render result (hosted p95 114 ms).
 - 25 Dec 2026: bootcamp marked completed (Dec 2026, 40 projects) across hero, about, education, career chart, CV export, recruiter brief, classic view, timeline and footer, English and German.
 - 26 Dec 2026: deck links restored for mlops-project, fine-tuning-with-rag-strategy, rag-pipeline-project and letter-explainer (the 25 Dec nightly sync had cleared them); letter-explainer deck back to its version with app screenshots (15 slides) plus its outline.
+- 26 Dec 2026: Northstar card shows rate-limit retries and single-flight (7 → 3 provider calls); its deck is now 11 slides (outline regenerated).

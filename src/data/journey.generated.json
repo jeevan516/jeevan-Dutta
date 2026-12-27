@@ -1218,30 +1218,30 @@
       "stage": "MLOps & deployment",
       "category": "ai-ml",
       "startDate": "2026-12-16",
-      "headline": "Capstone LLM service: 5/5 cases live on Groq, live p95 313 ms, live on Render (40/40, p95 114 ms) and a measured 'revise' decision",
-      "description": "Northstar support assistant: a typed FastAPI LLM service with a policy-aware cache, bounded concurrency, masked traces and an evidence-based deployment report (neuefische capstone).",
+      "headline": "LLM support service: 5/5 cases live on Groq, rate-limit retries and single-flight (7 → 3 provider calls), Q&A over your own documents with citations (groundedness 1.0, hit@3 0.8), live on Render and a measured 'revise' decision",
+      "description": "Northstar support assistant: a typed FastAPI LLM service with a policy-aware cache, bounded concurrency, masked traces, Q&A over your own documents with citations and metrics, and an evidence-based deployment report (neuefische course project).",
       "stack": [
         "Python",
         "FastAPI",
         "LangChain",
         "Groq",
+        "BM25 retrieval",
         "Langfuse",
         "Docker",
-        "Render",
-        "pytest"
+        "Render"
       ],
       "metrics": [
-        {
-          "label": "Live p95 (40 × 5)",
-          "value": "313 ms"
-        },
         {
           "label": "Mean quality (rubric)",
           "value": "0.96"
         },
         {
-          "label": "Tests",
-          "value": "103"
+          "label": "Provider calls (single-flight)",
+          "value": "7 → 3"
+        },
+        {
+          "label": "Document answers grounded",
+          "value": "1.0"
         }
       ],
       "githubUrl": null,
