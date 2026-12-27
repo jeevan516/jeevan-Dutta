@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 27 Dec 2026_
+_Last updated: 28 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -148,3 +148,4 @@ finishes and deploys itself on every push.
 - 26 Dec 2026: Northstar card shows rate-limit retries and single-flight (7 → 3 provider calls); its deck is now 11 slides (outline regenerated).
 - 27 Dec 2026: The UI cleanup of #115 was reverted on the owner's request (too much removed, too plain); a more professional design comes next.
 - 27 Dec 2026: pro redesign on branch `ui/pro-redesign` (Northstar pilot look: grouped header, aurora hero, KPI tiles, card spotlight, circular theme reveal); every section, view and control kept; lint, 43 tests and build pass.
+- 28 Dec 2026: Screenshot slide added to the deck (hero, cropped above the contact row; phone view).
