@@ -7,6 +7,7 @@ import { Suspense, lazy, useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { scrollToSectionId } from './services/clientUtils';
+import { safeJsonParse } from './utils/security';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
@@ -56,11 +57,23 @@ const SkillsSection = lazy(() =>
 const ExperienceTimeline = lazy(() =>
   import('./components/ExperienceTimeline').then((m) => ({ default: m.ExperienceTimeline })),
 );
+const CareerTrajectoryChartSection = lazy(() =>
+  import('./components/CareerTrajectoryChartSection').then((m) => ({ default: m.CareerTrajectoryChartSection })),
+);
 const AcademicReferenceSection = lazy(() =>
   import('./components/AcademicReferenceSection').then((m) => ({ default: m.AcademicReferenceSection })),
 );
+const InteractiveArchitectureStudio = lazy(() =>
+  import('./components/graphics/InteractiveArchitectureStudio').then((m) => ({ default: m.InteractiveArchitectureStudio })),
+);
 const JeevanChatbot = lazy(() =>
   import('./components/JeevanChatbot').then((m) => ({ default: m.JeevanChatbot })),
+);
+const TechNewsSection = lazy(() =>
+  import('./components/TechNewsSection').then((m) => ({ default: m.TechNewsSection })),
+);
+const PortfolioTracker = lazy(() =>
+  import('./components/PortfolioTracker').then((m) => ({ default: m.PortfolioTracker })),
 );
 const ClassicPortfolioView = lazy(() =>
   import('./components/ClassicPortfolioView').then((m) => ({ default: m.ClassicPortfolioView })),
@@ -70,6 +83,9 @@ const ExecutiveBriefModal = lazy(() =>
 );
 const ResumeExportModal = lazy(() =>
   import('./components/ResumeExportModal').then((m) => ({ default: m.ResumeExportModal })),
+);
+const GitHubSyncModal = lazy(() =>
+  import('./components/GitHubSyncModal').then((m) => ({ default: m.GitHubSyncModal })),
 );
 
 const VALID_ROLES = new Set<TargetRole>(['all', 'ai-ml', 'it-devops', 'observability', 'data-eng']);
@@ -82,7 +98,7 @@ export default function App() {
   const paramTrack = initialParams?.get('track');
   const paramLang = initialParams?.get('lang');
 
-  const [activeView, setActiveView] = useState<'showcase' | 'classic'>('showcase');
+  const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>('showcase');
   const [activeRole, setActiveRole] = useState<TargetRole>(
     paramRole && VALID_ROLES.has(paramRole) ? paramRole : 'all',
   );
@@ -93,6 +109,7 @@ export default function App() {
   const [contactPrefill, setContactPrefill] = useState<ContactPrefill | null>(null);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isGitHubSyncOpen, setIsGitHubSyncOpen] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [chatbotOpenSignal, setChatbotOpenSignal] = useState(0);
   const [chatbotReady, setChatbotReady] = useState(false);
@@ -242,6 +259,36 @@ export default function App() {
     });
   };
 
+  // When a recruiter submits an opportunity from ContactModal, we can record it
+  const handleOpportunitySubmitted = (opportunity: {
+    company: string;
+    contact: string;
+    email: string;
+    role: string;
+    message: string;
+  }) => {
+    try {
+      const saved = localStorage.getItem('jeevan_portfolio_pipeline');
+      const existing = safeJsonParse<unknown[]>(saved, []);
+      const newLead = {
+        id: `lead-${Date.now()}`,
+        companyName: opportunity.company,
+        contactName: opportunity.contact,
+        email: opportunity.email,
+        roleTitle: opportunity.role,
+        locationType: 'Hamburg Onsite',
+        stage: 'inquiry',
+        message: opportunity.message,
+        salaryOrBudget: 'Market Standard',
+        dateAdded: new Date().toISOString().split('T')[0],
+        notes: 'Submitted via website contact form.',
+      };
+      localStorage.setItem('jeevan_portfolio_pipeline', JSON.stringify([newLead, ...existing]));
+    } catch (e) {
+      console.warn('LocalStorage error', e);
+    }
+  };
+
   return (
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col bg-bg text-fg">
@@ -259,6 +306,7 @@ export default function App() {
         onOpenContact={() => openContact()}
         onOpenBrief={() => setIsBriefOpen(true)}
         onOpenResume={() => setIsResumeOpen(true)}
+        onOpenGitHubSync={() => setIsGitHubSyncOpen(true)}
         onOpenPalette={() => setIsPaletteOpen(true)}
         theme={theme}
         onToggleTheme={toggleTheme}
@@ -313,16 +361,12 @@ export default function App() {
 
             {/* Learning map: the journey's projects as a neural network, layer = stage (src/data/learningMap.ts) */}
             <LazySection id="learning-map" minHeight={800}>
-              <Reveal>
-                <LearningMap language={language} />
-              </Reveal>
+              <LearningMap language={language} />
             </LazySection>
 
             {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
             <LazySection id="mission-control" minHeight={900}>
-              <Reveal>
-                <MissionControl language={language} />
-              </Reveal>
+              <MissionControl language={language} />
             </LazySection>
 
             {/* About & Dual Foundation Section */}
@@ -334,9 +378,7 @@ export default function App() {
 
             {/* Interactive research visualisations (VLSI, LSTM, IoT), moved out of the hero */}
             <LazySection id="research-visuals" minHeight={700}>
-              <Reveal>
-                <ResearchVisualsSection language={language} />
-              </Reveal>
+              <ResearchVisualsSection language={language} />
             </LazySection>
 
             {/* University Education & Master's Thesis Research Project */}
@@ -381,6 +423,13 @@ export default function App() {
               </Reveal>
             </LazySection>
 
+            {/* Career Progression Trajectory & Impact Growth Line Chart (Recharts loads with this section only) */}
+            <LazySection id="career-trajectory" minHeight={700}>
+              <Reveal>
+                <CareerTrajectoryChartSection language={language} />
+              </Reveal>
+            </LazySection>
+
             {/* Academic Reference & Research Supervised by Prof. Dr. Christian Siemers */}
             <LazySection id="academic-reference" minHeight={600}>
               <Reveal>
@@ -388,9 +437,22 @@ export default function App() {
               </Reveal>
             </LazySection>
 
+            {/* Interactive Industrial Observability & System Architecture Studio */}
+            <LazySection id="observability" minHeight={900}>
+              <Reveal>
+                <InteractiveArchitectureStudio language={language} />
+              </Reveal>
+            </LazySection>
+
+            {/* Dedicated Technology News & Google Search Grounding Block */}
+            <LazySection id="tech-news" minHeight={700}>
+              <Reveal>
+                <TechNewsSection language={language} />
+              </Reveal>
+            </LazySection>
           </>
-        ) : (
-          /* Classic one-page view of the same content */
+        ) : activeView === 'classic' ? (
+          /* Jeevan's Integrated Original / Classic Developer Portfolio */
           <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-20 text-sm text-muted">Loading view…</div>}>
             <ClassicPortfolioView
               onOpenContact={() => setIsContactOpen(true)}
@@ -399,6 +461,16 @@ export default function App() {
               language={language}
             />
           </Suspense>
+        ) : (
+          /* Dedicated Recruiter & Portfolio Tracker Hub */
+          <div className="py-6">
+            <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-20 text-sm text-muted">Loading tracker…</div>}>
+              <PortfolioTracker
+                onOpenContact={() => setIsContactOpen(true)}
+                onOpenBrief={() => setIsBriefOpen(true)}
+              />
+            </Suspense>
+          </div>
         )}
       </main>
 
@@ -450,6 +522,7 @@ export default function App() {
         onClose={() => setIsContactOpen(false)}
         prefill={contactPrefill}
         language={language}
+        onOpportunitySubmitted={handleOpportunitySubmitted}
       />
 
       {isBriefOpen && (
@@ -472,6 +545,15 @@ export default function App() {
         </Suspense>
       )}
 
+      {isGitHubSyncOpen && (
+        <Suspense fallback={null}>
+          <GitHubSyncModal
+            isOpen={isGitHubSyncOpen}
+            onClose={() => setIsGitHubSyncOpen(false)}
+            language={language}
+          />
+        </Suspense>
+      )}
 
     </div>
     </MotionConfig>

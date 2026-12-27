@@ -16,7 +16,7 @@ const DISCIPLINES: { en: MarqueeItem[]; de: MarqueeItem[] } = {
     { label: 'MCP SERVERS · AGENT SECURITY SANDBOX', targetId: 'project-card-warden', color: 'var(--c-tools)' },
     { label: 'VHDL · XILINX VIVADO · <12 µs FPGA', targetId: 'master-thesis', color: 'var(--c-data)' },
     { label: 'REDPANDA KAFKA · DBT · PREFECT', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
-    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'mission-control', color: 'var(--c-mlops)' },
+    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'observability', color: 'var(--c-mlops)' },
   ],
   de: [
     { label: 'SYSTEMS PLAYGROUND · ARCHITEKTUR LIVE', targetId: 'cs-playground', color: 'var(--c-mlops)' },
@@ -25,7 +25,7 @@ const DISCIPLINES: { en: MarqueeItem[]; de: MarqueeItem[] } = {
     { label: 'MCP-SERVER · AGENTEN-SICHERHEIT', targetId: 'project-card-warden', color: 'var(--c-tools)' },
     { label: 'VHDL · XILINX VIVADO · <12 µs FPGA', targetId: 'master-thesis', color: 'var(--c-data)' },
     { label: 'REDPANDA KAFKA · DBT · PREFECT', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
-    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'mission-control', color: 'var(--c-mlops)' },
+    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'observability', color: 'var(--c-mlops)' },
   ],
 };
 
