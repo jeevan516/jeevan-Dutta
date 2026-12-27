@@ -138,7 +138,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
     },
     {
       color: 'var(--c-ml)',
-      value: <span>0.852</span>,
+      value: <CountUp to={0.852} decimals={3} />,
       label: isDe ? 'RAG-Trefferquote' : 'RAG hit@1',
       note: isDe ? 'gemessen, nach Reranking' : 'measured, after reranking',
     },
@@ -160,6 +160,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20">
       {/* Ambient network canvas (static under reduced motion) */}
       <InteractiveMeshCanvas />
+      {/* Drifting aurora glows and a faint grid (Northstar pro hero; still under reduced motion) */}
+      <div className="pro-mesh" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <div className="pro-mesh__grid" />
+      </div>
       <HeroAurora />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -227,27 +234,27 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 href="#neuefische-journey"
                 id="hero-journey-btn"
                 onClick={(e) => scrollToSection(e, 'neuefische-journey')}
-                className="jd-btn jd-btn--primary jd-btn--lg !px-4 group w-full sm:w-auto shadow-md hover:shadow-lg transition-shadow whitespace-nowrap"
+                className="pro-btn min-h-12 px-5 text-base group w-full sm:w-auto whitespace-nowrap no-underline"
               >
                 <GraduationCap className="w-5 h-5" aria-hidden="true" />
                 {isDe ? 'Bootcamp-Projekte & Folien' : 'Bootcamp projects & slides'}
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
                 href="#cs-playground"
                 onClick={(e) => scrollToSection(e, 'cs-playground')}
-                className="jd-btn jd-btn--secondary jd-btn--lg !px-4 group flex-1 sm:flex-none whitespace-nowrap"
+                className="pro-btn-soft min-h-12 px-4 text-base flex-1 sm:flex-none whitespace-nowrap no-underline"
               >
                 <Cpu className="w-4 h-4 text-accent-fg" aria-hidden="true" />
                 {isDe ? 'Systeme-Playground' : 'Systems Playground'}
               </a>
               {onOpenResume && (
-                <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="jd-btn jd-btn--secondary jd-btn--lg !px-4 flex-1 sm:flex-none whitespace-nowrap">
+                <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="pro-btn-soft min-h-12 px-4 text-base flex-1 sm:flex-none whitespace-nowrap">
                   <Download className="w-4 h-4" aria-hidden="true" />
                   {isDe ? 'Lebenslauf (PDF)' : 'Download CV'}
                 </button>
               )}
-              <button type="button" id="hero-contact-btn" onClick={onOpenContact} className="jd-btn jd-btn--ghost jd-btn--lg !px-3.5 flex-1 sm:flex-none whitespace-nowrap">
+              <button type="button" id="hero-contact-btn" onClick={onOpenContact} className="jd-btn jd-btn--ghost jd-btn--lg !px-4 !rounded-full flex-1 sm:flex-none whitespace-nowrap">
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 {isDe ? 'Kontakt' : 'Get in touch'}
               </button>
@@ -342,23 +349,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               )}
             </motion.div>
 
-            {/* Headline facts */}
-            <motion.dl variants={rise} className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            {/* Headline facts: glass KPI tiles that count up the first time they scroll into view */}
+            <motion.dl variants={stagger} className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {facts.map((f) => (
-                <div
+                <motion.div
                   key={f.label}
-                  className="group min-w-0 rounded-2xl border border-transparent hover:border-line/70 hover:bg-surface/65 p-3 -m-1 transition-all duration-200"
+                  variants={rise}
+                  className="pro-kpi"
+                  style={{ '--kpi-c': f.color } as React.CSSProperties}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="block h-1 w-10 group-hover:w-16 rounded-full mb-3 transition-[width] duration-300"
-                    style={{ background: f.color, boxShadow: `0 0 12px color-mix(in srgb, ${f.color} 45%, transparent)` }}
-                  />
                   <dt className="sr-only">{f.label}</dt>
                   <dd className="font-display font-bold text-3xl sm:text-4xl text-fg tabular-nums leading-none">{f.value}</dd>
                   <dd className="mt-2 text-sm font-semibold text-fg">{f.label}</dd>
-                  <dd className="text-[13px] text-subtle leading-snug">{f.note}</dd>
-                </div>
+                  <dd className="mt-0.5 text-[13px] text-subtle leading-snug">{f.note}</dd>
+                </motion.div>
               ))}
             </motion.dl>
           </motion.div>
@@ -370,7 +374,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 }}
           >
-            <div className="relative p-3">
+            <div className="pro-portrait relative p-3">
+              <span className="pro-portrait__glow" aria-hidden="true" />
+              <span className="pro-portrait__orbit pro-portrait__orbit--1" aria-hidden="true" />
+              <span className="pro-portrait__orbit pro-portrait__orbit--2" aria-hidden="true" />
               <div
                 aria-hidden="true"
                 className="absolute -inset-6 rounded-[2.5rem] jd-halftone-drift opacity-75 pointer-events-none"
@@ -392,7 +399,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                     height={400}
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full aspect-[17/20] object-cover object-top"
+                    className="pro-portrait__img w-full aspect-[17/20] object-cover object-top"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[rgb(15_27_45/0.88)] to-transparent">
                     <p className="text-sm font-semibold text-white">{isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}</p>
@@ -406,36 +413,36 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 type="button"
                 onClick={(e) => scrollToSection(e, 'master-thesis')}
                 style={{ '--st-rot': '-3deg', '--st-dur': '4.6s' } as React.CSSProperties}
-                className="jd-sticker absolute -top-2 -left-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+                className="jd-sticker pro-chip-float absolute -top-2 -left-4 z-20"
               >
-                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-data)' }} aria-hidden="true" />
+                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-data)' } as React.CSSProperties} aria-hidden="true" />
                 &lt;12µs FPGA
               </button>
               <button
                 type="button"
                 onClick={(e) => scrollToSection(e, 'project-card-rag-lab')}
                 style={{ '--st-rot': '3deg', '--st-dur': '5.4s' } as React.CSSProperties}
-                className="jd-sticker absolute top-14 -right-5 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+                className="jd-sticker pro-chip-float absolute top-14 -right-5 z-20"
               >
-                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-ml)' }} aria-hidden="true" />
+                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-ml)' } as React.CSSProperties} aria-hidden="true" />
                 RAG hit@1 0.852
               </button>
               <button
                 type="button"
                 onClick={(e) => scrollToSection(e, 'project-card-electricity-hours')}
                 style={{ '--st-rot': '2deg', '--st-dur': '5.8s' } as React.CSSProperties}
-                className="jd-sticker absolute bottom-28 -left-7 z-20 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/95 px-3 py-1.5 text-xs font-mono font-bold text-fg shadow-md backdrop-blur-sm"
+                className="jd-sticker pro-chip-float absolute bottom-28 -left-7 z-20"
               >
-                <span className="h-2 w-2 rounded-full" style={{ background: 'var(--c-mlops)' }} aria-hidden="true" />
+                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-mlops)' } as React.CSSProperties} aria-hidden="true" />
                 −27% Spot MAE
               </button>
               <button
                 type="button"
                 onClick={(e) => scrollToSection(e, 'cs-playground')}
                 style={{ '--st-rot': '-2deg', '--st-dur': '4.9s' } as React.CSSProperties}
-                className="jd-sticker absolute -bottom-2 -right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-accent/60 bg-accent-soft px-3 py-1.5 text-xs font-mono font-bold text-accent-fg shadow-md backdrop-blur-sm"
+                className="jd-sticker pro-chip-float pro-chip-float--accent absolute -bottom-2 -right-3 z-20"
               >
-                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                <span className="pro-chip-float__dot" aria-hidden="true" />
                 {isDe ? 'Live-Architektur' : 'Interactive Stack'}
               </button>
             </div>

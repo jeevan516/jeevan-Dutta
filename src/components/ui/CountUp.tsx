@@ -8,11 +8,13 @@ interface CountUpProps {
   suffix?: string;
   prefix?: string;
   duration?: number;
+  /** Decimal places kept while counting (e.g. 3 for 0.852). */
+  decimals?: number;
   className?: string;
 }
 
 /** Counts from 0 to `to` the first time it scrolls into view; shows the final value at once under reduced motion. */
-export const CountUp: React.FC<CountUpProps> = ({ to, suffix = '', prefix = '', duration = 1.2, className }) => {
+export const CountUp: React.FC<CountUpProps> = ({ to, suffix = '', prefix = '', duration = 1.2, decimals = 0, className }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
@@ -27,22 +29,22 @@ export const CountUp: React.FC<CountUpProps> = ({ to, suffix = '', prefix = '', 
     const controls = animate(0, to, {
       duration,
       ease: [0.2, 0.7, 0.2, 1],
-      onUpdate: (v) => setValue(Math.round(v)),
+      onUpdate: (v) => setValue(decimals ? Number(v.toFixed(decimals)) : Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, reduce, to, duration]);
+  }, [inView, reduce, to, duration, decimals]);
 
   return (
     <span ref={ref} className={className}>
       {/* Screen readers get the final value only, not every frame */}
       <span aria-hidden="true">
         {prefix}
-        {value}
+        {decimals ? value.toFixed(decimals) : value}
         {suffix}
       </span>
       <span className="jd-visually-hidden">
         {prefix}
-        {to}
+        {decimals ? to.toFixed(decimals) : to}
         {suffix}
       </span>
     </span>

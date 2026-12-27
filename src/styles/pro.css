@@ -1,0 +1,278 @@
+/* ==========================================================================================
+   JD Pro layer for the portfolio · pro.css
+   Port of the approved Northstar pilot (llm-appllication-project/northstar/static/jd-pro.css):
+   glass surfaces with layered depth, cursor spotlight, amber gradient buttons with glow and shine,
+   drifting aurora glows, KPI tiles, floating metric chips, sliding view ink, circular theme reveal.
+   Only JD tokens (--jd-*) and the shared accent palette (--c-*) are used; no new colours.
+   Every animation stops under prefers-reduced-motion.
+   ========================================================================================== */
+
+:root {
+  --pro-shadow-rgb: 15 27 45;
+  --pro-glass: color-mix(in srgb, var(--jd-surface) 86%, transparent);
+  --pro-hairline: color-mix(in srgb, var(--jd-border) 80%, transparent);
+  --pro-highlight: color-mix(in srgb, white 70%, transparent);
+  --pro-shadow:
+    0 1px 0 0 var(--pro-highlight) inset,
+    0 1px 2px rgb(var(--pro-shadow-rgb) / 0.05),
+    0 8px 24px -10px rgb(var(--pro-shadow-rgb) / 0.14),
+    0 28px 56px -28px rgb(var(--pro-shadow-rgb) / 0.22);
+  --pro-shadow-hover:
+    0 1px 0 0 var(--pro-highlight) inset,
+    0 2px 4px rgb(var(--pro-shadow-rgb) / 0.06),
+    0 14px 34px -12px rgb(var(--pro-shadow-rgb) / 0.2),
+    0 36px 70px -30px rgb(var(--pro-shadow-rgb) / 0.28);
+  --pro-amber-grad: linear-gradient(135deg, color-mix(in srgb, var(--jd-accent) 92%, white), var(--jd-accent) 45%, color-mix(in srgb, var(--jd-accent) 80%, var(--c-ml)));
+  --pro-glow: 0 10px 28px -8px color-mix(in srgb, var(--jd-accent) 60%, transparent);
+  --pro-glow-strong: 0 14px 36px -8px color-mix(in srgb, var(--jd-accent) 75%, transparent), 0 0 0 1px color-mix(in srgb, var(--jd-accent) 40%, transparent);
+  --pro-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pro-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pro-page-tint-1: color-mix(in srgb, var(--jd-accent) 9%, transparent);
+  --pro-page-tint-2: color-mix(in srgb, var(--c-data) 8%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --pro-shadow-rgb: 0 0 0; --pro-highlight: color-mix(in srgb, white 7%, transparent);
+    --pro-glass: color-mix(in srgb, var(--jd-surface) 80%, transparent);
+    --pro-page-tint-1: color-mix(in srgb, var(--jd-accent) 7%, transparent);
+    --pro-page-tint-2: color-mix(in srgb, var(--c-data) 6%, transparent);
+  }
+}
+:root[data-theme="dark"] {
+  --pro-shadow-rgb: 0 0 0; --pro-highlight: color-mix(in srgb, white 7%, transparent);
+  --pro-glass: color-mix(in srgb, var(--jd-surface) 80%, transparent);
+  --pro-page-tint-1: color-mix(in srgb, var(--jd-accent) 7%, transparent);
+  --pro-page-tint-2: color-mix(in srgb, var(--c-data) 6%, transparent);
+}
+
+/* ---- page: two soft brand tints fixed behind everything ---- */
+body {
+  background:
+    radial-gradient(60rem 30rem at 110% 30rem, var(--pro-page-tint-2), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 60rem, var(--pro-page-tint-1), transparent 70%),
+    var(--jd-bg);
+  background-attachment: fixed;
+}
+
+/* ---- circular theme reveal (View Transitions API; App sets --vt-x/--vt-y from the click) ---- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: pro-circle-in 0.65s var(--pro-ease-out); }
+@keyframes pro-circle-in {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0)); }
+}
+
+/* ---- shared motion ---- */
+@keyframes pro-rise { from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pro-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.96); } }
+@keyframes pro-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes pro-drift-a { to { transform: translate3d(14rem, 6rem, 0) scale(1.15); } }
+@keyframes pro-drift-b { to { transform: translate3d(-12rem, 8rem, 0) scale(0.9); } }
+@keyframes pro-drift-c { to { transform: translate3d(-10rem, -6rem, 0) scale(1.2); } }
+@keyframes pro-breathe { 50% { transform: scale(1.04); opacity: 0.85; } }
+@keyframes pro-spin { to { transform: rotate(360deg); } }
+@keyframes pro-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot-c, var(--jd-accent)) 70%, transparent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
+
+@layer components {
+/* ==========================================================================================
+   Header: glass bar that gains depth once the page scrolls
+   ========================================================================================== */
+.pro-header {
+  background: color-mix(in srgb, var(--jd-surface) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid var(--pro-hairline);
+  transition: box-shadow 0.35s var(--jd-ease), background-color 0.35s var(--jd-ease);
+}
+.pro-header[data-scrolled="true"] {
+  background: color-mix(in srgb, var(--jd-surface) 90%, transparent);
+  box-shadow: 0 1px 0 0 var(--pro-highlight) inset, 0 10px 30px -18px rgb(var(--pro-shadow-rgb) / 0.35);
+}
+
+/* Grouped icon controls: one glass pill, hairline dividers between the buttons */
+.pro-cluster {
+  display: inline-flex; align-items: center; gap: 2px; padding: 1px;
+  border-radius: var(--jd-radius-pill); background: var(--pro-glass);
+  border: 1px solid var(--pro-hairline); box-shadow: var(--pro-shadow);
+}
+.pro-cluster__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  min-width: 40px; height: 40px; min-height: 40px; padding: 0 0.55rem; border-radius: var(--jd-radius-pill);
+  color: var(--jd-text-muted); font: 650 var(--jd-text-xs) / 1 var(--jd-font-mono);
+  transition: background-color 0.2s, color 0.2s, transform 0.25s var(--pro-ease-spring);
+}
+.pro-cluster__btn:hover { background: color-mix(in srgb, var(--jd-text) 6%, transparent); color: var(--jd-text); }
+.pro-cluster__btn[aria-expanded="true"] { background: color-mix(in srgb, var(--jd-accent) 16%, transparent); color: var(--jd-text); }
+.pro-cluster__sep { width: 1px; height: 18px; background: var(--jd-border); }
+
+/* Theme toggle: shows the theme it switches to (moon in light, sun in dark); the icons cross-fade with a spin */
+.pro-theme-icon { position: relative; width: 18px; height: 18px; display: inline-block; }
+.pro-theme-icon > svg { position: absolute; inset: 0; width: 18px; height: 18px; transition: transform 0.5s var(--pro-ease-spring), opacity 0.3s; }
+.pro-theme-icon__moon { color: var(--jd-teal); }
+.pro-theme-icon__sun { color: var(--jd-accent-text); opacity: 0; transform: rotate(-90deg) scale(0.4); }
+:root[data-theme="dark"] .pro-theme-icon__moon { opacity: 0; transform: rotate(90deg) scale(0.4); }
+:root[data-theme="dark"] .pro-theme-icon__sun { opacity: 1; transform: none; }
+.pro-cluster__btn:hover .pro-theme-icon { transform: rotate(-12deg); transition: transform 0.3s var(--pro-ease-spring); }
+
+/* Popover panel (More menu) */
+.pro-popover {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: min(17rem, calc(100vw - 2rem)); padding: 0.5rem;
+  border-radius: var(--jd-radius-lg); background: var(--jd-surface); color: var(--jd-text); border: 1px solid var(--jd-border);
+  box-shadow: var(--jd-shadow-3), 0 0 0 1px color-mix(in srgb, var(--jd-accent) 12%, transparent);
+  transform-origin: top right; animation: pro-pop-in 0.24s var(--pro-ease-out);
+}
+.pro-popover__label { padding: 0.5rem 0.65rem 0.35rem; font: 700 var(--jd-text-xs) / 1 var(--jd-font-sans); letter-spacing: var(--jd-tracking-caps); text-transform: uppercase; color: var(--jd-text-muted); }
+.pro-popover__item {
+  display: flex; align-items: center; gap: 0.65rem; width: 100%; min-height: 40px; padding: 0 0.65rem; border-radius: var(--jd-radius-md);
+  font: 600 var(--jd-text-sm) / 1.2 var(--jd-font-sans); color: var(--jd-text); text-align: left; text-decoration: none;
+  transition: background-color 0.18s, transform 0.25s var(--pro-ease-spring);
+}
+.pro-popover__item:hover { background: color-mix(in srgb, var(--jd-accent) 9%, var(--jd-surface-2)); transform: translateX(2px); }
+.pro-popover__item svg { width: 16px; height: 16px; flex: none; color: var(--jd-accent-text); }
+.pro-popover__meta { margin-left: auto; font: 600 var(--jd-text-xs) / 1 var(--jd-font-mono); color: var(--jd-text-muted); }
+.pro-popover hr { margin: 0.35rem 0.25rem; border: 0; border-top: 1px solid var(--jd-border); }
+
+/* Search pill with keyboard hint */
+.pro-search {
+  display: inline-flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 0.55rem 0 0.9rem; border-radius: var(--jd-radius-pill);
+  background: var(--pro-glass); border: 1px solid var(--pro-hairline); box-shadow: var(--pro-shadow);
+  color: var(--jd-text-muted); font: 600 var(--jd-text-sm) / 1 var(--jd-font-sans);
+  transition: border-color 0.25s, color 0.2s, box-shadow 0.25s;
+}
+.pro-search:hover { color: var(--jd-text); border-color: color-mix(in srgb, var(--jd-accent) 50%, var(--jd-border)); box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--jd-accent) 65%, transparent); }
+.pro-search kbd { padding: 0.15rem 0.4rem; border-radius: 6px; border: 1px solid var(--jd-border); border-bottom-width: 2px; background: var(--jd-surface-2); font: 600 0.7rem / 1.3 var(--jd-font-mono); color: var(--jd-text-muted); }
+
+/* Amber gradient CTA with glow and a light sweep (header, hero) */
+.pro-btn {
+  position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: var(--jd-radius-pill); font-weight: 700; color: var(--jd-on-accent); background: var(--pro-amber-grad);
+  border: 1px solid color-mix(in srgb, var(--jd-accent) 60%, var(--jd-on-accent));
+  box-shadow: var(--pro-glow), 0 1px 0 color-mix(in srgb, white 50%, transparent) inset;
+  transition: transform 0.25s var(--pro-ease-spring), box-shadow 0.25s var(--jd-ease), filter 0.25s;
+}
+.pro-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, white 55%, transparent), transparent); transition: transform 0.7s var(--pro-ease-out); }
+.pro-btn:hover { transform: translateY(-2px); box-shadow: var(--pro-glow-strong), 0 1px 0 color-mix(in srgb, white 50%, transparent) inset; filter: saturate(1.1); }
+.pro-btn:hover::before { transform: translateX(120%) skewX(-20deg); }
+.pro-btn:active { transform: translateY(0) scale(0.97); }
+.pro-btn svg { transition: transform 0.35s var(--pro-ease-spring); }
+.pro-btn:hover svg:last-child { transform: translateX(3px); }
+
+/* Soft outline button that lifts with an amber halo */
+.pro-btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; border-radius: var(--jd-radius-pill);
+  font-weight: 650; color: var(--jd-text); background: var(--pro-glass); border: 1px solid var(--jd-border-strong);
+  box-shadow: 0 1px 2px rgb(var(--pro-shadow-rgb) / 0.06);
+  transition: transform 0.25s var(--pro-ease-spring), box-shadow 0.25s, border-color 0.25s, background-color 0.25s;
+}
+.pro-btn-soft:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--jd-accent) 60%, var(--jd-border-strong));
+  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--jd-accent) 60%, transparent); }
+.pro-btn-soft:active { transform: scale(0.97); }
+
+/* Segmented control (view switcher) */
+.pro-seg { position: relative; display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--jd-radius-pill);
+  background: var(--pro-glass); border: 1px solid var(--pro-hairline); box-shadow: var(--pro-shadow); }
+.pro-seg__ink { position: absolute; inset: 0; border-radius: var(--jd-radius-pill); background: var(--pro-amber-grad); box-shadow: var(--pro-glow); z-index: -1; }
+
+/* Section links: sliding glass pill under the current section */
+.pro-navlink__pill { position: absolute; inset: 0; border-radius: var(--jd-radius-pill);
+  background: var(--pro-glass); border: 1px solid var(--pro-hairline); box-shadow: var(--pro-shadow); }
+.pro-navlink__pill::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--pro-amber-grad); }
+
+/* ==========================================================================================
+   Hero: drifting aurora glows, refined portrait frame, floating metric chips, KPI tiles
+   ========================================================================================== */
+.pro-mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.pro-mesh span { position: absolute; width: 42rem; height: 42rem; border-radius: 50%; filter: blur(80px); opacity: 0.2; }
+.pro-mesh span:nth-child(1) { left: -14rem; top: -22rem; background: radial-gradient(closest-side, var(--jd-accent), transparent); animation: pro-drift-a 18s ease-in-out infinite alternate; }
+.pro-mesh span:nth-child(2) { right: -14rem; top: -14rem; background: radial-gradient(closest-side, var(--c-data), transparent); animation: pro-drift-b 24s ease-in-out infinite alternate; }
+.pro-mesh span:nth-child(3) { left: 38%; bottom: -30rem; background: radial-gradient(closest-side, var(--c-api), transparent); opacity: 0.16; animation: pro-drift-c 21s ease-in-out infinite alternate; }
+:root[data-theme="dark"] .pro-mesh span { opacity: 0.24; }
+.pro-mesh__grid { position: absolute; inset: 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--jd-text) 5%, transparent) 1px, transparent 1px),
+                    linear-gradient(90deg, color-mix(in srgb, var(--jd-text) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(60% 70% at 75% 30%, black, transparent 75%); mask-image: radial-gradient(60% 70% at 75% 30%, black, transparent 75%); }
+
+/* Portrait: glass plate, breathing glow, two slow orbit rings */
+.pro-portrait { position: relative; isolation: isolate; }
+.pro-portrait__glow { position: absolute; inset: 8% 4%; z-index: -1; border-radius: 40%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--jd-accent) 55%, transparent), transparent);
+  filter: blur(36px); animation: pro-breathe 5s ease-in-out infinite; }
+.pro-portrait__orbit { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; border: 1px dashed color-mix(in srgb, var(--jd-text) 16%, transparent); }
+.pro-portrait__orbit--1 { inset: -6% -14%; animation: pro-spin 70s linear infinite; }
+.pro-portrait__orbit--2 { inset: 6% -4%; border-style: solid; border-color: color-mix(in srgb, var(--jd-accent) 35%, transparent); animation: pro-spin 40s linear infinite reverse; }
+.pro-portrait__orbit::after { content: ""; position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: var(--jd-accent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--jd-accent) 70%, transparent); }
+.pro-portrait__orbit--1::after { background: var(--c-data); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--c-data) 70%, transparent); left: auto; right: -4px; }
+.pro-portrait__img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
+:root[data-theme="dark"] .pro-portrait__img { outline-color: oklch(1 0 0 / 0.1); }
+
+/* Floating metric chips around the portrait (the .jd-sticker float keeps running underneath) */
+.pro-chip-float {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem; border-radius: var(--jd-radius-pill);
+  font: 700 var(--jd-text-xs) / 1.2 var(--jd-font-mono); color: var(--jd-text);
+  background: color-mix(in srgb, var(--jd-surface) 88%, transparent); border: 1px solid var(--pro-hairline);
+  backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  box-shadow: var(--pro-shadow);
+}
+.pro-chip-float:hover, .pro-chip-float:focus-visible { box-shadow: var(--pro-shadow-hover), 0 0 0 1px color-mix(in srgb, var(--dot-c, var(--jd-accent)) 45%, transparent); }
+.pro-chip-float__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-c, var(--jd-accent)); animation: pro-ping 2.4s ease-out infinite; }
+.pro-chip-float--accent { background: color-mix(in srgb, var(--jd-accent-soft) 92%, transparent); color: var(--jd-accent-text); border-color: color-mix(in srgb, var(--jd-accent) 45%, transparent); }
+
+/* KPI tiles (hero facts, journey stats) */
+.pro-kpi {
+  position: relative; overflow: hidden; min-width: 0; padding: 0.95rem 1rem 1rem; border-radius: var(--jd-radius-lg);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--jd-surface) 92%, transparent), color-mix(in srgb, var(--jd-surface-2) 70%, transparent));
+  border: 1px solid var(--pro-hairline); box-shadow: var(--pro-shadow);
+  backdrop-filter: blur(14px) saturate(1.25); -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  transition: transform 0.3s var(--pro-ease-spring), box-shadow 0.3s, border-color 0.3s;
+}
+.pro-kpi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--kpi-c, var(--jd-accent));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--kpi-c, var(--jd-accent)) 60%, transparent); }
+.pro-kpi::after { content: ""; position: absolute; right: -2.5rem; top: -2.5rem; width: 7rem; height: 7rem; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--kpi-c, var(--jd-accent)) 22%, transparent), transparent); opacity: 0.7; transition: opacity 0.3s, transform 0.5s var(--pro-ease-out); }
+.pro-kpi:hover { transform: translateY(-3px); box-shadow: var(--pro-shadow-hover); border-color: color-mix(in srgb, var(--kpi-c, var(--jd-accent)) 40%, var(--jd-border)); }
+.pro-kpi:hover::after { opacity: 1; transform: scale(1.25); }
+.pro-kpi > * { position: relative; z-index: 1; }
+
+/* ==========================================================================================
+   Cards across the site: glass depth, cursor spotlight (--mx/--my set by App), lift on hover
+   ========================================================================================== */
+main .jd-card { border-color: var(--pro-hairline); box-shadow: var(--pro-shadow); }
+main .jd-card--interactive:hover { box-shadow: var(--pro-shadow-hover); border-color: color-mix(in srgb, var(--jd-accent) 35%, var(--jd-border)); }
+.jd-glass { box-shadow: var(--pro-shadow); }
+.accent-card { box-shadow: var(--pro-shadow); }
+.accent-card:hover, .accent-card:focus-within {
+  box-shadow: 0 18px 42px -16px color-mix(in srgb, var(--card-c, var(--c-mlops)) 45%, transparent), var(--pro-shadow-hover);
+}
+.accent-card:hover, .pro-spot:hover {
+  background-image: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--card-c, var(--jd-accent)) 10%, transparent), transparent 60%);
+}
+
+/* Buttons: the amber primary gets the gradient + glow; secondary lifts with an amber halo */
+.jd-btn--primary { background: var(--pro-amber-grad); border-color: color-mix(in srgb, var(--jd-accent) 60%, var(--jd-on-accent)); box-shadow: var(--pro-glow), 0 1px 0 color-mix(in srgb, white 45%, transparent) inset; }
+.jd-btn--primary:hover { background: var(--pro-amber-grad); filter: saturate(1.1) brightness(0.98); box-shadow: var(--pro-glow-strong); }
+.jd-btn--secondary { box-shadow: 0 1px 2px rgb(var(--pro-shadow-rgb) / 0.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .jd-btn--secondary:hover { transform: translateY(-1.5px); border-color: color-mix(in srgb, var(--jd-accent) 55%, var(--jd-border-strong));
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--jd-accent) 55%, transparent); }
+}
+
+/* Section headings: a short amber-to-violet rule under every big section title */
+.section-title::after { content: ""; display: block; width: 3.5rem; height: 4px; margin-top: 0.9rem; border-radius: 4px; background: var(--aurora-x); }
+}
+
+/* ==========================================================================================
+   Reduced motion, forced colours
+   ========================================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .pro-mesh span, .pro-portrait__glow, .pro-portrait__orbit, .pro-chip-float__dot { animation: none !important; }
+  .pro-btn, .pro-btn-soft, .pro-kpi, .pro-popover, .pro-popover__item, .pro-theme-icon > svg { transition: none !important; animation: none !important; }
+  .pro-btn:hover, .pro-btn-soft:hover, .pro-kpi:hover { transform: none; }
+  ::view-transition-new(root) { animation: none; }
+}
+@media (forced-colors: active) {
+  .pro-seg__ink, .pro-navlink__pill { background: Highlight; }
+  .pro-kpi, .pro-cluster, .pro-search, .pro-chip-float { border: 1px solid CanvasText; }
+}

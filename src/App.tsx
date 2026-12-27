@@ -4,6 +4,7 @@
  */
 
 import { Suspense, lazy, useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { scrollToSectionId } from './services/clientUtils';
@@ -247,7 +248,7 @@ export default function App() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const toggleTheme = () => {
+  const applyTheme = () => {
     setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
       try {
@@ -258,6 +259,56 @@ export default function App() {
       return next;
     });
   };
+
+  /** Switch theme; where the View Transitions API exists the new theme opens as a circle from the toggle. */
+  const toggleTheme = (origin?: { x: number; y: number }) => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reduce) {
+      applyTheme();
+      return;
+    }
+    const x = origin?.x ?? window.innerWidth - 40;
+    const y = origin?.y ?? 32;
+    const root = document.documentElement;
+    root.style.setProperty('--vt-x', `${x}px`);
+    root.style.setProperty('--vt-y', `${y}px`);
+    root.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    doc.startViewTransition(() => {
+      flushSync(applyTheme);
+    });
+  };
+
+  // Cursor-follow light: the page spotlight (--spot-x/y on <html>) and the card spotlight (--mx/--my on
+  // the hovered card). One rAF-throttled listener; touch screens and reduced motion skip it.
+  useEffect(() => {
+    if (!window.matchMedia?.('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    let last: PointerEvent | null = null;
+    const paint = () => {
+      frame = 0;
+      if (!last) return;
+      const root = document.documentElement;
+      root.style.setProperty('--spot-x', `${last.clientX}px`);
+      root.style.setProperty('--spot-y', `${last.clientY}px`);
+      const card = (last.target as Element | null)?.closest?.<HTMLElement>('.accent-card, .pro-spot');
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${last.clientX - r.left}px`);
+        card.style.setProperty('--my', `${last.clientY - r.top}px`);
+      }
+    };
+    const onMove = (e: PointerEvent) => {
+      last = e;
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // When a recruiter submits an opportunity from ContactModal, we can record it
   const handleOpportunitySubmitted = (opportunity: {
@@ -291,7 +342,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen flex flex-col bg-bg text-fg">
+    <div className="min-h-screen flex flex-col text-fg">
 
       {/* Ambient background: slow amber/teal aurora + cursor spotlight (both stop under reduced motion) */}
       <div className="aurora-backdrop" aria-hidden="true">
