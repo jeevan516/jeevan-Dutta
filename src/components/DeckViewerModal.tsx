@@ -20,6 +20,11 @@ interface DeckEntry {
 
 const DECKS = decksData as Record<string, DeckEntry>;
 
+// The decks carry setup slides (shell commands, local URLs and ports) that matter to someone running the
+// project, not to a visitor. The preview hides those lines; the downloadable .pptx keeps them.
+const INTERNAL_LINE = /(^\s*[$#] )|localhost|127\.0\.0\.1|0\.0\.0\.0|portainer|docker compose|\buv (run|sync)\b|\bnpm run\b/i;
+const visibleLines = (lines: string[]) => lines.filter((line) => !INTERNAL_LINE.test(line));
+
 interface DeckViewerModalProps {
   deckUrl: string | null;
   title?: string;
@@ -63,6 +68,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   if (!deck || deck.slides.length === 0) return null;
 
   const slide = deck.slides[Math.min(slideIdx, deck.slides.length - 1)];
+  const shownLines = visibleLines(slide.lines);
   const sizeLabel = deck.sizeKB >= 1024 ? `${(deck.sizeKB / 1024).toFixed(1)} MB` : `${deck.sizeKB} KB`;
 
   return (
@@ -114,15 +120,21 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                 {isDe ? `Folie ${slide.index}` : `Slide ${slide.index}`}
               </div>
               <h4 className="font-display font-bold text-xl sm:text-2xl text-fg leading-snug">{slide.title}</h4>
-              {slide.lines.length > 0 ? (
+              {shownLines.length > 0 ? (
                 <ul className="space-y-2.5 text-sm sm:text-base text-muted leading-relaxed">
-                  {slide.lines.map((line, i) => (
+                  {shownLines.map((line, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span className="mt-2 h-1.5 w-1.5 rounded-full bg-teal shrink-0" aria-hidden="true" />
                       <span>{line}</span>
                     </li>
                   ))}
                 </ul>
+              ) : slide.lines.length > 0 ? (
+                <p className="text-sm text-subtle italic">
+                  {isDe
+                    ? 'Setup- und Startbefehle: in der PPTX-Datei zum Herunterladen.'
+                    : 'Setup and run commands are in the downloadable PPTX.'}
+                </p>
               ) : (
                 <p className="text-sm text-subtle italic">
                   {isDe

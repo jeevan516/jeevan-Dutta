@@ -132,7 +132,7 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'nf-llm-deployment': {
     problem: 'What does it take to run an LLM API as a container you can trust, and to tell an outage from a failing provider?',
-    solution: 'Ran an async FastAPI LLM service in Docker through health and readiness checks, load tests, a deliberate outage and a bad provider key, measured cache hits and cost, and added a keyless local-model provider, a web UI and Portainer stacks.',
+    solution: 'Ran an async FastAPI LLM service in Docker through health and readiness checks, load tests, a deliberate outage and a bad provider key, measured cache hits and cost, and added a keyless local-model provider, a web UI and Docker stacks.',
   },
   'nf-llm-service-obsrvibility': {
     problem: 'When an LLM service gets slower and worse after a release, which numbers show it, and which dashboards hide it?',
@@ -218,7 +218,7 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'docker-portal': {
     problem: 'A web page that controls Docker usually needs access to the Docker socket.',
-    solution: 'Only a separate guard service touches the socket and allows just list, inspect, start, stop and restart; the token-protected portal listens on 127.0.0.1 only.',
+    solution: 'Only a separate guard service touches the socket and allows just list, inspect, start, stop and restart; the token-protected portal is reachable only from the machine itself.',
     result: null,
   },
   'project-deck-generator': {
