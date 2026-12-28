@@ -1,113 +1,6 @@
 /* ==========================================================================================
-   Device mockups (hero): a laptop and a phone drawn in CSS 3D around real project screenshots.
-   JD tokens only. The rig's tilt is set inline by DeviceMockup (framer-motion springs).
+   Hero backdrop and KPI strip, rolling digits, and the slim device frame on project card screenshots.
    ========================================================================================== */
-
-.dm { margin: 0; min-width: 0; }
-.dm-stage {
-  position: relative;
-  perspective: 1800px;
-  perspective-origin: 50% 40%;
-  padding: 0.5rem 7% 2.25rem 2%;
-}
-.dm-rig { position: relative; transform-style: preserve-3d; will-change: transform; }
-
-/* Laptop */
-.dm-laptop { position: relative; transform-style: preserve-3d; }
-.dm-lid {
-  position: relative;
-  padding: 2.4% 2.4% 3.2%;
-  border-radius: 1.1rem 1.1rem 0.5rem 0.5rem;
-  background: linear-gradient(170deg, rgb(38 46 58), rgb(14 17 22) 55%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    0 2px 0 rgb(255 255 255 / 0.04),
-    0 30px 60px -18px rgb(15 27 45 / 0.45),
-    0 14px 24px -12px rgb(15 27 45 / 0.35);
-}
-.dm-lid::before { /* camera */
-  content: ""; position: absolute; top: 1%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px;
-  border-radius: 50%; background: rgb(255 255 255 / 0.18);
-}
-.dm-screen {
-  position: relative; overflow: hidden; aspect-ratio: 16 / 10;
-  border-radius: 0.35rem; background: var(--jd-surface-2);
-}
-.dm-screen img, .dm-phone__screen img {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: top center;
-  opacity: 0; transform: scale(1.015);
-  transition: opacity 700ms var(--jd-ease), transform 1200ms var(--jd-ease);
-}
-.dm-screen img.is-on, .dm-phone__screen img.is-on { opacity: 1; transform: none; }
-.dm-glare {
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(118deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 28%, transparent 46%);
-  mix-blend-mode: screen;
-}
-.dm-base {
-  position: relative; height: clamp(10px, 1.6vw, 16px); margin: 0 -7%;
-  border-radius: 2px 2px 1.1rem 1.1rem;
-  background: linear-gradient(180deg, var(--jd-border) 0%, var(--jd-border-strong) 60%, var(--jd-text-subtle) 100%);
-  box-shadow: 0 18px 30px -14px rgb(15 27 45 / 0.5);
-}
-.dm-base::after { /* thumb notch */
-  content: ""; position: absolute; top: 0; left: 50%; width: 16%; height: 38%; transform: translateX(-50%);
-  border-radius: 0 0 0.6rem 0.6rem; background: color-mix(in srgb, var(--jd-text-subtle) 45%, var(--jd-border-strong));
-}
-
-/* Phone, standing in front of the laptop */
-.dm-phone {
-  position: absolute; right: -6%; bottom: -8%; width: 23%;
-  padding: 2.2% 1.6%;
-  border-radius: clamp(14px, 2.6vw, 26px);
-  background: linear-gradient(160deg, rgb(38 46 58), rgb(14 17 22));
-  transform: translateZ(70px);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.1),
-    0 24px 40px -14px rgb(15 27 45 / 0.55);
-}
-.dm-phone__screen {
-  position: relative; overflow: hidden; aspect-ratio: 9 / 19.5;
-  border-radius: clamp(9px, 1.8vw, 18px); background: var(--jd-surface-2);
-}
-.dm-phone__screen::before { /* dynamic island */
-  content: ""; position: absolute; z-index: 1; top: 3%; left: 50%; width: 30%; height: 3.2%;
-  transform: translateX(-50%); border-radius: 999px; background: rgb(0 0 0 / 0.88);
-}
-
-.dm-floor {
-  position: absolute; left: 6%; right: 10%; bottom: 0.4rem; height: 2.4rem;
-  background: radial-gradient(closest-side, rgb(15 27 45 / 0.22), transparent);
-  filter: blur(4px); pointer-events: none;
-}
-:root[data-theme="dark"] .dm-floor { background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent); }
-
-/* Caption: project tabs and the link to the card */
-.dm-caption { margin-top: 0.75rem; display: grid; gap: 0.6rem; }
-.dm-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.dm-tab {
-  position: relative; overflow: hidden; min-height: 40px; padding: 0.4rem 0.85rem;
-  border-radius: var(--jd-radius-pill); border: 1px solid var(--jd-border);
-  background: var(--jd-surface); color: var(--jd-text-muted);
-  font-size: var(--jd-text-sm); font-weight: 600;
-  transition: color var(--jd-dur), border-color var(--jd-dur), background var(--jd-dur);
-}
-.dm-tab:hover { color: var(--jd-text); border-color: var(--jd-border-strong); }
-.dm-tab[aria-pressed="true"] { color: var(--jd-text); border-color: var(--jd-teal); background: var(--jd-teal-soft); }
-.dm-tab:focus-visible { outline: 2px solid var(--jd-teal); outline-offset: 2px; }
-.dm-tab__timer {
-  position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
-  background: var(--jd-teal); transform-origin: left; animation: dm-timer 6000ms linear forwards;
-}
-@keyframes dm-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.dm-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; font-size: var(--jd-text-sm); min-height: 2.5rem; }
-.dm-link {
-  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px;
-  font-weight: 600; color: var(--jd-accent-text); text-decoration: none;
-}
-.dm-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.dm-link:focus-visible { outline: 2px solid var(--jd-teal); outline-offset: 2px; border-radius: 4px; }
 
 /* Hero backdrop: one quiet grid and a soft light, no animation */
 .hero-backdrop { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
@@ -132,17 +25,8 @@
 .hero-kpi { padding: 1rem 1rem 0.25rem 0; min-width: 0; }
 .hero-kpi__rule { display: block; width: 1.5rem; height: 3px; border-radius: 2px; margin-bottom: 0.6rem; background: var(--kpi-c, var(--jd-accent)); }
 
-@media (max-width: 639px) {
-  .dm-stage { padding-right: 9%; }
-  .dm-phone { right: -4%; width: 25%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dm-screen img, .dm-phone__screen img { transition: none; transform: none; }
-  .dm-tab__timer { animation: none; }
-}
 @media (forced-colors: active) {
-  .dm-lid, .dm-phone { border: 1px solid CanvasText; }
-  .dm-glare, .dm-floor, .hero-backdrop { display: none; }
+  .hero-backdrop { display: none; }
 }
 /* ---- Rolling digits (CountUp): one 0-9 wheel per digit, seen through a soft window ---- */
 .jd-wheels { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }

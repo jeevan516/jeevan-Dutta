@@ -87,7 +87,14 @@ finishes and deploys itself on every push.
    marks; the large portrait is back beside the name, tilting in 3D towards the mouse, with a halftone
    globe (Blood's moon style) marking Hamburg behind it. The 3D laptop + phone moved to a "Running now"
    panel at the top of Projects.
-13. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+13. **Blood terminal, colour backdrop, dark by default (28 Dec 2026):** the laptop + phone mockup is
+   removed. The Blood commands play in a terminal tilted in 3D with a red glow: it types each command and
+   prints the output Blood 0.0.25 really printed in the sandbox (version, new package, `main.blood`, test,
+   run, the fresh-package WebAssembly error and the railplan build); a click replays one, copy buttons stay.
+   Glossy CSS drops drift around the portrait and a "Blood" chip under the bio jumps to the section. The
+   page backdrop has Blood-red, amber, teal and violet glows in both themes, and the site opens in dark
+   mode unless the visitor picked light. All motion stops under reduced motion.
+14. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -176,3 +183,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: Blood section on branch `ui/blood-section`: 3D red liquid, 5 Blood uses (2.2–4.0 KB, 14,041 parity cases, 27 Blood tests at the time), sandbox commands; dark hero with Blood red marks, portrait back with 3D tilt and a halftone Hamburg globe; device mockups moved to a Projects showcase. Lint, 50 tests and build pass; checked at 1440 and 390 px.
 - 28 Dec 2026: Bug sweep of the Blood section branch: Splash button and keyboard stage only when WebGL runs and motion is allowed (under reduced motion a splash froze the drop mid-splash; without WebGL they did nothing); copy buttons announce "copied" to screen readers and a second click restarts the timer (timer cleared on unmount); stat labels read once; the wasm build command says it needs an @export fn listed in package.blood (a fresh package fails otherwise); device showcase pauses while keyboard focus is on its tabs and only announces screens the visitor picks. 8 new tests (7 failed before); lint, 58 tests and build pass.
 - 28 Dec 2026: Blood numbers after the bug-sweep merges: railplan module 3,453 bytes (was 3,288; Rail Delay Copilot carries the same file), Blood tests 29 (railplan 7 CLI + 5 web). Lint, 58 tests and build pass.
+- 28 Dec 2026: Blood terminal replaying a real sandbox session (9 commands with real output, play and copy per command), floating Blood drops and a Blood chip in the hero, Blood-red/amber/teal/violet page backdrop, dark by default; laptop + phone mockup removed. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.

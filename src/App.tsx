@@ -215,10 +215,8 @@ export default function App() {
     });
   };
 
-  // Theme: follow the OS until the visitor picks one with the toggle; the choice is stored and
-  // written to <html data-theme>, which jd.css honours both ways.
-  const prefersDark = () =>
-    typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  // Theme: dark (the Blood look) until the visitor picks one with the toggle; the choice is stored
+  // and written to <html data-theme>, which jd.css honours both ways. index.html starts dark too.
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const stored = localStorage.getItem('jeevan_portfolio_theme');
@@ -226,28 +224,12 @@ export default function App() {
     } catch {
       /* storage blocked */
     }
-    return prefersDark() ? 'dark' : 'light';
+    return 'dark';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
-
-  // While no choice is stored, keep following OS changes
-  useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mq) return;
-    const onChange = (e: MediaQueryListEvent) => {
-      try {
-        if (localStorage.getItem('jeevan_portfolio_theme')) return;
-      } catch {
-        /* storage blocked: follow the OS */
-      }
-      setTheme(e.matches ? 'dark' : 'light');
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   const applyTheme = () => {
     setTheme((prev) => {
@@ -345,8 +327,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col text-fg">
 
-      {/* Ambient background: slow amber/teal aurora + cursor spotlight (both stop under reduced motion) */}
+      {/* Ambient background: slow Blood-red, amber, teal and violet glows + cursor spotlight (stop under reduced motion) */}
       <div className="aurora-backdrop" aria-hidden="true">
+        <div className="aurora-blob" />
         <div className="aurora-grid" />
       </div>
       <div className="cursor-spotlight" aria-hidden="true" />
