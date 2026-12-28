@@ -150,3 +150,4 @@ finishes and deploys itself on every push.
 - 27 Dec 2026: pro redesign on branch `ui/pro-redesign` (Northstar pilot look: grouped header, aurora hero, KPI tiles, card spotlight, circular theme reveal); every section, view and control kept; lint, 43 tests and build pass.
 - 28 Dec 2026: Screenshot slide added to the deck (hero, cropped above the contact row; phone view).
 - 28 Dec 2026: railplan card (Blood + Rattle, personal project) with its 9-slide deck, and an 'Exploring' row under Skills (Blood, Rattle; no skill level). Lint, 43 tests and build pass.
+- 28 Dec 2026: Animated model-vs-baseline bars (idea from blood-lang.org's benchmark bars, in JD colours) on the Rail Delay Copilot (MAE 2.96 vs 3.32 / 3.38 min, 10.8 % better) and Electricity (37.08 vs 50.19 / 80.35 EUR/MWh, 26.1 % better) cards; reduced motion shows them static. 47 tests.

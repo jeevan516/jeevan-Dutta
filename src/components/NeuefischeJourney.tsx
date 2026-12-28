@@ -15,6 +15,8 @@ import { stageSwatch, tint, type Swatch } from '../data/palette';
 import { projectBlurb } from '../data/projectCopy';
 import { caseForJourney } from '../data/projectCases';
 import { CaseReveal, onCaseTileClick } from './ui/CaseReveal';
+import { BaselineBars } from './ui/BaselineBars';
+import { BASELINES } from '../data/baselines';
 
 interface NeuefischeJourneyProps {
   language?: 'en' | 'de';
@@ -568,6 +570,11 @@ const JourneyCard = React.forwardRef<
           </>
         );
       })()}
+      {BASELINES[p.id] && (
+        <div className="mt-3">
+          <BaselineBars data={BASELINES[p.id]} fill={swatch.fill} text={swatch.text} isDe={isDe} />
+        </div>
+      )}
     </div>
 
     {p.metrics.length > 0 && (
