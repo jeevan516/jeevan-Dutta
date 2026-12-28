@@ -5,6 +5,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { SERVICES } from '../data/missionControl';
 import { InteractiveMeshCanvas } from './graphics/InteractiveMeshCanvas';
 import { CountUp } from './ui/CountUp';
+import { useBentoGlow } from './ui/useBentoGlow';
 import { DeskShowcase } from './desk3d/DeskShowcase';
 import { playTactileClick } from '../services/soundFx';
 import { copyText, scrollToSectionId, useTransientKey } from '../services/clientUtils';
@@ -94,6 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
   const roles = ROLES[language];
   const systemCount = SERVICES.length;
   const [copiedHero, triggerHeroCopy] = useTransientKey<'email' | 'phone' | 'vcard'>(1800);
+  const bentoRef = useBentoGlow<HTMLDivElement>();
 
   const handleHeroCopy = async (value: string, key: 'email' | 'phone') => {
     playTactileClick();
@@ -156,11 +158,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
     },
   ];
 
+  const contactBtn =
+    'inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 min-h-10 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors';
+
+  // Proof links: each jumps to the section that backs the number
+  const proofs = [
+    { id: 'master-thesis', color: 'var(--c-data)', label: '<12 µs FPGA', note: isDe ? 'Masterarbeit' : 'Master thesis' },
+    { id: 'project-card-rag-lab', color: 'var(--c-ml)', label: 'RAG hit@1 0.852', note: 'RAG Lab' },
+    { id: 'project-card-electricity-hours', color: 'var(--c-mlops)', label: isDe ? 'Preisfehler −26,1 %' : 'Price MAE −26.1 %', note: isDe ? 'vs. bester Baseline' : 'vs best baseline' },
+    { id: 'cs-playground', color: 'var(--c-api)', label: isDe ? 'Live-Architektur' : 'Interactive stack', note: 'Playground' },
+  ];
+
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20">
-      {/* Ambient network canvas (static under reduced motion) */}
+    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden pt-8 pb-14 sm:pt-12 sm:pb-20">
+      {/* Ambient network canvas and soft glows behind the tiles (static under reduced motion) */}
       <InteractiveMeshCanvas />
-      {/* Drifting aurora glows and a faint grid (Northstar pro hero; still under reduced motion) */}
       <div className="pro-mesh" aria-hidden="true">
         <span />
         <span />
@@ -170,20 +182,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
       <HeroAurora />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] gap-10 lg:gap-14 items-center">
-          {/* Message */}
-          <motion.div variants={stagger} initial={reduce ? false : 'hidden'} animate="show" className="min-w-0">
-            <motion.div variants={rise} className="flex flex-wrap items-center gap-3 mb-5">
-              {/* Compact mobile octagon avatar so phones/tablets keep the visual signature */}
+        <motion.div ref={bentoRef} variants={stagger} initial={reduce ? false : 'hidden'} animate="show" className="bento">
+          {/* 1 · Message: who I am and the main actions */}
+          <motion.div variants={rise} className="bento-tile col-span-2 lg:col-span-3 lg:row-span-2 flex flex-col justify-center sm:!p-8 lg:!p-10">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
               <div className="lg:hidden relative p-[2px] aurora-ring jd-octagon-mask w-12 h-14 shrink-0 shadow-sm">
                 <div className="w-full h-full overflow-hidden bg-surface jd-octagon-mask">
-                  <img
-                    src="./jeevan-dutta.jpg"
-                    alt=""
-                    width={48}
-                    height={56}
-                    className="w-full h-full object-cover object-top"
-                  />
+                  <img src="./jeevan-dutta.jpg" alt="" width={48} height={56} className="w-full h-full object-cover object-top" />
                 </div>
               </div>
               <span className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success-soft px-3.5 py-1 text-sm font-semibold text-success shadow-xs">
@@ -197,39 +202,35 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                 Hamburg · DACH · Remote
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={rise}
-              id="hero-title"
-              className="font-display font-bold text-fg tracking-tight leading-[1.05] text-[2.75rem] sm:text-6xl lg:text-7xl"
-            >
+            <h1 id="hero-title" className="font-display font-bold text-fg tracking-tight leading-[1.05] text-[2.6rem] sm:text-6xl lg:text-7xl">
               <span className="relative inline-block">
                 {PERSONAL_INFO.name}
                 <span aria-hidden="true" className="jd-sweep absolute left-0 right-0 -bottom-1 h-1.5 rounded-full bg-aurora-x" />
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={rise} className="mt-5 font-mono text-base sm:text-lg text-teal min-h-[1.75rem]" aria-live="off">
+            <p className="mt-5 font-mono text-base sm:text-lg text-teal min-h-[1.75rem]" aria-live="off">
               <span className="jd-visually-hidden">{roles.join(', ')}</span>
               <span aria-hidden="true">
                 {typed}
                 <span className="ml-0.5 inline-block w-2 h-5 align-[-3px] bg-accent motion-safe:animate-pulse" />
               </span>
-            </motion.p>
+            </p>
 
-            <motion.p variants={rise} className="mt-4 text-lg sm:text-xl leading-relaxed text-muted max-w-2xl">
+            <p className="mt-4 text-lg leading-relaxed text-muted max-w-2xl">
               {isDe
                 ? 'Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. Mit M.Sc. in Informatik (TU Clausthal), abgeschlossenem neuefische Bootcamp für KI- & ML-Engineering (40 Projekte) und einem Hintergrund in Datenanalyse und IT-Engineering.'
                 : 'I take AI from a real business problem to a system that runs: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics from TU Clausthal, a completed neuefische AI & ML Engineering bootcamp (40 projects), and a background in data analysis and IT engineering.'}
-            </motion.p>
+            </p>
 
-            <motion.p variants={rise} className="mt-3 flex items-center gap-2 text-base text-muted">
+            <p className="mt-3 flex items-center gap-2 text-base text-muted">
               <MapPin className="w-4 h-4 text-accent-fg shrink-0" aria-hidden="true" />
               <span>{isDe ? t.locationValue : PERSONAL_INFO.location}</span>
-            </motion.p>
+            </p>
 
-            <motion.div variants={rise} className="mt-8 flex flex-wrap gap-2.5">
+            <div className="mt-7 flex flex-wrap gap-2.5">
               <a
                 href="#neuefische-journey"
                 id="hero-journey-btn"
@@ -239,14 +240,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 <GraduationCap className="w-5 h-5" aria-hidden="true" />
                 {isDe ? 'Bootcamp-Projekte & Folien' : 'Bootcamp projects & slides'}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#cs-playground"
-                onClick={(e) => scrollToSection(e, 'cs-playground')}
-                className="pro-btn-soft min-h-12 px-4 text-base flex-1 sm:flex-none whitespace-nowrap no-underline"
-              >
-                <Cpu className="w-4 h-4 text-accent-fg" aria-hidden="true" />
-                {isDe ? 'Systeme-Playground' : 'Systems Playground'}
               </a>
               {onOpenResume && (
                 <button type="button" id="hero-resume-btn" onClick={onOpenResume} className="pro-btn-soft min-h-12 px-4 text-base flex-1 sm:flex-none whitespace-nowrap">
@@ -258,140 +251,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 {isDe ? 'Kontakt' : 'Get in touch'}
               </button>
-            </motion.div>
-
-            {/* Direct Recruiter Reachability Bar (unified frosted command strip) */}
-            <motion.div
-              variants={rise}
-              className="mt-5 inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-line/80 jd-glass p-1.5 text-xs font-mono"
-              aria-label={isDe ? 'Direkter Kontakt' : 'Direct recruiter reachability'}
-            >
-              <button
-                type="button"
-                onClick={() => handleHeroCopy(PERSONAL_INFO.email, 'email')}
-                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
-                aria-label={`Copy email ${PERSONAL_INFO.email}`}
-              >
-                {copiedHero === 'email' ? (
-                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
-                )}
-                <span>{copiedHero === 'email' ? (isDe ? 'E-Mail kopiert' : 'Email copied') : PERSONAL_INFO.email}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleHeroCopy(PERSONAL_INFO.phone, 'phone')}
-                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
-                aria-label={`Copy phone ${PERSONAL_INFO.phone}`}
-              >
-                {copiedHero === 'phone' ? (
-                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
-                ) : (
-                  <Phone className="w-3.5 h-3.5 text-teal" aria-hidden="true" />
-                )}
-                <span>{copiedHero === 'phone' ? (isDe ? 'Nummer kopiert' : 'Phone copied') : PERSONAL_INFO.phone}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  playTactileClick();
-                  downloadVCard();
-                  triggerHeroCopy('vcard');
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
-                aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}
-              >
-                {copiedHero === 'vcard' ? (
-                  <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" />
-                ) : (
-                  <UserPlus className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
-                )}
-                <span>{copiedHero === 'vcard' ? '.vcf saved' : 'vCard (.vcf)'}</span>
-              </button>
-
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
-                <span>LinkedIn</span>
-              </a>
-
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors"
-              >
-                <Github className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
-
-              {onOpenPalette && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTactileClick();
-                    onOpenPalette();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/45 bg-accent-soft/75 hover:bg-accent-soft px-2.5 py-1.5 text-accent-fg transition-colors"
-                  aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Recruiter Quick Console (Ctrl+K)'}
-                >
-                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isDe ? 'Konsole' : 'Console'}</span>
-                  <kbd className="rounded border border-accent/40 px-1 text-[10px]">⌘K</kbd>
-                </button>
-              )}
-            </motion.div>
-
-            {/* Headline facts: glass KPI tiles that count up the first time they scroll into view */}
-            <motion.dl variants={stagger} className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {facts.map((f) => (
-                <motion.div
-                  key={f.label}
-                  variants={rise}
-                  className="pro-kpi"
-                  style={{ '--kpi-c': f.color } as React.CSSProperties}
-                >
-                  <dt className="sr-only">{f.label}</dt>
-                  <dd className="font-display font-bold text-3xl sm:text-4xl text-fg tabular-nums leading-none">{f.value}</dd>
-                  <dd className="mt-2 text-sm font-semibold text-fg">{f.label}</dd>
-                  <dd className="mt-0.5 text-[13px] text-subtle leading-snug">{f.note}</dd>
-                </motion.div>
-              ))}
-            </motion.dl>
+            </div>
           </motion.div>
 
-          {/* Portrait (desktop): octagon geometric mask, halftone drift & floating proof stickers */}
+          {/* 2 · Portrait (desktop; phones show the small octagon in the message tile) */}
           <motion.div
-            className="hidden lg:block"
-            initial={reduce ? false : { opacity: 0, scale: 0.94, rotate: -2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 }}
+            variants={rise}
+            className="bento-tile hidden lg:flex lg:row-span-2 flex-col !p-3"
+            style={{ '--tile-c': 'var(--c-api)' } as React.CSSProperties}
           >
-            <div className="pro-portrait relative p-3">
-              <span className="pro-portrait__glow" aria-hidden="true" />
-              <span className="pro-portrait__orbit pro-portrait__orbit--1" aria-hidden="true" />
-              <span className="pro-portrait__orbit pro-portrait__orbit--2" aria-hidden="true" />
-              <div
-                aria-hidden="true"
-                className="absolute -inset-6 rounded-[2.5rem] jd-halftone-drift opacity-75 pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -inset-8 rounded-[2.25rem] bg-[radial-gradient(circle_at_25%_15%,var(--c-mlops),transparent_55%),radial-gradient(circle_at_85%_40%,var(--c-ml),transparent_55%),radial-gradient(circle_at_30%_95%,var(--c-api),transparent_55%),radial-gradient(circle_at_90%_95%,var(--c-python),transparent_50%)] opacity-35 blur-2xl motion-safe:animate-[auroraDrift_18s_ease-in-out_infinite_alternate]"
-              />
+            <div className="relative flex-1 min-h-0">
+              <div aria-hidden="true" className="absolute -inset-2 rounded-[1.25rem] jd-halftone-drift opacity-60 pointer-events-none" />
               <motion.div
-                whileHover={reduce ? undefined : { y: -6, rotate: 0.8 }}
+                whileHover={reduce ? undefined : { y: -4, rotate: 0.6 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                className="relative p-[3px] aurora-ring jd-octagon-mask shadow-[var(--jd-shadow-3)]"
+                className="relative h-full p-[3px] aurora-ring jd-octagon-mask shadow-[var(--jd-shadow-3)]"
               >
-                <div className="relative overflow-hidden bg-surface jd-octagon-mask">
+                <div className="relative h-full overflow-hidden bg-surface jd-octagon-mask">
                   <img
                     src="./jeevan-dutta.jpg"
                     alt={`${PERSONAL_INFO.name}, portrait`}
@@ -399,7 +275,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                     height={400}
                     fetchPriority="high"
                     decoding="async"
-                    className="pro-portrait__img w-full aspect-[17/20] object-cover object-top"
+                    className="pro-portrait__img w-full h-full min-h-[20rem] object-cover object-top"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[rgb(15_27_45/0.88)] to-transparent">
                     <p className="text-sm font-semibold text-white">{isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}</p>
@@ -407,47 +283,133 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                   </div>
                 </div>
               </motion.div>
-
-              {/* Floating tactile CS stickers */}
-              <button
-                type="button"
-                onClick={(e) => scrollToSection(e, 'master-thesis')}
-                style={{ '--st-rot': '-3deg', '--st-dur': '4.6s' } as React.CSSProperties}
-                className="jd-sticker pro-chip-float absolute -top-2 -left-4 z-20"
-              >
-                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-data)' } as React.CSSProperties} aria-hidden="true" />
-                &lt;12µs FPGA
-              </button>
-              <button
-                type="button"
-                onClick={(e) => scrollToSection(e, 'project-card-rag-lab')}
-                style={{ '--st-rot': '3deg', '--st-dur': '5.4s' } as React.CSSProperties}
-                className="jd-sticker pro-chip-float absolute top-14 -right-5 z-20"
-              >
-                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-ml)' } as React.CSSProperties} aria-hidden="true" />
-                RAG hit@1 0.852
-              </button>
-              <button
-                type="button"
-                onClick={(e) => scrollToSection(e, 'project-card-electricity-hours')}
-                style={{ '--st-rot': '2deg', '--st-dur': '5.8s' } as React.CSSProperties}
-                className="jd-sticker pro-chip-float absolute bottom-28 -left-7 z-20"
-              >
-                <span className="pro-chip-float__dot" style={{ '--dot-c': 'var(--c-mlops)' } as React.CSSProperties} aria-hidden="true" />
-                −27% Spot MAE
-              </button>
-              <button
-                type="button"
-                onClick={(e) => scrollToSection(e, 'cs-playground')}
-                style={{ '--st-rot': '-2deg', '--st-dur': '4.9s' } as React.CSSProperties}
-                className="jd-sticker pro-chip-float pro-chip-float--accent absolute -bottom-2 -right-3 z-20"
-              >
-                <span className="pro-chip-float__dot" aria-hidden="true" />
-                {isDe ? 'Live-Architektur' : 'Interactive Stack'}
-              </button>
             </div>
           </motion.div>
-        </div>
+
+          {/* 3-6 · Headline numbers that count up */}
+          {facts.map((f) => (
+            <motion.div
+              key={f.label}
+              variants={rise}
+              className="bento-tile bento-kpi"
+              style={{ '--tile-c': f.color } as React.CSSProperties}
+            >
+              <span className="bento-kpi__rule" aria-hidden="true" />
+              <dl>
+                <dt className="sr-only">{f.label}</dt>
+                <dd className="font-display font-bold text-3xl sm:text-4xl text-fg tabular-nums leading-none">{f.value}</dd>
+                <dd className="mt-2 text-sm font-semibold text-fg">{f.label}</dd>
+                <dd className="mt-0.5 text-[13px] text-subtle leading-snug">{f.note}</dd>
+              </dl>
+            </motion.div>
+          ))}
+
+          {/* 7 · Reach me */}
+          <motion.div
+            variants={rise}
+            className="bento-tile col-span-2"
+            style={{ '--tile-c': 'var(--c-data)' } as React.CSSProperties}
+          >
+            <p className="bento-label mb-2"><span className="bento-label__dot" aria-hidden="true" />{isDe ? 'Direkter Kontakt' : 'Reach me'}</p>
+            <div className="flex flex-wrap items-center gap-1 -mx-1 text-xs font-mono" aria-label={isDe ? 'Direkter Kontakt' : 'Direct recruiter reachability'}>
+              <button type="button" onClick={() => handleHeroCopy(PERSONAL_INFO.email, 'email')} className={contactBtn} aria-label={`Copy email ${PERSONAL_INFO.email}`}>
+                {copiedHero === 'email' ? <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />}
+                <span>{copiedHero === 'email' ? (isDe ? 'E-Mail kopiert' : 'Email copied') : PERSONAL_INFO.email}</span>
+              </button>
+              <button type="button" onClick={() => handleHeroCopy(PERSONAL_INFO.phone, 'phone')} className={contactBtn} aria-label={`Copy phone ${PERSONAL_INFO.phone}`}>
+                {copiedHero === 'phone' ? <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" /> : <Phone className="w-3.5 h-3.5 text-teal" aria-hidden="true" />}
+                <span>{copiedHero === 'phone' ? (isDe ? 'Nummer kopiert' : 'Phone copied') : PERSONAL_INFO.phone}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTactileClick();
+                  downloadVCard();
+                  triggerHeroCopy('vcard');
+                }}
+                className={contactBtn}
+                aria-label={isDe ? 'Visitenkarte herunterladen' : 'Download contact vCard'}
+              >
+                {copiedHero === 'vcard' ? <Check className="w-3.5 h-3.5 text-success" aria-hidden="true" /> : <UserPlus className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />}
+                <span>{copiedHero === 'vcard' ? '.vcf saved' : 'vCard (.vcf)'}</span>
+              </button>
+              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className={contactBtn}>
+                <Linkedin className="w-3.5 h-3.5 text-accent-fg" aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+              <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className={contactBtn}>
+                <Github className="w-3.5 h-3.5 text-fg" aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+              {onOpenPalette && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTactileClick();
+                    onOpenPalette();
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-accent/45 bg-accent-soft/75 hover:bg-accent-soft px-2.5 py-2 min-h-10 text-accent-fg transition-colors"
+                  aria-label={isDe ? 'Recruiter-Konsole öffnen (Strg+K)' : 'Open Recruiter Quick Console (Ctrl+K)'}
+                >
+                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{isDe ? 'Konsole' : 'Console'}</span>
+                  <kbd className="rounded border border-accent/40 px-1 text-[10px]">⌘K</kbd>
+                </button>
+              )}
+            </div>
+          </motion.div>
+
+          {/* 8 · Latest project */}
+          <motion.div
+            variants={rise}
+            className="bento-tile col-span-2 lg:col-span-1"
+            style={{ '--tile-c': 'var(--c-mlops)' } as React.CSSProperties}
+          >
+            <p className="bento-label mb-2"><span className="bento-label__dot" aria-hidden="true" />{isDe ? 'Neu' : 'Latest'}</p>
+            <a
+              href="#project-card-railplan-blood-rattle"
+              onClick={(e) => scrollToSection(e, 'project-card-railplan-blood-rattle')}
+              className="bento-link !items-start"
+            >
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-fg leading-snug">railplan: Blood + Rattle</span>
+                <span className="block mt-0.5 text-[13px] text-muted leading-snug">
+                  {isDe ? 'Ein Bahn-Tool in zwei neuen Sprachen' : 'One rail tool in two new languages'}
+                </span>
+              </span>
+              <ArrowRight className="bento-link__arrow w-4 h-4 shrink-0 mt-0.5 text-accent-fg" aria-hidden="true" />
+            </a>
+            <a href="#cs-playground" onClick={(e) => scrollToSection(e, 'cs-playground')} className="bento-link mt-1">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold">
+                <Cpu className="w-4 h-4 text-accent-fg" aria-hidden="true" />
+                {isDe ? 'Systeme-Playground' : 'Systems Playground'}
+              </span>
+              <ArrowRight className="bento-link__arrow w-4 h-4 shrink-0 text-accent-fg" aria-hidden="true" />
+            </a>
+          </motion.div>
+
+          {/* 9 · Proof: each number links to what backs it */}
+          <motion.div
+            variants={rise}
+            className="bento-tile col-span-2 lg:col-span-1"
+            style={{ '--tile-c': 'var(--c-ml)' } as React.CSSProperties}
+          >
+            <p className="bento-label mb-1"><span className="bento-label__dot" aria-hidden="true" />{isDe ? 'Belegt' : 'Proof'}</p>
+            <ul>
+              {proofs.map((p) => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`} onClick={(e) => scrollToSection(e, p.id)} className="bento-link !min-h-9 !py-1">
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: p.color }} aria-hidden="true" />
+                      <span className="font-mono text-xs font-semibold text-fg truncate">{p.label}</span>
+                    </span>
+                    <span className="text-[11px] text-subtle shrink-0">{p.note}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </motion.div>
 
         {/* Rotatable 3D desk scene: its three.js chunk loads lazily when scrolled near */}
         <DeskShowcase language={language} />
