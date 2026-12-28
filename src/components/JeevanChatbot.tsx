@@ -50,7 +50,7 @@ function getWelcomeText(isDe: boolean): string {
 
 Ich antworte ausschließlich aus Jeevans verifiziertem Portfolio (Suche mit **BM25 + Subword-Vektor-Ähnlichkeit**, formuliert von einem Sprachmodell) über alle Projekte, Stationen, die Masterarbeit und Zertifikate:
 
-• **KI- & MLOps-Systeme**: Electricity & Fuel (107 Tests, Conformal Quantile), Rail Delay Copilot (22.398 Züge, 139 Tests), RAG Lab (MRR@5 0,89), Warden (31 MCP-Tools) & Bae (2.000+ Tests).
+• **KI- & MLOps-Systeme**: Electricity & Fuel (107 Tests, Conformal Quantile), Rail Delay Copilot (Planer auf 174,5 Mio. Halten, 200 Tests), RAG Lab (MRR@5 0,89), Warden (31 MCP-Tools) & Bae (2.000+ Tests).
 • **Masterarbeit (TU Clausthal)**: Deterministischer 4-Node-ZanderLink-Bus (<12 µs Reaktionszeit, VHDL/Vivado) bei Prof. Dr. Christian Siemers.
 • **Berufserfahrung**: WaDaCon GmbH (−60 % MTTR mit Grafana/InfluxDB, Teleport SSH), Cogent Networks, RadicalX & Avast.
 • **Stellen-Abgleich (JD Match)**: Fügen Sie Anforderungen ein (z. B. "Python, FastAPI, MLflow, Docker, Prometheus") für einen direkten Nachweis-Check.`;
@@ -60,7 +60,7 @@ Ich antworte ausschließlich aus Jeevans verifiziertem Portfolio (Suche mit **BM
 
 I answer only from Jeevan's verified portfolio (retrieval with **BM25 + subword vector similarity**, phrased by a language model) across all systems, work experience, thesis research, bootcamp repos, and credentials:
 
-• **Personal AI & MLOps Systems**: Electricity & fuel forecasting (107 tests, conformal bands), Rail Delay Copilot (22,398 live trains, 139 tests), RAG Lab (MRR@5 0.89), Warden (31 MCP tools) & Bae (2,000+ tests).
+• **Personal AI & MLOps Systems**: Electricity & fuel forecasting (107 tests, conformal bands), Rail Delay Copilot (planner on 174.5 M stops, 200 tests), RAG Lab (MRR@5 0.89), Warden (31 MCP tools) & Bae (2,000+ tests).
 • **Master’s Thesis (TU Clausthal)**: Synchronous 4-Node ZanderLink FPGA network (<12 µs deterministic reaction, zero jitter) under Prof. Dr. Christian Siemers.
 • **Production Track Record**: WaDaCon GmbH (60% faster MTTR with Grafana/InfluxDB), Cogent Networks, RadicalX & Avast Technologies.
 • **Job Description Matcher**: Paste role requirements (e.g. "Python, FastAPI, Docker, MLflow, Prometheus") to inspect exact portfolio evidence.`;

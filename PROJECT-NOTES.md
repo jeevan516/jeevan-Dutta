@@ -151,3 +151,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: Screenshot slide added to the deck (hero, cropped above the contact row; phone view).
 - 28 Dec 2026: railplan card (Blood + Rattle, personal project) with its 9-slide deck, and an 'Exploring' row under Skills (Blood, Rattle; no skill level). Lint, 43 tests and build pass.
 - 28 Dec 2026: Animated model-vs-baseline bars (idea from blood-lang.org's benchmark bars, in JD colours) on the Rail Delay Copilot (MAE 2.96 vs 3.32 / 3.38 min, 10.8 % better) and Electricity (37.08 vs 50.19 / 80.35 EUR/MWh, 26.1 % better) cards; reduced motion shows them static. 47 tests.
+- 28 Dec 2026: Rail card brought up to date: plan-ahead model on a year of DB history (174.5 M stops, MAE 2.96 vs 3.32 min), 200 tests, Plan ahead screenshot; chatbot and mission-control numbers updated.
