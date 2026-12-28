@@ -267,26 +267,26 @@ export function Floor({ animate }: { animate: boolean }) {
         {/* wide soft glow */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
           <planeGeometry args={[4.4, 4.4]} />
-          <meshBasicMaterial map={glowTex} color={PALETTE.teal} transparent opacity={0.5} blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
+          <meshBasicMaterial map={glowTex} color={PALETTE.teal} transparent opacity={0.28} blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
         </mesh>
         {/* conic teal -> purple halo, slowly turning */}
         <group ref={halo}>
           <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
             <planeGeometry args={[3.1, 3.1]} />
-            <meshBasicMaterial map={haloTex} transparent opacity={0.95} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} toneMapped={false} />
+            <meshBasicMaterial map={haloTex} transparent opacity={0.6} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} toneMapped={false} />
           </mesh>
         </group>
         {/* bright core rings */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}>
-          <torusGeometry args={[0.96, 0.022, 12, 96]} />
-          <meshBasicMaterial color="#6ff3dd" toneMapped={false} />
+          <torusGeometry args={[0.96, 0.012, 12, 96]} />
+          <meshBasicMaterial color="#6ff3dd" transparent opacity={0.7} toneMapped={false} />
         </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-          <torusGeometry args={[1.1, 0.012, 10, 96]} />
-          <meshBasicMaterial color="#b79cff" toneMapped={false} />
+          <torusGeometry args={[1.1, 0.007, 10, 96]} />
+          <meshBasicMaterial color="#b79cff" transparent opacity={0.45} toneMapped={false} />
         </mesh>
-        <pointLight position={[0, 0.25, 0]} color="#7be8d6" intensity={2.2} distance={2.6} decay={2} />
-        <pointLight position={[0.2, 0.3, 0.3]} color="#a78bfa" intensity={1.4} distance={2.4} decay={2} />
+        <pointLight position={[0, 0.25, 0]} color="#7be8d6" intensity={1.2} distance={2.6} decay={2} />
+        <pointLight position={[0.2, 0.3, 0.3]} color="#a78bfa" intensity={0.6} distance={2.4} decay={2} />
       </group>
     </group>
   );
