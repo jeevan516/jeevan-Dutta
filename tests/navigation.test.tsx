@@ -23,12 +23,12 @@ const renderNavbar = (props: Partial<React.ComponentProps<typeof Navbar>> = {}) 
   );
 
 describe('header navigation', () => {
-  it('keeps availability visible and offers the five key sections plus CV in one row', () => {
+  it('keeps availability visible and offers the six key sections plus CV in one row', () => {
     renderNavbar();
     expect(screen.getByText(/available for work/i)).toBeInTheDocument();
     const main = screen.getByRole('navigation', { name: /main sections/i });
     const labels = within(main).getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(labels).toEqual(['#about', '#projects', '#experience', '#skills', '#contact']);
+    expect(labels).toEqual(['#about', '#projects', '#blood', '#experience', '#skills', '#contact']);
     expect(within(main).getByRole('button', { name: /cv/i })).toBeInTheDocument();
   });
 

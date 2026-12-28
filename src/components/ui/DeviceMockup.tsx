@@ -57,6 +57,7 @@ export const DeviceMockup: React.FC<{ language?: 'en' | 'de'; screens?: DeviceSc
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false); // keyboard focus inside: hold still while someone reads or tabs
   const [chosen, setChosen] = useState(false); // stop auto-cycling once the visitor picks a screen
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -68,12 +69,12 @@ export const DeviceMockup: React.FC<{ language?: 'en' | 'de'; screens?: DeviceSc
   const rotateX = useTransform(sy, (v) => REST.x - v * 7);
 
   useEffect(() => {
-    if (reduce || paused || chosen || screens.length < 2) return;
+    if (reduce || paused || focused || chosen || screens.length < 2) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') setActive((i) => (i + 1) % screens.length);
     }, AUTO_MS);
     return () => window.clearInterval(id);
-  }, [reduce, paused, chosen, screens.length]);
+  }, [reduce, paused, focused, chosen, screens.length]);
 
   const onMove = (e: React.PointerEvent) => {
     if (reduce || e.pointerType !== 'mouse') return;
@@ -92,7 +93,14 @@ export const DeviceMockup: React.FC<{ language?: 'en' | 'de'; screens?: DeviceSc
   const lang = isDe ? 'de' : 'en';
 
   return (
-    <figure className="dm" aria-label={isDe ? 'Projekt-Screenshots' : 'Project screenshots'}>
+    <figure
+      className="dm"
+      aria-label={isDe ? 'Projekt-Screenshots' : 'Project screenshots'}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
       <div
         ref={stageRef}
         className="dm-stage"
@@ -157,11 +165,12 @@ export const DeviceMockup: React.FC<{ language?: 'en' | 'de'; screens?: DeviceSc
               className="dm-tab"
             >
               {s.title}
-              {i === active && !reduce && !chosen && !paused && <span className="dm-tab__timer" aria-hidden="true" key={active} />}
+              {i === active && !reduce && !chosen && !paused && !focused && <span className="dm-tab__timer" aria-hidden="true" key={active} />}
             </button>
           ))}
         </div>
-        <p className="dm-note" aria-live="polite">
+        {/* announce only screens the visitor picked, not the automatic 6-second rotation */}
+        <p className="dm-note" aria-live={chosen ? 'polite' : 'off'}>
           <span className="text-muted">{cur.caption[lang]}</span>
           <a
             href={`#project-card-${cur.id}`}

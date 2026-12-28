@@ -22,6 +22,7 @@ import { LazySection } from './components/ui/LazySection';
 import { Footer } from './components/Footer';
 
 // Everything below the hero is split into its own chunk and mounted when it nears the viewport (see LazySection).
+const BloodSection = lazy(() => import('./components/blood/BloodSection').then((m) => ({ default: m.BloodSection })));
 const CSPlaygroundSection = lazy(() =>
   import('./components/CSPlaygroundSection').then((m) => ({ default: m.CSPlaygroundSection })),
 );
@@ -379,6 +380,11 @@ export default function App() {
 
             {/* Dual-direction kinetic discipline & proof marquee */}
             <MarqueeRibbon language={language} />
+
+            {/* Blood: the new language in four projects, in blood-lang.org's colours, with a 3D liquid */}
+            <LazySection id="blood" minHeight={1100}>
+              <BloodSection language={language} />
+            </LazySection>
 
             {/* Every section below is deferred: its chunk loads when it nears the viewport or on an anchor jump. */}
 

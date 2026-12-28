@@ -45,7 +45,7 @@ const FOCUS_RING =
 
 // The five sections a recruiter looks for, always one tap away in the header row (the CV and contact
 // buttons sit next to them). Every other section lives in the "All sections" menu.
-const PRIMARY_SECTIONS = ['about', 'projects', 'experience', 'skills', 'contact'];
+const PRIMARY_SECTIONS = ['about', 'projects', 'blood', 'experience', 'skills', 'contact'];
 
 // Which key link to highlight while the visitor is inside a secondary section.
 const SECTION_GROUP: Record<string, string> = {
@@ -110,6 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const showGitHubSync = isDev && !!onOpenGitHubSync;
 
   const sectionLinks: { id: string; label: string }[] = [
+    { id: 'blood', label: 'Blood' },
     { id: 'cs-playground', label: isDe ? 'Playground' : 'Playground' },
     { id: 'recruiter-fast-track', label: isDe ? 'Für Recruiter' : 'For Recruiters' },
     { id: 'neuefische-journey', label: isDe ? 'Bootcamp-Reise' : 'Bootcamp journey' },
@@ -130,6 +131,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const SHORT: Record<string, string> = {
     about: isDe ? 'Über mich' : 'About',
     projects: isDe ? 'Projekte' : 'Projects',
+    blood: 'Blood',
     experience: isDe ? 'Erfahrung' : 'Experience',
     skills: isDe ? 'Skills' : 'Skills',
     contact: isDe ? 'Kontakt' : 'Contact',
