@@ -149,3 +149,4 @@ finishes and deploys itself on every push.
 - 27 Dec 2026: The UI cleanup of #115 was reverted on the owner's request (too much removed, too plain); a more professional design comes next.
 - 27 Dec 2026: pro redesign on branch `ui/pro-redesign` (Northstar pilot look: grouped header, aurora hero, KPI tiles, card spotlight, circular theme reveal); every section, view and control kept; lint, 43 tests and build pass.
 - 28 Dec 2026: Screenshot slide added to the deck (hero, cropped above the contact row; phone view).
+- 28 Dec 2026: Rail Delay Copilot card updated from the export: planner model on a year of DB history (174.5 M stops, MAE 2.96 min, beats 'on time' by 10.8 %), 200 tests; refreshed deck.
