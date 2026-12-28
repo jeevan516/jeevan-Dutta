@@ -113,3 +113,28 @@
   .bento-tile { border: 1px solid CanvasText; }
   .bento-tile::before, .bento-tile::after { display: none; }
 }
+
+/* ---- Rolling digits (CountUp): one 0-9 wheel per digit, seen through a soft window ---- */
+.jd-wheels { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.jd-wheel {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  vertical-align: bottom;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+.jd-wheel__strip {
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jd-wheel__strip > span { display: block; height: 1em; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .jd-wheel__strip { transition: none; }
+}
+@media (forced-colors: active) {
+  .jd-wheel { -webkit-mask-image: none; mask-image: none; }
+}
