@@ -208,22 +208,24 @@ const CURATED_PROJECTS: Project[] = [
   {
     id: 'rail-delay-copilot',
     title: 'Rail Delay Copilot: Live Train Delays Across Germany',
-    tagline: 'Personal project · train-cockpit delay gauge, live delays, catch-my-train router, delay model & passenger-rights copilot',
-    description: 'Will I make my connection? A collector that runs around the clock on seven sources: gtfs.de GTFS-Realtime for every German train, the national timetable, the DB Timetables API (platforms, cancellations, delay causes), DWD weather, 5-minute rain radar and warnings, and holidays. A React + Leaflet web UI shows a map of the watched stations coloured by delay with the DWD rain radar animated on top, a DB-style departure board that explains delay codes in plain English, and a 24-hour delay chart. A second view shows all of Germany: 1,160 rail routes coloured by long-distance, regional and S-Bahn, and every one of 8,472 stations coloured by the delay of its trains right now; click any station for its trains and add it to the watchlist in one click. "Catch my train" turns it into a personal answer: upload the DB ticket PDF (or pick or type the train), share your location, and get walking, cycling and bus times to the station against the train’s live delay, as a leave-by time with a countdown and the next train if you would miss it. The national timetable is packed into compact tables (146,684 trips, one row each) so the live feed can be placed on every station. Pick a destination and it only shows trains that stop there, with the arrival time. Each way to the station opens as a Google Maps route in the same travel mode. A LightGBM quantile model predicts the final delay from what is known at prediction time and turns it into "82% you make it"; it is tested with a rolling backtest against the delay shown now, logged to MLflow and retrained daily by a Prefect flow after dbt builds and tests the data; the model tab predicts in one click, starting on the first watched station. A passenger-rights copilot answers questions in German or English from the official EU, EVO and DB texts with citations, a refund calculator and live tools, on a free LLM chain with a rule-based fallback. Drift (PSI and live error vs backtest), daily backups with checksums before any cleanup, FastAPI, PostgreSQL, Prometheus and Grafana, deployed in Docker via Portainer. The API passed a production-readiness review: bounded inputs, request ids, body caps, a generic error shape, docs off by default and a test that calls every route.',
+    tagline: 'Personal project · train-cockpit delay gauge, live delays, catch-my-train router, plan-ahead model on a year of DB history & passenger-rights copilot',
+    description: 'Will I make my connection? A collector that runs around the clock on seven sources: gtfs.de GTFS-Realtime for every German train, the national timetable, the DB Timetables API (platforms, cancellations, delay causes), DWD weather, 5-minute rain radar and warnings, and holidays. A React + Leaflet web UI shows a map of the watched stations coloured by delay with the DWD rain radar animated on top, a DB-style departure board that explains delay codes in plain English, and a 24-hour delay chart. A second view shows all of Germany: 1,160 rail routes coloured by long-distance, regional and S-Bahn, and every one of 8,472 stations coloured by the delay of its trains right now; click any station for its trains and add it to the watchlist in one click. "Catch my train" turns it into a personal answer: upload the DB ticket PDF (or pick or type the train), share your location, and get walking, cycling and bus times to the station against the train’s live delay, as a leave-by time with a countdown and the next train if you would miss it. The national timetable is packed into compact tables (146,684 trips, one row each) so the live feed can be placed on every station. Pick a destination and it only shows trains that stop there, with the arrival time. Each way to the station opens as a Google Maps route in the same travel mode. A LightGBM quantile model predicts the final delay from what is known at prediction time and turns it into "82% you make it"; it is tested with a rolling backtest against the delay shown now, logged to MLflow and retrained daily by a Prefect flow after dbt builds and tests the data; the model tab predicts in one click, starting on the first watched station. Plan ahead works days in advance without live data: a year of Deutsche Bahn delay history (174.5 million stops at 5,444 stations, imported from the public archive with DuckDB) trains a planner model that gives the typical delay for a station, line and time and the chance to keep a transfer; tested on November 2026 its error is 2.96 minutes against 3.32 for “on time as planned”. A passenger-rights copilot answers questions in German or English from the official EU, EVO and DB texts with citations, a refund calculator and live tools, on a free LLM chain with a rule-based fallback. Drift (PSI and live error vs backtest), daily backups with checksums before any cleanup, FastAPI, PostgreSQL, Prometheus and Grafana, deployed in Docker via Portainer. The API passed a production-readiness review: bounded inputs, request ids, body caps, a generic error shape, docs off by default and a test that calls every route.',
     category: 'data-eng',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'LightGBM', 'MLflow', 'Prefect', 'dbt', 'RAG', 'LLM tools', 'React', 'TypeScript', 'Leaflet', 'Canvas maps', 'GTFS-Realtime', 'DB Timetables API', 'DWD / Bright Sky', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions'],
-    impact: 'One live snapshot on 5 December 2026: 22,398 trains at 5,927 stations, 93% within 5 minutes; at the watched stations the DB cause is shown next to each delayed or cancelled train.',
+    impact: 'Plan-ahead model trained on a year of DB history (174.5 M stops) beats “on time as planned” by 10.8 %; one live snapshot showed 22,398 trains at 5,927 stations, 93 % within 5 minutes.',
     metrics: [
       { label: 'Network', value: '1,160 routes · 8,472 stations' },
       { label: 'Live', value: '22,398 trains in one snapshot' },
-      { label: 'Model', value: 'p10–p90 delay range · catch %' },
+      { label: 'History', value: '174.5 M stops · 5,444 stations' },
+      { label: 'Planner MAE', value: '2.96 min (on time 3.32)' },
       { label: 'Copilot', value: 'cited answers · 6 tools' },
-      { label: 'Quality', value: '188 tests · dbt 39 checks · CI' },
+      { label: 'Quality', value: '200 tests · dbt data tests · CI' },
     ],
     liveUrl: 'https://jeevan516.github.io/live-demos/rail/',
     images: [
       { src: 'projects/rail-delay-copilot/cockpit-desktop.webp', alt: 'The Cockpit tab, a train driver cab desk: a large delay gauge with the needle at the predicted delay and colour zones with a number and a word, the stops ahead with a forecast for each, a signal mast with lamps for delay risk, live data and model confidence, data source lamps, a cab screen with the next departures and a windscreen with the animated track', caption: 'Cockpit: the predicted delay on a gauge' },
       { src: 'projects/rail-delay-copilot/cockpit-mobile.webp', alt: 'The Cockpit on a phone: route, delay gauge, signal lamps, the stops ahead with their forecast, departures and data source lamps in one column', caption: 'Cockpit on a phone' },
+      { src: 'projects/rail-delay-copilot/plan-ahead.webp', alt: 'Plan ahead for Stade, line RE5, 29 December 2026 at 07:30 with a 6-minute transfer: typical delay 1.3 minutes, 8 in 10 trains between 0 and 12.3 minutes, 67 % chance the delay stays within the transfer, the history at this station and time, the test result, and bars of the mean delay per time of day', caption: 'Plan ahead: a year of history, no live data needed' },
       { src: 'projects/rail-delay-copilot/model-copilot.webp', alt: 'Model tab for Köln Hbf: forecast versus actual with the p10 to p90 range, and the delayed connections across Germany with the model forecast and a lower-confidence label outside the training data', caption: 'Forecast vs actual for any station' },
       { src: 'projects/rail-delay-copilot/predict.webp', alt: 'Ask the model: station Stade preselected, delay shown now 4 minutes, transfer time 6 minutes, and the answer: expected delay 5.8 minutes, likely 2.2 to 13.2, 51 % chance to make the connection', caption: 'Predict in one click' },
       { src: 'projects/rail-delay-copilot/open-in-maps.webp', alt: 'Ways to the station by bike and on foot, each with travel time, distance, leave-by time and an Open in Maps link', caption: 'Every way to the station opens in Maps' },
@@ -825,6 +827,24 @@ const CURATED_PROJECTS: Project[] = [
     status: 'Deployed',
     viewsCount: 760,
   },
+  {
+    id: 'railplan-blood-rattle',
+    title: 'railplan: one rail tool in Blood and Rattle',
+    tagline: 'Trying two new languages on a real API',
+    description: 'A small command-line tool that asks my Rail Delay Copilot planner how late a train will be, written in two languages released in December 2026. Blood (pre-alpha) does the HTTP call and the output, and every capability a dependency may use is granted by hand. Rattle (Anthropic research preview) holds the URL-encoding and transfer-percentage helpers, with contracts that are proved down to the executable.',
+    category: 'it-devops',
+    tags: ['Blood', 'Rattle', 'Formal verification', 'Property tests', 'Docker', 'Bazel'],
+    impact: 'Blood half runs live against the rail API; Rattle half written and logic-checked, its proved build runs next on the Windows PC.',
+    metrics: [
+      { label: 'Blood tests', value: '7 of 7 pass' },
+      { label: 'Binary', value: '1.5 MB' },
+      { label: 'Live answer', value: '0.03 s' },
+    ],
+    docs: [{ label: 'Slides', url: 'decks/blood-rail-cli.pptx' }],
+    featured: false,
+    status: 'Personal Project',
+    viewsCount: 0,
+  },
 ];
 
 // Bootcamp projects from ~/Projects/project-notes are merged in automatically (see journey.ts).
@@ -892,6 +912,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Hardware Diagnostics & Troubleshooting', level: 94, experience: 'Enterprise Systems' },
     ],
   },
+];
+
+/** Languages I am trying out: no skill level, only what I built with them. */
+export const EXPLORING: { name: string; note: string }[] = [
+  { name: 'Blood', note: 'capability-checked, pre-alpha: railplan CLI, 7 tests' },
+  { name: 'Rattle', note: 'proved contracts, research preview: railplan helpers' },
 ];
 
 export const CERTIFICATIONS: Certification[] = [

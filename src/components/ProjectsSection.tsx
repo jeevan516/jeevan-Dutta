@@ -18,6 +18,8 @@ import { JOURNEY, CURATED_CARD_FOR_FOLDER } from '../data/journey';
 import { projectSwatch, stageSwatch, tint, type Swatch } from '../data/palette';
 import { caseForProject } from '../data/projectCases';
 import { CaseReveal, onCaseTileClick } from './ui/CaseReveal';
+import { BaselineBars } from './ui/BaselineBars';
+import { BASELINES } from '../data/baselines';
 
 /** Bootcamp cards take their stage colour; every other card its family colour. */
 const STAGE_BY_CARD_ID = new Map<string, string>(
@@ -219,6 +221,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                             <p>{project.impact}</p>
                           </div>
                         </>
+                      )}
+
+                      {BASELINES[project.id] && (
+                        <BaselineBars data={BASELINES[project.id]} fill={sw.fill} text={sw.text} isDe={isDe} />
                       )}
 
                       {project.metrics && (

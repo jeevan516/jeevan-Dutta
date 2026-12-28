@@ -7459,5 +7459,157 @@
         ]
       }
     ]
+  },
+  "decks/blood-rail-cli.pptx": {
+    "file": "decks/blood-rail-cli.pptx",
+    "name": "blood-rail-cli",
+    "slideCount": 9,
+    "sizeKB": 55,
+    "slides": [
+      {
+        "index": 1,
+        "title": "RAILPLAN",
+        "lines": [
+          "One rail tool,\ntwo new languages",
+          "Blood asks the delay planner over HTTP; Rattle holds the parts that come with proofs",
+          "Jeevan D · December 2026"
+        ]
+      },
+      {
+        "index": 2,
+        "title": "WHAT THE PROJECT IS ABOUT",
+        "lines": [
+          "Trying two pre-release languages",
+          "The question",
+          "Are these languages usable for a real, small tool?",
+          "What do they catch that Python would not?",
+          "Where would they fit in my projects?",
+          "The tool",
+          "Ask the Rail Delay Copilot planner about a train",
+          "Encode the station name for the URL",
+          "Print p10 / p50 / p90, the history and the transfer chance"
+        ]
+      },
+      {
+        "index": 3,
+        "title": "WHAT WAS BUILT",
+        "lines": [
+          "Two halves, one job",
+          "1",
+          "Blood sandbox",
+          "Blood 0.0.25 only inside a Docker container; the install script was read before it ran.",
+          "2",
+          "Capabilities",
+          "The HTTP package may only use what the manifest grants: network, files, clock, each listed.",
+          "3",
+          "Blood CLI",
+          "encode, build_url, parse_plan, render; main fetches /plan over plain HTTP.",
+          "4",
+          "Blood tests",
+          "6 example tests and 1 property test: encoded text only holds URL-safe characters.",
+          "5",
+          "Rattle core",
+          "Per-byte encoding and the transfer percentage, with contracts: hex digits are URL-safe, the result is at most 100.",
+          "6",
+          "Windows build",
+          "Rattle needs x86-64, AVX2, 32 GB and 4-6 h to bootstrap; a WSL2 script checks the machine first."
+        ]
+      },
+      {
+        "index": 4,
+        "title": "RESULTS",
+        "lines": [
+          "Real numbers from the runs",
+          "7 / 7",
+          "Blood tests pass (3 of 7 fail when encoding is broken on purpose)",
+          "1.5 MB",
+          "Static Blood binary, built in 21.6 s",
+          "0.03 s",
+          "Live request from the container to the rail API",
+          "67 %",
+          "Stade RE5 at 07:30: chance to keep a 6-minute transfer"
+        ]
+      },
+      {
+        "index": 5,
+        "title": "HOW TO USE IT",
+        "lines": [
+          "Two commands per half",
+          "Blood: test, build, ask the planner",
+          "Rattle: check the PC, then one script",
+          "The script bootstraps Rattle (4-6 h)",
+          "Building railcalc also checks its proofs",
+          "# Blood (Mac, in the sandbox)",
+          "$ docker start blood-sandbox",
+          "$ blood test && blood build",
+          "$ ./railplan Stade \\",
+          "2026-12-29T07:30 RE5 6",
+          "# Rattle (Windows, WSL2 Ubuntu)",
+          "$ bash rattle/setup-wsl.sh check",
+          "$ bash rattle/setup-wsl.sh"
+        ]
+      },
+      {
+        "index": 6,
+        "title": "QUESTION 1",
+        "lines": [
+          "What steps did I take to complete the project?",
+          "1",
+          "Read first",
+          "Read both repos and Blood's install script as reference only.",
+          "2",
+          "Sandbox",
+          "Blood in a Docker container; manifest with explicit grants.",
+          "3",
+          "Blood tool",
+          "Pure functions and tests first, then the HTTP call.",
+          "4",
+          "Live run",
+          "Ran it from the container against the rail API.",
+          "5",
+          "Rattle half",
+          "Proved helpers plus a Rust-dialect CLI; WSL2 build script."
+        ]
+      },
+      {
+        "index": 7,
+        "title": "QUESTION 2",
+        "lines": [
+          "What challenges did I face?",
+          "Finding the API",
+          "Blood's docs are thin; the shipped signature files showed the right HTTP layer.",
+          "Capability grants",
+          "Adding a package asked for every capability by hand.",
+          "Rattle hardware",
+          "Needs x86-64 with AVX2 and 32 GB; the Mac has neither.",
+          "No compiler at hand",
+          "Checked the Rattle logic as plain Rust instead."
+        ]
+      },
+      {
+        "index": 8,
+        "title": "QUESTION 3",
+        "lines": [
+          "What would I do differently with more time?",
+          "Build Rattle",
+          "Bootstrap on the Windows PC and make the proofs pass.",
+          "Prove more",
+          "A contract for the whole encoder, not only each byte.",
+          "Stub test",
+          "Test Blood's request path with its stub HTTP client.",
+          "Compare",
+          "Measure binary size and speed of both halves."
+        ]
+      },
+      {
+        "index": 9,
+        "title": "RAILPLAN",
+        "lines": [
+          "Blood works today; Rattle next on Windows",
+          "7 tests · 1.5 MB binary · live answer in 0.03 s · proofs pending the Rattle build",
+          "Thank you · Questions?"
+        ]
+      }
+    ]
   }
 }
