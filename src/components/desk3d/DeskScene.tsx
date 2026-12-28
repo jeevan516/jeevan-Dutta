@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ElementRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import { Vector3 } from 'three';
+import { ContactShadows, OrbitControls } from '@react-three/drei';
+import { ACESFilmicToneMapping, SRGBColorSpace, Vector3 } from 'three';
 import { Avatar } from './Avatar';
 import { Desk, Floor, GamingChair } from './Workstation';
 
@@ -54,7 +54,7 @@ function ReadySignal({ onReady }: { onReady: () => void }) {
 function Studio({ animate }: { animate: boolean }) {
   return (
     <>
-      <hemisphereLight args={['#cfe3ff', '#14213a', 0.6]} />
+      <hemisphereLight args={['#e8f0ff', '#1f3a4d', 0.75]} />
       <directionalLight
         position={[3.2, 5.4, 3.4]}
         intensity={1.9}
@@ -71,10 +71,12 @@ function Studio({ animate }: { animate: boolean }) {
         shadow-normalBias={0.02}
         shadow-radius={5}
       />
-      {/* cool rim from behind-left and a purple kicker, like a small studio set */}
-      <directionalLight position={[-4, 2.6, -3]} intensity={1.1} color="#8fb4ff" />
-      <pointLight position={[-2.2, 1.6, 2.4]} intensity={4} color="#b79cff" distance={7} decay={2} />
-      <pointLight position={[3.4, 2.4, 1.2]} intensity={5} color="#ffd9bd" distance={8} decay={2} />
+      {/* soft cool rim from behind and a warm fill from the front: a calm, neutral studio */}
+      <directionalLight position={[-4, 2.8, -3]} intensity={0.9} color="#cfe0ff" />
+      <pointLight position={[3.4, 2.4, 1.2]} intensity={3.2} color="#ffe6cf" distance={8} decay={2} />
+      <pointLight position={[-2.2, 1.4, 2.4]} intensity={1.4} color="#d9e8ff" distance={6} decay={2} />
+      {/* grounds the desk and chair: a soft contact shadow, rendered once */}
+      <ContactShadows position={[0, 0.002, -0.1]} scale={5.5} blur={2.6} far={1.6} opacity={0.55} resolution={512} frames={1} color="#0f1b2d" />
       <Floor animate={animate} />
       <GamingChair />
       <Desk animate={animate} />
@@ -91,7 +93,7 @@ export default function DeskScene({ active, animate, allowZoom, onEngage, onRead
 
   const autoRotate = animate && resting;
   const frameloop = !active ? 'never' : animate ? 'always' : 'demand';
-  const dpr = useMemo<[number, number]>(() => [1, 1.5], []);
+  const dpr = useMemo<[number, number]>(() => [1, 2], []);
 
   return (
     <Canvas
@@ -101,6 +103,9 @@ export default function DeskScene({ active, animate, allowZoom, onEngage, onRead
       camera={{ fov: 32, near: 0.1, far: 60, position: [4.4, 2.25, 2.1] }}
       gl={{ antialias: true, alpha: true, powerPreference: 'default' }}
       onCreated={({ gl }) => {
+        gl.toneMapping = ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.05;
+        gl.outputColorSpace = SRGBColorSpace;
         // Vertical swipes keep scrolling the page; horizontal drags rotate the scene.
         gl.domElement.style.touchAction = 'pan-y';
       }}

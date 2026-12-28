@@ -71,7 +71,15 @@ finishes and deploys itself on every push.
    rule under big section titles, journey stats as KPI tiles, the page spotlight now follows the cursor and
    the theme switch opens as a circle from the toggle (View Transitions). All motion stops under
    `prefers-reduced-motion`; nothing was removed.
-11. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+11. **3D device hero (28 Dec 2026):** the bento grid, edge glow, aurora ribbons and mesh canvas are gone.
+   The hero is two clean columns: name, role, short bio, two CTAs, a contact row and a 4-number strip with
+   rolling digits on the left; on the right a laptop and a phone drawn in CSS 3D show real screenshots of
+   Rail Delay Copilot, Electricity & Fuel and Flood Early Warning. The rig tilts gently towards the mouse,
+   the screens change every 6 s (tabs pick one and link to its card) and both stay still under reduced
+   motion. Project card screenshots sit in a slim device frame that lifts in 3D on hover. The 3D desk
+   scene got calmer studio lighting (ACES tone mapping, neutral key/fill/rim), a soft contact shadow,
+   sharper rendering (up to 2x pixel ratio) and quieter floor rings.
+12. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -156,3 +164,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: Bento hero on branch `ui/bento`: intro, portrait, 4 count-up KPI tiles, contact, latest project (railplan) and proof-link tiles in one grid; cards light up along the edge under the cursor (off on touch and reduced motion). Electricity proof link now uses the current −26.1 %. Lint, 47 tests and build pass; checked at 1440 and 390 px, light and dark.
 - 28 Dec 2026: railplan card: Blood in the browser (3.3 KB WebAssembly, 8 of 8 trains match the planner), live demo link (live-demos/railplan), screenshot, 10-slide deck and outline; Exploring note updated. Lint, 47 tests and build pass.
 - 28 Dec 2026: Rolling digits: CountUp now rolls each digit into place like an odometer (digit-wheel idea from blood-lang.org, JD colours), used by the hero KPI tiles and the bootcamp journey numbers; reduced motion shows the final value. 50 tests (3 new for wheelParts).
+- 28 Dec 2026: 3D device hero on branch `ui/3d-mockups`: bento grid, glow, aurora and mesh canvas removed; two-column hero with a CSS-3D laptop + phone of real project screens (pointer tilt, 6 s rotation, tabs); framed card screenshots with a 3D hover lift; desk scene relit (ACES, contact shadow, quieter rings). Lint, 50 tests and build pass; checked at 1440/1200 and 390 px, light and dark.

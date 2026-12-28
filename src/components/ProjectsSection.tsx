@@ -166,15 +166,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                             setGallery({ project, index: 0 });
                           }}
                           aria-label={`${isDe ? 'Screenshots ansehen' : 'View screenshots'}: ${project.title}`}
-                          className="group relative block w-full aspect-[16/10] overflow-hidden rounded-xl border border-line bg-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
+                          className="shot-frame group relative block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60"
                         >
-                          <img
-                            src={assetUrl(project.images[0].src)}
-                            alt={project.images[0].alt}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono jd-glass text-fg border border-line-strong">
+                          <span className="shot-frame__bar" aria-hidden="true"><i /><i /><i /></span>
+                          <span className="shot-frame__screen">
+                            <img
+                              src={assetUrl(project.images[0].src)}
+                              alt={project.images[0].alt}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </span>
+                          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-mono jd-glass text-fg border border-line-strong">
                             <Images className="w-3 h-3 text-accent-fg" aria-hidden="true" />
                             {project.images.length} {isDe ? (project.images.length === 1 ? 'Bild' : 'Bilder') : project.images.length === 1 ? 'screenshot' : 'screenshots'}
                           </span>

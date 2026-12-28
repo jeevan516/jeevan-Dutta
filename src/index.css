@@ -224,7 +224,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-aurora * { animation: none !important; }
   .aurora-backdrop::before, .aurora-backdrop::after { animation: none; }
   .cursor-spotlight { display: none; }
 }
@@ -280,16 +279,6 @@ main > div > section.border-t::before {
   background: var(--aurora-x);
   opacity: 0.72;
   pointer-events: none;
-}
-
-/* Hero background art: soft aurora ribbons drifting slowly (static under reduced motion) */
-.hero-aurora path { transform-box: fill-box; transform-origin: center; }
-.hero-aurora .ribbon-a { animation: ribbonDrift 22s ease-in-out infinite alternate; }
-.hero-aurora .ribbon-b { animation: ribbonDrift 28s ease-in-out -9s infinite alternate-reverse; }
-.hero-aurora .ribbon-c { animation: ribbonDrift 34s ease-in-out -17s infinite alternate; }
-@keyframes ribbonDrift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  100% { transform: translate3d(-3%, 4%, 0) rotate(-2deg); }
 }
 
 /* Gradient ring that slowly turns around the portrait */
