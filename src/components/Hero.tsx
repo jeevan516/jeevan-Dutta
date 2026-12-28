@@ -4,7 +4,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import { SERVICES } from '../data/missionControl';
 import { CountUp } from './ui/CountUp';
-import { DeviceMockup } from './ui/DeviceMockup';
+import { HalftoneGlobe } from './graphics/HalftoneGlobe';
+import { PortraitTilt } from './ui/PortraitTilt';
 import { DeskShowcase } from './desk3d/DeskShowcase';
 import { playTactileClick } from '../services/soundFx';
 import { copyText, scrollToSectionId, useTransientKey } from '../services/clientUtils';
@@ -123,7 +124,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
     'inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 min-h-10 text-muted hover:text-fg hover:bg-surface-2/80 transition-colors';
 
   return (
-    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
+    <section id="hero" aria-labelledby="hero-title" className="jd-dark-panel hero-dark relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
       <div className="hero-backdrop" aria-hidden="true" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -136,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 alt=""
                 width={44}
                 height={44}
-                className="w-11 h-11 rounded-full object-cover object-top ring-2 ring-surface shadow-[var(--jd-shadow-2)]"
+                className="lg:hidden w-14 h-14 rounded-full object-cover object-top ring-2 ring-[var(--blood-red)] shadow-[var(--jd-shadow-2)]"
               />
               <span className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success-soft px-3.5 py-1 text-sm font-semibold text-success">
                 <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
@@ -162,8 +163,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
 
             <motion.p variants={rise} className="mt-5 text-lg leading-relaxed text-muted max-w-xl">
               {isDe
-                ? 'Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.'
-                : 'I take AI from a real business problem to a system that runs: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.'}
+                ? <>Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: <span className="blood-mark">LLM-Agenten</span>, <span className="blood-mark">RAG</span> und <span className="blood-mark">ML-Pipelines</span>, die getestet, überwacht und sicher sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.</>
+                : <>I take AI from a real business problem to a system that runs: <span className="blood-mark">LLM agents</span>, <span className="blood-mark">RAG</span> and <span className="blood-mark">ML pipelines</span> that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
             </motion.p>
 
             <motion.div variants={rise} className="mt-7 flex flex-wrap gap-2.5">
@@ -249,14 +250,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
             </motion.dl>
           </motion.div>
 
-          {/* One large 3D device mockup with real project screens */}
+          {/* Portrait in a gentle 3D tilt, with a halftone globe marking Hamburg behind it */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.2, 0.7, 0.2, 1] }}
-            className="min-w-0"
+            className="relative min-w-0 hidden lg:block"
           >
-            <DeviceMockup language={language} />
+            <div className="hero-globe-wrap" aria-hidden="true">
+              <HalftoneGlobe label="Hamburg" offset={30} />
+            </div>
+            <PortraitTilt
+              alt={`${PERSONAL_INFO.name}, portrait`}
+              title={isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}
+              subtitle="AI, ML, RAG, MLOps & SE"
+            />
           </motion.div>
         </div>
 

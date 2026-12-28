@@ -79,7 +79,15 @@ finishes and deploys itself on every push.
    motion. Project card screenshots sit in a slim device frame that lifts in 3D on hover. The 3D desk
    scene got calmer studio lighting (ACES tone mapping, neutral key/fill/rim), a soft contact shadow,
    sharper rendering (up to 2x pixel ratio) and quieter floor rings.
-12. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+12. **Blood section and Blood colours (28 Dec 2026):** a new "Blood" section in the header nav, in
+   blood-lang.org's colours (ground #0a0a0a, red #dc1f3a / #ff4057, ink #edece7, Anton display font,
+   self-hosted under the OFL): a glossy 3D red liquid in three.js (drei distort material, locally built
+   reflections, orbiting drops, click/Enter to splash), the 5 places Blood runs with real sizes and parity
+   counts, and copyable sandbox commands. The hero is now a dark band in both themes with red highlight
+   marks; the large portrait is back beside the name, tilting in 3D towards the mouse, with a halftone
+   globe (Blood's moon style) marking Hamburg behind it. The 3D laptop + phone moved to a "Running now"
+   panel at the top of Projects.
+13. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -165,3 +173,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: railplan card: Blood in the browser (3.3 KB WebAssembly, 8 of 8 trains match the planner), live demo link (live-demos/railplan), screenshot, 10-slide deck and outline; Exploring note updated. Lint, 47 tests and build pass.
 - 28 Dec 2026: Rolling digits: CountUp now rolls each digit into place like an odometer (digit-wheel idea from blood-lang.org, JD colours), used by the hero KPI tiles and the bootcamp journey numbers; reduced motion shows the final value. 50 tests (3 new for wheelParts).
 - 28 Dec 2026: 3D device hero on branch `ui/3d-mockups`: bento grid, glow, aurora and mesh canvas removed; two-column hero with a CSS-3D laptop + phone of real project screens (pointer tilt, 6 s rotation, tabs); framed card screenshots with a 3D hover lift; desk scene relit (ACES, contact shadow, quieter rings). Lint, 50 tests and build pass; checked at 1440/1200 and 390 px, light and dark.
+- 28 Dec 2026: Blood section on branch `ui/blood-section`: 3D red liquid, 5 Blood uses (2.2–4.0 KB, 14,041 parity cases, 27 Blood tests), sandbox commands; dark hero with Blood red marks, portrait back with 3D tilt and a halftone Hamburg globe; device mockups moved to a Projects showcase. Lint, 50 tests and build pass; checked at 1440 and 390 px.

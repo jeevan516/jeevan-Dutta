@@ -18,7 +18,7 @@
   position: relative;
   padding: 2.4% 2.4% 3.2%;
   border-radius: 1.1rem 1.1rem 0.5rem 0.5rem;
-  background: linear-gradient(170deg, var(--jd-ink-2), var(--jd-ink) 55%);
+  background: linear-gradient(170deg, rgb(38 46 58), rgb(14 17 22) 55%);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
     0 2px 0 rgb(255 255 255 / 0.04),
@@ -61,7 +61,7 @@
   position: absolute; right: -6%; bottom: -8%; width: 23%;
   padding: 2.2% 1.6%;
   border-radius: clamp(14px, 2.6vw, 26px);
-  background: linear-gradient(160deg, var(--jd-ink-2), var(--jd-ink));
+  background: linear-gradient(160deg, rgb(38 46 58), rgb(14 17 22));
   transform: translateZ(70px);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.1),
@@ -82,7 +82,6 @@
   filter: blur(4px); pointer-events: none;
 }
 :root[data-theme="dark"] .dm-floor { background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent); }
-:root[data-theme="dark"] .dm-lid, :root[data-theme="dark"] .dm-phone { background: linear-gradient(170deg, var(--jd-surface-2), var(--jd-bg)); }
 
 /* Caption: project tabs and the link to the card */
 .dm-caption { margin-top: 0.75rem; display: grid; gap: 0.6rem; }
@@ -173,13 +172,12 @@
 /* ---- Project card screenshots: a slim device frame that lifts in 3D on hover ---- */
 .shot-frame {
   padding: 0 5px 5px; border-radius: 12px;
-  background: linear-gradient(170deg, var(--jd-ink-2), var(--jd-ink));
+  background: linear-gradient(170deg, rgb(38 46 58), rgb(14 17 22));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), var(--jd-shadow-2);
   transform: perspective(1000px) rotateX(0deg) translateY(0);
   transform-origin: 50% 100%;
   transition: transform var(--jd-dur-slow) var(--jd-ease), box-shadow var(--jd-dur-slow) var(--jd-ease);
 }
-:root[data-theme="dark"] .shot-frame { background: linear-gradient(170deg, var(--jd-surface-2), var(--jd-bg)); }
 .shot-frame__bar { display: flex; gap: 5px; align-items: center; height: 18px; padding-left: 5px; }
 .shot-frame__bar i { width: 6px; height: 6px; border-radius: 50%; background: rgb(255 255 255 / 0.22); }
 .shot-frame__screen { display: block; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 7px; background: var(--jd-surface-2); }

@@ -5,6 +5,7 @@ import './index.css';
 // JD Pro layer (glass depth, glows, motion); loaded after index.css so it refines the shared components.
 import './styles/pro.css';
 import './styles/devices.css';
+import './styles/blood.css';
 
 // Apply a stored theme choice before the first render (no flash). Without one, jd.css follows the OS.
 try {

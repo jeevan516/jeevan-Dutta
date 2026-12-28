@@ -1,0 +1,173 @@
+/* ==========================================================================================
+   Blood: colours and motifs from blood-lang.org (the user asked for them), used in the Blood section
+   and as accents in the dark hero band. Kept to this one file.
+   Ground #0a0a0a, red #dc1f3a (fills), red #ff4057 (text and marks on dark, 5.7:1), ink #edece7,
+   ink-2 #8a8a8a (5.9:1 on the ground). Display font: Anton (OFL, self-hosted).
+   ========================================================================================== */
+
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/anton/anton-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --blood-ground: #0a0a0a;
+  --blood-ground-2: #141414;
+  --blood-red: #dc1f3a;
+  --blood-red-text: #ff4057;
+  --blood-ink: #edece7;
+  --blood-ink-2: #8a8a8a;
+  --blood-line: rgb(237 236 231 / 0.12);
+  --blood-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+}
+
+/* Red highlight boxes, like "STUPIDLY FAST" on blood-lang.org (white on #dc1f3a: 4.9:1) */
+.blood-mark {
+  display: inline-block;
+  padding: 0 0.3em;
+  margin: 0 0.05em;
+  background: var(--blood-red);
+  color: #fff;
+  font-family: var(--jd-font-mono);
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.45;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---- The Blood section ---- */
+.blood {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--blood-ground);
+  color: var(--blood-ink);
+  color-scheme: dark;
+}
+.blood::before { /* faint red glow, top left, like the site */
+  content: ""; position: absolute; z-index: -1; left: -15%; top: -25%; width: 60%; height: 70%;
+  background: radial-gradient(closest-side, rgb(220 31 58 / 0.22), transparent);
+}
+.blood::after { /* film grain */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.blood-wordmark {
+  font-family: var(--blood-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--blood-red-text);
+  filter: url(#blood-ink);
+}
+.blood-title { font-family: var(--blood-display); font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
+.blood-label { font-family: var(--jd-font-mono); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blood-ink); }
+.blood-muted { color: var(--blood-ink-2); }
+.blood-red { color: var(--blood-red-text); }
+
+/* Bands: a 260 px label rail and the content, separated by hairlines */
+.blood-band { display: grid; gap: 1.25rem; padding: 2.25rem 0; border-top: 1px solid var(--blood-line); }
+.blood-band > * { min-width: 0; }
+@media (min-width: 1024px) { .blood-band { grid-template-columns: 260px minmax(0, 1fr); gap: 2.5rem; } }
+
+.blood-stage {
+  position: relative; height: 340px; border-radius: 4px; overflow: hidden; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 55%, rgb(220 31 58 / 0.14), transparent 65%);
+}
+@media (min-width: 640px) { .blood-stage { height: 420px; } }
+.blood-stage:focus-visible { outline: 2px solid var(--blood-red-text); outline-offset: 3px; }
+.blood-stage__fallback { /* a still red drop when WebGL is missing */
+  position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1.6; transform: translate(-50%, -50%) rotate(-24deg);
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 35% 30%, #ff8a9a 0, var(--blood-red) 22%, #7a0b1c 75%);
+  box-shadow: inset -18px -24px 40px rgb(0 0 0 / 0.45), 0 30px 60px -20px rgb(220 31 58 / 0.45);
+}
+
+.blood-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--blood-line); border: 1px solid var(--blood-line); }
+@media (min-width: 640px) { .blood-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.blood-stat { background: var(--blood-ground); padding: 1rem 1.1rem; }
+.blood-stat__n { font-family: var(--blood-display); font-size: 2.4rem; line-height: 1; color: var(--blood-ink); }
+
+.blood-rows { border-top: 1px solid var(--blood-line); }
+.blood-row {
+  display: grid; gap: 0.35rem 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--blood-line);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) { .blood-row { grid-template-columns: 11rem minmax(0, 1fr) 5.5rem 12rem 7.5rem; align-items: baseline; } }
+.blood-bar { display: block; height: 6px; margin-top: 0.45rem; border-radius: 1px;
+  background: repeating-linear-gradient(-45deg, rgb(237 236 231 / 0.18) 0 2px, transparent 2px 5px); }
+.blood-bar > span { display: block; height: 100%; background: var(--blood-red); border-radius: 1px; }
+
+.blood-link {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px;
+  color: var(--blood-red-text); font-family: var(--jd-font-mono); font-size: 0.85rem; text-decoration: none;
+}
+.blood-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.blood-link:focus-visible, .blood-btn:focus-visible, .blood-copy:focus-visible { outline: 2px solid var(--blood-red-text); outline-offset: 2px; }
+
+.blood-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem;
+  border: 1px solid rgb(255 64 87 / 0.5); color: var(--blood-ink); background: rgb(220 31 58 / 0.12);
+  font-family: var(--jd-font-mono); font-size: 0.85rem; border-radius: 2px;
+  transition: background var(--jd-dur), border-color var(--jd-dur);
+}
+.blood-btn:hover { background: rgb(220 31 58 / 0.24); border-color: var(--blood-red-text); }
+
+.blood-cmds { display: grid; gap: 0.5rem; }
+.blood-cmd {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+  background: var(--blood-ground-2); border: 1px solid var(--blood-line); border-radius: 2px;
+  font-family: var(--jd-font-mono); font-size: 0.85rem;
+}
+.blood-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; color: var(--blood-ink); }
+.blood-cmd code::before { content: "$ "; color: var(--blood-red-text); }
+.blood-cmd__note { display: none; color: var(--blood-ink-2); font-size: 0.75rem; white-space: nowrap; }
+@media (min-width: 900px) { .blood-cmd__note { display: inline; } }
+.blood-copy {
+  min-width: 64px; min-height: 36px; padding: 0 0.6rem; color: var(--blood-ink-2);
+  font-family: var(--jd-font-mono); font-size: 0.75rem; border-radius: 2px;
+}
+.blood-copy:hover { color: var(--blood-ink); }
+.blood-copy[data-done="true"] { color: var(--blood-red-text); }
+
+/* ---- Dark hero band (both themes): Blood ground with a red glow, JD amber stays the primary action ---- */
+.hero-dark {
+  background:
+    radial-gradient(ellipse 55% 60% at 8% 0%, rgb(220 31 58 / 0.20), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 92% 85%, rgb(242 165 65 / 0.10), transparent 70%),
+    linear-gradient(180deg, #0b0d12, #0a0a0a);
+}
+.hero-dark .hero-backdrop::before { opacity: 0.35; }
+.hero-dark .hero-backdrop::after { display: none; }
+.hero-dark .hero-kpis { border-top-color: var(--blood-line); }
+.hero-dark .pro-btn-soft { background: rgb(255 255 255 / 0.06); color: var(--blood-ink); border-color: rgb(255 255 255 / 0.22); box-shadow: none; }
+.hero-dark .pro-btn-soft:hover { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.4); }
+.hero-globe-wrap {
+  position: absolute; pointer-events: none; z-index: 0;
+  /* a small moon rising behind the portrait's top-left corner (portrait: 26rem wide, 6% from the right) */
+  right: calc(6% + min(100%, 26rem) - 11rem); top: -5.5rem; width: 22rem; aspect-ratio: 1;
+  opacity: 0.9;
+}
+
+/* Hero portrait lifted in 3D */
+.portrait3d { position: relative; z-index: 1; width: min(100%, 26rem); margin-left: auto; margin-right: 6%; perspective: 1400px; padding-bottom: 1.5rem; }
+.portrait3d__rig { position: relative; transform-style: preserve-3d; will-change: transform; }
+.portrait3d__frame { box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.8); }
+.portrait3d__sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 40%), rgb(255 255 255 / 0.45), transparent 55%);
+}
+.portrait3d__tag { position: absolute; left: -8%; top: 12%; transform: translateZ(60px) rotate(-3deg); font-size: 0.78rem; padding: 0.15rem 0.5rem; box-shadow: 0 10px 24px -8px rgb(220 31 58 / 0.6); }
+.portrait3d__shadow { position: absolute; left: 12%; right: 12%; bottom: 0; height: 1.6rem; background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent); filter: blur(4px); }
+
+@media (forced-colors: active) {
+  .blood-mark { forced-color-adjust: none; }
+  .blood::before, .blood::after, .hero-globe-wrap { display: none; }
+}
+.blood-cmds > li { min-width: 0; }

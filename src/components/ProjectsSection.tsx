@@ -4,6 +4,7 @@ import { TargetRole } from '../types';
 import { PROJECTS_DATA, PERSONAL_INFO } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import { SpotlightCard } from './ui/SpotlightCard';
+import { DeviceMockup } from './ui/DeviceMockup';
 import { playTactileClick } from '../services/soundFx';
 import { Github, ExternalLink, Layers, TrendingUp, ArrowRight, FileText, Images, ShieldCheck, Presentation } from 'lucide-react';
 import type { Project } from '../types';
@@ -128,6 +129,26 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Featured: three live systems on a 3D laptop and phone */}
+        <div className="jd-dark-panel hero-dark featured-devices mb-12 rounded-3xl border border-line overflow-hidden">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] p-6 sm:p-10">
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--blood-red-text)]">{isDe ? 'Im Einsatz' : 'Running now'}</p>
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-fg leading-tight">
+                {isDe ? 'Drei Systeme, die jeden Tag laufen' : 'Three systems that run every day'}
+              </h3>
+              <p className="mt-4 text-muted leading-relaxed">
+                {isDe
+                  ? 'Echte Screenshots von Laptop und Handy: Zugverspätungen, Strompreise und Pegelstände, jeweils mit Modell, Tests und Monitoring. Wähle ein Projekt, um zu seiner Karte zu springen.'
+                  : 'Real screens on laptop and phone: train delays, power prices and river levels, each with a model, tests and monitoring. Pick one to jump to its card.'}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <DeviceMockup language={language} />
+            </div>
           </div>
         </div>
 
