@@ -13,7 +13,6 @@ vi.mock('../src/services/clientUtils', async (orig) => ({
 }));
 
 import { BloodSection } from '../src/components/blood/BloodSection';
-import { DeviceMockup } from '../src/components/ui/DeviceMockup';
 
 const realGetContext = HTMLCanvasElement.prototype.getContext;
 function fakeWebGL(on: boolean) {
@@ -76,7 +75,8 @@ describe('BloodSection copy buttons and numbers', () => {
 
   it('says what a fresh package needs before the WebAssembly build works', () => {
     render(<BloodSection language="en" />);
-    const row = screen.getByText(/--target wasm32-unknown-unknown/).closest('li')!;
+    const list = screen.getByRole('list', { name: /blood commands/i });
+    const row = within(list).getByText(/hello\.main --target wasm32-unknown-unknown/).closest('li')!;
     expect(within(row).getByText(/@export/)).toBeInTheDocument();
   });
 
@@ -87,24 +87,27 @@ describe('BloodSection copy buttons and numbers', () => {
   });
 });
 
-describe('DeviceMockup auto-cycling', () => {
-  it('does not announce screens it changes by itself, only ones the visitor picks', async () => {
-    vi.useFakeTimers();
-    motion.reduce = false;
-    render(<DeviceMockup language="en" />);
-    const note = document.querySelector('.dm-note')!;
-    expect(note.getAttribute('aria-live') ?? 'off').toBe('off');
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: /flood early warning/i })));
-    expect(note).toHaveAttribute('aria-live', 'polite');
+describe('Blood terminal', () => {
+  it('shows the whole real session at once under reduced motion, with no play buttons', () => {
+    motion.reduce = true;
+    render(<BloodSection language="en" />);
+    const body = document.querySelector('.bt-body')!;
+    expect(body).toHaveTextContent('hello from hello');
+    expect(body).toHaveTextContent("error: no @export functions found in 'hello.main'");
+    expect(body).toHaveTextContent('ok: built railweb -> railweb.wasm');
+    expect(screen.queryByRole('button', { name: /play in the terminal/i })).toBeNull();
   });
 
-  it('stops cycling while keyboard focus is on the tabs', async () => {
+  it('plays a picked command: types it, then prints its output', async () => {
     vi.useFakeTimers();
     motion.reduce = false;
-    render(<DeviceMockup language="en" />);
-    const first = screen.getByRole('button', { name: /rail delay copilot/i });
-    await act(async () => first.focus());
-    await act(async () => vi.advanceTimersByTime(6500));
-    expect(first).toHaveAttribute('aria-pressed', 'true');
+    render(<BloodSection language="en" />);
+    const pick = screen.getByRole('button', { name: /play in the terminal: blood run$/i });
+    await act(async () => fireEvent.click(pick));
+    expect(pick).toHaveAttribute('aria-pressed', 'true');
+    const body = document.querySelector('.bt-body')!;
+    expect(body.textContent).not.toContain('$ blood runhello from hello');
+    for (let i = 0; i < 20; i++) await act(async () => vi.advanceTimersByTime(40));
+    expect(body.textContent).toContain('/work/hello $ blood runhello from hello');
   });
 });

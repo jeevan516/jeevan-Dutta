@@ -51,6 +51,16 @@ const scrollToSection = (e: React.MouseEvent, id: string) => {
   }
 };
 
+/** Drops around the portrait: position, size, drift and timing (CSS custom properties). */
+const HERO_DROPS = [
+  { left: '8%', top: '30%', '--s': '26px', '--x': '14px', '--y': '-22px', '--d': '9s' },
+  { left: '4%', top: '62%', '--s': '14px', '--x': '-10px', '--y': '18px', '--d': '7s', '--delay': '-2s' },
+  { left: '93%', top: '20%', '--s': '20px', '--x': '-12px', '--y': '20px', '--d': '10s', '--delay': '-4s' },
+  { left: '96%', top: '58%', '--s': '30px', '--x': '10px', '--y': '-18px', '--d': '11s', '--delay': '-1s' },
+  { left: '70%', top: '92%', '--s': '16px', '--x': '-16px', '--y': '-12px', '--d': '8s', '--delay': '-3s' },
+  { left: '24%', top: '94%', '--s': '11px', '--x': '12px', '--y': '-10px', '--d': '6s', '--delay': '-5s' },
+];
+
 export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenPalette, language = 'en' }) => {
   const isDe = language === 'de';
   const t = TRANSLATIONS[language].hero;
@@ -167,7 +177,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 : <>I take AI from a real business problem to a system that runs: <span className="blood-mark">LLM agents</span>, <span className="blood-mark">RAG</span> and <span className="blood-mark">ML pipelines</span> that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
             </motion.p>
 
-            <motion.div variants={rise} className="mt-7 flex flex-wrap gap-2.5">
+            <motion.div variants={rise} className="mt-4">
+              <a href="#blood" onClick={(e) => scrollToSection(e, 'blood')} className="hero-blood-chip no-underline">
+                <span className="hero-blood-chip__tag">BLOOD</span>
+                {isDe ? 'Neue Sprache in vier Projekten · selbst ausprobieren' : 'New language in four projects · play with it'}
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </motion.div>
+
+            <motion.div variants={rise} className="mt-6 flex flex-wrap gap-2.5">
               <a
                 href="#neuefische-journey"
                 id="hero-journey-btn"
@@ -265,6 +283,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               title={isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}
               subtitle="AI, ML, RAG, MLOps & SE"
             />
+            {/* Glossy Blood drops drifting around the portrait (CSS only; still under reduced motion) */}
+            <div className="hero-drops" aria-hidden="true">
+              {HERO_DROPS.map((d, i) => (
+                <span key={i} className="hero-drop" style={d as React.CSSProperties} />
+              ))}
+            </div>
           </motion.div>
         </div>
 

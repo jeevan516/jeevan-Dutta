@@ -2,6 +2,7 @@ import React, { Component, Suspense, lazy, useCallback, useEffect, useRef, useSt
 import { useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Droplet } from 'lucide-react';
 import { copyText, scrollToSectionId } from '../../services/clientUtils';
+import { BloodTerminal, type TermStep } from './BloodTerminal';
 
 // three.js lives in this lazy chunk, fetched only when the section nears the viewport
 const BloodLiquid = lazy(() => import('./BloodLiquid'));
@@ -67,20 +68,83 @@ const USES: {
 ];
 const MAX_BYTES = 4096;
 
-const COMMANDS: { cmd: string; note: { en: string; de: string } }[] = [
-  { cmd: 'docker exec -it blood-sandbox bash', note: { en: 'Blood lives only in this container', de: 'Blood läuft nur in diesem Container' } },
-  { cmd: 'blood new hello && cd hello', note: { en: 'new package', de: 'neues Paket' } },
-  { cmd: 'blood test', note: { en: 'run the tests', de: 'Tests ausführen' } },
-  { cmd: 'blood run', note: { en: 'run main', de: 'main ausführen' } },
+/** The play session: real commands and the output Blood 0.0.25 printed in the sandbox (28 Dec 2026). */
+const COMMANDS: TermStep[] = [
+  {
+    cmd: 'docker exec -it blood-sandbox bash',
+    cwd: '~',
+    note: { en: 'Blood lives only in this container', de: 'Blood läuft nur in diesem Container' },
+    out: [],
+  },
+  {
+    cmd: 'blood --version',
+    cwd: '/work',
+    note: { en: 'pre-alpha', de: 'Pre-Alpha' },
+    out: ['blood 0.0.25 (#39b35b9a, store vintage #e480e909)'],
+  },
+  {
+    cmd: 'blood new hello && cd hello',
+    cwd: '/work',
+    note: { en: 'new package', de: 'neues Paket' },
+    out: ["Created Blood package 'hello' in hello"],
+  },
+  {
+    cmd: 'cat main.blood',
+    cwd: '/work/hello',
+    note: { en: 'the code it starts with', de: 'der Startcode' },
+    out: [
+      'namespace hello',
+      '',
+      'pub fn greet() -> str {',
+      '    "hello from hello\\n"',
+      '}',
+      '',
+      'pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {',
+      '    std.sys.Stdio.write_out(greet())?',
+      '}',
+      '',
+      'test "greets" {',
+      '    assert greet() == "hello from hello\\n"',
+      '}',
+    ],
+  },
+  {
+    cmd: 'blood test',
+    cwd: '/work/hello',
+    note: { en: 'run the tests', de: 'Tests ausführen' },
+    out: ['ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0'],
+  },
+  {
+    cmd: 'blood run',
+    cwd: '/work/hello',
+    note: { en: 'run main', de: 'main ausführen' },
+    out: ['hello from hello'],
+  },
   {
     cmd: 'blood build hello.main --target wasm32-unknown-unknown --emit cdylib --opt s -o hello.wasm',
-    // on a fresh package this stops with "no @export functions found": it needs one, named in package.blood
+    cwd: '/work/hello',
+    // on a fresh package this stops: it needs an @export fn, named in package.blood
     note: {
       en: 'build for the browser (needs an @export fn, listed in package.blood ffi)',
       de: 'für den Browser bauen (braucht eine @export-Funktion, in package.blood unter ffi)',
     },
+    out: [
+      "error: no @export functions found in 'hello.main' for --cdylib/--staticlib",
+      '# add @export to a fn and list it under ffi in package.blood, as railplan does:',
+    ],
   },
-  { cmd: 'blood guide language', note: { en: 'the language guide', de: 'Sprach-Anleitung' } },
+  {
+    cmd: 'cd /work/web && blood build railweb.main --target wasm32-unknown-unknown --emit cdylib --opt s -o railweb.wasm',
+    cwd: '/work/hello',
+    note: { en: 'the railplan module (3,453 bytes)', de: 'das railplan-Modul (3.453 Bytes)' },
+    out: ['ok: built railweb -> railweb.wasm'],
+  },
+  {
+    cmd: 'blood guide language',
+    cwd: '/work/web',
+    note: { en: 'the language guide', de: 'Sprach-Anleitung' },
+    out: ['# prints the language guide'],
+  },
 ];
 
 const COPY = {
@@ -98,10 +162,12 @@ const COPY = {
     whereNote: 'Each module is a few KB and needs no imports. In the four projects the page falls back to the original code if it fails to load; railplan, which is Blood only, shows an error instead.',
     cols: ['Project', 'What Blood computes', 'Size', 'Same answer as the original', ''],
     playLabel: 'Play with it',
-    playNote: 'Blood is pre-alpha, so it runs in a Docker sandbox, never on my machine. These are the commands I use.',
+    playNote: 'Blood is pre-alpha, so it runs in a Docker sandbox, never on my machine. Watch a real session, pick a command to replay it, or copy it.',
     playLive: 'Try Blood in the browser (railplan)',
     copy: 'copy',
     copied: 'copied',
+    cmdsLabel: 'Blood commands',
+    replay: 'Play in the terminal',
     source: 'Theme and idea from blood-lang.org',
   },
   de: {
@@ -118,10 +184,12 @@ const COPY = {
     whereNote: 'Jedes Modul hat wenige KB und braucht keine Imports. In den vier Projekten nutzt die Seite den Originalcode, falls es nicht lädt; railplan, das nur Blood ist, zeigt dann einen Fehler.',
     cols: ['Projekt', 'Was Blood berechnet', 'Größe', 'Gleiche Antwort wie das Original', ''],
     playLabel: 'Selbst ausprobieren',
-    playNote: 'Blood ist Pre-Alpha und läuft deshalb in einer Docker-Sandbox, nie direkt auf meinem Rechner. Das sind meine Befehle.',
+    playNote: 'Blood ist Pre-Alpha und läuft deshalb in einer Docker-Sandbox, nie direkt auf meinem Rechner. Sieh dir eine echte Sitzung an, spiel einen Befehl ab oder kopiere ihn.',
     playLive: 'Blood im Browser ausprobieren (railplan)',
     copy: 'kopieren',
     copied: 'kopiert',
+    cmdsLabel: 'Blood-Befehle',
+    replay: 'Im Terminal abspielen',
     source: 'Farben und Idee von blood-lang.org',
   },
 } as const;
@@ -370,15 +438,13 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
             <h3 className="blood-label">{t.playLabel}</h3>
             <p className="mt-3 text-sm leading-relaxed blood-muted">{t.playNote}</p>
           </div>
-          <ul className="blood-cmds">
-            {COMMANDS.map((c) => (
-              <li key={c.cmd} className="blood-cmd">
-                <code>{c.cmd}</code>
-                <span className="blood-cmd__note">{c.note[language]}</span>
-                <CopyBtn text={c.cmd} lang={language} />
-              </li>
-            ))}
-          </ul>
+          <BloodTerminal
+            steps={COMMANDS}
+            language={language}
+            label={t.cmdsLabel}
+            replayLabel={t.replay}
+            renderCopy={(text) => <CopyBtn text={text} lang={language} />}
+          />
         </div>
 
         <p className="mt-2 font-mono text-[11px] blood-muted">{t.source}</p>

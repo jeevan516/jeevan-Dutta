@@ -172,3 +172,135 @@
   .blood::before, .blood::after, .hero-globe-wrap { display: none; }
 }
 .blood-cmds > li { min-width: 0; }
+
+/* ---- Page backdrop in Blood colours (both themes) ----
+   Overrides the quieter amber/teal aurora in index.css: red and amber top left, teal and violet
+   bottom right, a red glow drifting through the middle. Blurred, behind all content; text sits on
+   cards and surfaces, so contrast is unchanged. Motion stops under reduced motion. */
+.aurora-backdrop::before {
+  opacity: 0.5;
+  background:
+    radial-gradient(circle at 35% 40%, var(--blood-red) 0%, transparent 58%),
+    radial-gradient(circle at 74% 66%, #f2a541 0%, transparent 54%);
+}
+.aurora-backdrop::after {
+  opacity: 0.42;
+  background:
+    radial-gradient(circle at 32% 40%, #2dd4bf 0%, transparent 56%),
+    radial-gradient(circle at 70% 58%, #8b5cf6 0%, transparent 56%),
+    radial-gradient(circle at 48% 84%, var(--blood-red) 0%, transparent 50%);
+}
+.aurora-blob {
+  position: absolute;
+  top: 38%;
+  left: 52%;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blood-red) 85%, #8b5cf6) 0%, transparent 62%);
+  filter: blur(90px);
+  opacity: 0.32;
+  translate: -50% -50%;
+  animation: bloodBlob 34s ease-in-out infinite alternate;
+}
+@keyframes bloodBlob {
+  0% { transform: translate3d(-18vw, -10vh, 0) scale(0.9); }
+  50% { transform: translate3d(14vw, 8vh, 0) scale(1.1); }
+  100% { transform: translate3d(-6vw, 16vh, 0) scale(0.95); }
+}
+:root[data-theme='light'] .aurora-backdrop::before { opacity: 0.34; }
+:root[data-theme='light'] .aurora-backdrop::after { opacity: 0.3; }
+:root[data-theme='light'] .aurora-blob { opacity: 0.2; }
+:root[data-theme='light'] body { background: linear-gradient(180deg, #fbf3f1 0%, #f6f3fb 55%, #f1f7f7 100%) fixed; }
+@media (prefers-reduced-motion: reduce) { .aurora-blob { animation: none; } }
+@media (forced-colors: active) { .aurora-blob { display: none; } }
+
+/* ---- Hero: glossy Blood drops floating around the portrait (CSS 3D, no WebGL) ---- */
+.hero-drops { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.hero-drop {
+  position: absolute;
+  width: var(--s, 18px);
+  height: var(--s, 18px);
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.9) 0 9%, transparent 16%),
+    radial-gradient(circle at 38% 34%, #ff5a70 0%, #dc1f3a 42%, #7a0b1c 100%);
+  box-shadow: 0 10px 22px -6px rgb(220 31 58 / 0.65), inset -3px -5px 8px rgb(60 0 10 / 0.55);
+  animation: heroDrop var(--d, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes heroDrop {
+  0% { transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
+  50% { transform: translate3d(var(--x, 10px), var(--y, -16px), 0) rotate(6deg) scale(1.06, 0.96); }
+  100% { transform: translate3d(calc(var(--x, 10px) * -0.6), calc(var(--y, -16px) * 0.5), 0) rotate(-3deg) scale(0.97, 1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-drop { animation: none; } }
+@media (forced-colors: active) { .hero-drops { display: none; } }
+
+/* Blood chip under the hero bio: jumps to the Blood section */
+.hero-blood-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px;
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem; border-radius: 9999px;
+  border: 1px solid rgb(220 31 58 / 0.55); background: rgb(220 31 58 / 0.12);
+  color: var(--blood-ink); font-family: var(--jd-font-mono); font-size: 0.78rem;
+  transition: background-color 200ms, border-color 200ms, transform 200ms;
+}
+.hero-blood-chip:hover { background: rgb(220 31 58 / 0.22); border-color: var(--blood-red-text); transform: translateY(-1px); }
+.hero-blood-chip:focus-visible { outline: 2px solid var(--blood-red-text); outline-offset: 2px; }
+.hero-blood-chip__tag {
+  font-family: 'Anton', var(--jd-font-display); letter-spacing: 0.04em; font-size: 0.9rem;
+  background: var(--blood-red); color: #fff; border-radius: 9999px; padding: 0.05rem 0.6rem;
+}
+@media (prefers-reduced-motion: reduce) { .hero-blood-chip { transition: none; } .hero-blood-chip:hover { transform: none; } }
+
+/* ---- Blood terminal: replays a real sandbox session, tilted in 3D with a red glow ---- */
+.bt { display: grid; gap: 1rem; min-width: 0; }
+.bt-rig { position: relative; perspective: 1400px; min-width: 0; }
+.bt-window {
+  position: relative; z-index: 1;
+  border: 1px solid rgb(255 64 87 / 0.35); border-radius: 14px; overflow: hidden;
+  background: linear-gradient(180deg, #120709 0%, #0a0a0a 100%);
+  box-shadow: 0 40px 80px -30px rgb(220 31 58 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.03) inset;
+  transform: rotateX(6deg) rotateY(-7deg);
+  transform-origin: 50% 100%;
+  transition: transform 600ms var(--jd-ease, ease);
+  font-family: var(--jd-font-mono); font-size: 0.8rem;
+}
+.bt:hover .bt-window, .bt:focus-within .bt-window { transform: rotateX(2deg) rotateY(-2deg); }
+.bt-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--blood-line); background: rgb(255 255 255 / 0.03); }
+.bt-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a2a2d; }
+.bt-bar i:first-child { background: var(--blood-red); }
+.bt-title { margin-left: 8px; color: var(--blood-ink-2); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt-body { height: 300px; overflow-y: auto; overflow-x: hidden; padding: 14px 16px 18px; color: var(--blood-ink); line-height: 1.55; scrollbar-width: thin; }
+.bt-block + .bt-block { margin-top: 0.55rem; }
+.bt-line, .bt-out { white-space: pre-wrap; word-break: break-word; }
+.bt-prompt { color: var(--blood-red-text); }
+.bt-out { color: #c9c7c0; }
+.bt-ok { color: #4cc77f; }
+.bt-err { color: var(--blood-red-text); }
+.bt-dim { color: var(--blood-ink-2); }
+.bt-kw { color: var(--blood-red-text); }
+.bt-str { color: #f5b45e; }
+.bt-caret { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.18em; margin-left: 1px; background: var(--blood-red-text); animation: btBlink 1s steps(1) infinite; }
+@keyframes btBlink { 50% { opacity: 0; } }
+.bt-glow { position: absolute; inset: auto 8% -18px 8%; height: 40px; border-radius: 50%; background: rgb(220 31 58 / 0.45); filter: blur(28px); z-index: 0; }
+.bt-play {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid var(--blood-line); color: var(--blood-ink-2); background: transparent;
+  transition: color 200ms, border-color 200ms, background-color 200ms;
+}
+.bt-play:hover { color: var(--blood-ink); border-color: var(--blood-red-text); }
+.bt-play[aria-pressed="true"] { color: #fff; background: var(--blood-red); border-color: var(--blood-red); }
+.bt-play:focus-visible { outline: 2px solid var(--blood-red-text); outline-offset: 2px; }
+.bt-list .blood-cmd[data-active="true"] { border-color: rgb(255 64 87 / 0.55); background: rgb(220 31 58 / 0.08); }
+@media (pointer: coarse) { .bt-play { width: 40px; height: 40px; } }
+@media (max-width: 639px) { .bt-window { transform: none; } .bt-body { height: 260px; font-size: 0.74rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .bt-window, .bt:hover .bt-window { transform: none; transition: none; }
+  .bt-caret { animation: none; }
+  .bt-body { height: auto; max-height: 520px; }
+}
+@media (forced-colors: active) { .bt-window { border: 1px solid CanvasText; } .bt-glow { display: none; } }
+.bt-list .blood-cmd__note { white-space: normal; max-width: 36%; text-align: right; line-height: 1.35; }
+.bt-list .blood-cmd code { scrollbar-width: thin; scrollbar-color: rgb(220 31 58 / 0.6) transparent; }
+.bt-body { height: 270px; }
