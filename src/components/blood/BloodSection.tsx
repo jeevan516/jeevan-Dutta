@@ -22,7 +22,7 @@ const USES: {
   {
     project: 'railplan',
     what: { en: 'Chance to catch a connection, in a CLI and a web page', de: 'Chance auf den Anschluss, als CLI und Webseite' },
-    bytes: 3288,
+    bytes: 3453,
     parity: { en: '8 of 8 trains match', de: '8 von 8 Zügen gleich' },
     href: `${LIVE}railplan/`,
     external: true,
@@ -31,7 +31,7 @@ const USES: {
   {
     project: 'Rail Delay Copilot',
     what: { en: 'Plan ahead: transfer odds update as you drag', de: 'Vorausplanen: Umstiegschance beim Ziehen' },
-    bytes: 3288,
+    bytes: 3453,
     parity: { en: '1,694 of 1,694 cases', de: '1.694 von 1.694 Fällen' },
     href: '#project-card-rail-delay-copilot',
     external: false,
@@ -128,8 +128,8 @@ const COPY = {
 
 // Parity cases from the PRs: 1,694 (rail) + 7,644 + 182 (job portal) + 100 (flood) + 2,000 + 2,400 + 13 (electricity) + 8 (railplan)
 const PARITY_CASES = 1694 + 7644 + 182 + 100 + 2000 + 2400 + 13 + 8;
-// Blood tests: railplan 10, job portal 6, electricity 6, flood 5
-const BLOOD_TESTS = 10 + 6 + 6 + 5;
+// Blood tests: railplan 12 (7 CLI + 5 web), job portal 6, electricity 6, flood 5
+const BLOOD_TESTS = 12 + 6 + 6 + 5;
 
 const fmt = (n: number, lang: Lang) => n.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US');
 const kb = (b: number, lang: Lang) => `${(b / 1000).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US', { maximumFractionDigits: 1 })} KB`;
