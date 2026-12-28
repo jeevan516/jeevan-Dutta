@@ -1107,7 +1107,7 @@
       "stage": "MLOps & deployment",
       "category": "ai-ml",
       "startDate": "2026-12-04",
-      "headline": "Delays right now for every rail station in Germany (21,858 trains, 93% on time in one snapshot), plus history, DB causes, weather and radar for watched stations",
+      "headline": "Delays right now for every rail station in Germany, plus a planner model trained on a year of DB history (174.5 M stops) that beats 'on time' by 10.8 %",
       "description": "Neuefische capstone: German rail delays from 7 sources (gtfs.de live feed and national timetable, DB Timetables, DWD weather, radar and warnings, NI/HH holidays) with a web UI for watched stations and all of Germany; a catch-my-train check with From/To, arrival at the destination and '92% you make it' from a LightGBM quantile delay model (rolling backtest vs 'delay shown now', daily retrain, MLflow, drift via PSI and error ratio); a passenger copilot (tool calls, Groq/Gemini/OpenRouter/Mistral/Ollama chain, passenger-rights RAG on rag-lab with citations, refund calculator); dbt train_events + data tests, a daily Prefect flow, and retention with verified backups.",
       "stack": [
         "Python",
@@ -1125,12 +1125,12 @@
           "value": "1,160"
         },
         {
-          "label": "Trains in one live snapshot",
-          "value": "21,858"
+          "label": "Planner MAE, Nov 2026 (on time: 3.32)",
+          "value": "2.96 min"
         },
         {
           "label": "Tests (SQLite + PostgreSQL)",
-          "value": "88"
+          "value": "200"
         }
       ],
       "githubUrl": null,
