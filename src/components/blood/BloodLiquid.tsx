@@ -27,8 +27,9 @@ function Blob({ animate, splash }: { animate: boolean; splash: number }) {
   const { pointer } = useThree();
 
   useEffect(() => {
-    if (splash > 0) kick.current = 1;
-  }, [splash]);
+    // with no animation there are no frames to settle the splash, so it would stay frozen mid-splash
+    if (splash > 0 && animate) kick.current = 1;
+  }, [splash, animate]);
 
   useFrame((_, delta) => {
     const g = group.current;

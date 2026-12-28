@@ -81,6 +81,7 @@
   background: radial-gradient(ellipse at 50% 55%, rgb(220 31 58 / 0.14), transparent 65%);
 }
 @media (min-width: 640px) { .blood-stage { height: 420px; } }
+.blood-stage--still { cursor: default; }
 .blood-stage:focus-visible { outline: 2px solid var(--blood-red-text); outline-offset: 3px; }
 .blood-stage__fallback { /* a still red drop when WebGL is missing */
   position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1.6; transform: translate(-50%, -50%) rotate(-24deg);

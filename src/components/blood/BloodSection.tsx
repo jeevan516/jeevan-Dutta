@@ -72,7 +72,14 @@ const COMMANDS: { cmd: string; note: { en: string; de: string } }[] = [
   { cmd: 'blood new hello && cd hello', note: { en: 'new package', de: 'neues Paket' } },
   { cmd: 'blood test', note: { en: 'run the tests', de: 'Tests ausführen' } },
   { cmd: 'blood run', note: { en: 'run main', de: 'main ausführen' } },
-  { cmd: 'blood build hello.main --target wasm32-unknown-unknown --emit cdylib --opt s -o hello.wasm', note: { en: 'build for the browser', de: 'für den Browser bauen' } },
+  {
+    cmd: 'blood build hello.main --target wasm32-unknown-unknown --emit cdylib --opt s -o hello.wasm',
+    // on a fresh package this stops with "no @export functions found": it needs one, named in package.blood
+    note: {
+      en: 'build for the browser (needs an @export fn, listed in package.blood ffi)',
+      de: 'für den Browser bauen (braucht eine @export-Funktion, in package.blood unter ffi)',
+    },
+  },
   { cmd: 'blood guide language', note: { en: 'the language guide', de: 'Sprach-Anleitung' } },
 ];
 
@@ -82,7 +89,8 @@ const COPY = {
     title: 'Blood, in four of my projects',
     lead: ['A', 'pre-alpha', 'language that compiles to', 'WebAssembly', '. I moved small, exact pieces of real projects into it and check that it gives the', 'same answer', 'as the original code.'],
     liquidLabel: 'WebAssembly',
-    liquidNote: 'A Blood-red drop in three.js. Click or tap it to splash.',
+    liquidNote: 'A Blood-red drop in three.js.',
+    liquidSplash: 'Click or tap it to splash.',
     splash: 'Splash',
     stageAria: 'Interactive 3D red liquid. Press Enter or Space to splash it.',
     stats: ['projects use Blood', 'KB at most per module', 'parity cases, 0 off', 'Blood tests'],
@@ -101,7 +109,8 @@ const COPY = {
     title: 'Blood, in vier meiner Projekte',
     lead: ['Eine', 'Pre-Alpha', 'Sprache, die nach', 'WebAssembly', 'kompiliert. Ich habe kleine, exakte Teile echter Projekte darin umgesetzt und prüfe, dass sie die', 'gleiche Antwort', 'wie der Originalcode liefert.'],
     liquidLabel: 'WebAssembly',
-    liquidNote: 'Ein blutroter Tropfen in three.js. Zum Spritzen klicken oder tippen.',
+    liquidNote: 'Ein blutroter Tropfen in three.js.',
+    liquidSplash: 'Zum Spritzen klicken oder tippen.',
     splash: 'Spritzen',
     stageAria: 'Interaktive rote 3D-Flüssigkeit. Enter oder Leertaste lässt sie spritzen.',
     stats: ['Projekte nutzen Blood', 'KB höchstens je Modul', 'Paritätsfälle, 0 Abweichung', 'Blood-Tests'],
@@ -149,22 +158,32 @@ class Boundary extends Component<{ onError: () => void; children: ReactNode }, {
 
 const CopyBtn: React.FC<{ text: string; lang: Lang }> = ({ text, lang }) => {
   const [done, setDone] = useState(false);
+  const timer = useRef(0);
   const t = COPY[lang];
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   return (
-    <button
-      type="button"
-      className="blood-copy"
-      data-done={done}
-      aria-label={`${t.copy}: ${text}`}
-      onClick={async () => {
-        if (await copyText(text)) {
-          setDone(true);
-          window.setTimeout(() => setDone(false), 1600);
-        }
-      }}
-    >
-      {done ? t.copied : t.copy}
-    </button>
+    <>
+      <button
+        type="button"
+        className="blood-copy"
+        data-done={done}
+        aria-label={`${t.copy}: ${text}`}
+        onClick={async () => {
+          if (await copyText(text)) {
+            setDone(true);
+            // a second click restarts the timer instead of being cut short by the first one
+            window.clearTimeout(timer.current);
+            timer.current = window.setTimeout(() => setDone(false), 1600);
+          }
+        }}
+      >
+        {done ? t.copied : t.copy}
+      </button>
+      {/* the button's aria-label hides its text, so the result is announced here */}
+      <span role="status" className="sr-only">
+        {done ? t.copied : ''}
+      </span>
+    </>
   );
 };
 
@@ -200,6 +219,9 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
   const doSplash = useCallback(() => setSplash((n) => n + 1), []);
   const onReady = useCallback(() => setReady(true), []);
   const show3d = near && webgl && !failed;
+  // Splash only where it shows: without WebGL nothing reacts, and under reduced motion the
+  // on-demand canvas would draw one frame of the splash and stay frozen in it.
+  const canSplash = webgl && !failed && !reduce;
 
   return (
     <section id="blood" aria-labelledby="blood-title" className="blood py-16 sm:py-20">
@@ -229,10 +251,12 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
                 {t.playLive}
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <button type="button" className="blood-btn" onClick={doSplash}>
-                <Droplet className="w-4 h-4" aria-hidden="true" />
-                {t.splash}
-              </button>
+              {canSplash && (
+                <button type="button" className="blood-btn" onClick={doSplash}>
+                  <Droplet className="w-4 h-4" aria-hidden="true" />
+                  {t.splash}
+                </button>
+              )}
             </div>
           </div>
 
@@ -240,24 +264,28 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
           <figure className="m-0">
             <div
               ref={stageRef}
-              className="blood-stage"
-              role="button"
-              tabIndex={0}
-              aria-label={t.stageAria}
-              onClick={doSplash}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  doSplash();
-                }
-              }}
+              className={`blood-stage${canSplash ? '' : ' blood-stage--still'}`}
+              {...(canSplash
+                ? {
+                    role: 'button',
+                    tabIndex: 0,
+                    'aria-label': t.stageAria,
+                    onClick: doSplash,
+                    onKeyDown: (e: React.KeyboardEvent) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        doSplash();
+                      }
+                    },
+                  }
+                : {})}
             >
               <div className={`blood-stage__fallback transition-opacity duration-700 ${show3d && ready ? 'opacity-0' : 'opacity-100'}`} aria-hidden="true" />
               {show3d && (
                 <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
                   <Boundary onError={() => setFailed(true)}>
                     <Suspense fallback={null}>
-                      <BloodLiquid active={visible} animate={!reduce} splash={splash} onReady={onReady} />
+                      <BloodLiquid active={visible} animate={!reduce} splash={canSplash ? splash : 0} onReady={onReady} />
                     </Suspense>
                   </Boundary>
                 </div>
@@ -265,7 +293,10 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
             </div>
             <figcaption className="mt-3 flex flex-wrap items-baseline gap-x-3 font-mono text-xs blood-muted">
               <span className="blood-red uppercase tracking-[0.14em]">{t.liquidLabel}</span>
-              <span>{t.liquidNote}</span>
+              <span>
+                {t.liquidNote}
+                {canSplash && ` ${t.liquidSplash}`}
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -281,7 +312,9 @@ export const BloodSection: React.FC<{ language?: Lang }> = ({ language = 'en' })
             <div key={label} className="blood-stat">
               <dt className="sr-only">{label}</dt>
               <dd className="blood-stat__n tabular-nums">{n}</dd>
-              <dd className="mt-1.5 font-mono text-xs blood-muted">{label}</dd>
+              <dd className="mt-1.5 font-mono text-xs blood-muted" aria-hidden="true">
+                {label}
+              </dd>
             </div>
           ))}
         </dl>
