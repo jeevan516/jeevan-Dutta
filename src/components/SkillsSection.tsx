@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SKILL_CATEGORIES, CERTIFICATIONS } from '../data/portfolioData';
+import { SKILL_CATEGORIES, CERTIFICATIONS, EXPLORING } from '../data/portfolioData';
 import { TargetRole, Certification } from '../types';
 import { playTactileClick } from '../services/soundFx';
 import { tint, type PaletteKey } from '../data/palette';
@@ -185,6 +185,17 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ language = 'en' })
             </motion.div>
             );
           })}
+        </div>
+
+        {/* Languages I am exploring: no level, just what was built */}
+        <div className="-mt-8 mb-16 flex flex-wrap items-center gap-2 text-xs" aria-label={isDe ? 'Neue Sprachen, die ich ausprobiere' : 'New languages I am exploring'}>
+          <span className="font-mono uppercase tracking-wider text-subtle mr-1">{isDe ? 'Ich probiere aus' : 'Exploring'}</span>
+          {EXPLORING.map((lang) => (
+            <span key={lang.name} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1">
+              <span className="font-semibold text-fg">{lang.name}</span>
+              <span className="text-muted">{lang.note}</span>
+            </span>
+          ))}
         </div>
 
         {/* Certifications */}

@@ -825,6 +825,24 @@ const CURATED_PROJECTS: Project[] = [
     status: 'Deployed',
     viewsCount: 760,
   },
+  {
+    id: 'railplan-blood-rattle',
+    title: 'railplan: one rail tool in Blood and Rattle',
+    tagline: 'Trying two new languages on a real API',
+    description: 'A small command-line tool that asks my Rail Delay Copilot planner how late a train will be, written in two languages released in December 2026. Blood (pre-alpha) does the HTTP call and the output, and every capability a dependency may use is granted by hand. Rattle (Anthropic research preview) holds the URL-encoding and transfer-percentage helpers, with contracts that are proved down to the executable.',
+    category: 'it-devops',
+    tags: ['Blood', 'Rattle', 'Formal verification', 'Property tests', 'Docker', 'Bazel'],
+    impact: 'Blood half runs live against the rail API; Rattle half written and logic-checked, its proved build runs next on the Windows PC.',
+    metrics: [
+      { label: 'Blood tests', value: '7 of 7 pass' },
+      { label: 'Binary', value: '1.5 MB' },
+      { label: 'Live answer', value: '0.03 s' },
+    ],
+    docs: [{ label: 'Slides', url: 'decks/blood-rail-cli.pptx' }],
+    featured: false,
+    status: 'Personal Project',
+    viewsCount: 0,
+  },
 ];
 
 // Bootcamp projects from ~/Projects/project-notes are merged in automatically (see journey.ts).
@@ -892,6 +910,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Hardware Diagnostics & Troubleshooting', level: 94, experience: 'Enterprise Systems' },
     ],
   },
+];
+
+/** Languages I am trying out: no skill level, only what I built with them. */
+export const EXPLORING: { name: string; note: string }[] = [
+  { name: 'Blood', note: 'capability-checked, pre-alpha: railplan CLI, 7 tests' },
+  { name: 'Rattle', note: 'proved contracts, research preview: railplan helpers' },
 ];
 
 export const CERTIFICATIONS: Certification[] = [

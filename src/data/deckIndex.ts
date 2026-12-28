@@ -1,6 +1,7 @@
 /** Auto-generated registry of bundled .pptx decks so UI cards stay lazy without pulling decks.generated.json. */
 export const KNOWN_DECK_FILES = new Set<string>([
   'decks/MCP.pptx',
+  'decks/blood-rail-cli.pptx',
   'decks/llm-webservice.pptx',
   'decks/llm-deployment.pptx',
   'decks/llm-service-obsrvibility.pptx',
