@@ -7463,8 +7463,8 @@
   "decks/blood-rail-cli.pptx": {
     "file": "decks/blood-rail-cli.pptx",
     "name": "blood-rail-cli",
-    "slideCount": 9,
-    "sizeKB": 55,
+    "slideCount": 10,
+    "sizeKB": 166,
     "slides": [
       {
         "index": 1,
@@ -7497,22 +7497,22 @@
           "Two halves, one job",
           "1",
           "Blood sandbox",
-          "Blood 0.0.25 only inside a Docker container; the install script was read before it ran.",
+          "Blood 0.0.25 only in Docker; the HTTP package may only use what the manifest grants.",
           "2",
-          "Capabilities",
-          "The HTTP package may only use what the manifest grants: network, files, clock, each listed.",
-          "3",
           "Blood CLI",
           "encode, build_url, parse_plan, render; main fetches /plan over plain HTTP.",
-          "4",
+          "3",
           "Blood tests",
           "6 example tests and 1 property test: encoded text only holds URL-safe characters.",
-          "5",
+          "4",
           "Rattle core",
           "Per-byte encoding and the transfer percentage, with contracts: hex digits are URL-safe, the result is at most 100.",
-          "6",
+          "5",
           "Windows build",
-          "Rattle needs x86-64, AVX2, 32 GB and 4-6 h to bootstrap; a WSL2 script checks the machine first."
+          "Rattle needs x86-64, AVX2, 32 GB and 4-6 h to bootstrap; a WSL2 script checks the machine first.",
+          "6",
+          "Blood in the browser",
+          "The planner's odds in Blood, as 3.3 KB of WebAssembly behind a web page."
         ]
       },
       {
@@ -7527,11 +7527,21 @@
           "0.03 s",
           "Live request from the container to the rail API",
           "67 %",
-          "Stade RE5 at 07:30: chance to keep a 6-minute transfer"
+          "Stade RE5 at 07:30: chance to keep a 6-minute transfer",
+          "8 / 8",
+          "Trains where Blood in the browser gives the planner's exact answer"
         ]
       },
       {
         "index": 5,
+        "title": "BLOOD IN THE BROWSER",
+        "lines": [
+          "Will I make my change?",
+          "Stade RE5, 6 minutes to change: 67 %. Odds, minutes and curve come from Blood (WebAssembly)."
+        ]
+      },
+      {
+        "index": 6,
         "title": "HOW TO USE IT",
         "lines": [
           "Two commands per half",
@@ -7544,13 +7554,14 @@
           "$ blood test && blood build",
           "$ ./railplan Stade \\",
           "2026-12-29T07:30 RE5 6",
+          "$ web/build.sh  # web page",
           "# Rattle (Windows, WSL2 Ubuntu)",
           "$ bash rattle/setup-wsl.sh check",
           "$ bash rattle/setup-wsl.sh"
         ]
       },
       {
-        "index": 6,
+        "index": 7,
         "title": "QUESTION 1",
         "lines": [
           "What steps did I take to complete the project?",
@@ -7568,11 +7579,14 @@
           "Ran it from the container against the rail API.",
           "5",
           "Rattle half",
-          "Proved helpers plus a Rust-dialect CLI; WSL2 build script."
+          "Proved helpers plus a Rust-dialect CLI; WSL2 build script.",
+          "6",
+          "Web page",
+          "Odds maths in Blood compiled to WebAssembly, checked against the planner."
         ]
       },
       {
-        "index": 7,
+        "index": 8,
         "title": "QUESTION 2",
         "lines": [
           "What challenges did I face?",
@@ -7587,7 +7601,7 @@
         ]
       },
       {
-        "index": 8,
+        "index": 9,
         "title": "QUESTION 3",
         "lines": [
           "What would I do differently with more time?",
@@ -7602,11 +7616,11 @@
         ]
       },
       {
-        "index": 9,
+        "index": 10,
         "title": "RAILPLAN",
         "lines": [
           "Blood works today; Rattle next on Windows",
-          "7 tests · 1.5 MB binary · live answer in 0.03 s · proofs pending the Rattle build",
+          "7 + 3 tests · 1.5 MB binary · 3.3 KB in the browser · proofs pending the Rattle build",
           "Thank you · Questions?"
         ]
       }

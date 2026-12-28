@@ -830,16 +830,20 @@ const CURATED_PROJECTS: Project[] = [
   {
     id: 'railplan-blood-rattle',
     title: 'railplan: one rail tool in Blood and Rattle',
-    tagline: 'Trying two new languages on a real API',
-    description: 'A small command-line tool that asks my Rail Delay Copilot planner how late a train will be, written in two languages released in December 2026. Blood (pre-alpha) does the HTTP call and the output, and every capability a dependency may use is granted by hand. Rattle (Anthropic research preview) holds the URL-encoding and transfer-percentage helpers, with contracts that are proved down to the executable.',
+    tagline: 'Two new languages on a real API, and Blood in the browser',
+    description: 'A small tool that asks my Rail Delay Copilot planner how late a train will be, written in two languages released in December 2026. Blood (pre-alpha) does the command line and the HTTP call, and every capability a dependency may use is granted by hand. The same odds maths also runs in the browser: Blood compiled to a 3.3 KB WebAssembly module behind a web page in the style of blood-lang.org. Rattle (Anthropic research preview) holds the URL-encoding and transfer-percentage helpers, with contracts that are proved down to the executable.',
     category: 'it-devops',
-    tags: ['Blood', 'Rattle', 'Formal verification', 'Property tests', 'Docker', 'Bazel'],
-    impact: 'Blood half runs live against the rail API; Rattle half written and logic-checked, its proved build runs next on the Windows PC.',
+    tags: ['Blood', 'WebAssembly', 'Rattle', 'Formal verification', 'Property tests', 'Docker'],
+    impact: 'Blood runs live against the rail API and in the browser, where all 8 sample trains get exactly the planner’s answer; the Rattle half is written and logic-checked, its proved build runs next on the Windows PC.',
     metrics: [
-      { label: 'Blood tests', value: '7 of 7 pass' },
-      { label: 'Binary', value: '1.5 MB' },
-      { label: 'Live answer', value: '0.03 s' },
+      { label: 'Blood tests', value: '10 of 10 pass' },
+      { label: 'In the browser', value: '3.3 KB wasm' },
+      { label: 'Matches planner', value: '8 of 8 trains' },
     ],
+    images: [
+      { src: 'projects/railplan-blood-rattle/web.webp', alt: 'railplan web page in dark mode: Stade RE5 on Tuesday at 07:30 with 6 minutes to change, a large 67 % marked Likely, the delay curve with the caught share shaded red, and the minutes needed for 75 % (8.2) and 90 % (12.3)', caption: 'Odds computed by Blood compiled to WebAssembly' },
+    ],
+    liveUrl: 'https://jeevan516.github.io/live-demos/railplan/',
     docs: [{ label: 'Slides', url: 'decks/blood-rail-cli.pptx' }],
     featured: false,
     status: 'Personal Project',
@@ -916,7 +920,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 /** Languages I am trying out: no skill level, only what I built with them. */
 export const EXPLORING: { name: string; note: string }[] = [
-  { name: 'Blood', note: 'capability-checked, pre-alpha: railplan CLI, 7 tests' },
+  { name: 'Blood', note: 'capability-checked, pre-alpha: railplan CLI and a WebAssembly page, 10 tests' },
   { name: 'Rattle', note: 'proved contracts, research preview: railplan helpers' },
 ];
 
