@@ -17,7 +17,7 @@ const COPY = {
     play: 'Start rotation',
     loading: 'Loading 3D scene',
     skip: 'Skip 3D scene',
-    alt: 'Interactive 3D illustration: a stylised developer with glasses, a white hoodie and sneakers sits on a black and lime gaming chair, typing at a white desk with a large dark-green monitor, above a glowing teal and purple ring on the floor. Drag to rotate the view.',
+    alt: 'Interactive 3D illustration: a stylised developer with glasses, a white hoodie and sneakers sits on a black and lime gaming chair, typing at a white desk with a large dark-green monitor, a row of books and a potted plant, above a glowing teal and purple ring on the floor. Drag to rotate the view.',
     staticAlt: 'Illustration: a stylised developer at a desk with a large monitor on a gaming chair, above a glowing teal and purple ring.',
     projects: 'Projects shown on the monitor',
   },
@@ -30,7 +30,7 @@ const COPY = {
     play: 'Drehung starten',
     loading: '3D-Szene wird geladen',
     skip: '3D-Szene überspringen',
-    alt: 'Interaktive 3D-Illustration: Ein stilisierter Entwickler mit Brille, weißem Hoodie und Sneakern sitzt auf einem schwarz-limettengrünen Gaming-Stuhl und tippt an einem weißen Schreibtisch mit großem dunkelgrünem Monitor, über einem leuchtenden türkis-violetten Ring am Boden. Zum Drehen der Ansicht ziehen.',
+    alt: 'Interaktive 3D-Illustration: Ein stilisierter Entwickler mit Brille, weißem Hoodie und Sneakern sitzt auf einem schwarz-limettengrünen Gaming-Stuhl und tippt an einem weißen Schreibtisch mit großem dunkelgrünem Monitor, einer Bücherreihe und einer Topfpflanze, über einem leuchtenden türkis-violetten Ring am Boden. Zum Drehen der Ansicht ziehen.',
     staticAlt: 'Illustration: ein stilisierter Entwickler am Schreibtisch mit großem Monitor auf einem Gaming-Stuhl, über einem leuchtenden türkis-violetten Ring.',
     projects: 'Projekte auf dem Monitor',
   },
@@ -192,6 +192,7 @@ export const DeskShowcase: React.FC<{ language?: 'en' | 'de' }> = ({ language = 
                         active={visible}
                         animate={animate}
                         allowZoom={finePointer && engaged}
+                        reducedMotion={Boolean(reduce)}
                         onEngage={onEngage}
                         onReady={onReady}
                       />

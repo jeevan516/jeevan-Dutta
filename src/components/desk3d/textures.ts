@@ -15,7 +15,7 @@ const FN = '#5fd4f4';
 const STR = '#f5b45e';
 const CM = '#5f8f80';
 const TX = '#d6efe6';
-const NUM = '#fb7185';
+const NUM = '#7dd3fc';
 
 /** Fake code, one array of coloured tokens per line. Strings carry the project names. */
 const CODE: Token[][] = [
@@ -95,7 +95,7 @@ export function createScreenTexture(): ScreenTexture {
     // Title bar
     ctx.fillStyle = '#12382c';
     ctx.fillRect(0, 0, W, TOP);
-    ['#fb7185', '#f2a541', '#2dd4bf'].forEach((c, i) => {
+    ['#8b9bb0', '#f2a541', '#2dd4bf'].forEach((c, i) => {
       ctx.fillStyle = c;
       ctx.beginPath();
       ctx.arc(24 + i * 22, TOP / 2, 6, 0, Math.PI * 2);
@@ -187,4 +187,35 @@ export function createFloorAlphaTexture(): CanvasTexture {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
   return new CanvasTexture(c);
+}
+
+/**
+ * Leaf card: a single leaf with a lighter midrib on a transparent canvas. Used with alphaTest, so the
+ * cut-out shape (not the card) shows and casts shadows.
+ */
+export function createLeafTexture(): CanvasTexture {
+  const W = 64;
+  const H = 128;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d')!;
+  const leaf = new Path2D();
+  leaf.moveTo(W / 2, H - 2);
+  leaf.bezierCurveTo(W * 0.02, H * 0.72, W * 0.06, H * 0.22, W / 2, 2);
+  leaf.bezierCurveTo(W * 0.94, H * 0.22, W * 0.98, H * 0.72, W / 2, H - 2);
+  const g = ctx.createLinearGradient(0, H, 0, 0);
+  g.addColorStop(0, '#2f8f58');
+  g.addColorStop(1, '#6ad98f');
+  ctx.fillStyle = g;
+  ctx.fill(leaf);
+  ctx.strokeStyle = 'rgba(214,255,226,0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(W / 2, H - 4);
+  ctx.quadraticCurveTo(W * 0.53, H * 0.5, W / 2, 10);
+  ctx.stroke();
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
 }

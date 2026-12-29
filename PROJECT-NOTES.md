@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 28 Dec 2026_
+_Last updated: 29 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -94,7 +94,16 @@ finishes and deploys itself on every push.
    Glossy CSS drops drift around the portrait and a "Blood" chip under the bio jumps to the section. The
    page backdrop has Blood-red, amber, teal and violet glows in both themes, and the site opens in dark
    mode unless the visitor picked light. All motion stops under reduced motion.
-14. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+14. **3D desk graphics upgrade (29 Dec 2026):** PBR materials (clear-coated desk top and mug, metal
+   legs, aluminium keyboard and monitor shell, satin leather chair) lit by a procedural studio
+   environment made of light panels and rendered once (no HDR file); procedural instancing (keycaps,
+   a seeded row of 8 books, 16 leaf cards: one draw call each); alpha-tested leaf shadows (alphaTest +
+   customDepthMaterial, double-sided shadowSide) and a retuned shadow map (normalBias, 1024 high / 512
+   low); a blurred planar floor reflection on the high tier only; and 600 warm dust motes animated
+   entirely in the vertex shader (220 on low, none under reduced motion). No red in the scene. A
+   quality tier (high: fine pointer and dpr <= 2; low: phones, coarse pointer, save-data, < 4 cores)
+   and a frame-time watchdog (slower than ~35 fps for 2 s drops to low) live inside the lazy 3D chunk.
+15. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -112,9 +121,12 @@ finishes and deploys itself on every push.
 | Docker (Mac, 22 Dec) | image `localhost:5000/portfolio:latest` 797 MB; site 200 on 127.0.0.1:4180; `npm run lint` and `npm run build` pass; `npm test` 37/38 at the time; fixed in PR #81 (38/38) |
 | Automated tests | `npm test` (vitest, `tests/portfolioIntegrity.test.ts`): 38/38 pass on 22 Dec after PR #81 (journey entries, case lines and deck registry for every exported project) |
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
+| 3D desk upgrade (29 Dec) | Avg frame time, uncapped Chromium (Apple M5, Metal), 5 s of animation: desktop 1440x900 high tier 2.9–3.4 ms before -> 4.3–5.0 ms after (dpr 2: 3.9–4.2 -> 4.9–6.3 ms); phone 390x844 low tier 2.4 ms -> 1.8–2.3 ms; desktop forced to low 2.3–3.0 ms; with 12x CPU throttling the watchdog dropped the scene to low. 3D chunk 12.71 -> 19.34 kB gzip (+ shared three.js chunk 238.08 -> 257.60 kB, which now also holds the Environment code BloodLiquid used: BloodLiquid 23.01 -> 3.51 kB). Main bundle 116.34 -> 116.41 kB. 0 console errors, 0 new external requests. 65 tests |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
 
 ## Future engineering
+- Re-render `public/desk-3d-fallback.jpg` from the upgraded scene (it predates the books and plant), and fade the floor disc fully before the canvas edge (a faint seam shows on wide screens).
+- Check the 3D desk on a real phone and a low-end laptop (the tiers were measured in Chromium emulation on an M5 only).
 - Screenshots for the generated bootcamp cards (the journey shows metrics and slides already).
 - Add screenshots for the other neuefische projects (only one has images).
 - GitHub Pages serves only static files: confirm which features need the Express server
@@ -184,3 +196,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: Bug sweep of the Blood section branch: Splash button and keyboard stage only when WebGL runs and motion is allowed (under reduced motion a splash froze the drop mid-splash; without WebGL they did nothing); copy buttons announce "copied" to screen readers and a second click restarts the timer (timer cleared on unmount); stat labels read once; the wasm build command says it needs an @export fn listed in package.blood (a fresh package fails otherwise); device showcase pauses while keyboard focus is on its tabs and only announces screens the visitor picks. 8 new tests (7 failed before); lint, 58 tests and build pass.
 - 28 Dec 2026: Blood numbers after the bug-sweep merges: railplan module 3,453 bytes (was 3,288; Rail Delay Copilot carries the same file), Blood tests 29 (railplan 7 CLI + 5 web). Lint, 58 tests and build pass.
 - 28 Dec 2026: Blood terminal replaying a real sandbox session (9 commands with real output, play and copy per command), floating Blood drops and a Blood chip in the hero, Blood-red/amber/teal/violet page backdrop, dark by default; laptop + phone mockup removed. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.
+- 29 Dec 2026: 3D desk graphics upgrade on branch `feat/desk3d-graphics`: PBR materials with a procedural environment, instanced keycaps/books/leaves, alpha-tested leaf shadows, planar floor reflection (high tier), GPU dust motes, quality tiers with a frame-time watchdog; no red in the scene. High-tier frame time ~3 -> ~4.5 ms (uncapped, M5), low tier unchanged; 3D chunk +6.6 kB gzip (+26 kB counting the shared chunk). Lint, 65 tests and build pass.
