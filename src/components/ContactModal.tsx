@@ -93,7 +93,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
     `Opportunity inquiry from ${company || 'a recruiter'}`
   )}&body=${encodeURIComponent(message)}`;
 
-  const validate = (cleanName: string, cleanCompany: string, cleanEmail: string, cleanMessage: string): FieldErrors => {
+  const validate = (cleanName: string, cleanEmail: string, cleanMessage: string): FieldErrors => {
     const errs: FieldErrors = {};
     if (cleanName.length < 2) errs.name = isDe ? 'Bitte Namen eingeben.' : 'Please enter your name.';
     if (!isValidEmail(cleanEmail)) errs.email = isDe ? 'Bitte gültige E-Mail-Adresse eingeben.' : 'Please enter a valid email address.';
@@ -117,7 +117,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, pre
     const cleanPhone = sanitizeInput(phone, 30);
     const cleanMessage = sanitizeInput(message, MAX_MESSAGE);
 
-    const errs = validate(cleanName, cleanCompany, cleanEmail, cleanMessage);
+    const errs = validate(cleanName, cleanEmail, cleanMessage);
     setFieldErrors(errs);
     if (Object.keys(errs).length > 0) {
       const firstKey = Object.keys(errs)[0];

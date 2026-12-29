@@ -90,7 +90,7 @@ async function startServer() {
   app.use(express.json({ limit: '100kb' }));
 
   // Hardened Security Headers & Defense in Depth
-  app.use((req, res, next) => {
+  app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
@@ -206,7 +206,7 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
    * GET /api/tracker/stats
    * Returns persistent visitor metrics and live viewer telemetry
    */
-  app.get('/api/tracker/stats', (req: Request, res: Response) => {
+  app.get('/api/tracker/stats', (_req: Request, res: Response) => {
     const stats = getVisitorStats();
     res.json({
       success: true,
@@ -327,7 +327,7 @@ Do not wrap in markdown quotes if possible, or wrap only in standard JSON.`;
   // Mount Vite in development or static in production
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.resolve(ROOT_DIR, 'dist')));
-    app.get('*', (req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.resolve(ROOT_DIR, 'dist', 'index.html'));
     });
   } else {
