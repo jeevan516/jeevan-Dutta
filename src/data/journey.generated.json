@@ -511,14 +511,14 @@
       "headline": "89% accuracy; behavioural, data and API tests; Prefect + MLflow",
       "description": "A movie-review sentiment model tested four ways (behavior, code, data, service) and shipped as an API with a Prefect + MLflow training pipeline.",
       "stack": [
+        "Python",
         "scikit-learn",
         "pytest",
         "Great Expectations",
         "FastAPI",
         "Prefect",
         "MLflow",
-        "Docker",
-        "GitHub Actions"
+        "Docker"
       ],
       "metrics": [
         {
@@ -577,6 +577,7 @@
       "headline": "Registered model served by FastAPI; MLflow + API in Docker",
       "description": "A taxi-duration model registered in MLflow (alias production) and served by FastAPI, locally and in Docker.",
       "stack": [
+        "Python",
         "scikit-learn",
         "MLflow",
         "FastAPI",
@@ -646,14 +647,14 @@
       "headline": "Tests, DVC data check and CML metrics on every PR; test RMSE 5.0074 min",
       "description": "CI/CD for an ML model: GitHub Actions runs tests, checks the DVC data version, trains an XGBoost taxi-duration model and posts metrics on each PR with CML.",
       "stack": [
+        "Python",
         "GitHub Actions",
         "DVC",
         "CML",
         "MLflow",
         "XGBoost",
         "scikit-learn",
-        "pytest",
-        "uv"
+        "pytest"
       ],
       "metrics": [
         {
@@ -753,6 +754,7 @@
       "headline": "Prometheus + Grafana for a spam-classifier API; alert fired 6 min 40 s after a simulated outage",
       "description": "A FastAPI spam classifier monitored with Prometheus and Grafana: uptime, traffic, latency, errors and an InstanceDown alert, tested by breaking the service on purpose.",
       "stack": [
+        "Python",
         "FastAPI",
         "Prometheus",
         "PromQL",
@@ -937,7 +939,8 @@
         "FastAPI",
         "Jupyter",
         "Docker",
-        "uv"
+        "uv",
+        "Ollama"
       ],
       "metrics": [
         {
