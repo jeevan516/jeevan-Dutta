@@ -4,6 +4,7 @@ import { Cpu, GraduationCap, Network, Clock, ShieldCheck, FileText, Activity, Bo
 import { MASTER_THESIS_DETAILS, MASTER_THESIS_IMAGES } from '../data/portfolioData';
 import type { Project } from '../types';
 import { ProjectGallery, assetUrl } from './ProjectGallery';
+import { BloodRule } from './ui/BloodRule';
 
 interface MasterThesisSectionProps {
   onOpenChatbot?: () => void;
@@ -78,18 +79,19 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
   ];
 
   return (
-    <section id="master-thesis" className="py-16 sm:py-20 border-t border-line/80 relative overflow-hidden">
+    <section id="master-thesis" className="pt-2 pb-16 sm:pb-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-fg font-semibold uppercase tracking-wider mb-3">
+            <div className="sec-kicker">
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               {isDe ? 'Masterarbeit · TU Clausthal' : 'Master Thesis · TU Clausthal'}
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">
+            <h2 className="sec-title">
               {isDe ? 'Forschung im M.Sc. Informatik' : 'MSc Informatik Research'}
             </h2>
+            <BloodRule />
           </div>
           <dl className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
             <div>

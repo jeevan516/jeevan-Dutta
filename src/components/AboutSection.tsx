@@ -8,6 +8,7 @@ import {
   Sparkles,
   ShieldCheck
 } from 'lucide-react';
+import { BloodRule } from './ui/BloodRule';
 
 interface AboutSectionProps {
   language?: 'en' | 'de';
@@ -16,7 +17,7 @@ interface AboutSectionProps {
 export const AboutSection: React.FC<AboutSectionProps> = ({ language = 'en' }) => {
   const t = TRANSLATIONS[language].about;
   return (
-    <section id="about" className="py-16 border-t border-line/80 bg-bg/60 relative">
+    <section id="about" className="py-16 sm:py-20 border-t border-line/80 bg-bg/60 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -25,13 +26,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ language = 'en' }) =
           <div className="lg:col-span-7 space-y-6">
             
             <div>
-              <div className="inline-flex items-center gap-2 text-sm text-accent-fg font-semibold mb-2">
+              <div className="sec-kicker">
                 <Sparkles className="w-4 h-4" />
                 {t.tag}
               </div>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">
+              <h2 className="sec-title">
                 {t.heading}
               </h2>
+              <BloodRule />
             </div>
 
             <div className="space-y-4 text-sm sm:text-base text-muted leading-relaxed font-light">

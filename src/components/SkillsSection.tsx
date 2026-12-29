@@ -37,6 +37,7 @@ import {
   Radio,
   ExternalLink,
 } from 'lucide-react';
+import { BloodRule } from './ui/BloodRule';
 
 interface SkillsSectionProps {
   activeRole: TargetRole;
@@ -110,14 +111,15 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ language = 'en' })
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-fg font-semibold uppercase tracking-wider mb-3">
+          <div className="sec-kicker">
             <Cpu className="w-4 h-4" aria-hidden="true" />
             {isDe ? 'Kompetenzen' : 'Skills'}
           </div>
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">
+          <h2 className="sec-title">
             {isDe ? 'Fähigkeiten & Technologie-Stack' : 'Technical Skills & Stack'}
           </h2>
-          <p className="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+          <BloodRule />
+          <p className="sec-lead text-muted">
             {isDe
               ? 'Erprobt in Industrieanlagen, in der Deep-Learning-Forschung an der TU Clausthal und in IT- & Load-Balancing-Infrastruktur.'
               : 'Applied in industrial facilities, deep learning research at TU Clausthal, and IT & load-balancing infrastructure.'}
@@ -138,7 +140,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ language = 'en' })
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="accent-card p-6 rounded-2xl bg-surface/70 border border-line hover:-translate-y-1"
+              className="accent-card blood-card p-6 rounded-2xl bg-surface/70 border border-line"
               style={{ '--card-c': fill } as React.CSSProperties}
             >
               <div className="flex items-center gap-3 pb-4 mb-4 border-b border-line">

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { scrollToSectionId } from '../services/clientUtils';
+import { BloodRule } from './ui/BloodRule';
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fg/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg';
@@ -36,7 +37,7 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ language = '
   const isDe = language === 'de';
 
   return (
-    <section id="education" className="py-20 border-t border-line/80 bg-bg/60 relative overflow-hidden">
+    <section id="education" className="py-16 sm:py-20 border-t border-line/80 bg-bg/60 relative overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute top-1/3 -left-32 w-80 h-80 bg-info/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 -right-32 w-80 h-80 bg-teal/5 rounded-full blur-3xl pointer-events-none" />
@@ -46,14 +47,15 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ language = '
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm text-info font-semibold mb-3">
-              <GraduationCap className="w-3.5 h-3.5 text-info" />
+            <div className="sec-kicker">
+              <GraduationCap className="w-4 h-4" aria-hidden="true" />
               {t.tag}
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-fg tracking-tight">
+            <h2 className="sec-title">
               {t.title}
             </h2>
-            <p className="text-muted text-sm sm:text-base mt-3 leading-relaxed">
+            <BloodRule />
+            <p className="sec-lead text-muted">
               {t.desc}{' '}
               <a 
                 href={PERSONAL_INFO.linkedin} 

@@ -24,3 +24,11 @@ describe('wheelParts', () => {
     expect(wheelParts('')).toEqual([]);
   });
 });
+
+describe('wheelParts with data text', () => {
+  it('rolls only the digits of a formatted value such as "1,404"', () => {
+    const parts = wheelParts('1,404');
+    expect(parts.filter((p) => p.kind === 'digit')).toHaveLength(4);
+    expect(parts[1]).toEqual({ kind: 'text', value: ',' });
+  });
+});

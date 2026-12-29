@@ -17,6 +17,7 @@ import { caseForJourney } from '../data/projectCases';
 import { CaseReveal, onCaseTileClick } from './ui/CaseReveal';
 import { BaselineBars } from './ui/BaselineBars';
 import { BASELINES } from '../data/baselines';
+import { BloodRule } from './ui/BloodRule';
 
 interface NeuefischeJourneyProps {
   language?: 'en' | 'de';
@@ -96,7 +97,7 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
   const filtered = stage !== 'all' || !!skill || visualsOnly;
 
   return (
-    <section id="neuefische-journey" aria-labelledby="journey-title" className="py-20 sm:py-28 border-t border-line relative">
+    <section id="neuefische-journey" aria-labelledby="journey-title" className="py-16 sm:py-20 border-t border-line relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -107,14 +108,15 @@ export const NeuefischeJourney: React.FC<NeuefischeJourneyProps> = ({ language =
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10"
         >
           <div className="max-w-2xl">
-            <p className="jd-eyebrow inline-flex items-center gap-2 mb-3">
+            <p className="sec-kicker">
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               neuefische · Bootcamp
             </p>
-            <h2 id="journey-title" className="section-title text-4xl sm:text-6xl font-bold text-fg">
+            <h2 id="journey-title" className="sec-title">
               {isDe ? 'Meine Bootcamp-Reise' : 'My bootcamp journey'}
             </h2>
-            <p className="section-lead text-muted text-base sm:text-lg mt-4 leading-relaxed">
+            <BloodRule />
+            <p className="sec-lead section-lead text-muted">
               {isDe
                 ? `${projects.length} Projekte in ${stages.length} Etappen, von Python-Grundlagen bis zu ML-Modellen, die per API in Docker und mit CI laufen. Jede Karte zeigt Problem, Lösung und das echte Ergebnis des Laufs und verlinkt den Foliensatz.`
                 : `${projects.length} projects in ${stages.length} stages, from Python foundations to ML models served by APIs in Docker and checked in CI. Every card shows the problem, the solution and the real result of the run, and links its slide deck.`}
