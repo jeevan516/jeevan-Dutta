@@ -176,7 +176,7 @@
 
 /* Highlights outside the Blood section: teal on the dark hero, amber tag on the portrait */
 .hero-mark { background: rgb(60 192 180 / 0.16); color: #7ee0d6; box-shadow: inset 0 0 0 1px rgb(60 192 180 / 0.35); }
-.portrait3d__tag.hero-mark { background: #f2a541; color: #1a1206; box-shadow: 0 10px 24px -8px rgb(242 165 65 / 0.55); }
+.portrait3d__tag.hero-mark { background: #f2a541; color: #1a1206; }
 
 /* ---- Page backdrop in Blood colours (both themes) ----
    Overrides the quieter aurora in index.css: teal and amber top left, teal and violet
