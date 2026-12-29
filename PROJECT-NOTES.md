@@ -125,7 +125,7 @@ finishes and deploys itself on every push.
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
 
 ## Future engineering
-- Re-render `public/desk-3d-fallback.jpg` from the upgraded scene (it predates the books and plant), and fade the floor disc fully before the canvas edge (a faint seam shows on wide screens).
+- Fade the 3D desk's floor disc fully before the canvas edge (a faint seam shows on wide screens).
 - Check the 3D desk on a real phone and a low-end laptop (the tiers were measured in Chromium emulation on an M5 only).
 - Screenshots for the generated bootcamp cards (the journey shows metrics and slides already).
 - Add screenshots for the other neuefische projects (only one has images).
@@ -199,3 +199,4 @@ finishes and deploys itself on every push.
 - 29 Dec 2026: 3D desk graphics upgrade on branch `feat/desk3d-graphics`: PBR materials with a procedural environment, instanced keycaps/books/leaves, alpha-tested leaf shadows, planar floor reflection (high tier), GPU dust motes, quality tiers with a frame-time watchdog; no red in the scene. High-tier frame time ~3 -> ~4.5 ms (uncapped, M5), low tier unchanged; 3D chunk +6.6 kB gzip (+26 kB counting the shared chunk). Lint, 65 tests and build pass.
 - 29 Dec 2026: Red toned down for recruiters: hero glow, page backdrop and floating drops now teal/violet/amber (glass drops), hero highlights teal, portrait tag and Hamburg marker amber, Blood chip neutral; Blood red stays only in the Blood section. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.
 - 29 Dec 2026: Review before merge: plant leaves reuse the shared instancing helper, chair/mug/leg materials share presets, unused watchdog reset() removed, duplicated portrait-tag shadow removed. Lint, 65 tests and build pass; desk checked in the browser with no console errors.
+- 29 Dec 2026: No-WebGL fallback image re-rendered from the upgraded 3D desk (books, plant, teal mug, PBR materials; high tier, still frame at the start angle, 1228×756 JPEG, 99 kB, lazy-loaded); docs copy updated too.
