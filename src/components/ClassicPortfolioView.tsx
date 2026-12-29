@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { lazy, useState, useEffect, useRef } from 'react';
 import {
   GraduationCap,
   Mail,
@@ -22,11 +22,35 @@ import { NeuralNetworkCanvas } from './graphics/NeuralNetworkCanvas';
 import { CareerTrajectoryChartSection } from './CareerTrajectoryChartSection';
 import { TechNewsSection } from './TechNewsSection';
 import { VisitorTrackerBlock } from './VisitorTrackerBlock';
+import { LazySection } from './ui/LazySection';
+import type { ContactPrefill } from '../services/contactActions';
+
+// Sections moved here from the showcase page (see src/data/sectionViews.ts); each loads when it nears the viewport.
+const RecruiterFastTrackSection = lazy(() =>
+  import('./RecruiterFastTrackSection').then((m) => ({ default: m.RecruiterFastTrackSection })),
+);
+const CSPlaygroundSection = lazy(() => import('./CSPlaygroundSection').then((m) => ({ default: m.CSPlaygroundSection })));
+const LearningMap = lazy(() => import('./LearningMap').then((m) => ({ default: m.LearningMap })));
+const ResearchVisualsSection = lazy(() =>
+  import('./ResearchVisualsSection').then((m) => ({ default: m.ResearchVisualsSection })),
+);
+const AcademicReferenceSection = lazy(() =>
+  import('./AcademicReferenceSection').then((m) => ({ default: m.AcademicReferenceSection })),
+);
+const InteractiveArchitectureStudio = lazy(() =>
+  import('./graphics/InteractiveArchitectureStudio').then((m) => ({ default: m.InteractiveArchitectureStudio })),
+);
 
 interface ClassicPortfolioViewProps {
-  onOpenContact: () => void;
+  onOpenContact: (prefill?: ContactPrefill) => void;
   onOpenBrief: () => void;
   onOpenResume?: () => void;
+  onOpenChatbot?: () => void;
+  onOpenPalette?: () => void;
+  /** Jump to a section, switching views when it lives on the showcase page (e.g. a project card). */
+  onJumpToSection?: (id: string) => void;
+  selectedTrack?: string;
+  onSelectTrack?: (trackId: string) => void;
   language?: 'en' | 'de';
 }
 
@@ -58,7 +82,17 @@ const SectionHeader: React.FC<{ tag: string; title: string; desc?: string }> = (
   </div>
 );
 
-export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOpenContact, onOpenResume, language = 'en' }) => {
+export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({
+  onOpenContact,
+  onOpenBrief,
+  onOpenResume,
+  onOpenChatbot,
+  onOpenPalette,
+  onJumpToSection,
+  selectedTrack,
+  onSelectTrack,
+  language = 'en',
+}) => {
   const isDe = language === 'de';
 
   const [roleIndex, setRoleIndex] = useState(0);
@@ -196,7 +230,7 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button type="button" onClick={onOpenContact} className={btnPrimary}>
+                <button type="button" onClick={() => onOpenContact()} className={btnPrimary}>
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {isDe ? 'Kontakt aufnehmen' : 'Get in touch'}
                 </button>
@@ -412,6 +446,10 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
 
       <CareerTrajectoryChartSection language={language} />
 
+      <LazySection id="academic-reference" minHeight={600}>
+        <AcademicReferenceSection />
+      </LazySection>
+
       {/* Education & Certifications */}
       <section className="py-16 sm:py-20 border-t border-line/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -459,6 +497,33 @@ export const ClassicPortfolioView: React.FC<ClassicPortfolioViewProps> = ({ onOp
           </div>
         </div>
       </section>
+
+      {/* Deep dives moved from the showcase page */}
+      <LazySection id="recruiter-fast-track" minHeight={900}>
+        <RecruiterFastTrackSection
+          onOpenContact={onOpenContact}
+          onOpenResume={onOpenResume ?? (() => undefined)}
+          onOpenBrief={onOpenBrief}
+          onOpenChatbot={onOpenChatbot ?? (() => undefined)}
+          onOpenPalette={onOpenPalette ?? (() => undefined)}
+          onJumpToSection={onJumpToSection}
+          selectedTrack={selectedTrack}
+          onSelectTrack={onSelectTrack}
+          language={language}
+        />
+      </LazySection>
+      <LazySection id="cs-playground" minHeight={900}>
+        <CSPlaygroundSection language={language} />
+      </LazySection>
+      <LazySection id="observability" minHeight={900}>
+        <InteractiveArchitectureStudio language={language} />
+      </LazySection>
+      <LazySection id="learning-map" minHeight={800}>
+        <LearningMap language={language} />
+      </LazySection>
+      <LazySection id="research-visuals" minHeight={700}>
+        <ResearchVisualsSection language={language} />
+      </LazySection>
 
       <TechNewsSection language={language} />
       <VisitorTrackerBlock language={language} />

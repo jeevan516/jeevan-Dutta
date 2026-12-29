@@ -10,22 +10,22 @@ interface MarqueeItem {
 
 const DISCIPLINES: { en: MarqueeItem[]; de: MarqueeItem[] } = {
   en: [
-    { label: 'SYSTEMS PLAYGROUND · LIVE ARCHITECTURE', targetId: 'cs-playground', color: 'var(--c-mlops)' },
+    { label: 'MISSION CONTROL · RUNNING SYSTEMS', targetId: 'mission-control', color: 'var(--c-mlops)' },
     { label: 'LIGHTGBM QUANTILES · CONFORMAL FORECASTING', targetId: 'project-card-electricity-hours', color: 'var(--c-python)' },
     { label: 'RAG · QDRANT · CROSS-ENCODER (MRR 0.89)', targetId: 'project-card-rag-lab', color: 'var(--c-ml)' },
     { label: 'MCP SERVERS · AGENT SECURITY SANDBOX', targetId: 'project-card-warden', color: 'var(--c-tools)' },
     { label: 'VHDL · XILINX VIVADO · <12 µs FPGA', targetId: 'master-thesis', color: 'var(--c-data)' },
     { label: 'REDPANDA KAFKA · DBT · PREFECT', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
-    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'observability', color: 'var(--c-mlops)' },
+    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'experience', color: 'var(--c-mlops)' },
   ],
   de: [
-    { label: 'SYSTEMS PLAYGROUND · ARCHITEKTUR LIVE', targetId: 'cs-playground', color: 'var(--c-mlops)' },
+    { label: 'MISSION CONTROL · LAUFENDE SYSTEME', targetId: 'mission-control', color: 'var(--c-mlops)' },
     { label: 'LIGHTGBM-QUANTILE · KONFORME PROGNOSE', targetId: 'project-card-electricity-hours', color: 'var(--c-python)' },
     { label: 'RAG · QDRANT · CROSS-ENCODER (MRR 0.89)', targetId: 'project-card-rag-lab', color: 'var(--c-ml)' },
     { label: 'MCP-SERVER · AGENTEN-SICHERHEIT', targetId: 'project-card-warden', color: 'var(--c-tools)' },
     { label: 'VHDL · XILINX VIVADO · <12 µs FPGA', targetId: 'master-thesis', color: 'var(--c-data)' },
     { label: 'REDPANDA KAFKA · DBT · PREFECT', targetId: 'project-card-nf-batch-stream-pipeline', color: 'var(--c-api)' },
-    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'observability', color: 'var(--c-mlops)' },
+    { label: 'PROMETHEUS · GRAFANA · ALERTMANAGER', targetId: 'experience', color: 'var(--c-mlops)' },
   ],
 };
 
