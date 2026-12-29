@@ -61,7 +61,7 @@ export const PortraitTilt: React.FC<Props> = ({ alt, title, subtitle }) => {
           </div>
         </div>
         {/* a red Blood-style tag floating in front of the photo */}
-        <span className="portrait3d__tag blood-mark" aria-hidden="true">Hamburg · DACH · Remote</span>
+        <span className="portrait3d__tag blood-mark hero-mark" aria-hidden="true">Hamburg · DACH · Remote</span>
       </motion.div>
       <div className="portrait3d__shadow" aria-hidden="true" />
     </div>

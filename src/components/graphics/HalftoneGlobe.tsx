@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion';
 /** Hamburg, where I live and work from. */
 const HOME = { lat: 53.55, lon: 9.99 };
 const INK = '237 236 231'; // blood-lang.org ink
-const RED = '#ff4057'; // blood-lang.org red for marks on a dark ground
+const RED = '#f2a541'; // JD amber marker on the dark hero (red stays in the Blood section)
 
 interface Props {
   label?: string;
