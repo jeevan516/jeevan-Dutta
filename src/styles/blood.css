@@ -153,7 +153,7 @@
 .hero-globe-wrap {
   position: absolute; pointer-events: none; z-index: 0;
   /* a small moon rising behind the profile card's top-left corner (card: 24rem wide, 4% from the right) */
-  right: calc(4% + min(100%, 24rem) - 9rem); top: -6rem; width: 18rem; aspect-ratio: 1;
+  right: calc(4% + min(100%, 26rem) - 9rem); top: -6rem; width: 18rem; aspect-ratio: 1;
   opacity: 0.55;
 }
 
@@ -292,50 +292,64 @@
   font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.05; color: var(--blood-ink); }
 .hero-ship__red { color: #e0606f; }
 
-/* ---- Hero profile card (replaces the large portrait): compact photo + three running systems ---- */
-.hero-card {
-  position: relative; z-index: 1; width: min(100%, 22rem); margin-left: auto; margin-right: 4%;
-  padding: 1.4rem 1.4rem 1.2rem; border-radius: 18px;
-  background: linear-gradient(180deg, rgb(20 25 34 / 0.92), rgb(14 17 23 / 0.94));
-  border: 1px solid rgb(237 236 231 / 0.1);
-  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.05);
-  backdrop-filter: blur(6px);
-  color: var(--blood-ink);
+/* ---- Hero terminal card: types out the running systems (numbers from missionControl.ts) ----
+   Reuses the Blood terminal window, flattened and with a calmer shadow; red only on prompt and caret. */
+.hero-term.bt-window {
+  width: min(100%, 26rem); margin-left: auto; margin-right: 4%;
+  transform: none; border-color: rgb(237 236 231 / 0.12); border-radius: 12px;
+  background: linear-gradient(180deg, rgb(20 22 28 / 0.95), rgb(10 10 10 / 0.96));
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.85), 0 24px 60px -36px rgb(194 58 75 / 0.35);
+  color: var(--blood-ink); font-size: 0.8rem;
 }
-.hero-card::before { /* faint muted-red glow at the top edge */
-  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(60% 40% at 80% 0%, rgb(194 58 75 / 0.18), transparent 70%);
+.hero-term .bt-bar i:first-child { background: #c23a4b; }
+.hero-term .bt-title { color: #a3a29c; }
+.hero-term .bt-prompt { color: #e0606f; }
+.hero-term .bt-caret { background: #e0606f; }
+.hero-term__body { padding: 1rem 1.1rem 1.15rem; line-height: 1.5; }
+.hero-term__cmd { color: var(--blood-ink); min-height: 1.5em; }
+.hero-term__list { margin-top: 0.7rem; display: grid; gap: 0.7rem; }
+.hero-term__line { transition: opacity 260ms ease, translate 260ms ease; }
+.hero-term__line[data-shown="false"] { visibility: hidden; opacity: 0; translate: 0 4px; }
+.hero-term__row { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.hero-term__dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #5ac8b8; }
+.hero-term__dot--live { background: #4ade80; }
+.hero-term__dot--demo { background: #f2a541; }
+.hero-term__sys { min-width: 0; font-weight: 600; color: var(--blood-ink); overflow-wrap: anywhere; }
+.hero-term__chip { margin-left: auto; flex: none; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a3a29c;
+  border: 1px solid rgb(237 236 231 / 0.16); border-radius: 999px; padding: 0 0.45rem; }
+.hero-term__res { display: block; margin-top: 0.15rem; padding-left: 1rem; color: #b9b7b0; overflow-wrap: anywhere; }
+.hero-term__end { margin-top: 0.95rem; display: flex; align-items: center; gap: 0.3rem; }
+.hero-term__more { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; font-weight: 600; color: var(--blood-ink);
+  text-decoration: none; border-bottom: 1px solid transparent; }
+.hero-term__more:hover { border-bottom-color: #c23a4b; }
+.hero-term__more:focus-visible { outline: 2px solid #e0606f; outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 1023px) { .hero-term.bt-window { width: 100%; margin: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-term__line { transition: none; }
 }
-.hero-card__head { display: grid; justify-items: center; text-align: center; gap: 0.9rem; }
-/* Octagon portrait: kept from the old hero, but its width is capped so it never dominates a wide screen */
-.hero-card__octa { width: clamp(9rem, 12vw, 11.5rem); filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.55)); transition: transform 0.4s ease; }
-.hero-card:hover .hero-card__octa { transform: translateY(-3px) rotate(-1.5deg); }
-.hero-card__octa-mask { clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%); }
-.hero-card__ring { padding: 3px; background: conic-gradient(from var(--hc-angle, 0deg), #f2a541, #c23a4b, #5ac8b8, #f2a541); animation: heroCardRing 16s linear infinite; }
-@property --hc-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes heroCardRing { to { --hc-angle: 360deg; } }
-.hero-card__photo { position: relative; aspect-ratio: 17 / 20; overflow: hidden; background: #141922; }
-.hero-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.hero-card__id { display: grid; justify-items: center; }
-.hero-card__kicker { font-family: var(--jd-font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blood-ink-2); }
-.hero-card__kicker span { color: #e0606f; }
-.hero-card__name { margin-top: 0.3rem; font-family: var(--blood-display); font-size: 1.7rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; }
-.hero-card__meta { margin-top: 0.35rem; font-size: 0.82rem; color: var(--blood-ink-2); }
-.hero-card__meta + .hero-card__meta { margin-top: 0.1rem; }
-.hero-card__rule { display: block; height: 2px; margin: 1.1rem 0 0.9rem; background: linear-gradient(90deg, #c23a4b 0 22%, rgb(237 236 231 / 0.1) 22%); }
-.hero-card__label { font-family: var(--jd-font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blood-ink-2); }
-.hero-card__list { margin-top: 0.55rem; display: grid; gap: 0.65rem; }
-.hero-card__list li { display: grid; grid-template-columns: 0.55rem minmax(0, 1fr) auto; gap: 0.7rem; align-items: start; }
-.hero-card__dot { margin-top: 0.42rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #5ac8b8; box-shadow: 0 0 0 3px rgb(90 200 184 / 0.15); }
-.hero-card__dot--live { background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / 0.18); animation: heroCardPulse 2.4s ease-in-out infinite; }
-.hero-card__dot--demo { background: #f2a541; box-shadow: 0 0 0 3px rgb(242 165 65 / 0.16); }
-@keyframes heroCardPulse { 50% { box-shadow: 0 0 0 6px rgb(74 222 128 / 0.05); } }
-.hero-card__sys { display: block; font-family: var(--jd-font-mono); font-size: 0.82rem; font-weight: 600; color: var(--blood-ink); }
-.hero-card__res { display: block; margin-top: 0.1rem; font-size: 0.8rem; line-height: 1.35; color: var(--blood-ink-2); }
-.hero-card__chip { font-family: var(--jd-font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blood-ink-2);
-  border: 1px solid rgb(237 236 231 / 0.16); border-radius: 999px; padding: 0.05rem 0.45rem; margin-top: 0.1rem; }
-.hero-card__more { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--jd-font-mono); font-size: 0.8rem; font-weight: 600; color: var(--blood-ink); text-decoration: none; border-bottom: 1px solid transparent; }
-.hero-card__more span { color: #e0606f; }
-.hero-card__more:hover { border-bottom-color: #c23a4b; }
-.hero-card__more:focus-visible { outline: 2px solid #e0606f; outline-offset: 3px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .hero-card__dot--live, .hero-card__ring { animation: none; } .hero-card__octa { transition: none; } }
+
+/* ---- Hero avatar: the octagon portrait, small, next to the name ---- */
+.hero-avatar { flex: none; width: 56px; height: 56px; padding: 2px; background: linear-gradient(135deg, rgb(194 58 75 / 0.75), rgb(237 236 231 / 0.25)); }
+@media (min-width: 640px) { .hero-avatar { width: 64px; height: 64px; } }
+.hero-avatar, .hero-avatar img { clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%); }
+.hero-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #141922; }
+
+/* ==========================================================================================
+   One Blood motion set for the showcase page (muted red #c23a4b / #e0606f, static under reduced motion)
+   ========================================================================================== */
+/* Section heading: mono kicker, display title, thin red rule that draws in once (BloodRule) */
+.sec-kicker { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;
+  font-family: var(--jd-font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-fg, var(--jd-accent)); }
+.sec-title { font-family: var(--jd-font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem); color: var(--color-fg); text-wrap: balance; }
+.sec-lead { margin-top: 0.75rem; font-size: 1rem; line-height: 1.65; }
+@media (min-width: 640px) { .sec-lead { font-size: 1.0625rem; } }
+.blood-rule { display: block; width: 4.5rem; height: 2px; margin-top: 0.9rem; background: #c23a4b; border-radius: 1px; transform-origin: left center; }
+
+/* Cards: gentle lift with a muted red top edge (translate, so framer-motion transforms are untouched) */
+.blood-card { position: relative; transition: translate 220ms ease, border-color 220ms ease, box-shadow 220ms ease; }
+.blood-card:hover, .blood-card:focus-within { translate: 0 -3px; border-color: rgb(194 58 75 / 0.45); box-shadow: inset 0 2px 0 #c23a4b, 0 18px 40px -28px rgb(0 0 0 / 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .blood-card { transition: none; }
+  .blood-card:hover, .blood-card:focus-within { translate: none; }
+}
