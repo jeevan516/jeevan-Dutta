@@ -47,6 +47,9 @@ export const CURATED_CARD_FOR_FOLDER: Record<string, string> = {
   Jobsearch: 'job-search-portal',
   'flood-early-warning': 'flood-early-warning',
   'letter-explainer': 'nf-letter-explainer',
+  'fine-tuning-rag-project': 'nf-twin-desk',
+  'fine-tuning-small-models-and-evaluation': 'nf-fine-tuning-tuning-bench',
+  'fine-tuning-with-rag-strategy': 'nf-strategy-lab',
 };
 
 export const JOURNEY_IMAGES: Record<string, ProjectImage[]> = {
