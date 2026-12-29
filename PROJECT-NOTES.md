@@ -103,7 +103,13 @@ finishes and deploys itself on every push.
    entirely in the vertex shader (220 on low, none under reduced motion). No red in the scene. A
    quality tier (high: fine pointer and dpr <= 2; low: phones, coarse pointer, save-data, < 4 cores)
    and a frame-time watchdog (slower than ~35 fps for 2 s drops to low) live inside the lazy 3D chunk.
-15. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+15. **Project facts kept current (29 Dec):** tool tags on the hand-written cards checked against each repo's
+   dependencies, Dockerfiles, compose files and CI (#131); the three fine-tuning projects mapped to their hand-written
+   cards so each appears once (#133, new test: no two cards share a name); Live Interpreter deck refreshed (#132).
+   The Live Interpreter and Jobsearch cards now describe the interview/client-call briefings, read-aloud answers in
+   simple German from a local model, and the job portal's "Prepare interview briefing" (CV sent for the role + cover
+   letter).
+16. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -122,6 +128,7 @@ finishes and deploys itself on every push.
 | Automated tests | `npm test` (vitest, `tests/portfolioIntegrity.test.ts`): 38/38 pass on 22 Dec after PR #81 (journey entries, case lines and deck registry for every exported project) |
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
 | 3D desk upgrade (29 Dec) | Avg frame time, uncapped Chromium (Apple M5, Metal), 5 s of animation: desktop 1440x900 high tier 2.9–3.4 ms before -> 4.3–5.0 ms after (dpr 2: 3.9–4.2 -> 4.9–6.3 ms); phone 390x844 low tier 2.4 ms -> 1.8–2.3 ms; desktop forced to low 2.3–3.0 ms; with 12x CPU throttling the watchdog dropped the scene to low. 3D chunk 12.71 -> 19.34 kB gzip (+ shared three.js chunk 238.08 -> 257.60 kB, which now also holds the Environment code BloodLiquid used: BloodLiquid 23.01 -> 3.51 kB). Main bundle 116.34 -> 116.41 kB. 0 console errors, 0 new external requests. 65 tests |
+| Card facts (29 Dec) | 7 cards' tool tags matched to their repos (#131); 3 duplicate cards removed (#133); `npm test` 66/66 after #133 |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
 
 ## Future engineering
@@ -200,3 +207,4 @@ finishes and deploys itself on every push.
 - 29 Dec 2026: Red toned down for recruiters: hero glow, page backdrop and floating drops now teal/violet/amber (glass drops), hero highlights teal, portrait tag and Hamburg marker amber, Blood chip neutral; Blood red stays only in the Blood section. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.
 - 29 Dec 2026: Review before merge: plant leaves reuse the shared instancing helper, chair/mug/leg materials share presets, unused watchdog reset() removed, duplicated portrait-tag shadow removed. Lint, 65 tests and build pass; desk checked in the browser with no console errors.
 - 29 Dec 2026: No-WebGL fallback image re-rendered from the upgraded 3D desk (books, plant, teal mug, PBR materials; high tier, still frame at the start angle, 1228×756 JPEG, 99 kB, lazy-loaded); docs copy updated too.
+- 29 Dec 2026: tool tags per repo (#131), Live Interpreter deck refreshed (#132), fine-tuning projects shown once (#133). Live Interpreter card: briefings for interviews and German client calls, simple-German read-aloud answers from local Qwen 2.5 7B, 196 + 21 tests; Jobsearch card: "Prepare interview briefing" with the CV sent for the role and the cover letter.
