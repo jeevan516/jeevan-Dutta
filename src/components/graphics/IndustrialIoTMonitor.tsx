@@ -23,10 +23,10 @@ export const IndustrialIoTMonitor: React.FC = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       if (!simulatingFault) {
-        setOpticalSorterRpm((prev) => Math.round(2450 + (Math.random() - 0.5) * 35));
-        setVibrationSpectrum((prev) => Number((1.22 + (Math.random() - 0.5) * 0.08).toFixed(2)));
-        setPurityPercentage((prev) => Number((96.7 + (Math.random() - 0.5) * 0.3).toFixed(1)));
-        setAnomalyScore((prev) => Number((0.08 + (Math.random() - 0.5) * 0.03).toFixed(2)));
+        setOpticalSorterRpm(Math.round(2450 + (Math.random() - 0.5) * 35));
+        setVibrationSpectrum(Number((1.22 + (Math.random() - 0.5) * 0.08).toFixed(2)));
+        setPurityPercentage(Number((96.7 + (Math.random() - 0.5) * 0.3).toFixed(1)));
+        setAnomalyScore(Number((0.08 + (Math.random() - 0.5) * 0.03).toFixed(2)));
       }
     }, 1800);
     return () => clearInterval(interval);

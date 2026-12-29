@@ -176,6 +176,18 @@
 
 /* Highlights outside the Blood section: teal on the dark hero, amber tag on the portrait */
 .hero-mark { background: rgb(60 192 180 / 0.16); color: #7ee0d6; box-shadow: inset 0 0 0 1px rgb(60 192 180 / 0.35); }
+/* Hero pitch: two phrases get a muted blood-red brush stroke that draws in once (no boxes, no glow) */
+.hero-ink { position: relative; z-index: 0; color: var(--color-fg, #edece7); font-weight: 600; white-space: nowrap; }
+.hero-ink::after {
+  content: ""; position: absolute; z-index: -1; left: -0.12em; right: -0.12em; bottom: -0.04em; height: 0.55em;
+  background: rgb(176 42 58 / 0.6); border-radius: 2px 6px 3px 5px;
+  clip-path: polygon(0 28%, 6% 8%, 30% 18%, 55% 4%, 82% 14%, 100% 0, 99% 70%, 92% 100%, 64% 86%, 38% 100%, 12% 88%, 1% 100%);
+  transform: scaleX(0); transform-origin: left center;
+  animation: hero-ink-draw 0.9s cubic-bezier(.6,0,.2,1) 1.1s forwards;
+}
+.hero-ink--late::after { animation-delay: 1.7s; }
+@keyframes hero-ink-draw { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-ink::after { animation: none; transform: none; } }
 .portrait3d__tag.hero-mark { background: #f2a541; color: #1a1206; }
 
 /* ---- Page backdrop in Blood colours (both themes) ----
