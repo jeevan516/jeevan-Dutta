@@ -250,7 +250,7 @@ export const PROJECT_CASES: Record<string, ProjectCase> = {
   },
   'aeronautical-simulation': {
     problem: 'Explore flight dynamics and aerodynamic principles with computational models.',
-    solution: 'Modelled atmospheric drag and control-surface responses under varying flight conditions with Python’s scientific stack.',
+    solution: 'Modelled atmospheric drag and control-surface responses under varying flight conditions in a Gazebo simulation world.',
     result: null,
   },
   'ml-research-clausthal': {
