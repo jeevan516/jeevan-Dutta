@@ -19,8 +19,8 @@ const STATUS: Record<ServiceStatus, { en: string; de: string }> = {
 };
 
 /**
- * Hero side card in the muted Blood style: a compact portrait, credentials and three systems that
- * run, each with its measured result. Replaces the large octagon portrait.
+ * Hero side card in the muted Blood style: the octagon portrait (size capped so it stays calm on
+ * wide screens), credentials and three systems that run, each with its measured result.
  */
 export const HeroProfileCard: React.FC<Props> = ({ name, language }) => {
   const isDe = language === 'de';
@@ -29,10 +29,14 @@ export const HeroProfileCard: React.FC<Props> = ({ name, language }) => {
   return (
     <aside className="hero-card" aria-label={isDe ? 'Profil und laufende Systeme' : 'Profile and running systems'}>
       <div className="hero-card__head">
-        <div className="hero-card__photo">
-          <img src="./jeevan-dutta.jpg" alt={`${name}, portrait`} width={132} height={156} fetchPriority="high" decoding="async" />
+        <div className="hero-card__octa">
+          <div className="hero-card__ring hero-card__octa-mask">
+            <div className="hero-card__photo hero-card__octa-mask">
+              <img src="./jeevan-dutta.jpg" alt={`${name}, portrait`} width={340} height={400} fetchPriority="high" decoding="async" />
+            </div>
+          </div>
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 hero-card__id">
           <p className="hero-card__kicker">
             <span aria-hidden="true">// </span>AI &amp; ML Engineer
           </p>

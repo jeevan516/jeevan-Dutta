@@ -294,7 +294,7 @@
 
 /* ---- Hero profile card (replaces the large portrait): compact photo + three running systems ---- */
 .hero-card {
-  position: relative; z-index: 1; width: min(100%, 24rem); margin-left: auto; margin-right: 4%;
+  position: relative; z-index: 1; width: min(100%, 22rem); margin-left: auto; margin-right: 4%;
   padding: 1.4rem 1.4rem 1.2rem; border-radius: 18px;
   background: linear-gradient(180deg, rgb(20 25 34 / 0.92), rgb(14 17 23 / 0.94));
   border: 1px solid rgb(237 236 231 / 0.1);
@@ -306,12 +306,17 @@
   content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
   background: radial-gradient(60% 40% at 80% 0%, rgb(194 58 75 / 0.18), transparent 70%);
 }
-.hero-card__head { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 1.1rem; align-items: center; }
-.hero-card__photo { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 17 / 20;
-  box-shadow: 0 0 0 1px rgb(237 236 231 / 0.14), 0 14px 30px -14px rgb(0 0 0 / 0.9); }
-.hero-card__photo::after { content: ""; position: absolute; left: 0; bottom: 0; width: 38%; height: 3px; background: #c23a4b; }
-.hero-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); transition: filter 0.4s ease; }
-.hero-card:hover .hero-card__photo img { filter: grayscale(0.2) contrast(1.02); }
+.hero-card__head { display: grid; justify-items: center; text-align: center; gap: 0.9rem; }
+/* Octagon portrait: kept from the old hero, but its width is capped so it never dominates a wide screen */
+.hero-card__octa { width: clamp(9rem, 12vw, 11.5rem); filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.55)); transition: transform 0.4s ease; }
+.hero-card:hover .hero-card__octa { transform: translateY(-3px) rotate(-1.5deg); }
+.hero-card__octa-mask { clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%); }
+.hero-card__ring { padding: 3px; background: conic-gradient(from var(--hc-angle, 0deg), #f2a541, #c23a4b, #5ac8b8, #f2a541); animation: heroCardRing 16s linear infinite; }
+@property --hc-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes heroCardRing { to { --hc-angle: 360deg; } }
+.hero-card__photo { position: relative; aspect-ratio: 17 / 20; overflow: hidden; background: #141922; }
+.hero-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hero-card__id { display: grid; justify-items: center; }
 .hero-card__kicker { font-family: var(--jd-font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blood-ink-2); }
 .hero-card__kicker span { color: #e0606f; }
 .hero-card__name { margin-top: 0.3rem; font-family: var(--blood-display); font-size: 1.7rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; }
@@ -333,4 +338,4 @@
 .hero-card__more span { color: #e0606f; }
 .hero-card__more:hover { border-bottom-color: #c23a4b; }
 .hero-card__more:focus-visible { outline: 2px solid #e0606f; outline-offset: 3px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .hero-card__dot--live { animation: none; } .hero-card__photo img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-card__dot--live, .hero-card__ring { animation: none; } .hero-card__octa { transition: none; } }
