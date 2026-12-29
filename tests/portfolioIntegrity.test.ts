@@ -7,6 +7,18 @@ import { hasDeckPreview } from '../src/data/deckIndex';
 import decksData from '../src/data/decks.generated.json';
 
 describe('portfolio data and public assets integrity', () => {
+  it('shows each project once: a hand-written card is not repeated by a generated one', () => {
+    const name = (t: string) => t.split(/[:(]/)[0].trim().toLowerCase();
+    const seen = new Map<string, string>();
+    const repeats: string[] = [];
+    for (const p of PROJECTS_DATA) {
+      const n = name(p.title);
+      if (seen.has(n)) repeats.push(`${seen.get(n)} = ${p.id}`);
+      else seen.set(n, p.id);
+    }
+    expect(repeats).toEqual([]);
+  });
+
   it('keeps personal projects classified properly outside bootcamp journey', () => {
     const elec = PROJECTS_DATA.find((p) => p.id === 'electricity-hours');
     const rail = PROJECTS_DATA.find((p) => p.id === 'rail-delay-copilot');
