@@ -1,6 +1,6 @@
 /**
- * Graphics quality for the 3D desk. Kept free of three.js so the main bundle can import it:
- * the tier is decided before the lazy 3D chunk loads.
+ * Graphics quality for the 3D desk. Free of three.js so it stays small and unit-testable; the tier
+ * is decided inside the lazy 3D chunk (DeskScene), so the main bundle carries none of it.
  */
 export type QualityTier = 'high' | 'low';
 
@@ -103,10 +103,5 @@ export class FrameWatchdog {
       this.slowFor = Math.max(0, this.slowFor - deltaMs * 2);
     }
     return this.slowFor >= this.windowMs;
-  }
-
-  reset() {
-    this.slowFor = 0;
-    this.seen = 0;
   }
 }

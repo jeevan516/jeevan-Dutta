@@ -30,6 +30,13 @@ export const PALETTE = {
 
 const CHAIR_Z = 0.12;
 
+/** Satin leather with a light clear coat (chair). */
+const LEATHER = { roughness: 0.6, clearcoat: 0.3, clearcoatRoughness: 0.45 } as const;
+/** Glazed ceramic (mug). */
+const GLAZE = { color: '#2dd4bf', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06 } as const;
+/** Brushed metal (desk legs and rails). */
+const LEG_METAL = { color: PALETTE.deskLeg, roughness: 0.32, metalness: 0.85 } as const;
+
 /** Small seeded PRNG (mulberry32): the procedural props look the same on every load. */
 export function seededRandom(seed: number): () => number {
   let a = seed >>> 0;
@@ -49,12 +56,16 @@ interface Instance {
   color: string;
 }
 
-/** Writes matrices and colours into an InstancedMesh once (one draw call for the whole group). */
-function useInstances(ref: React.RefObject<InstancedMesh | null>, items: Instance[]) {
+/**
+ * Writes matrices and colours into an InstancedMesh once (one draw call for the whole group).
+ * `rotationOrder` 'YXZ' turns around the vertical axis first, then tips (used by the plant's leaves).
+ */
+function useInstances(ref: React.RefObject<InstancedMesh | null>, items: Instance[], rotationOrder: 'XYZ' | 'YXZ' = 'XYZ') {
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
     const o = new Object3D();
+    o.rotation.order = rotationOrder;
     const c = new Color();
     items.forEach((it, i) => {
       o.position.set(...it.position);
@@ -67,7 +78,7 @@ function useInstances(ref: React.RefObject<InstancedMesh | null>, items: Instanc
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.computeBoundingSphere();
-  }, [ref, items]);
+  }, [ref, items, rotationOrder]);
 }
 
 /** Keycaps generated in code: 13-key rows, a space bar row, two teal accent keys. One draw call. */
@@ -174,26 +185,7 @@ function Plant() {
       };
     });
   }, []);
-  useLayoutEffect(() => {
-    // Euler order YXZ: turn around the stem first, then tip the leaf outwards
-    const mesh = ref.current;
-    if (!mesh) return;
-    const o = new Object3D();
-    o.rotation.order = 'YXZ';
-    const c = new Color();
-    items.forEach((it, i) => {
-      o.position.set(...it.position);
-      const [tilt, yaw] = it.rotation!;
-      o.rotation.set(tilt, yaw, 0);
-      o.scale.set(...it.scale);
-      o.updateMatrix();
-      mesh.setMatrixAt(i, o.matrix);
-      mesh.setColorAt(i, c.set(it.color));
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-    mesh.computeBoundingSphere();
-  }, [items]);
+  useInstances(ref, items, 'YXZ'); // turn around the stem first, then tip the leaf outwards
 
   return (
     <group position={[-0.8, 0.778, -1.15]}>
@@ -242,7 +234,7 @@ export function GamingChair() {
 
       {/* seat with piping */}
       <RoundedBox args={[0.66, 0.13, 0.64]} radius={0.05} smoothness={3} position={[0, 0.5, 0]} castShadow receiveShadow>
-        <meshPhysicalMaterial color={PALETTE.chair} roughness={0.6} clearcoat={0.3} clearcoatRoughness={0.45} />
+        <meshPhysicalMaterial color={PALETTE.chair} {...LEATHER} />
       </RoundedBox>
       <RoundedBox args={[0.67, 0.025, 0.65]} radius={0.012} smoothness={2} position={[0, 0.462, 0]}>
         <meshStandardMaterial color={PALETTE.piping} roughness={0.55} />
@@ -250,14 +242,14 @@ export function GamingChair() {
       {/* seat side bolsters */}
       {[-1, 1].map((s) => (
         <RoundedBox key={s} args={[0.09, 0.1, 0.6]} radius={0.04} smoothness={3} position={[s * 0.3, 0.58, -0.01]} castShadow>
-          <meshPhysicalMaterial color={PALETTE.chairDark} roughness={0.6} clearcoat={0.3} clearcoatRoughness={0.45} />
+          <meshPhysicalMaterial color={PALETTE.chairDark} {...LEATHER} />
         </RoundedBox>
       ))}
 
       {/* backrest */}
       <group position={[0, 1.13, 0.3]} rotation={[0.1, 0, 0]}>
         <RoundedBox args={[0.64, 1.1, 0.14]} radius={0.06} smoothness={3} castShadow>
-          <meshPhysicalMaterial color={PALETTE.chair} roughness={0.6} clearcoat={0.3} clearcoatRoughness={0.45} />
+          <meshPhysicalMaterial color={PALETTE.chair} {...LEATHER} />
         </RoundedBox>
         {/* piping stripes */}
         {[-1, 1].map((s) => (
@@ -268,12 +260,12 @@ export function GamingChair() {
         {/* wing bolsters */}
         {[-1, 1].map((s) => (
           <RoundedBox key={s} args={[0.1, 0.6, 0.17]} radius={0.045} smoothness={3} position={[s * 0.3, -0.12, -0.03]} castShadow>
-            <meshPhysicalMaterial color={PALETTE.chairDark} roughness={0.6} clearcoat={0.3} clearcoatRoughness={0.45} />
+            <meshPhysicalMaterial color={PALETTE.chairDark} {...LEATHER} />
           </RoundedBox>
         ))}
         {/* headrest pillow */}
         <RoundedBox args={[0.34, 0.2, 0.1]} radius={0.045} smoothness={3} position={[0, 0.5, -0.1]} castShadow>
-          <meshPhysicalMaterial color={PALETTE.chairDark} roughness={0.6} clearcoat={0.3} clearcoatRoughness={0.45} />
+          <meshPhysicalMaterial color={PALETTE.chairDark} {...LEATHER} />
         </RoundedBox>
         <RoundedBox args={[0.36, 0.035, 0.11]} radius={0.015} smoothness={2} position={[0, 0.5, -0.1]}>
           <meshStandardMaterial color={PALETTE.piping} roughness={0.55} />
@@ -321,14 +313,14 @@ export function Desk({ animate }: { animate: boolean }) {
         [-1, 1].map((sz) => (
           <mesh key={`${sx}${sz}`} position={[sx * 0.93, 0.36, -0.9 + sz * 0.38]} castShadow>
             <boxGeometry args={[0.04, 0.72, 0.04]} />
-            <meshStandardMaterial color={PALETTE.deskLeg} roughness={0.32} metalness={0.85} />
+            <meshStandardMaterial {...LEG_METAL} />
           </mesh>
         )),
       )}
       {[-1, 1].map((sx) => (
         <mesh key={sx} position={[sx * 0.93, 0.5, -0.9]} castShadow>
           <boxGeometry args={[0.03, 0.03, 0.76]} />
-          <meshStandardMaterial color={PALETTE.deskLeg} roughness={0.32} metalness={0.85} />
+          <meshStandardMaterial {...LEG_METAL} />
         </mesh>
       ))}
 
@@ -395,11 +387,11 @@ export function Desk({ animate }: { animate: boolean }) {
         <mesh position={[0, 0.045, 0]} castShadow>
           <cylinderGeometry args={[0.04, 0.036, 0.09, 28]} />
           {/* glazed ceramic */}
-          <meshPhysicalMaterial color="#2dd4bf" roughness={0.3} clearcoat={1} clearcoatRoughness={0.06} />
+          <meshPhysicalMaterial {...GLAZE} />
         </mesh>
         <mesh position={[0.045, 0.045, 0]} rotation={[0, 0, 0]} castShadow>
           <torusGeometry args={[0.022, 0.008, 8, 16]} />
-          <meshPhysicalMaterial color="#2dd4bf" roughness={0.3} clearcoat={1} clearcoatRoughness={0.06} />
+          <meshPhysicalMaterial {...GLAZE} />
         </mesh>
       </group>
       <Plant />
