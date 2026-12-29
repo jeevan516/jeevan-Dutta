@@ -79,7 +79,7 @@ export const MasterThesisSection: React.FC<MasterThesisSectionProps> = ({ onOpen
   ];
 
   return (
-    <section id="master-thesis" className="pt-2 pb-16 sm:pb-20 relative overflow-hidden">
+    <section id="master-thesis" className="pt-2 pb-16 sm:pb-20 bg-bg/60 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
