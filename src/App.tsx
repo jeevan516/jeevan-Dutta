@@ -9,6 +9,7 @@ import { MotionConfig } from 'framer-motion';
 import { TargetRole } from './types';
 import { scrollToSectionId } from './services/clientUtils';
 import { safeJsonParse } from './utils/security';
+import { CLASSIC_SECTION_IDS, viewForSection } from './data/sectionViews';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/ui/MarqueeRibbon';
@@ -18,25 +19,13 @@ import { ContactPrefill } from './services/contactActions';
 import { RoleFilterBar } from './components/RoleFilterBar';
 import { ContactModal } from './components/ContactModal';
 import { Reveal } from './components/ui/Reveal';
-import { LazySection } from './components/ui/LazySection';
+import { LazySection, REVEAL_ALL_EVENT } from './components/ui/LazySection';
 import { Footer } from './components/Footer';
 
 // Everything below the hero is split into its own chunk and mounted when it nears the viewport (see LazySection).
 const BloodSection = lazy(() => import('./components/blood/BloodSection').then((m) => ({ default: m.BloodSection })));
-const CSPlaygroundSection = lazy(() =>
-  import('./components/CSPlaygroundSection').then((m) => ({ default: m.CSPlaygroundSection })),
-);
-const RecruiterFastTrackSection = lazy(() =>
-  import('./components/RecruiterFastTrackSection').then((m) => ({ default: m.RecruiterFastTrackSection })),
-);
 const MissionControl = lazy(() =>
   import('./components/MissionControl').then((m) => ({ default: m.MissionControl })),
-);
-const LearningMap = lazy(() =>
-  import('./components/LearningMap').then((m) => ({ default: m.LearningMap })),
-);
-const ResearchVisualsSection = lazy(() =>
-  import('./components/ResearchVisualsSection').then((m) => ({ default: m.ResearchVisualsSection })),
 );
 const NeuefischeJourney = lazy(() =>
   import('./components/NeuefischeJourney').then((m) => ({ default: m.NeuefischeJourney })),
@@ -59,20 +48,8 @@ const SkillsSection = lazy(() =>
 const ExperienceTimeline = lazy(() =>
   import('./components/ExperienceTimeline').then((m) => ({ default: m.ExperienceTimeline })),
 );
-const CareerTrajectoryChartSection = lazy(() =>
-  import('./components/CareerTrajectoryChartSection').then((m) => ({ default: m.CareerTrajectoryChartSection })),
-);
-const AcademicReferenceSection = lazy(() =>
-  import('./components/AcademicReferenceSection').then((m) => ({ default: m.AcademicReferenceSection })),
-);
-const InteractiveArchitectureStudio = lazy(() =>
-  import('./components/graphics/InteractiveArchitectureStudio').then((m) => ({ default: m.InteractiveArchitectureStudio })),
-);
 const JeevanChatbot = lazy(() =>
   import('./components/JeevanChatbot').then((m) => ({ default: m.JeevanChatbot })),
-);
-const TechNewsSection = lazy(() =>
-  import('./components/TechNewsSection').then((m) => ({ default: m.TechNewsSection })),
 );
 const PortfolioTracker = lazy(() =>
   import('./components/PortfolioTracker').then((m) => ({ default: m.PortfolioTracker })),
@@ -100,7 +77,11 @@ export default function App() {
   const paramTrack = initialParams?.get('track');
   const paramLang = initialParams?.get('lang');
 
-  const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>('showcase');
+  const [activeView, setActiveView] = useState<'showcase' | 'classic' | 'tracker'>(() => {
+    // A deep link to a section that lives in the Classic view opens that view
+    const hash = typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '';
+    return CLASSIC_SECTION_IDS.has(hash) ? 'classic' : 'showcase';
+  });
   const [activeRole, setActiveRole] = useState<TargetRole>(
     paramRole && VALID_ROLES.has(paramRole) ? paramRole : 'all',
   );
@@ -157,22 +138,31 @@ export default function App() {
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, '');
     if (!hash) return;
-    const timer = window.setTimeout(() => scrollToSectionId(hash, 10), 120);
+    // Retry for a moment: a Classic-view section waits for that view's lazy chunk
+    let tries = 0;
+    let timer = 0;
+    const attempt = () => {
+      if (scrollToSectionId(hash, 10) || tries++ > 30) return;
+      timer = window.setTimeout(attempt, 100);
+    };
+    timer = window.setTimeout(attempt, 120);
     return () => window.clearTimeout(timer);
   }, []);
 
   const jumpToSection = (id: string) => {
-    if (activeView !== 'showcase') {
-      setActiveView('showcase');
-      let tries = 0;
-      const retry = () => {
-        if (scrollToSectionId(id, 10) || tries++ > 20) return;
-        window.setTimeout(retry, 50);
-      };
-      window.requestAnimationFrame(() => window.setTimeout(retry, 30));
-    } else {
-      scrollToSectionId(id, 10);
-    }
+    const target = viewForSection(id);
+    const switching = !!target && activeView !== target;
+    if (switching) setActiveView(target);
+    if (!switching && scrollToSectionId(id, 10)) return;
+    // The target may sit inside a deferred section (e.g. a project card) or in the other view's lazy
+    // chunk: mount every deferred section, then retry until it exists.
+    let tries = 0;
+    const retry = () => {
+      window.dispatchEvent(new Event(REVEAL_ALL_EVENT));
+      if (scrollToSectionId(id, 10) || tries++ > 40) return;
+      window.setTimeout(retry, 60);
+    };
+    window.requestAnimationFrame(() => window.setTimeout(retry, 30));
   };
   const [language, setLanguage] = useState<'en' | 'de'>(() => {
     if (paramLang === 'en' || paramLang === 'de') return paramLang;
@@ -364,44 +354,29 @@ export default function App() {
             {/* Dual-direction kinetic discipline & proof marquee */}
             <MarqueeRibbon language={language} />
 
-            {/* Blood: the new language in four projects, in blood-lang.org's colours, with a 3D liquid */}
-            <LazySection id="blood" minHeight={1100}>
-              <BloodSection language={language} />
-            </LazySection>
+            {/* Proof first: role filter + projects, experience, skills, running systems. Every section below is
+                deferred: its chunk loads when it nears the viewport or on an anchor jump. Secondary sections
+                (playgrounds, charts, news, research visuals) live in the Classic view (CLASSIC_SECTION_IDS). */}
 
-            {/* Every section below is deferred: its chunk loads when it nears the viewport or on an anchor jump. */}
+            {/* Role filter: tailors the Projects and Skills sections below */}
+            <RoleFilterBar activeRole={activeRole} setActiveRole={setActiveRole} language={language} />
 
-            {/* Interactive CS Systems Architecture & Fault-Tolerance Playground */}
-            <LazySection id="cs-playground" minHeight={900}>
+            <LazySection id="projects" minHeight={1400}>
               <Reveal>
-                <CSPlaygroundSection language={language} />
+                <ProjectsSection activeRole={activeRole} language={language} />
               </Reveal>
             </LazySection>
 
-            {/* Recruiter Fast-Track & Role-Match Engine */}
-            <LazySection id="recruiter-fast-track" minHeight={900}>
+            <LazySection id="experience" minHeight={900}>
               <Reveal>
-                <RecruiterFastTrackSection
-                  onOpenContact={openContact}
-                  onOpenResume={() => setIsResumeOpen(true)}
-                  onOpenBrief={() => setIsBriefOpen(true)}
-                  onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
-                  onOpenPalette={() => setIsPaletteOpen(true)}
-                  selectedTrack={selectedTrack}
-                  onSelectTrack={setSelectedTrack}
-                  language={language}
-                />
+                <ExperienceTimeline />
               </Reveal>
             </LazySection>
 
-            {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
-            <LazySection id="neuefische-journey" minHeight={1200}>
-              <NeuefischeJourney language={language} />
-            </LazySection>
-
-            {/* Learning map: the journey's projects as a neural network, layer = stage (src/data/learningMap.ts) */}
-            <LazySection id="learning-map" minHeight={800}>
-              <LearningMap language={language} />
+            <LazySection id="skills" minHeight={900}>
+              <Reveal>
+                <SkillsSection activeRole={activeRole} language={language} />
+              </Reveal>
             </LazySection>
 
             {/* Mission Control: flagship systems as monitored services, with case files (src/data/missionControl.ts) */}
@@ -409,26 +384,29 @@ export default function App() {
               <MissionControl language={language} />
             </LazySection>
 
-            {/* About & Dual Foundation Section */}
+            {/* neuefische bootcamp journey: generated from ~/Projects/project-notes (see src/data/journey.ts) */}
+            <LazySection id="neuefische-journey" minHeight={1200}>
+              <NeuefischeJourney language={language} />
+            </LazySection>
+
+            {/* Blood: the new language in four projects, in blood-lang.org's colours, with a 3D liquid */}
+            <LazySection id="blood" minHeight={1100}>
+              <BloodSection language={language} />
+            </LazySection>
+
+            {/* About, then education with the master thesis folded under it */}
             <LazySection id="about" minHeight={700}>
               <Reveal>
                 <AboutSection language={language} />
               </Reveal>
             </LazySection>
 
-            {/* Interactive research visualisations (VLSI, LSTM, IoT), moved out of the hero */}
-            <LazySection id="research-visuals" minHeight={700}>
-              <ResearchVisualsSection language={language} />
-            </LazySection>
-
-            {/* University Education & Master's Thesis Research Project */}
             <LazySection id="education" minHeight={600}>
               <Reveal>
                 <EducationSection language={language} />
               </Reveal>
             </LazySection>
 
-            {/* Master's Thesis Dedicated Deep-Dive Block (TU Clausthal & Prof. Dr. Christian Siemers) */}
             <LazySection id="master-thesis" minHeight={800}>
               <Reveal>
                 <MasterThesisSection
@@ -438,66 +416,19 @@ export default function App() {
                 />
               </Reveal>
             </LazySection>
-
-            {/* Role filter: tailors the Projects and Skills sections below */}
-            <RoleFilterBar activeRole={activeRole} setActiveRole={setActiveRole} language={language} />
-
-            {/* Projects with Real-World Industrial & AI Impact */}
-            <LazySection id="projects" minHeight={1400}>
-              <Reveal>
-                <ProjectsSection activeRole={activeRole} language={language} />
-              </Reveal>
-            </LazySection>
-
-            {/* Comprehensive Skills & Verified Certifications */}
-            <LazySection id="skills" minHeight={900}>
-              <Reveal>
-                <SkillsSection activeRole={activeRole} language={language} />
-              </Reveal>
-            </LazySection>
-
-            {/* Experience & Academic Trajectory (WaDaCon & TU Clausthal) */}
-            <LazySection id="experience" minHeight={900}>
-              <Reveal>
-                <ExperienceTimeline />
-              </Reveal>
-            </LazySection>
-
-            {/* Career Progression Trajectory & Impact Growth Line Chart (Recharts loads with this section only) */}
-            <LazySection id="career-trajectory" minHeight={700}>
-              <Reveal>
-                <CareerTrajectoryChartSection language={language} />
-              </Reveal>
-            </LazySection>
-
-            {/* Academic Reference & Research Supervised by Prof. Dr. Christian Siemers */}
-            <LazySection id="academic-reference" minHeight={600}>
-              <Reveal>
-                <AcademicReferenceSection />
-              </Reveal>
-            </LazySection>
-
-            {/* Interactive Industrial Observability & System Architecture Studio */}
-            <LazySection id="observability" minHeight={900}>
-              <Reveal>
-                <InteractiveArchitectureStudio language={language} />
-              </Reveal>
-            </LazySection>
-
-            {/* Dedicated Technology News & Google Search Grounding Block */}
-            <LazySection id="tech-news" minHeight={700}>
-              <Reveal>
-                <TechNewsSection language={language} />
-              </Reveal>
-            </LazySection>
           </>
         ) : activeView === 'classic' ? (
           /* Jeevan's Integrated Original / Classic Developer Portfolio */
           <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-20 text-sm text-muted">Loading view…</div>}>
             <ClassicPortfolioView
-              onOpenContact={() => setIsContactOpen(true)}
+              onOpenContact={openContact}
               onOpenBrief={() => setIsBriefOpen(true)}
               onOpenResume={() => setIsResumeOpen(true)}
+              onOpenChatbot={() => setChatbotOpenSignal((n) => n + 1)}
+              onOpenPalette={() => setIsPaletteOpen(true)}
+              onJumpToSection={jumpToSection}
+              selectedTrack={selectedTrack}
+              onSelectTrack={setSelectedTrack}
               language={language}
             />
           </Suspense>

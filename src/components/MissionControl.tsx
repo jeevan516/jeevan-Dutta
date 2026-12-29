@@ -5,6 +5,8 @@ import { MISSION_CONTROL_UPDATED, MISSION_STATS, SERVICES, type Service, type Se
 import { PROJECTS_DATA } from '../data/portfolioData';
 import { useModalA11y } from '../services/useModalA11y';
 import { ui } from '../services/uiClasses';
+import { BloodRule } from './ui/BloodRule';
+import { CountUp } from './ui/CountUp';
 
 interface MissionControlProps {
   language?: 'en' | 'de';
@@ -133,11 +135,12 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
           </div>
 
           <div className="px-4 py-8 sm:px-6 sm:py-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent-fg">Forward Deployed AI Engineer</p>
-            <h2 id="mc-title" className="mt-2 font-display text-2xl font-bold text-fg sm:text-3xl text-balance">
+            <p className="sec-kicker">Forward Deployed AI Engineer</p>
+            <h2 id="mc-title" className="sec-title">
               {isDe ? 'Systeme, die laufen – mit den Zahlen dazu' : 'Systems that run, with the numbers to prove it'}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">
+            <BloodRule />
+            <p className="sec-lead max-w-2xl text-muted">
               {isDe
                 ? 'Meine wichtigsten Projekte als überwachte Dienste: Status, Tests, letzter Stand und die Fallakte dazu – vom Problem bis zur Wirkung.'
                 : 'My main projects as monitored services: status, tests, last update and a case file for each one, from the problem to the impact.'}
@@ -148,7 +151,7 @@ export const MissionControl: React.FC<MissionControlProps> = ({ language = 'en' 
               {stats.map((s) => (
                 <div key={s.label} className="bg-surface px-4 py-3 last:col-span-2 lg:last:col-span-1" title={s.source}>
                   <dt className="text-xs text-muted">{s.label}</dt>
-                  <dd className="font-mono text-2xl font-semibold tabular-nums text-fg">{s.value}</dd>
+                  <dd className="font-mono text-2xl font-semibold tabular-nums text-fg"><CountUp text={s.value} /></dd>
                 </div>
               ))}
             </dl>

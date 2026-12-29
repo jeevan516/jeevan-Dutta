@@ -69,8 +69,6 @@ body {
 @keyframes pro-drift-a { to { transform: translate3d(14rem, 6rem, 0) scale(1.15); } }
 @keyframes pro-drift-b { to { transform: translate3d(-12rem, 8rem, 0) scale(0.9); } }
 @keyframes pro-drift-c { to { transform: translate3d(-10rem, -6rem, 0) scale(1.2); } }
-@keyframes pro-breathe { 50% { transform: scale(1.04); opacity: 0.85; } }
-@keyframes pro-spin { to { transform: rotate(360deg); } }
 @keyframes pro-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot-c, var(--jd-accent)) 70%, transparent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
 
 @layer components {
@@ -194,19 +192,6 @@ body {
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(60% 70% at 75% 30%, black, transparent 75%); mask-image: radial-gradient(60% 70% at 75% 30%, black, transparent 75%); }
 
-/* Portrait: glass plate, breathing glow, two slow orbit rings */
-.pro-portrait { position: relative; isolation: isolate; }
-.pro-portrait__glow { position: absolute; inset: 8% 4%; z-index: -1; border-radius: 40%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--jd-accent) 55%, transparent), transparent);
-  filter: blur(36px); animation: pro-breathe 5s ease-in-out infinite; }
-.pro-portrait__orbit { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; border: 1px dashed color-mix(in srgb, var(--jd-text) 16%, transparent); }
-.pro-portrait__orbit--1 { inset: -6% -14%; animation: pro-spin 70s linear infinite; }
-.pro-portrait__orbit--2 { inset: 6% -4%; border-style: solid; border-color: color-mix(in srgb, var(--jd-accent) 35%, transparent); animation: pro-spin 40s linear infinite reverse; }
-.pro-portrait__orbit::after { content: ""; position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
-  background: var(--jd-accent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--jd-accent) 70%, transparent); }
-.pro-portrait__orbit--1::after { background: var(--c-data); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--c-data) 70%, transparent); left: auto; right: -4px; }
-.pro-portrait__img { outline: 1px solid oklch(0 0 0 / 0.1); outline-offset: -1px; }
-:root[data-theme="dark"] .pro-portrait__img { outline-color: oklch(1 0 0 / 0.1); }
 
 /* Floating metric chips around the portrait (the .jd-sticker float keeps running underneath) */
 .pro-chip-float {
@@ -267,7 +252,7 @@ main .jd-card--interactive:hover { box-shadow: var(--pro-shadow-hover); border-c
    Reduced motion, forced colours
    ========================================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .pro-mesh span, .pro-portrait__glow, .pro-portrait__orbit, .pro-chip-float__dot { animation: none !important; }
+  .pro-mesh span, .pro-chip-float__dot { animation: none !important; }
   .pro-btn, .pro-btn-soft, .pro-kpi, .pro-popover, .pro-popover__item, .pro-theme-icon > svg { transition: none !important; animation: none !important; }
   .pro-btn:hover, .pro-btn-soft:hover, .pro-kpi:hover { transform: none; }
   ::view-transition-new(root) { animation: none; }

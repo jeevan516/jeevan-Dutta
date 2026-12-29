@@ -5,7 +5,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { SERVICES } from '../data/missionControl';
 import { CountUp } from './ui/CountUp';
 import { HalftoneGlobe } from './graphics/HalftoneGlobe';
-import { PortraitTilt } from './ui/PortraitTilt';
+import { HeroTerminalCard } from './ui/HeroTerminalCard';
 import { DeskShowcase } from './desk3d/DeskShowcase';
 import { playTactileClick } from '../services/soundFx';
 import { copyText, scrollToSectionId, useTransientKey } from '../services/clientUtils';
@@ -50,16 +50,6 @@ const scrollToSection = (e: React.MouseEvent, id: string) => {
     playTactileClick();
   }
 };
-
-/** Drops around the portrait: position, size, drift and timing (CSS custom properties). */
-const HERO_DROPS = [
-  { left: '8%', top: '30%', '--s': '26px', '--x': '14px', '--y': '-22px', '--d': '9s' },
-  { left: '4%', top: '62%', '--s': '14px', '--x': '-10px', '--y': '18px', '--d': '7s', '--delay': '-2s' },
-  { left: '93%', top: '20%', '--s': '20px', '--x': '-12px', '--y': '20px', '--d': '10s', '--delay': '-4s' },
-  { left: '96%', top: '58%', '--s': '30px', '--x': '10px', '--y': '-18px', '--d': '11s', '--delay': '-1s' },
-  { left: '70%', top: '92%', '--s': '16px', '--x': '-16px', '--y': '-12px', '--d': '8s', '--delay': '-3s' },
-  { left: '24%', top: '94%', '--s': '11px', '--x': '12px', '--y': '-10px', '--d': '6s', '--delay': '-5s' },
-];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenPalette, language = 'en' }) => {
   const isDe = language === 'de';
@@ -142,13 +132,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
           {/* Copy */}
           <motion.div variants={stagger} initial={reduce ? false : 'hidden'} animate="show" className="min-w-0">
             <motion.div variants={rise} className="flex flex-wrap items-center gap-3 mb-6">
-              <img
-                src="./jeevan-dutta.jpg"
-                alt=""
-                width={44}
-                height={44}
-                className="lg:hidden w-14 h-14 rounded-full object-cover object-top ring-2 ring-[var(--jd-teal)] shadow-[var(--jd-shadow-2)]"
-              />
               <span className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success-soft px-3.5 py-1 text-sm font-semibold text-success">
                 <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
                 {isDe ? 'Ab sofort verfügbar' : 'Available now'}
@@ -159,9 +142,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               </span>
             </motion.div>
 
-            <motion.h1 variants={rise} id="hero-title" className="font-display font-bold text-fg tracking-tight leading-[1.04] text-[2.6rem] sm:text-6xl xl:text-7xl">
-              {PERSONAL_INFO.name}
-            </motion.h1>
+            <motion.div variants={rise} className="flex items-center gap-4 sm:gap-5">
+              {/* The octagon portrait, small, next to the name (one photo on every screen size) */}
+              <span className="hero-avatar">
+                <img src="./jeevan-dutta.jpg" alt={`${PERSONAL_INFO.name}, portrait`} width={64} height={64} fetchPriority="high" decoding="async" />
+              </span>
+              <h1 id="hero-title" className="min-w-0 font-display font-bold text-fg tracking-tight leading-[1.04] text-[2.4rem] sm:text-6xl xl:text-7xl">
+                {PERSONAL_INFO.name}
+              </h1>
+            </motion.div>
 
             <motion.p variants={rise} className="mt-4 font-mono text-base sm:text-lg text-teal min-h-[1.75rem]" aria-live="off">
               <span className="jd-visually-hidden">{roles.join(', ')}</span>
@@ -171,10 +160,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
               </span>
             </motion.p>
 
-            <motion.p variants={rise} className="mt-5 text-lg leading-relaxed text-muted max-w-xl">
+            <motion.p variants={rise} className="hero-ship mt-6" lang={isDe ? 'de' : 'en'}>
+              {isDe ? <>KI, die <span className="hero-ship__red">live geht.</span> Nicht nur Demos.</> : <>AI that <span className="hero-ship__red">ships.</span> Not just demos.</>}
+            </motion.p>
+
+            <motion.p variants={rise} className="mt-3 text-lg leading-relaxed text-muted max-w-xl">
               {isDe
-                ? <>Ich bringe KI vom echten Geschäftsproblem bis zum <span className="hero-ink">laufenden System</span>: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und <span className="hero-ink hero-ink--late">sicher</span> sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.</>
-                : <>I take AI from a real business problem to a <span className="hero-ink">system that runs</span>: LLM agents, RAG and ML pipelines that are tested, monitored and <span className="hero-ink hero-ink--late">secure</span>. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
+                ? <>Ich bringe KI vom echten Geschäftsproblem bis zum <span className="hero-ink">laufenden System</span>: LLM-Agenten, RAG und ML-Pipelines, die getestet, überwacht und sicher sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.</>
+                : <>I take AI from a real business problem to a <span className="hero-ink">system that runs</span>: LLM agents, RAG and ML pipelines that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
             </motion.p>
 
             <motion.div variants={rise} className="mt-4">
@@ -268,27 +261,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
             </motion.dl>
           </motion.div>
 
-          {/* Portrait in a gentle 3D tilt, with a halftone globe marking Hamburg behind it */}
+          {/* Live terminal card (three running systems from missionControl.ts), with a halftone globe marking Hamburg behind it on wide screens */}
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.2, 0.7, 0.2, 1] }}
-            className="relative min-w-0 hidden lg:block"
+            className="relative min-w-0"
           >
-            <div className="hero-globe-wrap" aria-hidden="true">
+            <div className="hero-globe-wrap hidden lg:block" aria-hidden="true">
               <HalftoneGlobe label="Hamburg" offset={30} />
             </div>
-            <PortraitTilt
-              alt={`${PERSONAL_INFO.name}, portrait`}
-              title={isDe ? 'MSc Informatik · KI & Systeme' : 'MSc Informatics · AI & Systems'}
-              subtitle="AI, ML, RAG, MLOps & SE"
-            />
-            {/* Glossy Blood drops drifting around the portrait (CSS only; still under reduced motion) */}
-            <div className="hero-drops" aria-hidden="true">
-              {HERO_DROPS.map((d, i) => (
-                <span key={i} className="hero-drop" style={d as React.CSSProperties} />
-              ))}
-            </div>
+            <HeroTerminalCard language={language} />
           </motion.div>
         </div>
 

@@ -20,6 +20,7 @@ import { caseForProject } from '../data/projectCases';
 import { CaseReveal, onCaseTileClick } from './ui/CaseReveal';
 import { BaselineBars } from './ui/BaselineBars';
 import { BASELINES } from '../data/baselines';
+import { BloodRule } from './ui/BloodRule';
 
 /** Bootcamp cards take their stage colour; every other card its family colour. */
 const STAGE_BY_CARD_ID = new Map<string, string>(
@@ -82,17 +83,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
   });
 
   return (
-    <section id="projects" className="py-20 sm:py-28 border-t border-line/80 relative">
+    <section id="projects" className="py-16 sm:py-20 border-t border-line/80 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-fg font-semibold uppercase tracking-wider mb-3">
+            <div className="sec-kicker">
               <Layers className="w-4 h-4" aria-hidden="true" />
               {t.tag}
             </div>
-            <h2 className="section-title text-4xl sm:text-6xl font-display font-bold text-fg">{t.title}</h2>
-            <p className="section-lead text-muted text-base sm:text-lg mt-4 leading-relaxed">{t.desc}</p>
+            <h2 className="sec-title">{t.title}</h2>
+            <BloodRule />
+            <p className="sec-lead section-lead text-muted">{t.desc}</p>
           </div>
 
           {/* Category Filter Chips */}
@@ -151,8 +153,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ activeRole, la
                   <SpotlightCard
                     id={`project-card-${project.id}`}
                     spotlightColor={tint(sw.fill, 16)}
-                    enableTilt
-                    className={`accent-card tile-shine h-full p-6 hover:-translate-y-1 ${cs ? 'cursor-pointer' : ''}`}
+                    className={`accent-card blood-card tile-shine h-full p-6 ${cs ? 'cursor-pointer' : ''}`}
                     style={{ '--card-c': sw.fill } as React.CSSProperties}
                     onClick={cs ? onCaseTileClick : undefined}
                   >

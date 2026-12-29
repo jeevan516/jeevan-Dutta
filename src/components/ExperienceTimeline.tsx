@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { EXPERIENCES } from '../data/portfolioData';
 import { Briefcase, GraduationCap, Calendar, MapPin, CheckCircle2, ChevronDown, ChevronUp, Layers, TrendingUp } from 'lucide-react';
+import { BloodRule } from './ui/BloodRule';
 
 type Filter = 'work' | 'education' | 'all';
 
@@ -83,12 +84,13 @@ export const ExperienceTimeline: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-fg font-semibold uppercase tracking-wider mb-3">
+            <div className="sec-kicker">
               <Briefcase className="w-4 h-4" aria-hidden="true" />
               Experience
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-fg tracking-tight">Work Experience & Education</h2>
-            <p className="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+            <h2 className="sec-title">Work Experience & Education</h2>
+            <BloodRule />
+            <p className="sec-lead text-muted">
               Enterprise IT infrastructure, automated observability, AI/ML APIs, and graduate computer science research in Germany.
             </p>
           </div>
@@ -199,8 +201,8 @@ export const ExperienceTimeline: React.FC = () => {
                 </div>
 
                 <article
-                  className={`p-5 sm:p-7 rounded-2xl bg-surface/70 border transition-colors space-y-5 ${
-                    isLatest ? 'border-accent/40 hover:border-accent/60' : 'border-line hover:border-line-strong'
+                  className={`blood-card p-5 sm:p-7 rounded-2xl bg-surface/70 border space-y-5 ${
+                    isLatest ? 'border-accent/40' : 'border-line'
                   }`}
                 >
                   <header className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-4 border-b border-line">

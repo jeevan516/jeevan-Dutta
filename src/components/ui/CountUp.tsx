@@ -3,7 +3,9 @@ import { useInView, useReducedMotion } from 'framer-motion';
 
 interface CountUpProps {
   /** Final number shown. */
-  to: number;
+  to?: number;
+  /** Or the exact text to show (e.g. "1,404" from data); its digits roll, other characters stay. */
+  text?: string;
   /** Text after the number, e.g. "%" or "+". */
   suffix?: string;
   prefix?: string;
@@ -29,11 +31,11 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
  * Rolls each digit into place like an odometer the first time it scrolls into view (the digit wheels idea
  * from blood-lang.org, in JD colours). Shows the final value at once under reduced motion.
  */
-export const CountUp: React.FC<CountUpProps> = ({ to, suffix = '', prefix = '', duration = 1.2, decimals = 0, className }) => {
+export const CountUp: React.FC<CountUpProps> = ({ to = 0, text: fixedText, suffix = '', prefix = '', duration = 1.2, decimals = 0, className }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
-  const text = `${prefix}${decimals ? to.toFixed(decimals) : String(to)}${suffix}`;
+  const text = fixedText ?? `${prefix}${decimals ? to.toFixed(decimals) : String(to)}${suffix}`;
   const parts = wheelParts(text);
   const digitCount = parts.filter((p) => p.kind === 'digit').length;
   let digitIndex = 0;

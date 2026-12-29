@@ -45,22 +45,14 @@ const FOCUS_RING =
 
 // The five sections a recruiter looks for, always one tap away in the header row (the CV and contact
 // buttons sit next to them). Every other section lives in the "All sections" menu.
-const PRIMARY_SECTIONS = ['about', 'projects', 'blood', 'experience', 'skills', 'contact'];
+const PRIMARY_SECTIONS = ['projects', 'experience', 'skills', 'blood', 'about', 'contact'];
 
 // Which key link to highlight while the visitor is inside a secondary section.
 const SECTION_GROUP: Record<string, string> = {
   education: 'about',
   'master-thesis': 'about',
-  'academic-reference': 'about',
-  'cs-playground': 'projects',
-  'recruiter-fast-track': 'projects',
   'neuefische-journey': 'projects',
-  'learning-map': 'projects',
   'mission-control': 'projects',
-  'research-visuals': 'projects',
-  'career-trajectory': 'experience',
-  observability: 'skills',
-  'tech-news': 'contact',
 };
 
 const ICON_BTN = `items-center justify-center w-10 h-10 rounded-lg text-muted hover:text-fg hover:bg-surface-2 transition-colors ${FOCUS_RING}`;
@@ -109,22 +101,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isDev = (import.meta as unknown as { env: { DEV: boolean } }).env.DEV === true;
   const showGitHubSync = isDev && !!onOpenGitHubSync;
 
+  // Showcase order (2026-12-29): proof first. Deep dives (playground, charts, news) live in the Classic view.
   const sectionLinks: { id: string; label: string }[] = [
-    { id: 'blood', label: 'Blood' },
-    { id: 'cs-playground', label: isDe ? 'Playground' : 'Playground' },
-    { id: 'recruiter-fast-track', label: isDe ? 'Für Recruiter' : 'For Recruiters' },
+    { id: 'projects', label: t.projects },
+    { id: 'experience', label: t.experience },
+    { id: 'skills', label: t.skills },
+    { id: 'mission-control', label: isDe ? 'Laufende Systeme' : 'Running systems' },
     { id: 'neuefische-journey', label: isDe ? 'Bootcamp-Reise' : 'Bootcamp journey' },
+    { id: 'blood', label: 'Blood' },
     { id: 'about', label: t.about },
     { id: 'education', label: t.education },
     { id: 'master-thesis', label: t.masterThesis },
-    { id: 'projects', label: t.projects },
-    { id: 'skills', label: t.skills },
-    { id: 'experience', label: t.experience },
-    { id: 'research-visuals', label: isDe ? 'Forschung interaktiv' : 'Research visuals' },
-    { id: 'career-trajectory', label: isDe ? 'Werdegang' : 'Trajectory' },
-    { id: 'academic-reference', label: t.academicRef },
-    { id: 'observability', label: 'Observability' },
-    { id: 'tech-news', label: isDe ? 'Tech-News' : 'Tech News' },
     { id: 'contact', label: t.contact },
   ];
 

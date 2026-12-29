@@ -40,6 +40,8 @@ interface RecruiterFastTrackSectionProps {
   onOpenPalette: () => void;
   selectedTrack?: string;
   onSelectTrack?: (trackId: string) => void;
+  /** Optional view-aware jump (the section lives in the Classic view, proofs often point at showcase cards). */
+  onJumpToSection?: (id: string) => void;
   language?: 'en' | 'de';
 }
 
@@ -166,6 +168,7 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
   onOpenPalette,
   selectedTrack,
   onSelectTrack,
+  onJumpToSection,
   language = 'en',
 }) => {
   const isDe = language === 'de';
@@ -336,7 +339,12 @@ export const RecruiterFastTrackSection: React.FC<RecruiterFastTrackSectionProps>
                         type="button"
                         whileHover={reduce ? undefined : { y: -3 }}
                         whileTap={reduce ? undefined : { scale: 0.985 }}
-                        onClick={() => scrollTo(proof.targetId)}
+                        onClick={() => {
+                          if (onJumpToSection) {
+                            playTactileClick();
+                            onJumpToSection(proof.targetId);
+                          } else scrollTo(proof.targetId);
+                        }}
                         className="group text-left rounded-xl border border-line/80 bg-bg/75 hover:border-accent/60 hover:shadow-md p-3.5 transition-all duration-200"
                       >
                         <div className="text-[11px] font-mono text-subtle flex items-center justify-between gap-1">

@@ -28,7 +28,7 @@ describe('header navigation', () => {
     expect(screen.getByText(/available for work/i)).toBeInTheDocument();
     const main = screen.getByRole('navigation', { name: /main sections/i });
     const labels = within(main).getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(labels).toEqual(['#about', '#projects', '#blood', '#experience', '#skills', '#contact']);
+    expect(labels).toEqual(['#projects', '#experience', '#skills', '#blood', '#about', '#contact']);
     expect(within(main).getByRole('button', { name: /cv/i })).toBeInTheDocument();
   });
 
