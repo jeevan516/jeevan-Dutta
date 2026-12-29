@@ -147,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
                 alt=""
                 width={44}
                 height={44}
-                className="lg:hidden w-14 h-14 rounded-full object-cover object-top ring-2 ring-[var(--blood-red)] shadow-[var(--jd-shadow-2)]"
+                className="lg:hidden w-14 h-14 rounded-full object-cover object-top ring-2 ring-[var(--jd-teal)] shadow-[var(--jd-shadow-2)]"
               />
               <span className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success-soft px-3.5 py-1 text-sm font-semibold text-success">
                 <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
@@ -173,8 +173,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onOpenResume, onOpenP
 
             <motion.p variants={rise} className="mt-5 text-lg leading-relaxed text-muted max-w-xl">
               {isDe
-                ? <>Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: <span className="blood-mark">LLM-Agenten</span>, <span className="blood-mark">RAG</span> und <span className="blood-mark">ML-Pipelines</span>, die getestet, überwacht und sicher sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.</>
-                : <>I take AI from a real business problem to a system that runs: <span className="blood-mark">LLM agents</span>, <span className="blood-mark">RAG</span> and <span className="blood-mark">ML pipelines</span> that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
+                ? <>Ich bringe KI vom echten Geschäftsproblem bis zum laufenden System: <span className="blood-mark hero-mark">LLM-Agenten</span>, <span className="blood-mark hero-mark">RAG</span> und <span className="blood-mark hero-mark">ML-Pipelines</span>, die getestet, überwacht und sicher sind. M.Sc. Informatik (TU Clausthal), neuefische Bootcamp für KI- & ML-Engineering mit 40 Projekten.</>
+                : <>I take AI from a real business problem to a system that runs: <span className="blood-mark hero-mark">LLM agents</span>, <span className="blood-mark hero-mark">RAG</span> and <span className="blood-mark hero-mark">ML pipelines</span> that are tested, monitored and secure. MSc in Informatics (TU Clausthal) and a neuefische AI & ML Engineering bootcamp with 40 projects.</>}
             </motion.p>
 
             <motion.div variants={rise} className="mt-4">
