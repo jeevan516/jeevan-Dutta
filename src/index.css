@@ -281,14 +281,6 @@ main > div > section.border-t::before {
   pointer-events: none;
 }
 
-/* Gradient ring that slowly turns around the portrait */
-.aurora-ring {
-  background: conic-gradient(from var(--ring-angle, 0deg), #f2a541, #fb7185, #a78bfa, #38bdf8, #2dd4bf, #f2a541);
-  animation: ringTurn 14s linear infinite;
-}
-@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes ringTurn { to { --ring-angle: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .aurora-ring { animation: none; } }
 
 @layer components {
 /* Clean frosted glass surface with crisp upper highlight bevel */
@@ -410,9 +402,6 @@ main > div > section.border-t::before {
 /* ==========================================================================================
    glcpatti.com-inspired geometric masks, drifting halftone backdrop, stickers & kinetic marquee
    ========================================================================================== */
-.jd-octagon-mask {
-  clip-path: polygon(9% 0%, 91% 0%, 100% 9%, 100% 91%, 91% 100%, 9% 100%, 0% 91%, 0% 9%);
-}
 }
 
 @property --hx { syntax: '<percentage>'; initial-value: 50%; inherits: false; }
