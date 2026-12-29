@@ -109,7 +109,17 @@ finishes and deploys itself on every push.
    The Live Interpreter and Jobsearch cards now describe the interview/client-call briefings, read-aloud answers in
    simple German from a local model, and the job portal's "Prepare interview briefing" (CV sent for the role + cover
    letter).
-16. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
+16. **Clean page and terminal hero (29 Dec 2026):** the showcase page puts proof first: hero, marquee,
+   role filter + projects, experience, skills, mission control, bootcamp journey, Blood, about, education
+   with the master thesis under it, contact. The deep dives (recruiter fast-track, CS playground,
+   observability studio, learning map, research visuals, career chart, academic reference, tech news) moved
+   to the Classic view; jumps and deep links to them switch views (`src/data/sectionViews.ts`). The hero
+   photo card became a live terminal that types `$ status --running` and prints rag-lab, taxi-trip-time and
+   rail-delay-copilot with their results from `missionControl.ts`; the octagon portrait is a 56-64 px avatar
+   beside the name. One Blood motion set: a muted-red rule draws in under every section title (one heading
+   style: mono kicker, display title, rule), cards lift 3px with a muted-red top edge, Mission control stats
+   roll in once; all static under reduced motion.
+17. **Build and deploy:** a workflow runs `npm ci`, `npm audit --audit-level=high`, a type check
    and the build, then deploys `dist/` to GitHub Pages from `main`.
 
 ## Results
@@ -129,6 +139,7 @@ finishes and deploys itself on every push.
 | Case-study template (23 Nov) | every project card and all 19 journey cards show problem -> solution (-> result); `npm run lint` and `npm run build` pass; Playwright 1440 and 390 px, light and dark: no horizontal scroll; reduced motion: all steps visible |
 | 3D desk upgrade (29 Dec) | Avg frame time, uncapped Chromium (Apple M5, Metal), 5 s of animation: desktop 1440x900 high tier 2.9–3.4 ms before -> 4.3–5.0 ms after (dpr 2: 3.9–4.2 -> 4.9–6.3 ms); phone 390x844 low tier 2.4 ms -> 1.8–2.3 ms; desktop forced to low 2.3–3.0 ms; with 12x CPU throttling the watchdog dropped the scene to low. 3D chunk 12.71 -> 19.34 kB gzip (+ shared three.js chunk 238.08 -> 257.60 kB, which now also holds the Environment code BloodLiquid used: BloodLiquid 23.01 -> 3.51 kB). Main bundle 116.34 -> 116.41 kB. 0 console errors, 0 new external requests. 65 tests |
 | Card facts (29 Dec) | 7 cards' tool tags matched to their repos (#131); 3 duplicate cards removed (#133); `npm test` 66/66 after #133 |
+| Clean page (29 Dec) | 10 showcase sections incl. hero (was 18); 8 moved to the Classic view, none deleted; `npm run lint`, `tsc --noUnusedLocals --noUnusedParameters` and `npm run build` pass; `npm test` 71/71 (new: terminal card prints the three SERVICES results, section-to-view routing); Playwright 1440, 1920 and 390 px: no horizontal scroll |
 | Redesign checks (23 Nov) | `npm run lint` and `npm run build` pass; Playwright at 1440x900, 390x844 and 360 px, light and dark: `scrollWidth == innerWidth`; showcase view:, 1 h1, no heading-level jumps, 0 images without alt, 0 visible text under 12 px, 0 buttons/links under 32 px (phone) |
 
 ## Future engineering
@@ -211,3 +222,4 @@ finishes and deploys itself on every push.
 - 29 Dec 2026: Hero pitch text unchanged; the three teal highlight boxes replaced by a muted blood-red brush stroke on two phrases ("system that runs", "secure"), drawn once, static under reduced motion. Cleanup: no unimported files; unused parameters removed (contact form validate, IoT monitor setters, three Express handlers), tsc with noUnusedLocals/noUnusedParameters clean. Lint, 66 tests and build pass.
 - 29 Dec 2026: Hero redesign: the large octagon portrait (PortraitTilt) and floating teal drops are replaced by a compact dark profile card (small grayscale portrait, MSc/location, three running systems with their measured results from missionControl.ts, link to all 16 systems). Pitch gets one Blood display line ("AI that ships. Not just demos.", red on one word only); the description keeps one muted ink stroke. Orphaned CSS removed (portrait3d, hero drops, aurora-ring, octagon mask, pro-portrait, two keyframes). Lint, 66 tests and build pass; checked at 1440 and 390 px.
 - 2026-12-29: hero card now keeps the octagon portrait (muted turning ring), width capped with clamp(9rem, 12vw, 11.5rem) so it stays calm on wide screens; pitch line unchanged.
+- 2026-12-29: cleaner page: proof-first section order, 8 deep-dive sections moved to the Classic view, hero photo card replaced by a live terminal card (three systems from missionControl.ts) with a small octagon avatar beside the name, one section-heading style and one muted Blood motion set (rule draw-in, count-up, card lift). 71 tests, lint and build pass.
