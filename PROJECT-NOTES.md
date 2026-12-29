@@ -1,6 +1,6 @@
 # Personal Portfolio Website: project notes
 
-_Last updated: 28 Dec 2026_
+_Last updated: 29 Dec 2026_
 
 ## Project
 **Personal Portfolio Website.** Recruiters need one place to see my projects, experience and
@@ -184,3 +184,4 @@ finishes and deploys itself on every push.
 - 28 Dec 2026: Bug sweep of the Blood section branch: Splash button and keyboard stage only when WebGL runs and motion is allowed (under reduced motion a splash froze the drop mid-splash; without WebGL they did nothing); copy buttons announce "copied" to screen readers and a second click restarts the timer (timer cleared on unmount); stat labels read once; the wasm build command says it needs an @export fn listed in package.blood (a fresh package fails otherwise); device showcase pauses while keyboard focus is on its tabs and only announces screens the visitor picks. 8 new tests (7 failed before); lint, 58 tests and build pass.
 - 28 Dec 2026: Blood numbers after the bug-sweep merges: railplan module 3,453 bytes (was 3,288; Rail Delay Copilot carries the same file), Blood tests 29 (railplan 7 CLI + 5 web). Lint, 58 tests and build pass.
 - 28 Dec 2026: Blood terminal replaying a real sandbox session (9 commands with real output, play and copy per command), floating Blood drops and a Blood chip in the hero, Blood-red/amber/teal/violet page backdrop, dark by default; laptop + phone mockup removed. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.
+- 29 Dec 2026: Red toned down for recruiters: hero glow, page backdrop and floating drops now teal/violet/amber (glass drops), hero highlights teal, portrait tag and Hamburg marker amber, Blood chip neutral; Blood red stays only in the Blood section. Lint, 58 tests and build pass; checked at 1440 and 390 px, dark and light.
